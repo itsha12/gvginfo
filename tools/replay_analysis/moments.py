@@ -1789,7 +1789,8 @@ class Moments:
                     todo.append((tm, foe, kind, g))
         for tm, foe, kind, g in todo:
             earlier = [(k2, g2) for t2, f2, k2, g2 in todo if t2 == tm and g2["t_in"] < g["t_in"]]
-            out.append(self._attempt(tm, foe, kind, g, earlier))
+            theirs = [(s2, e2, a2) for t2, f2, k2, g2 in todo if t2 == foe for s2, e2, a2 in g2["iv"]]      # the other team's splits and pushes: what a defence is against
+            out.append(self._attempt(tm, foe, kind, g, earlier, theirs))
         for x in out:                                         # left behind: the last one or two of a main team push that was routed or killed are not a split (Denning, 옷옷옷옷 v Men 5:10: "he just got left behind as the rest of his team wiped")
             if x["kind"] == "split" and x["max"] <= 2 and any(y["kind"] == "push" and y["tm"] == x["tm"] and y["end"] in ("routed", "killed") and y["t1"] - 4 <= x["t_in"] <= y["t1"] + SPLIT_GAP_S
                                                                and set(x["ids"]) <= set(y["ids"]) for y in out):
@@ -1797,7 +1798,7 @@ class Moments:
         self._att = sorted(out, key=lambda x: (x["t_in"], x["tm"]))
         return self._att
 
-    def _attempt(self, tm, foe, kind, g, earlier=()):
+    def _attempt(self, tm, foe, kind, g, earlier=(), theirs=()):
         import common
         st, m, T = self.st, self.m, self.T
         cl = lambda x: max(min(int(x), T), 0)
@@ -1807,31 +1808,45 @@ class Moments:
         members = sorted(span, key=lambda a: span[a][0][0])
         on = lambda a, t: any(s <= t <= e for s, e in span[a]) and self.AL[a][t]
         R = range(t_in, t1 + 1, SPLIT_STEP)
-        # the leaving (round 10, item 2b; r10-item2-rule.md, R-1174): each member walked back from his first second on it, with no limit, to the first of
-        # a) the end of an earlier split or push of his team that held him (a left-behind one too): his leaving is that record's end, so two records of
-        #    one team that hold the same player never overlap (BcS v hook: BcS's push 17:18 to 20:28, then the split told 20:30 from 20:28);
-        # b) the last second he stood with his main team (three team mates from outside this split near him);
+        # the leaving (round 10, item 2b; r10-item2-rule.md, mended by r10-2b-read.md; R-1174, R-1094): each member walked back from his first second on it,
+        # with no limit, to the first of
+        # a) the end of the last thing he was doing apart from his main team: an earlier split or push of his team that held him (a left-behind one too), his
+        #    leaving that record's end, so two records of one team that hold the same player never overlap (BcS v hook: BcS's push 17:18 to 20:28, then the
+        #    split told 20:30 from 20:28); or a fight he stood in apart from his main team (his group has enemies in it and is not the main team's group), his
+        #    leaving the second that fight ended for him. The fight is a defence: its enemies are on a split or push of theirs, held by its record at that
+        #    second (the reading of the second, `_over`, flickers at the stand line: Men's Hammer and Ranger straddle it at Men v NwAy 12:44 to 13:00);
+        #    defenders meeting him as he crosses are on their own ground and are the split's own. A defence he is still in when he crosses has not ended for
+        #    him (Men v NwAy 12:44 to 13:00, NwAy v SKT 17:44 to 17:50: the part fights its way out across): the walk goes through it to a reading where he
+        #    stood in no defence, and stops at the defence before (Men v NwAy 10:40, NwAy v SKT 17:04). A defence ending and becoming a split (NwAy v SKT: the three's field defence to about 17:10; Book v
+        #    One: One's Ritualist's lone stand at his back footmen to about 6:40; Men v NwAy: the four's field fight to about 10:42, R-1174's "about 10:43").
+        #    R-562 and R-563 say when such a split is told; this says only when its players left;
+        # b) the last second he stood with his main team: a monk of the main team's group within casting range of him (R-1094, the last second it held), or
+        #    three team mates from outside this split near him (Dz v Team: Team's Ritualist, loose at the stand area 3:06 to 3:18, left at 3:18);
         # c) his res: dead, he went from the shrine to the split (the first second he stands again);
-        # d) the last second he was at home, except where he stood with another of the split's first players on their own ground, apart from the main
-        #    team (not in its group), while the main team was in a fight: a split forming at home (R-1174, Men v NwAy 10:43) walks on to the second
-        #    that part parted from the main team.
-        # A walk that runs to 0:00 gives 0:00 (a split from the gates); one that loses his position stops the match (R-460). Before, the walk stopped at
-        # 89 s (76 of 469 starts sat there) and a member who joined later could drag the start back by minutes (hdm v HC: 6:13 for a split told 14:22).
+        # d) the last second he was at home, except where he stands at home in a group of two or more of his team while the rest of his team stands in another
+        #    group (the team in two parts): then the walk goes on to a), b) or c), the second that part formed or the end of the fight it was in (R-1174).
+        # "The main team's group" is read from the engine's groups, never from the `main_team` label, which jumps between two parts at home (item 4): of his
+        # team's groups (`fights`) at that reading, the one holding most of his living team mates who are not on this split (the label breaks a tie).
+        # A walk that runs to 0:00 gives 0:00 (a split from the gates); one that loses his position stops the match (R-460). Before, the walk stopped at 89 s
+        # (76 of 469 starts sat there) and a member who joined later could drag the start back by minutes (hdm v HC: 6:13 for a split told 14:22).
         # The split's start is the earliest leaving of the players on it at its told second; a later joiner keeps his own leaving (R-511) and never moves it.
         founders = [a for a in members if span[a][0][0] <= t_in]
         held = [(s2, e2, a2, g2["t1"]) for k2, g2 in earlier for s2, e2, a2 in g2["iv"]]
         self._walk_why = getattr(self, "_walk_why", {})
-        def apart_at_home(a, u):                          # R-1174: a part of the split's first players standing apart at home while the main team fights
-            v = u - u % SPLIT_STEP
-            main = set(self.main_team(tm, v))
-            if a in main or not main: return False
-            fs = self.fights(v)
-            ga = next((f["ids"][tm] for f in fs if a in f["ids"][tm]), frozenset())
-            if ga & main or not any(b in ga for b in founders if b != a): return False
-            return any(f["ids"][tm] & main and f["n"][foe] for f in fs)
+        H = self._healers()
+        def parts(v):                                     # his team's groups at reading v and which of them is the main team's
+            gs = [f["ids"][tm] for f in self.fights(v) if f["ids"][tm]]
+            if not gs: return gs, frozenset(), {}
+            lab = set(self.main_team(tm, v))
+            key = lambda g_: (sum(1 for b in g_ if b not in span), len(g_ & lab))
+            best = max(key(g_) for g_ in gs)
+            tops = [g_ for g_ in gs if key(g_) == best]
+            foes = {g_: next(f["ids"][foe] for f in self.fights(v) if f["ids"][tm] == g_) for g_ in gs}
+            return gs, (tops[0] if len(tops) == 1 and best[0] > 0 else frozenset()), foes
         def left_at(a):
             s0 = span[a][0][0]
             if kind != "split": return s0
+            clear = False                                 # a defence he is still in as he crosses has not ended for him: it is the split's own way out
             for u in range(s0, -1, -1):
                 hit = [(e2, t2) for s2, e2, a2, t2 in held if a2 == a and s2 <= u <= e2]
                 if hit:
@@ -1840,13 +1855,30 @@ class Moments:
                     self._walk_why[(tm, a, s0)] = "c) res"; return min(u + 1, s0)
                 if not self.P[a][u]: raise ValueError(f"moments: {m.roles[a]} of {m.tag[tm]} has no position at {u} on the walk back from his split at {s0} (R-460)")
                 near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[b][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
-                if near >= 3: self._walk_why[(tm, a, s0)] = "b) main team"; return u
+                if near >= 3: self._walk_why[(tm, a, s0)] = "b) three team mates"; return u
+                v = u - u % SPLIT_STEP
+                gs, main, foes = parts(v)
+                if any(b in H and b != a and b not in span and self.AL[b][u] and self.P[b][u] and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for b in main):
+                    self._walk_why[(tm, a, s0)] = "b) main team's monk in range"; return u
+                mine = next((g_ for g_ in gs if a in g_), frozenset())
+                if u < s0 and mine and mine != main and any(s2 <= v <= e2 and b in foes.get(mine, ()) for s2, e2, b in theirs):
+                    if clear: self._walk_why[(tm, a, s0)] = "a) defence apart"; return u
+                elif u < s0: clear = True
                 if self.at_home(a, u, tm) and not self._deep(a, u):
-                    if apart_at_home(a, u): continue
-                    self._walk_why[(tm, a, s0)] = "d) at home" + (" (R-1174 part apart before)" if u < s0 and apart_at_home(a, min(u + SPLIT_STEP, s0)) else ""); return u
+                    if len(mine) >= 2 and any(len(g_) >= 2 for g_ in gs if g_ != mine): continue      # the team in two parts at home: his part has not left yet
+                    self._walk_why[(tm, a, s0)] = "d) at home"; return u
             self._walk_why[(tm, a, s0)] = "0:00"; return 0
+        def set_out_at(a):                                # the told rule's straight-across leaving (R-510), not the split's start (R-1174): main's walk, read
+            s0 = span[a][0][0]                            # over at most SPLIT_GAP_S before the crossing, by its b) and d); None where he does not go straight across
+            if kind != "split": return None
+            for u in range(s0, max(s0 - SPLIT_GAP_S - 1, -1), -1):
+                near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[a][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
+                if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)):
+                    return u if u < s0 else None
+            return None
         left = {a: left_at(a) for a in members}
         a0, t0 = members[0], min(left[a] for a in founders)
+        set_out = set_out_at(members[0])
         # the door a split goes by is the enemy's door it comes to: where the players who set out on it first stand at a door of the enemy's, or at the footmen in
         # front of it, however long the walk there (his marks, Men v hold 0:48 and 10:40, Classic: "split is by backdoor", "a split through the backdoor not front":
         # hold's three stood in the field for 40 s before they came to Men's back footmen, and the door was read from a fourth player who joined them six minutes
@@ -2018,8 +2050,8 @@ class Moments:
                     f = max(fs, key=lambda f: len(f["ids"][tm] & set(members)))
                     f0 = t if f0 is None else f0; seen[(f["n"][tm], f["n"][foe])] += 1
             if seen: n_in = max(seen, key=lambda k: (seen[k], k))
-        return {"kind": kind, "tm": tm, "solo": solo, "team": m.tag[tm], "t0": t0, "t_in": t_in, "t1": t1, "opening": t_in <= 75, "n_in": n_in,
-                "members": [{"role": m.roles[a], "prof": m.A[a].get("p"), "from": span[a][0][0], "to": span[a][-1][1], "left": left[a], **({"spans": [list(z) for z in span[a]]} if common.MAIN_BUILD else {})} for a in members],      # step 6a (with `common.MAIN_BUILD`): each member's own spells on it (R-439), read by the second through `jobs._spans`
+        return {"kind": kind, "tm": tm, "solo": solo, "team": m.tag[tm], "t0": t0, "set_out": set_out, "t_in": t_in, "t1": t1, "opening": t_in <= 75, "n_in": n_in,
+                "members": [{"role": m.roles[a], "prof": m.A[a].get("p"), "from": span[a][0][0], "to": span[a][-1][1], "left": left[a], "left_by": self._walk_why.get((tm, a, span[a][0][0])) if kind == "split" else None, **({"spans": [list(z) for z in span[a]]} if common.MAIN_BUILD else {})} for a in members],      # step 6a (with `common.MAIN_BUILD`): each member's own spells on it (R-439), read by the second through `jobs._spans`
                 "ids": members, "size": max(sizes, key=lambda n: (sizes[n], n)), "max": max(sizes), "monks": mk(members),
                 "flag_player": self.flag_player(tm, t_in) in members,
                 "carried_flag": any(self.carrying(a, t) and on(a, t) for a in members for t in R),
