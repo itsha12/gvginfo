@@ -2351,6 +2351,18 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
 - Round 9, R9-2b (fa58 section 9; R-460): in `deaths()` a player's death with no time, or on a team neither 1 nor 2,
   raises `ValueError` naming the player; they were silent skips. An NPC's death and a death at or after the match's end
   stay skips by rule. r9-4b counted both at 0 in 1,007 replays; trial 49157416305 read all 1,010 with none stopped.
+- Round 10, item 10, the execution half (builder C; R-530 as written, Fable Analysis 61's read): `runner_pushed` asks R-530 of every push
+  span (`_split_defended`). A pusher crossed for the runner unless he crossed onto the runner's own ground (`HOME_GROUND`, his side) before the
+  run began; if he also stays SPLIT_GAP_S after the flag has gone (the runner off his own ground with it, else the carry's end), or dies there,
+  the span is a split whose defender carries his flag: one row `split defended` (context, `r530`), no defence or help row. Every other span's
+  help row carries `r530`. The run began at the set-off of its first runner (`run_starts`) where read, else at his pickup; a carrier who took
+  the flag over (`Moments.handed_on`) is on the run begun by the first of those hands (HC v Men 21:34 stays a push; the whole flag life was
+  tried and taken out: a flag left and taken up again much later made hold v BcS 8:06 and four others pushes). Crossed: the first second of
+  the pusher's unbroken stretch on that ground holding his first second there inside the span. Development set: 292 spans; 40 split
+  defended (41 on before, stays or dies; one where it is not the same pusher), 19 stay but crossed after the run began (printed, not moved),
+  37 on before and leave, 195 neither. Book v True 14:48, RACK v chic 9:38, MBP v chic 13:26 (the Necromancer) split; Men v RACK 0:36 and
+  1:32, HC v Team 4:24, HC v cope 3:24, R-1156's HC v Men 20:06 pushes. No play moved (`compare.py`: 7,094 the same); the `pushed` places
+  of `execution.record` shift where rows went. The play half (a push play told beside the split) is `moments.py`'s, builder A's.
 
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. How they worked is in `docs/engine_notes/archive.md`.

@@ -4270,6 +4270,62 @@ def _pushers(E, a, t0, t1, rs):
     return stretch, acts_by, pushing
 
 
+def _split_defended(E, a, t0, t1, rs):
+    """R-530 on a push span (round 10, item 10): players who stay on after the flag has gone (or die there) are a split whose defender carries his flag,
+    not a push on him; players who come for a flagger already on his run are the push. A pusher crossed for him unless he crossed before the run began.
+    Returns the reading of the span: {run, run_from, pickup, gone, pushers: [{who, id, crossed, stays_s, died, before, stays}], split}, `split` true where
+    one pusher both crossed before the run began and stayed SPLIT_GAP_S after the flag had gone, or died there; None where the span has no carry of his
+    to read it on (the span stays a push, and its rows say so: `r530` None).
+      the run          the runner's carry under the span's first push record when he was carrying, else his next pickup (going back, at his spawn);
+                       a carrier who took the flag over from a team mate (`Moments.handed_on`) is on the run begun by the first of those hands; it
+                       began at that first runner's set-off (`Moments.run_starts`, the flag life's first run) where one is read, else at his pickup;
+      crossed          the first second of the pusher's unbroken stretch on the runner's own ground (`HOME_GROUND`, his side) that holds the pusher's
+                       first second there inside the span; a pusher never on that ground in the span crossed for nobody (no test);
+      the flag gone    the first second of the carry at which the runner, alive, stands off his own ground; else the carry's end;
+      stays            the pusher's unbroken stretch on that ground holding the second the flag had gone runs SPLIT_GAP_S past it, or ends in his death."""
+    from common import SPLIT_GAP_S
+    from moments import HOME_GROUND
+    M, m = E.M, E.m
+    T, tm = M.T, m.team(a)
+    own = M.st.side.get(tm)
+    if own is None: return None
+    r0 = min(rs, key=lambda r: r["t"])
+    cs = sorted((c[1], c[2], L) for L in M.flag_lives() if L["team"] == tm for c in L["carries"] if c[0] == a)
+    end = lambda p1, L: p1 if p1 is not None else L["end"] if L["end"] is not None else T
+    if r0["doing"] == "carrying": c = next((c for c in cs if c[0] - 1 <= r0["t"] <= end(c[1], c[2]) + 1), None)
+    else: c = next((c for c in cs if c[0] >= r0["t"] - 1), None)
+    if c is None: return None
+    pk, ce = c[0], end(c[1], c[2])
+    # the run he is on: a carrier who took the flag over from a team mate (`Moments.handed_on`, the one reading of it) is on the run that began with the
+    # first of those hands (HC v Men 21:34: the Stand Mes takes up the Mes/A's flag); a flag taken up again after it was left is a run from there
+    cl = [tuple(x[:3]) for x in c[2]["carries"]]
+    i = next(j for j, x in enumerate(cl) if x[0] == a and abs(x[1] - pk) < 1e-6)
+    while i > 0 and M.handed_on(cl[i - 1], cl[i]): i -= 1
+    rs0 = next((x for x in M.run_starts() if x["tm"] == tm and x["carries"] and tuple(x["carries"][0]) == cl[0]), None) if i == 0 else None
+    so = rs0["set_off"] if rs0 is not None else None
+    began = so if so is not None else cl[i][1]
+    on = lambda b, u: 0 <= u <= T and M.AL[b][u] and M.P[b][u] is not None and (lambda k, s: s == own and k in HOME_GROUND)(*M.place_at(b, u))
+    home = lambda u: 0 <= u <= T and M.AL[a][u] and M.P[a][u] is not None and (lambda k, s: s == own and k in HOME_GROUND)(*M.place_at(a, u))
+    gone = next((u for u in range(max(int(-(-pk // 1)), 0), min(int(ce), T) + 1) if M.AL[a][u] and M.P[a][u] is not None and not home(u)), int(ce))
+    P = []
+    for b in sorted({b for r in rs for b in r["ids"] if b not in E.monk} or {b for r in rs for b in r["ids"]}):
+        u1 = next((u for u in range(max(int(t0), 0), min(int(t1), T) + 1) if on(b, u)), None)
+        if u1 is None:
+            P.append({"who": m.roles[b], "id": b, "crossed": None, "stays_s": None, "died": False, "before": False, "stays": False}); continue
+        x = u1
+        while on(b, x - 1): x -= 1
+        st_s, died = None, False
+        if on(b, gone):
+            y = gone
+            while y + 1 <= T and on(b, y + 1) and y - gone < SPLIT_GAP_S: y += 1
+            st_s = y - gone
+            died = st_s < SPLIT_GAP_S and y + 1 <= T and not M.AL[b][y + 1]
+        before = x < began
+        P.append({"who": m.roles[b], "id": b, "crossed": x, "stays_s": st_s, "died": died, "before": before, "stays": (st_s or 0) >= SPLIT_GAP_S or died})
+    return {"run": [round(pk, 1), round(ce, 1)], "run_from": round(began, 1), "set_off": so is not None, "pickup": round(pk, 1), "gone": gone, "pushers": P,
+            "split": any(p["before"] and p["stays"] for p in P)}
+
+
 SNARE_KINDS = ("snare unused", "snare used")
 
 
@@ -4416,7 +4472,7 @@ def say_snare(r):
 def runner_pushed(E, P=None):
     """The runner pushed, and his speed (round 2, the specification's 3.2; R-910, R-922). A record beside the plays, as `flag_saves` is: no play reads it.
     Every row holds `t`, `tm`, `team`, `foe`, `id` and `who` (the runner), `side` and `kind`; `side` as in `flag_saves` ("fault", "count", "good" are the
-    runner's team's entry, "context" nobody's). Three kinds:
+    runner's team's entry, "context" nobody's). Four kinds:
       speed      on a run (a carry of SERIOUS_CARRY_S or longer; `run`), one row a skill of group 1 that was ready and not used: his own (`own`) or a boost a
                  team mate casts on him (`by`: the team's). `unused`: his own, ready and never used on a run longer than its recharge, with `could_s`,
                  the seconds of flag time its uses would have saved (each use its length at his rank times how much faster it makes him). `missed`:
@@ -4435,7 +4491,10 @@ def runner_pushed(E, P=None):
       help       on a push on him, what his team mates did to the players pushing him (R-922, the catalogue's "No peel"): `by`, each team mate with his
                  hits on them and the skills he finished on them; `kd` and `intr`, the knockdowns and interrupts landed on them: each counted only
                  at a second its target is pushing him (as above), so that the main fight's own trade is not help. Good where there was any; none
-                 is the row's fault."""
+                 is the row's fault. `r530`: the span's reading by R-530 (`_split_defended`), None where no carry of his was found to read it on.
+      split defended   a push span that R-530 tells as a split whose defender carries his flag (round 10, item 10): a pusher was on his own ground
+                 before his run began and stayed SPLIT_GAP_S after the flag had gone, or died there. One row, "context", with `r530`; no defence
+                 or help row is read on it: he was not pushed."""
     import movepower, re
     from common import CAST_R, SERIOUS_CARRY_S, PUSHFLAG_GAP_S, FIGHT_CLOSE
     F, m, M = E.F, E.m, E.M
@@ -4521,6 +4580,10 @@ def runner_pushed(E, P=None):
         mates, foes = [h for h in F.players(tm) if h != a], set(F.players(3 - tm))
         stretch, acts_by, pushing = _pushers(E, a, t0, t1, rs)       # who is pushing him at a second
         common = {**base(a, tm), "push": [t0, t1], "pushes": [[x[0], x[1]] for x in stretch], "died": any(t0 <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ()))}
+        sd_ = _split_defended(E, a, t0, t1, rs)            # R-530 (round 10, item 10): a pusher on his ground before his run began who stays after the flag has gone, or dies there
+        if sd_ is not None and sd_["split"]:               # a split whose defender carries his flag, not a runner pushed: one row, nobody's fault, no defence or help read
+            out.append({"t": t0, **common, "side": "context", "kind": "split defended", "pushers": [p["who"] for p in sd_["pushers"]], "r530": sd_})
+            continue
         acts = sorted(u for L in acts_by.values() for u in L)
         on_him = lambda u: any(u - PUSHFLAG_GAP_S <= v < u for v in acts)
         ids = sorted({b for _s, _e, I in stretch for b in I} | {b for b in acts_by if b not in E.monk})
@@ -4565,7 +4628,7 @@ def runner_pushed(E, P=None):
         mine = sum(1 for u, s_, tg_, _n in E.dm if s_ == a and tg_ in foes and t0 <= u <= t1 and tg_ in pushing(u))
         out.append({"t": t0, **common, "side": "good" if by else "fault", "kind": "help", "pushers": [m.roles[b] for b in ids],
                     "by": [{"who": m.roles[h], "id": h, "hits": v["hits"], "skills": sorted(set(v["skills"]))} for h, v in sorted(by.items(), key=lambda x: -x[1]["hits"] - len(x[1]["skills"]))],
-                    "kd": kd, "intr": it, "own_hits": mine})
+                    "kd": kd, "intr": it, "own_hits": mine, "r530": sd_})
     return sorted(out, key=lambda r: (r["t"], r["kind"]))
 
 
@@ -4582,6 +4645,12 @@ def say_pushed(r):
     if k == "defence":
         what = f"{r['skill']} " + ("(his own defence)" if r["own"] else f"on {r['foe']}'s {r['on']}")
         return head + (f"{what} used {r['wait_s']:g} s after it was ready" + (" (late)." if r["late"] else ".") if r["cast"] else f"{what} ready for {r['open_s']:g} s and not used.") + f" Push {clk(r['push'][0])} to {clk(r['push'][1])}."
+    if k == "split defended":
+        x = r["r530"]
+        return head + f"no push: a split whose defender carries his flag (R-530), {clk(r['push'][0])} to {clk(r['push'][1])}. His run from {clk(x['run_from'])}" \
+            + f" ({'his set-off' if x['set_off'] else 'his pickup'}), the flag gone {clk(x['gone'])}. " + "; ".join(
+                f"{p['who']} " + ("never on his ground" if p["crossed"] is None else f"crossed {clk(p['crossed'])}" + (", before the run" if p["before"] else "")
+                                  + (f", stays {p['stays_s']} s" if p["stays_s"] is not None else ", gone when the flag went") + (" and dies there" if p["died"] else "")) for p in x["pushers"]) + "."
     return head + f"pushed {clk(r['push'][0])} to {clk(r['push'][1])} by {', '.join(r['pushers'])}: " + ("; ".join(f"{b['who']} {b['hits']} hits" + (", " + ", ".join(b["skills"]) if b["skills"] else "") for b in r["by"]) or "no team mate did anything to them") \
         + f". Knockdowns on them {r['kd']}, interrupts {r['intr']}, his own hits {r['own_hits']}."
 
