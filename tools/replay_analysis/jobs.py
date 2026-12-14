@@ -1224,7 +1224,7 @@ def split_plays(M, K):
             def props_at(h):                                              # what the players on it at that second can do
                 u = told0 + h
                 return M._props(Ss[(u - t0) // S_]) if t0 <= u <= t9 and Ss[(u - t0) // S_] else None
-            srec = {"id": f"{tm}-{told0}", "told": told0, "left": int(x["t0"]), "crossed": int(x["t_in"]), "reached": None if reach0 is None else int(reach0),
+            srec = {"id": f"{tm}-{told0}", "told": told0, "left": int(x["start"]), "crossed": int(x["t_in"]), "reached": None if reach0 is None else int(reach0),
                     "first_defender": next((int(u) for u, dn in zip(times, Ds) if dn), None), "end": int(t9), "res_in": int(st.next_res(min(told0, T)) - told0), "size": int(phases[0][0][0]),
                     "monks": sum(map(is_monk, [a for a, _ in collections.Counter(a for i_, u in enumerate(times) if phases[0][1] <= u <= phases[0][2] for a in Ss[i_]).most_common(phases[0][0][0])])),
                     "at": list(SPLIT_TRACK_S), "numbers": [num_at(h) for h in SPLIT_TRACK_S],

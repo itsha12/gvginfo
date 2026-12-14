@@ -1908,8 +1908,18 @@ class Moments:
                 if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)):
                     return u if u < s0 else None
             return 0 if 0 < s0 <= SPLIT_GAP_S else None   # a split from the gates walked to 0:00 unstopped: main's walk leaves at 0:00 (told 0:04; builder B3, a10a4545)
-        left = {a: left_at(a) for a in members}
-        a0, t0 = members[0], min(left[a] for a in founders)
+        def main_left(a):                                 # round 9's leaving (main's walk, at most 89 s back), as every reader of `t0` and of a member's `left` reads it
+            s0 = span[a][0][0]; t_ = s0
+            for u in (range(s0, max(s0 - 90, -1), -1) if kind == "split" else ()):
+                near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[a][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
+                t_ = u
+                if not self.P[a][u] or near >= 3 or (self.at_home(a, u, tm) and not self._deep(a, u)): break
+            return t_
+        walk = {a: left_at(a) for a in members}           # the mended walk (R-1174): stored as `start`, read by no play yet (R-496; Fable Analysis 69, a3-stop-read section 2)
+        left = {a: main_left(a) for a in members}
+        start = min(walk[a] for a in founders)            # the split's start: the earliest leaving of the players on it at its told second
+        # `t0` is the leaving as round 9's readers read it; not the split's start (R-1174). Replaced, reader by reader, when the start is ready (R-496).
+        a0, t0 = members[0], left[members[0]]
         set_out = set_out_at(members[0])
         # the door a split goes by is the enemy's door it comes to: where the players who set out on it first stand at a door of the enemy's, or at the footmen in
         # front of it, however long the walk there (his marks, Men v hold 0:48 and 10:40, Classic: "split is by backdoor", "a split through the backdoor not front":
@@ -2082,8 +2092,8 @@ class Moments:
                     f = max(fs, key=lambda f: len(f["ids"][tm] & set(members)))
                     f0 = t if f0 is None else f0; seen[(f["n"][tm], f["n"][foe])] += 1
             if seen: n_in = max(seen, key=lambda k: (seen[k], k))
-        return {"kind": kind, "tm": tm, "solo": solo, "team": m.tag[tm], "t0": t0, "set_out": set_out, "t_in": t_in, "t1": t1, "opening": t_in <= 75, "n_in": n_in,
-                "members": [{"role": m.roles[a], "prof": m.A[a].get("p"), "from": span[a][0][0], "to": span[a][-1][1], "left": left[a], "left_by": self._walk_why.get((tm, a, span[a][0][0])) if kind == "split" else None, **({"spans": [list(z) for z in span[a]]} if common.MAIN_BUILD else {})} for a in members],      # step 6a (with `common.MAIN_BUILD`): each member's own spells on it (R-439), read by the second through `jobs._spans`
+        return {"kind": kind, "tm": tm, "solo": solo, "team": m.tag[tm], "t0": t0, "start": start, "set_out": set_out, "t_in": t_in, "t1": t1, "opening": t_in <= 75, "n_in": n_in,
+                "members": [{"role": m.roles[a], "prof": m.A[a].get("p"), "from": span[a][0][0], "to": span[a][-1][1], "left": left[a], "start": walk[a], "left_by": self._walk_why.get((tm, a, span[a][0][0])) if kind == "split" else None, **({"spans": [list(z) for z in span[a]]} if common.MAIN_BUILD else {})} for a in members],      # step 6a (with `common.MAIN_BUILD`): each member's own spells on it (R-439), read by the second through `jobs._spans`
                 "ids": members, "size": max(sizes, key=lambda n: (sizes[n], n)), "max": max(sizes), "monks": mk(members),
                 "flag_player": self.flag_player(tm, t_in) in members,
                 "carried_flag": any(self.carrying(a, t) and on(a, t) for a in members for t in R),

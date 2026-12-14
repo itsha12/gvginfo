@@ -623,7 +623,7 @@ def record(M, rid, S, job_stretch=None):
         tm = x["tm"]
         mem = [(y, next((a for a in st.players[tm] if m.roles[a] == y["role"]), None)) for y in x["members"]]
         ids = [a for _, a in mem if a is not None]
-        st0 = x["t0"]                                       # round 10, item 2b: the start of the players on it at its told second; a later joiner never moves it
+        st0 = x["start"]                                    # round 10, item 2b: the split's start (R-1174), the start of the players on it at its told second; a later joiner never moves it
         t1 = min(x["t1"], over)
         halves = {"damage": float(sum(1 for a in ids if a not in backline)), "monks": float(sum(1 for a in ids if a in backline))}
         inz = {a: y.get("spans") for y, a in mem if a is not None}      # his own spells where the record keeps them (step 6a): the first read from the leaving
@@ -724,7 +724,7 @@ def record(M, rid, S, job_stretch=None):
     TBA = {(p["split"]["tm"], p["split"]["left"]): p["tested_call"] for p in I_["plays"]       # the tested reading's answer on each split (tested.split_answers), by the split attempt it reads
            if p["play"] == "split" and p["side"] == "defender" and isinstance(p.get("split"), dict) and isinstance(p.get("tested_call"), dict)
            and p["tested_call"].get("reading") == "the answer to a split"}
-    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["t0"]) for s in sp}   # the record's split, to the attempt it was read from
+    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["start"]) for s in sp}   # the record's split, to the attempt it was read from (by `split.left`, the start, R-1174)
     TR = tested.flag_runs(M)                                 # H29's spot, the reading TA's two cells were cut on: a run of theirs whose carrier has left his base
     for d in D:
         if d["kind"] == "after our cap":
