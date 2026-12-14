@@ -467,9 +467,10 @@ def record(M, rid, S, job_stretch=None):
         e = last[2] if last[2] is not None else M.T
         at = where_for(last[0], e if last[2] is not None else M.T, tm)
         held = last[2] is None
-        if any(t > e + 0.5 and m.team(a) == tm and typ != "flag_picked_up" for t, typ, a in M.flag_ev):
+        e0 = last[1] if held else e                                     # after the last carry's own pickup (in hand) or put-down: what follows it
+        if any(t > e0 + 0.5 and m.team(a) == tm and typ != "flag_picked_up" for t, typ, a in M.flag_ev):
             why = "a missed pickup: a later event of this flag with no pickup before it"
-        elif any(c > e and h == 3 - tm for c, h in caps):
+        elif any(c > e0 and h == 3 - tm for c, h in caps):
             why = "the other team still caps"
         else:
             why = "the match ended with it"
