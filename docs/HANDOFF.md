@@ -25,8 +25,8 @@ Ritualist crosses alone at 3:24; its 7 Monk and Hammer walk over from the stand 
 three; the 7 Monk dies there at 3:46. He marked Team's split correct before the engine showed the 7 Monk on it. a) a split
 of three with the 7 Monk, the main team the Prot, 8 Monk and Mes/A (as his Men v RACK 12:32 ruling); b) the three are the
 main team pushing, the three at home a defence. From a): of a 7 Monk, 8 Monk and Prot, the part with two is the main team;
-all three apart, the 7 Monk's. It meets every ruling on file (Men v RACK 12:32, RACK v chic 26:48, HC v cope 1:48, Crew v
-hook 4:40); a case with the Prot and 8 Monk together as the split would break it. Recommended a), and built to it.
+all three apart, the 7 Monk's. **On hold 14 Dec: that rule fails two of his marks** (hdm v Men 4:58, Apes v cope 4:00: the
+Prot and 8 Monk together are the split), found by step 4a; D-1 is being re-read (batch read 10) and goes again reworded.
 **D-2. Men v NwAy (tolkano 1789851043710915 at 3:50, 4:08, 4:22): when do NwAy's four at Men's back door become a split?**
 From 3:50 NwAy's 7 Monk, Prot and two more are at Men's front door, its Hammer, Mes/A, Dervish and 8 Monk at Men's back
 door and base; the push is driven out at 4:24. He marked correct a split of the four from 4:22 (the engine read one push
