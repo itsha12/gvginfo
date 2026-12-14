@@ -178,7 +178,8 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    keeping eight (the team behind does not run; nobody caps first; R-1095); snares and knockdowns on a runner by
    where they land (R-288, R-1193). After the set-off mend, which names a double.
 
-*Round 12, what decides games.*
+*Round 12, what decides games.* Items 6 and 7 are each put to him before they are built: the list of contents, each
+explained in GvG terms, and he says what is in (R-1194).
 6. **Fights:** the errors read at a spike today, expanded and read across whole fights, so the even fights with no
    decision attached are explained. He gives input at its design. The runner's half of positioning goes inside it or
    is left out. Inside it too (the sweep, R-1193): setups, Spell Breaker and interrupts as figures; spikes saved;
