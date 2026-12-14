@@ -521,6 +521,103 @@ On his four bands of monk energy (5 December). On batch 18's edges, as H6 was fi
 - **Not checked:** that the figure H6 was filed on is the same pool reading his bands were given for. And the
   energy reading is weakest on a pressed monk ("Monk energy against the raw record", below).
 
+## Batch 7 (14 December; run on round 9's engine; source Fable Analysis 66's batch read 4, and the lanes' hand-ins `lane-n4.md`, `lane-n8.md`, which it corrects)
+
+Where the hand-ins and the read differ, the read's verdict is the one here. Every result is a reading of what teams
+usually got, not advice (R-904): none has a held-out test. No win points (R-1055). Run on round 9's engine (main at
+d2fb1327), the 1,007 counted games. Lane N1's count is a working paper until its comparison; nothing of it is filed.
+
+### J10 and the builds (lane N4; 14 December; round 9's engine; 1,007 games, 0 errors)
+The kinds are today's `build_kind` (R-1051, R-1054), agreeing team for team with C33 on all 2,014 teams: balanced
+1,053, balanced spike 234, 8v8 pressure 213, pure spike 203, split 188, other 112, Singust 11. A line-up is not a
+decision (TEST-QUEUE row 53): these are facts for the findings page, never a decision's line (R-1013). Every case was
+read against the raw record (ten a side, all fit).
+
+**J10. How hard each matchup is, from data: 8v8 pressure against balanced holds; pure spike against balanced leans,
+resting on one guild.** The match result is set against the two guilds' strength alone (the blend of fitted, Elo and
+line-up gaps, each from results before the match), which reads no price and is not a win chance.
+- **8v8 pressure against balanced:** won 49.5% where strength gave 40.3%, **+9.2 points** (109 games, 28 guilds). With
+  the range drawn by whole guilds +3.8 to +13.8, against -5.4 to +5.3 with no matchup effect: clear. With chic out (14
+  of the games) +9.6, clear; with chic and Team out +7.9, clear.
+- **Pure spike against balanced:** won 45.8% where strength gave 37.0%, **+8.7 points** (107 games, 27 guilds); drawn by
+  guild +1.4 to +13.9, clear. **With Fun out (33 of the 107 games; Fun won 16 where strength gave about 12) +7.5, -1.1
+  to +14.3: not clear.** So it leans, and rests largely on Fun.
+- With each guild weighed once (a count, not the test named before) the two read +3.6 and +2.2: much of each edge is
+  made by the guilds that play the kind most.
+- Balanced spike against balanced +5.1 (126 games): no difference (leans). Split against balanced -0.3 (103): no
+  difference. Every other pair is too few (29 games or under); every hall cell too few; the side cut is a count only.
+- Strength alone is close to calibrated on these games (favourites given 92.8% won 90.9%); rescaled, every figure
+  moves under half a point.
+- Source: `lane-n4.md` N4a, and the guild check `lane-n4-guild.md` (asked by the read before filing).
+
+**B5. Against pure spike, "survive a few spikes and then wipe them": no difference for "survive".** A spike's kill
+share does not fall with the spikes already faced: +0.20 points a spike with the five-minute block held (-0.21 to
++0.77); Word of Censure alone +0.28 (-0.16 to +0.77). "Then wipe them", a reading, not a cause: the spike team's own
+deaths a minute climb with its lower backline monk's band (0.35 at 39 and over, 1.00, 1.51, 2.65 at 12 or under, the
+last on 87 deaths) more steeply than other kinds (0.41, 0.65, 0.99, 1.90); monks run low because their team is under
+attack, so it does not say the energy came first. "Split hard" waits for round 10. 3,249 spikes (1,343 killed) by 202
+teams in 194 games.
+
+**B2. Infuse Health against a spike build: not testable on these bars.** Infuse Health against spike is carried by
+nearly every team; there is no fair "without" side in these games: 342 of 437 teams facing pure or balanced spike
+carry one, and 88 of the 95 without one seen have bars not fully observed, leaving 7 known. No figure is filed.
+
+**H51. A team short a backline monk against pressure: no difference (on the within-guild design).** Within the 31
+guilds that lost a monk against both pressure and another kind, pressure costs +0.20 deaths a minute more (-0.14 to
++0.62; 22 of 31 guilds higher). The filed +0.73 against pressure (leans) was across teams; on this design it reads as
+which guilds meet pressure, not pressure. Per kind, as a count (deaths a minute in the 60 s after a backline monk
+dies, less the same team's rate in the same match with every monk up): balanced +2.57, 8v8 pressure +2.40, split
++2.11, pure spike +1.57, balanced spike +1.47. 4,525 backline monk deaths in 975 games; the numbers at the fight are
+not held.
+
+**H52b. Their boost and a spike build's kills: unchanged.** The pool of pure spike and balanced spike was named before
+the count with its rule: parts pointing opposite ways are not filed. Pure spike +0.030 (85 boosts, too few), balanced
+spike -0.111. The row stays as filed (leans).
+
+### The stay on round 9 (lane N8; 14 December; round 9's trial plays, artifact 49157416305; 624 stays, 401 without Shadow of Haste)
+Caps, flag lead and tally checked against round 9's stored values on 624 of 624. The usual kill rates are round 9's
+own table (about 1.0 a minute on a stay's terms), not round 7's 0.65: the rates below replace the filed ledger's and
+are not compared with them. Shadow of Haste stays (R-456) are printed apart and point the same way, weaker.
+
+**R-1151-kills. The stay after our cap over: leans.** +1.3 kills from 45 to 165 s, after the label is settled (the
+cleaner line), and +1.6 in 120 s from the cap over (0.56 of it in the label's own 45 s); kept 45 against home 87.
+With the fight state (+1.7, +2.4; 18 against 44) and inside one match (+0.7, +0.8, ranges crossing 0; 13 against 25)
+both point the same way and are too few. The teams that ran made a third of their usual kills before they ran, so
+part of it is which fights are stayed in. Replaces +0.85 and +0.67.
+
+**R-1151-price. What the stay gives up: holds.** Flag lead -32 s at 120 s (-40.7 to -20.9) and -17 s at 240 s, all of it
+in the first 45 s (-0.5 s from 45 to 165 s). Both checks point the same way: -25 s with the fight state, -17.5 s
+inside one match (-24.6 to -8.9, excluding 0 on 13 against 25). Our caps -0.6, theirs -0.4 (nobody capping over:
+not a gain of the choice). Their boost never inside a stay (0 of 624). The hand-in's "leans" is not taken: "across
+games only means leans" is the grading for kill figures, where which fights are stayed in decides the result; the
+flag lead given up is the direct cost of not sending a runner. Replaces -19 s.
+
+**Not a trade** (R-1045): the kills still lean.
+
+**R-1151-ledger. Counts, no verdict.** In a stay a team makes 0.62 kills a minute against 1.01 usual and loses half
+its usual deaths (125 against 244): a safe hold, not a kill window above the usual. The stays that keep eight 45 s
+past their first cap over make 0.95 against 1.21 (flag lead -40 s, tally -0.68); those that send a player home inside
+45 s make 0.32 against 0.91. At the cap over his ratio (R-457) is met in 19 of 24 kept and 17 of 40 home where a main
+fight is read: a count, never a test.
+
+**Count 6. Why a stay is called off:** the runner leaves when the spare is spent (119 of 135 sent home). No runner in
+31 left with their boost under a minute away.
+
+**H26 with H54. Holding the flag in hand at the stand for up to 45 s changes nothing that can be measured: no
+difference.** Their fewer caps (-0.17 in 120 s for each 10 s held) are the stand not being capped over: B cannot cap
+again until the stand is A's, so every second A holds its cap over is a second B has nothing to cap. Kills, own
+deaths, flag lead and their boost show no difference. Past 45 s ("until nearly boosted"): too few (2 caps). H26 and
+H54 are not printed apart: on the stay's point they are one choice (cap the flag in hand now or hold it).
+
+**backup-carrier (inside the stay): too few** (185 in the main team, 21 out of it). Its direction runs against the
+filed lean (flag lead +6.8 s with the carrier in the main team, not -8 to -14 s). The filed row stands as a reading
+of the first leg, with this line added.
+
+**H5's loose end: closed.** The stay's spare runs do not carry it: with the 293 runs whose flag is a stay's spare
+taken out, a team's boosted runs inside one match still get in 8 points less often (-0.08, holds), as with them in.
+
+**q12. After a clean cap: push on to their door, or reset: too few** (7 pushes on at a clean cap over).
+
 ## Filed 5 to 7 December
 
 ### Where every result that held, leaned or was a trade lives
