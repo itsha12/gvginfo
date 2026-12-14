@@ -1769,7 +1769,7 @@ class Moments:
         K[tm] = out
         return out
 
-    def _part_main(self, tm, with_one=False):
+    def _part_main(self, tm):
         """Which part of a team is its main team, at each reading (round 10, item 4, step 4a; batch read 10, section 1): always one of its parts
         (`_parts`), or nobody. Stored and printed (`part_names`); read by no play until he says it is ready (R-496). His order, judged at each
         reading, no hold on the name:
@@ -1790,12 +1790,11 @@ class Moments:
                      The 7 Monk dead, the Prot's part of two or more. On a team with two backline monks their part is the main team only when both
                      are in it; in different parts, or one dead, the monks do not decide (R-1136);
           the flags  the part holding most of the players who carried the team's flags lately (as `name_label`), size last (R-1133).
-        `with_one` is question D-1's option (c), printed and stored nowhere: the 7 Monk's part on the enemy's ground is a split whenever the Prot
-        stands at home with one other or more, most of the team or not (Dz v Team 3:28 and RACK v chic 26:48, three out and three at home, carry
-        opposite marks of his; as built the three are the main team in both, his option (b)). {reading: frozenset of players}; the line that gave
-        each answer in `_pm_why`."""
+        R-1189 (his answer to D-1, "Both are a split"): the 7 Monk's part on the enemy's ground is a split too where the Prot stands at home with one
+        other or more, most of the team or not (Dz v Team 3:32, RACK v chic 26:54: three out, three at home). The name is a label on the parts and
+        cuts no play (R-1134). {reading: frozenset of players}; the line that gave each answer in `_pm_why`."""
         K = self.__dict__.setdefault("_pm", {})
-        if (tm, with_one) in K: return K[(tm, with_one)]
+        if tm in K: return K[tm]
         import common
         st, m, PT = self.st, self.m, self._parts(tm)
         bl = [a for a in st.players[tm] if common.backline_monk(m, a)]
@@ -1837,8 +1836,8 @@ class Moments:
                     left = joined["left"] & live
                     if not left: out[u], why[u] = frozenset(), "R-560: a split joined by the 7 Monk; those he left all dead"; continue
                     best, why[u] = max(parts, key=lambda p: (len(p & left), len(p))), "R-560: a split joined by the 7 Monk; the part he left keeps the name"
-                elif (away or len(p7) == 2) and home is not None and m6 in home and (2 * len(home) > len(live) or (with_one and away and len(home) >= 2)):
-                    best, why[u] = home, ("R-1139: the 7 Monk's part on the enemy's ground" if away else "R-1139: the 7 Monk and one other have left") + ", the Prot and most of the team at home"
+                elif (away or len(p7) == 2) and home is not None and m6 in home and (2 * len(home) > len(live) or (away and len(home) >= 2)):
+                    best, why[u] = home, ("R-1139: the 7 Monk and one other have left, the Prot and most of the team at home" if not away else "R-1139: the 7 Monk's part on the enemy's ground, the Prot and most of the team at home" if 2 * len(home) > len(live) else "R-1189: a split the 7 Monk is on; the Prot's part at home is the main team")
                 else: best, why[u] = p7, "the monks: the 7 Monk's part (R-1131)"
             elif len(bl) >= 3 and m6 is not None and m6 in live and len(part_of[m6]) >= 2:
                 best, why[u] = part_of[m6], "the monks: the 7 Monk dead, the Prot's part (R-1131)"
@@ -1847,9 +1846,8 @@ class Moments:
                 best = max(pool, key=lambda p: (flags(p, u), len(p), -min(p)))
                 why[u] = "the flags, size last (R-1133)" + ("; the monks do not decide (R-1136)" if len(bl) == 2 else "")
             out[u] = prev = frozenset(best)
-        K[(tm, with_one)] = out
-        self.__dict__.setdefault("_pm_why", {})[(tm, with_one)] = why
-        if not with_one: self._pm_why[tm] = why
+        K[tm] = out
+        self.__dict__.setdefault("_pm_why", {})[tm] = why
         return out
 
     def part_names(self):
