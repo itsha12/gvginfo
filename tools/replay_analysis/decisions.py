@@ -40,6 +40,10 @@ What teams usually got (round 9, R9-3b), `usual`, stored and read by no play (R-
 flag on its way at our cap, by H29's spot `tested.flag_runs`, or not), with TA's choice and whether the cap is outside TA's pool; on every answer to a
 split of two or three past the opening, TB's size for the answer with its verdict. Both quoted from docs/fable/RESULTS.md, never recomputed.
 
+Five held results (R-1183, round 10, item 12), `held_results`, stored and read by no play (R-496): H9 and H32 on every push on their runner, H30 on
+every flag run, H56 on every answer to a split, T10 on every split (a cost, not a choice). Sizes only, quoted from docs/fable/RESULTS.md as filed and
+as R-1183 words them; no verdict, no win chance; the spot inside the kind is not read on the decision (no new reading).
+
 Every decision: id, team, kind, t0, t1, players, link; `kills_ahead` at its start (digest 3: behind or level, 1 to 3 up, 4 or more up); `numbers`
 (who is away: final; a runner counts away once he has left his team, r5-runs' item 4; with the first death and the deaths each way after it) and `before` (the same over the 30 s before); `fights` (the fight
 terms of item 11's record over the window, each side: on the old groups); `elsewhere` (the tally and gaining at start and end, NPCs, boosts); `band`
@@ -88,7 +92,47 @@ TB_ANSWERS = {    # R9-3b: pit NPCs lost in 90 s against sending as many or more
                "quote": "| the 8 Monk alone (93) | +0.32 | numbers held only | **leans** |"},
     "one other player alone": {"size": 0.29, "verdict": "leans", "stands": "numbers held only",
                "quote": "| one other player alone (91) | +0.29 | numbers held only | **leans** |"}}
-USUAL_NOTE = "what teams usually got, as filed: stored beside the decision, read by no play and shown in no line (R-496, R-1046); a reading, not advice"
+HELD_SOURCE = (RESULTS + ", batch 8, the held rows on round 9 (lane 4b, main at 7540495f; 1,007 games); stored by R-1183 (14 December, his "
+               "'Round 10'; batch read 5, section 8)")
+HELD_NOTE = ("what teams usually got in the 1,007 games, as filed (R-1183): stored beside every decision of its kind, sizes only; no wording, no verdict, "
+             "no win chance, read by no play until he says the kind is ready (R-496); a reading, not advice (R-904). The spot inside the kind is not read "
+             "on the decision (no new reading)")
+HELD = {          # R-1183 (round 10, item 12): five held results, sizes as filed (quoted, never recomputed), by the kind of decision they sit beside
+    "push on their runner": [
+        {"test": "H9", "spot": "holding the stand while up, as their runner sets off: going out to meet him against staying",
+         "size": {"their flag in, points": -23.9, "their flag in, 90% range": [-37.8, -10.9], "cost two minutes on": "none seen"},
+         "count": "74 against 93",
+         "quote": "holding the stand while up as their runner sets off, going out to meet him stopped his flag about 24 points more often, with no "
+                  "cost seen two minutes on (74 against 93)",
+         "filed": "H9: their flag in -23.9 points (-37.8 to -10.9), 74 against 93; returned +21.6."},
+        {"test": "H32", "spot": "our runner pushed by theirs: helpers sent to him, one or two (and three or more) against none",
+         "size": {"one or two: the runner dead, points": -7, "one or two: his flag in, points": 8,
+                  "three or more": "a helper lost for no more flags"},
+         "count": "367 against 731",
+         "quote": "our runner pushed by theirs, one or two helpers, 7 points fewer deaths and 8 more flags in, three or more lost a helper for no "
+                  "more flags (367 against 731)",
+         "filed": "H32: one or two helpers against none, 367 against 731 held (raw 383 against 967; 1,552 pushes in 569 matches). Stands."}],
+    "flag run": [
+        {"test": "H30", "spot": "their split on our NPCs as their runner sets off: sending ours anyway against keeping him home",
+         "size": {"our flag in, points": 52, "their flag in, points": 33, "kills (keeping him home)": 0.34, "our NPCs lost (keeping him home)": 0.28,
+                  "NPCs saved by keeping him home": "none"},
+         "count": "814 against 572",
+         "quote": "their split on our NPCs as their runner sets off, sending ours anyway brought our flag in 52 points more often and theirs 33 more, "
+                  "keeping him home gained about a third of a kill and saved no NPCs (814 against 572)",
+         "filed": "H30: sending: our flag in +52, theirs +33, kills -0.34, our NPCs lost -0.28; 814 against 572."}],
+    "answer to a split": [
+        {"test": "H56", "spot": "their split with no monk: met with as many or more and a monk, against the other answers",
+         "size": {"pit NPCs lost in 3 minutes": -0.49, "90% range": [-0.82, -0.20], "without a monk": "19, too few"},
+         "count": "128 against 263",
+         "quote": "their split with no monk, met with as many or more and a monk, lost about half an NPC less in three minutes (128 against 263)",
+         "filed": "H56: NPCs lost in 3 minutes -0.49 (-0.82 to -0.20), 128 against 263; without a monk 19, too few."}],
+    "split": [
+        {"test": "T10", "spot": "a split sent while behind on flags, against one sent while ahead (and level)", "cost_not_choice": True,
+         "size": {"players lost, behind against ahead": 0.32, "players lost, behind against level": 0.22},
+         "count": "3,480 splits (406 held against ahead, 541 against level)",
+         "quote": "a split sent while behind on flags lost about a third of a player more than one sent while ahead (3,480 splits)",
+         "filed": "T10: a split sent behind loses +0.32 players against one sent ahead (406 held), +0.22 against level (541); 3,480 splits."}]}
+USUAL_NOTE = "what teams usually got, as filed:stored beside the decision, read by no play and shown in no line (R-496, R-1046); a reading, not advice"
 NOTE = ("each decision carries its whole window (overlaps named, nothing shared out); `numbers` reads who is away from the stored state (final); "
         "`fights` reads item 11's fight terms on the old groups; the usual kills on those terms need item 11's table and are not stored here")
 
@@ -749,6 +793,10 @@ def record(M, rid, S, job_stretch=None):
     N.sort(key=lambda d: (d["t0"], d["tm"], d["kind"]))
     for i, d in enumerate(N): d["id"] = f"d{len(D) + i}"
     D += N
+
+    # ---- R-1183 (round 10, item 12): five held results, stored beside every decision of their kind as facts only (sizes as filed; read by nothing, R-496)
+    for d in D:
+        if d["kind"] in HELD: d["held_results"] = [dict(h, source=HELD_SOURCE, note=HELD_NOTE) for h in HELD[d["kind"]]]
 
     # ---- the common fields of every decision
     for d in D:
