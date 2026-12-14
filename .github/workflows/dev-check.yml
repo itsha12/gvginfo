@@ -105,6 +105,7 @@ jobs:
         run: |
           mkdir -p /tmp/dc
           set -o pipefail
+          export GVG_PRINT5=/tmp/print5      # PRINT BRANCH ONLY (r10-b4-5print): the change-row trace of jobs._p5_trace
           python3 tools/replay_analysis/moments.py all /tmp/dc/plays.json --dev --jobs "$(nproc)" 2>&1 | tee /tmp/dc/moments.txt
       - name: Pack the plays file and its words
         if: ${{ !cancelled() }}
@@ -112,6 +113,7 @@ jobs:
           mkdir -p /tmp/out
           [ -s /tmp/dc/plays.json ] && gzip -1 -c /tmp/dc/plays.json > /tmp/out/plays.json.gz
           cp /tmp/dc/moments.txt /tmp/versions.txt /tmp/commit.txt /tmp/out/ 2>/dev/null
+          [ -d /tmp/print5 ] && tar -czf /tmp/out/print5.tgz -C /tmp print5 || true      # PRINT BRANCH ONLY
           git status --short > /tmp/out/files_touched.txt      # what the run wrote in its own checkout (thrown away with the machine)
           ls -la /tmp/out
       - uses: actions/upload-artifact@v7

@@ -1484,6 +1484,7 @@ def split_plays(M, K):
                                                                        "came_s": [role[z] for z in c["came_s"]], "came_d": [role[z] for z in c["came_d"]], "left_s": [role[z] for z in c["left_s"]], "left_d": [role[z] for z in c["left_d"]],
                                                                        "why": {("split " if sd == 0 else "defence ") + role[z]: r_ for (sd, z), r_ in c["why"].items()},
                                                                        "turn_s": c["ts"], "turn_d": c["td"], "turns": {role[z]: t_ for z, t_ in c["pt"].items()}, "first": c["first"], "judged": [c["k_judge"], c["n_judge"]]} for c in ch]
+                if os.environ.get("GVG_PRINT5"): _p5_trace(M, tm, foe, p0, way, parts, memb, ch, Ss, Ds, times, parts_of[p0], role, DOOR_OF)      # PRINT BRANCH ONLY (r10-b4-5print): reads, writes nothing the engine uses
                 for c in ch:
                     q, a1, b1 = c["q"], c["a1"], c["b1"]
                     k0, n0, k1, n1 = c["k0"], c["n0"], c["k1"], c["n1"]
@@ -2415,3 +2416,108 @@ if __name__ == "__main__":
             print(f"{clock(p['t0']):>5}-{clock(p['t1']):>5} {p['team']:5} {p['play']:14} {'MET ' if p['met'] else 'not '} {p['scenario']}\n{'':30}job: {p['job']}  "
                   + "; ".join(f"{k}: {'yes' if v else 'no'}" for k, v in list(p["tests"].items()) + list(p["any_of"].items())))
     else: print(__doc__)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------
+# PRINT BRANCH ONLY (r10-b4-5print, builder B5, round 10 item 5's mend, step 1): a trace of every change row of `split_plays`, read when GVG_PRINT5 names a
+# folder. It reads the engine's state and writes one file a match; it changes no play (the check against r10-b4-base shows 0 changed). Never merged.
+def _p5_trace(M, tm, foe, p0, way, parts, memb, ch, Ss, Ds, times, parts_told, role, DOOR_OF):
+    st, T, S_ = M.st, M.T, SPLIT_STEP
+    up = lambda a, u: bool(M.AL[a][u]) and bool(M.P[a][u])
+    own = {tm: st.side.get(tm), foe: st.side.get(foe)}
+    ev = lambda u: min(int(u), T) - min(int(u), T) % S_
+    def ix(u):
+        return min(range(len(times)), key=lambda i: abs(times[i] - u)) if times else None
+    for c in ch:
+        q, a1, b1 = c["q"], c["a1"], c["b1"]
+        prev = (set(memb[q - 1][0]), set(memb[q - 1][1]))
+        new_ = (set(memb[q][0]) - prev[0], set(memb[q][1]) - prev[1])
+        fight0 = prev[0] | prev[1]
+        rows = {"tm": tm, "foe": foe, "of": int(p0), "q": q, "at": int(a1), "to": int(b1), "way": way, "side_off": bool(getattr(M, "_side_off", False)),
+                "parts": [[int(v_[0]), int(v_[1]), int(a_), int(b_)] for v_, a_, b_ in parts], "told_parts": [[int(v_[0]), int(v_[1]), int(a_), int(b_)] for v_, a_, b_ in parts_told],
+                "memb": [[[role[z] for z in memb[j][0]], [role[z] for z in memb[j][1]]] for j in range(len(memb))],
+                "k": [c["k0"], c["k1"]], "n": [c["n0"], c["n1"]], "read": [list(parts[q - 1][0]), list(parts[q][0])],
+                "came_s": [role[z] for z in c["came_s"]], "came_d": [role[z] for z in c["came_d"]], "left_s": [role[z] for z in c["left_s"]], "left_d": [role[z] for z in c["left_d"]],
+                "why": {("split " if sd == 0 else "defence ") + role[z]: r_ for (sd, z), r_ in c["why"].items()}, "ts": c["ts"], "td": c["td"], "turns": {role[z]: t_ for z, t_ in c["pt"].items()},
+                "first": c["first"], "k_judge": c["k_judge"], "n_judge": c["n_judge"], "n_judge_s": c.get("n_judge_s"), "joiners": []}
+        # B4's test (r10-b4 90ce87bf, `other_fight`), asked on the base's membership
+        def other_fight(z, u0, u9):
+            fight = fight0 - {z}
+            def in_(u):
+                if not up(z, u): return True
+                return any(z in g and g & fight for g in (f["ids"][1] | f["ids"][2] for f in M.fights(u))) or any(up(o, u) and d(M.P[z][u], M.P[o][u]) < FIGHT_LINK for o in fight)
+            u0 = ev(u0)
+            held = any(z in f["ids"][M.m.team(z)] and f["ids"][3 - M.m.team(z)] and not ((f["ids"][1] | f["ids"][2]) & fight)
+                       for u in range(u0, min(u0 + JOIN_S, T) + 1, S_) for f in M.fights(u))
+            return held and not any(in_(u) for u in range(u0, min(int(u9), T) + 1, S_))
+        # the door reading (batch read 11, 1c): a split-side joiner has joined when he comes in by the split's own door (on the enemy's ground, by that door or
+        # past it into the pit or base by that lane) or within reach of the fight; a defender when the players he is on are of this split
+        def track(z, sd):
+            o = []
+            for u in range(ev(a1), min(int(b1), T) + 1, S_):
+                if not up(z, u): o.append([u, None]); continue
+                k_, s_ = M.place_at(z, u)
+                dp = M._deep(z, u)
+                ln = M.lane(z, u)
+                near = [(round(d(M.P[z][u], M.P[y][u])), role[y]) for y in fight0 - {z} if up(y, u)]
+                dist = min(near)[0] if near else None
+                grp = next((f for f in M.fights(u) if z in f["ids"][1] | f["ids"][2]), None)
+                oth = 3 - M.m.team(z)
+                on = sorted(role[y] for y in ((grp["ids"][oth] if grp else frozenset()) | {y for y in st.players[oth] if up(y, u) and d(M.P[z][u], M.P[y][u]) < FIGHT_LINK}))
+                whose = None if s_ is None else ("own" if s_ == own[M.m.team(z)] else "enemy")
+                o.append([u, k_, whose, dp, ln, dist, on, bool(grp and (grp["ids"][1] | grp["ids"][2]) & (fight0 - {z}))])
+            return o
+        door_ok = {}
+        for z in new_[0]:
+            tr = track(z, 0)
+            v, at_, kinds = None, None, []
+            for r in tr:
+                if r[1] is None: continue
+                u, k_, whose, dp, ln, dist, on, ing = r
+                door = DOOR_OF.get(dp) if dp else None
+                if dp in ("pit", "base") and ln: door = ln + " door"
+                reach = dist is not None and dist < FIGHT_LINK
+                if reach or (way and door == way and dp != "field"):
+                    v, at_ = "joined", u; break
+                kinds.append("other door" if (door and dp != "field") else "field" if (k_ in ("field", "stand", "greater stand") or dp == "field") else "own side" if whose == "own" else "other")
+            if v is None:
+                v = ("no door" if not way else "out: " + (collections.Counter(kinds).most_common(1)[0][0] if kinds else "never up"))
+            door_ok[z] = v == "joined"
+            rows["joiners"].append({"who": role[z], "sd": "split", "base": c["why"].get((0, z), "joined"), "named_base": z in c["came_s"],
+                                    "b4_other_fight": other_fight(z, a1, b1), "door": v, "door_at": at_, "track": tr})
+        spl = prev[0] | {z for z in new_[0] if door_ok.get(z)}
+        for z in new_[1]:
+            tr = track(z, 1)
+            on_all = collections.Counter(y for r in tr if r[1] is not None for y in r[6])
+            on_split = sorted(y for y in on_all if any(role[s] == y for s in spl))
+            v = "joined" if on_split else ("out: on players not of this split" if on_all else "on nobody (ground reading stands)")
+            at_ = next((r[0] for r in tr if r[1] is not None and any(any(role[s] == y for s in spl) for y in r[6])), None)
+            rows["joiners"].append({"who": role[z], "sd": "defence", "base": c["why"].get((1, z), "joined"), "named_base": z in c["came_d"],
+                                    "b4_other_fight": other_fight(z, a1, b1), "door": v, "door_at": at_, "on": dict(on_all), "track": tr})
+        # root C: the split on the fight at the defender's turn second
+        if c["came_d"]:
+            td = c["td"] if c["td"] is not None else a1
+            i = ix(td)
+            rows["at_turn"] = {"td": td, "Ss": sorted(role[z] for z in (Ss[i] if i is not None else [])), "Ds": sorted(role[z] for z in (Ds[i] if i is not None else [])),
+                               "left_s_last": {role[z]: max((times[j] for j in range(len(times)) if times[j] <= a1 and z in Ss[j]), default=None) for z in c["left_s"]}}
+        if c["came_s"]:
+            ts = c["ts"] if c["ts"] is not None else a1
+            i = ix(ts)
+            rows["at_turn_s"] = {"ts": ts, "Ds": sorted(role[z] for z in (Ds[i] if i is not None else [])),
+                                 "left_d_last": {role[z]: max((times[j] for j in range(len(times)) if times[j] <= a1 and z in Ds[j]), default=None) for z in c["left_d"]}}
+        M._p5.append(rows)
+
+
+_split_plays_raw = split_plays
+def split_plays(M, K):      # PRINT BRANCH ONLY: the trace above, one file a match, the last reading of the match kept (the one whose plays are stored)
+    if not os.environ.get("GVG_PRINT5"): return _split_plays_raw(M, K)
+    parent = getattr(M, "_p5", None)      # None outside any reading
+    M._p5 = []
+    try: out = _split_plays_raw(M, K)
+    finally: mine, M._p5 = M._p5, parent
+    if parent is not None: return out          # a reading nested inside another (the candidates' silent pass): not the stored one
+    src = getattr(M.m, "_src", None)
+    rid = src[1] if src else "unknown"
+    os.makedirs(os.environ["GVG_PRINT5"], exist_ok=True)
+    with open(os.path.join(os.environ["GVG_PRINT5"], f"{rid}.json"), "w", encoding="utf-8") as fh: json.dump(mine, fh, ensure_ascii=False)
+    return out
