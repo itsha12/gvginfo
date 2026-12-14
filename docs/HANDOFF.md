@@ -30,7 +30,13 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed (N6c waits on
   round 10; N6b's 22 read; W7 too few; H34's kills line holds on ten a side). Lane W's queued (TEST-QUEUE 2d).
 - **Round 11's Lord build** reads R-1184 to R-1187 (one final Lord play, no clock; R-1179 withdrawn) with R-1180 and
-  R-1181. His eight marked end rows: not checked whether any moves; no review key change.
+  R-1181. Asks of it (Fable, `lord-talk-answers.md` "What it asks of a build"): the Lord damage credited to the play
+  whose players hit the Lord; a kill's last seconds to the play that won it (the print's 2,183 s under no play, e.g. Fun
+  v hold 11:33 to 11:37, https://tolkano.com/match/1792258899531919); the final play's start tested on his seconds (HC
+  v Men 22:37, https://tolkano.com/match/1793918450769290, with DEFINITIONS' three) and his eight marked end rows, any
+  start earlier than 22:37 shown to him; his rows resting on R-650's Lord lines listed before anything is built. The
+  end rows: in hand (Opus spare 16, `end-rows-check.md`); no review key change.
+- **His word 14 Dec:** keep building round 10 as long as we can; a spare Fable may serve as an Opus builder.
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452; `docs/fable/`); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.

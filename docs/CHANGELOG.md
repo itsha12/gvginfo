@@ -8,6 +8,9 @@ the same way (`docs/archive/changelog-YYYY-MM.md`).
 ## 2026-12-14 (Opus, Development check fix)
 - `dev-check.yml` "Score and compare": a failing gate (`review.py score` exits 1) no longer stops the step under `bash -e` before the comparison's score, `compare.py` and `summary.md` (run 49216157576 had none); the rc files still carry it, so the gate still fails.
 
+## 2026-12-14 (Opus, round 11's Lord build asks filed)
+- HANDOFF State and PLAN 12's Lord row: the Fable Lord talk's asks of the round 11 build (Lord damage and a kill's last seconds credited to the play, the final play's start tested on HC v Men 22:37 and his eight end rows, R-650's rows listed first; end rows in hand with Opus spare 16). HANDOFF: his word of 14 Dec, keep building round 10, a spare Fable may serve as an Opus builder (documents only).
+
 ## 2026-12-14 (Opus, D-1 filed: R-1189)
 - RULINGS R-1189 (his D-1 answer, option c, his words): Dz v Team 3:24 to 3:46 and RACK v chic 25:20 to 26:54 are both splits joined by the 7 Monk, the main team the players at home; R-1140 marked amended in part (his card 9 correction replaced); restates R-1134 and R-1093: the name is a label, item 4's work goes to the parts. DEFINITIONS main-team line carries it.
 - Review key p7-9: name check turned (RACK's 7 Monk, Hammer A, Ranger the split; Prot, 8 Monk, Mes/A at home the main team), the old under `retired_checks`. HANDOFF: D-1 answered, 4a re-scoped to the parts, 4b to take out any play the name cuts; next ruling R-1190.
