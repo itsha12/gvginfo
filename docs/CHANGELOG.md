@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, WORKFLOW's five stale items and D-2 filed: R-1188)
+- WORKFLOW, his yes of 14 Dec to trim-recommendation section 6: hand-over at about 200k tokens (the 100k lines go); spares by kind, not lane; a lane session works from a brief and hands in ("rewrites HANDOFF", "Next" as its brief go); R-1028 and the rule of thumb standing rules ("a trial" and the round 2 comparison go); end-state page and mock report marked suspended with the report sentences. Old text in `docs/archive/workflow-cut-2026-12.md`.
+- RULINGS R-1188 (D-2, his words): Men v NwAy, NwAy's four at Men's back door a split from about 3:50 (R-1093); review key f1-c19f-10's split start 4:22 -> about 3:50 (3:44 to 4:08), old checks retired, no other row touched; DEFINITIONS Splits cites it.
+- Marks only (Decided by Claude): R-1010, R-1030 (R-1179 withdrawn), R-647 (25:00 line replaced by R-1184), R-1180 (built with R-1184 to R-1187). HANDOFF: D-2 answered, next ruling R-1189, H34's line reworded.
+
 ## 2026-12-14 (Opus, his Lord rulings filed: R-1184 to R-1187)
 - RULINGS: R-1184 (one Lord play, the final one, no clock), R-1185 (everything else on a Lord the result of its ordinary play, which gets the credit; answers the question of before 21:00), R-1186 ("hit the Lord or hit players" in a base fight not a call), R-1187 (the in-between kind goes: Crew v cope, hold v RACK, Team v hook are the final play), on his "Yes, file them" (Fable Analysis, notes `lord-talk-answers.md`).
 - Marked where they stand: R-1179 withdrawn; R-641, R-646, R-653 replaced; R-644, R-650 replaced (as amended); R-652, R-656 restated by R-1185.

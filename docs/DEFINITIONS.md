@@ -410,7 +410,8 @@ energy, degen, execution; the last section says where every ruling no other page
   crossing.
 - A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
-  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). Two doors, or two bases, are two splits;
+  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10; Men v NwAy from about 3:50, the four
+  at the back door while the main team falls out the front, R-1188). Two doors, or two bases, are two splits;
   strung out at one door, or on the way in by one lane, is one split, though its players are out of casting range of
   each other; a player is on a split from when he arrives (R-1124, confirming R-1093, R-421 and set 4 card 7). For measurement, size decides an uneven
   divide (the larger group is the main team, the runner counted with the part he returns to) and the flag job

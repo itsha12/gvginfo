@@ -35636,42 +35636,42 @@
       "play": "split",
       "team": "NwAy",
       "start": [
-       256,
-       268
+       224,
+       248
       ]
      },
      "want": {
       "clear": null
      },
-     "auto": true
+     "was": "Men v NwAy, Corrupted (R-1188, 2026-12-14, D-2: \"d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).\"): NwAy's split starts at about 3:50 (3:44 to 4:08 here), when NwAy's Hammer, Mes/A, Dervish and 8 Monk are at Men's back door and the main team falls out the front door; it was 4:22, the push's end (an auto check at 4:16 to 4:28). Tolkano's clock is ours, so his 3:50 is the engine's 3:50."
     },
     {
      "has": {
       "play": "split",
       "team": "Men",
       "start": [
-       256,
-       268
+       224,
+       248
       ]
      },
      "want": {
       "clear": null
      },
-     "auto": true
+     "was": "Men v NwAy, Corrupted (R-1188, 2026-12-14, D-2: \"d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).\"): Men's defence of it starts at about 3:50 (3:44 to 4:08 here), when NwAy's Hammer, Mes/A, Dervish and 8 Monk are at Men's back door and the main team falls out the front door; it was 4:22, the push's end (an auto check at 4:16 to 4:28). Tolkano's clock is ours, so his 3:50 is the engine's 3:50."
     },
     {
      "has": {
       "play": "split",
       "team": "NwAy",
       "start": [
-       256,
-       268
+       224,
+       248
       ]
      },
      "want": {
       "clear": null
      },
-     "auto": true
+     "was": "Men v NwAy, Corrupted (R-1188, 2026-12-14, D-2: \"d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).\"): NwAy's split starts at about 3:50 (3:44 to 4:08 here), when NwAy's Hammer, Mes/A, Dervish and 8 Monk are at Men's back door and the main team falls out the front door; it was 4:22, the push's end (an auto check at 4:16 to 4:28). Tolkano's clock is ours, so his 3:50 is the engine's 3:50."
     },
     {
      "has": {
@@ -35813,7 +35813,60 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "retired_checks": [
+    {
+     "has": {
+      "play": "split",
+      "team": "NwAy",
+      "start": [
+       256,
+       268
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-14, R-1188: the split's start moves from 4:22 to about 3:50 (his D-2 answer)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "team": "Men",
+      "start": [
+       256,
+       268
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-14, R-1188: the split's start moves from 4:22 to about 3:50 (his D-2 answer)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "team": "NwAy",
+      "start": [
+       256,
+       268
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-14, R-1188: the split's start moves from 4:22 to about 3:50 (his D-2 answer)"
+    }
+   ],
+   "answered": {
+    "on": "2026-12-14",
+    "asked": "D-2. Men v NwAy (tolkano 1789851043710915 at 3:50, 4:08, 4:22): when do NwAy's four at Men's back door become a split? a) a split from when they stand at the other door (about 3:50 to 4:08), by his ruling that two doors are two teams; b) part of the push until 4:22. Recommended a).",
+    "said": "d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).",
+    "ruling": "R-1188"
+   }
   },
   {
    "id": "f1-c19f-11",

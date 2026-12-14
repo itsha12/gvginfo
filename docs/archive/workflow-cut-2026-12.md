@@ -189,3 +189,38 @@ CLAUDE.md was cut on 13 December (R-1146,
 ## Names
 - In the repository he is Denning only: no other name in any file, note, commit message or branch. Commits from
   the local clone are made as "Claude <noreply@anthropic.com>".
+
+## Cut on 14 December 2026 (trim-recommendation section 6, items 1 to 5, settled with his yes, 14 December)
+His words: "Workflow rules: 1. Yes that works. 2. Yes. 3. Yes. 4. Sure. 5. Yes." Each passage below is the text as it stood
+before the change, word for word. Item 5 cut nothing: the end-state page and the mock report stay, marked
+suspended with the report sentences.
+
+### (4) Rule of thumb: "a trial for the next round" and the comparison with round 2
+
+Rule of thumb (his word, 3 December, a trial for the next round): Fable's judgement goes into direction, not admin.
+Fable Analysis decides what is built, what each build must show and whether results mean what they seem; Opus builds,
+runs and keeps the documents. Compare the round's check failures, rework and his marks with round 2's; a kind of build
+that keeps failing Fable's review goes back to a Fable builder.
+
+### (4) "Before anything reaches him" heading
+
+## Before anything reaches him (R-1028, a trial)
+
+### (1) Fresh sessions: the coordinator's 100k line
+
+- The coordinator is started fresh for each sitting (or when it passes about 100k tokens), with the message in
+
+### (3) How a lane session ends: HANDOFF rewritten, "Next" as the only brief
+
+- A lane session takes one job (one item of its "Next"), ends it with HANDOFF rewritten and its work pushed, and
+  is archived; the next job gets a fresh session.
+- HANDOFF.md holds one "Next" line per lane, so a new session needs no other brief.
+
+
+### (2) Spares: "one spare session a lane"
+
+at the desktop: one spare session a lane (2 December); a few Opus and Fable spares (his word, 11 December), each in
+
+### (1) Tokens and time: the 100k line
+
+- Short sessions: the coordinator tells him, unasked, when a session (itself included) passes about 100k tokens or

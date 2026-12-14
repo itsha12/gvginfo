@@ -67,10 +67,9 @@ The coordinator runs down this list at every start and with every batch. Each li
 | Report | Opus | `tools/report/`, `assets/`, `index.html` | The match report page, the exporter; closed until he opens it (R-1046) |
 | Background | Opus | workflows, `docs/opus/` | Fetching, measurements on stored data, reading a trial or batch and its run report, the five reports, the readability test (a fresh reader), drafts |
 
-Rule of thumb (his word, 3 December, a trial for the next round): Fable's judgement goes into direction, not admin.
+Rule of thumb (his word, 3 December; a standing rule, his yes, 14 December): Fable's judgement goes into direction, not admin.
 Fable Analysis decides what is built, what each build must show and whether results mean what they seem; Opus builds,
-runs and keeps the documents. Compare the round's check failures, rework and his marks with round 2's; a kind of build
-that keeps failing Fable's review goes back to a Fable builder.
+runs and keeps the documents. A kind of build that keeps failing Fable's review goes back to a Fable builder.
 
 ## Fable Analysis (his word, 3 December)
 - **What it does.** (1) Makes the calls on what to build, and gives the coordinator directions for the builders: each
@@ -125,7 +124,7 @@ that keeps failing Fable's review goes back to a Fable builder.
   "answer briefly".
 - The coordinator does not design, and does not start an Opus session to answer a question about what to build.
 
-## Before anything reaches him (R-1028, a trial)
+## Before anything reaches him (R-1028; a standing rule, his yes, 14 December)
 - A proposal that defines a unit, a play, a definition or an order opens with a block "Checked against", and the
   coordinator sends nothing to him without it: (1) his rulings on it (RULINGS and DEFINITIONS searched by subject,
   the numbers listed, any it amends named); (2) his marks on it (review key, flag cards, Lord rows, execution rows);
@@ -145,6 +144,8 @@ that keeps failing Fable's review goes back to a Fable builder.
   he lifts it is in `docs/archive/workflow-cut-2026-12.md`.
 
 ## What he sees, and when
+- **Suspended with the report sentences (his word of 5 December; his yes, 14 December):** the end-state page and the mock report
+  below wait until he lifts it.
 - Once: the end-state page, each part of the finished report with one real example line, and what it will not say.
   He approves it or says what is missing; later proposals name the line of it they change.
 - One mock finished report on a match he knows, when Fable thinks it right (R-1029); he may review again later.
@@ -164,17 +165,17 @@ that keeps failing Fable's review goes back to a Fable builder.
 ## Fresh sessions, state in the repository
 - Every session's whole history is re-read on each message, so sessions are kept short: nothing lives only in a
   session. The state is HANDOFF.md, OPUS.md and GitHub; a fresh session costs one read of them, not a re-clone.
-- The coordinator is started fresh for each sitting (or when it passes about 100k tokens), with the message in
-  HANDOFF's "Start a new chat" block. Before it is archived it writes anything new under HANDOFF's "Open for Denning".
-- A lane session takes one job (one item of its "Next"), ends it with HANDOFF rewritten and its work pushed, and
-  is archived; the next job gets a fresh session.
-- HANDOFF.md holds one "Next" line per lane, so a new session needs no other brief.
+- The coordinator is started fresh for each sitting (or when it passes about 200k tokens, checklist 1; his yes,
+  14 December), with the message in HANDOFF's "Start a new chat" block. Before it is archived it writes anything new under HANDOFF's "Open for Denning".
+- A lane session takes one job from its brief, ends it with a hand-in and its work pushed (no documents on an engine
+  branch, checklist 8; HANDOFF's State is kept on main, checklist 9), and is archived; the next job gets a fresh
+  session and a fresh brief (his yes, 14 December).
 - A worktree reads its own CLAUDE.md. A spare's or builder's worktree is made from origin/main, or brought up to it
   (`git merge origin/main`, documents only) before its brief, whenever CLAUDE.md or this file has changed since it
   was made.
 - **Spares and starting sessions.** A coordinator turn begun by Remote Control or by another session's report cannot
   start a session, and after an app restart only open sessions keep Remote Control. So spares are kept open, started
-  at the desktop: one spare session a lane (2 December); a few Opus and Fable spares (his word, 11 December), each in
+  at the desktop: a few Opus and a few Fable spares, kept by kind and not by lane (his word, 11 December; his yes, 14 December), each in
   its own worktree with a do-nothing first turn, a Fable one switched to Fable before its brief, so the coordinator
   can brief them when he is away from the desktop. When a Fable Analysis session grows large, the coordinator moves
   to a fresh one, which reads the direction note. Fallback when away: `claude remote-control --spawn worktree` run in
@@ -182,7 +183,7 @@ that keeps failing Fable's review goes back to a Fable builder.
   coordinator, which then writes the brief for him to paste.
 
 ## Tokens and time (his word, 1 December)
-- Short sessions: the coordinator tells him, unasked, when a session (itself included) passes about 100k tokens or
+- Short sessions: the coordinator tells him, unasked, when a session (itself included) passes about 200k tokens or
   has finished its one job, and restarts or archives it once its state is on GitHub. Finished lane sessions are
   archived, not kept open.
 - The cheapest model that fits the job (checklist 2): mechanical runs, reads and pages on Opus or cheaper. A
