@@ -2169,7 +2169,7 @@ class Moments:
         ways = collections.Counter(door_of[self._deep(a, t)] for a in founders for t in range(at_door, min(at_door + JOIN_S, t1) + 1, SPLIT_STEP) if self._deep(a, t) in door_of) if at_door is not None else collections.Counter()      # the door it comes to first (its first JOIN_S there): a lone player who then moves round to the other door still split by the first (Men v RACK 11:00: "ranger solo split frontdoor")
         places = collections.Counter(self._deep(a, t) for t in R for a in members if on(a, t) and self._deep(a, t))
         sizes = collections.Counter(sum(1 for a in members if on(a, t)) for t in R)
-        arrival = self._arrival(tm, foe, members, min(left.values()), t_in, t1) if kind == "split" else None
+        arrival = self._arrival(tm, foe, members, {a: walk[a] if span[a][0][0] <= t_in else span[a][0][0] for a in members}, start, t_in, t1) if kind == "split" else None      # each member from his own joining (a founder his own start, a later joiner his `from`), the walk back to the split's start (batch read 9, section 6)
         # the answer
         link, first, arrivals = collections.Counter(), {}, []
         last = {}                                             # defender -> his last second on this split (once keyed by id(g) on self: a later group could take a freed one's id, R-494)
@@ -2348,14 +2348,18 @@ class Moments:
     ARRIVAL_AT = (0, 30, 60)                              # the defenders are read at the arrival and this long after it (round 10, item 1)
     ARRIVAL_MOST_S = 30                                   # the most of the split there is read over this long from its arrival
 
-    def _arrival(self, tm, foe, members, lo, t_in, t1):
+    def _arrival(self, tm, foe, members, joined, lo, t_in, t1):
         """When a split truly arrives, and how big (round 10, item 1; r10-read.md "Item 1", from lane 1's print P1). The told second (`t_in`, R-458,
         R-510) and the told size do not move: this is stored beside them. The defender's ground is their doors, footmen, pit and base (R-440: where a
         split can do something), never the field, the stand or the greater stand. At the told second no split player stands there in 302 of 469
         splits: the told second is mostly the crossing, and the first foot on their ground comes a few seconds later (middle 7 s).
+        - A member counts toward the arrival, the players there, the most in 30 s, the seconds stood and the split's fight only from his own
+          joining of the split (`joined`): a player on it at its told second joins at his own start (his `start`, R-1174), a later joiner at his
+          `from`, so a later joiner never moves the arrival, as he never moves the start (item 2's rule 1; Fable Analysis 71, batch read 9
+          section 6: RACK v chic 18:46 had "arrived" at 17:41 by a Hammer who joins at 19:44; R-510's Men v RACK 11:00 still arrives 10:59).
         - `t`: the arrival, the presence on their ground that holds the told second, walked back through gaps under SPLIT_GAP_S (R-363's 20 s) and
-          never before the members' first leaving (`lo`, round 9's, as P1 read it); if nobody is there at the told second, the first second after it
-          up to the split's end (P1's "B"). P1's "A" (the first second from the leaving) is not used: from a start at the old 89 s limit it finds the
+          never before the split's start (`lo`, R-1174's `start`); if nobody is there at the told second, the first second after it up to the
+          split's end (P1's "B"). Before the mend the walk ran to the members' round 9 leaving and 89 of 469 arrivals fell before the start. P1's "A" (the first second from the leaving) is not used: from a start at the old 89 s limit it finds the
           players' earlier time over there (Men v hold: 18:51, the two Eles' earlier split, for a split told 20:20 that arrives 20:49).
           `how`: "there at the told second", "after the told second", or "never stood there" (a stored outcome: `t` None, the counts 0).
         - `there` / `there_roles`: the split's players on their ground at `t`; `most`, `most_t`: the most of them there at one second in the
@@ -2371,8 +2375,9 @@ class Moments:
             if not (0 <= u <= T) or not self.AL[a][u] or not self.P[a][u]: return False
             k, sd = self.place_at(a, u)
             return sd == fs and k not in ("field", "stand", "greater stand", None)
+        on_s = lambda a, u: u >= joined[a] and on_g(a, u)      # a split player there: on their ground, from his own joining on
         lo, t_in, t1 = int(lo), int(t_in), int(t1)
-        there = {u: [a for a in members if on_g(a, u)] for u in range(lo, t1 + 1)}
+        there = {u: [a for a in members if on_s(a, u)] for u in range(lo, t1 + 1)}
         if there.get(t_in):
             t = u = t_in
             while u > lo:
@@ -2387,13 +2392,13 @@ class Moments:
         if t is None:
             return {"t": None, "how": how, "there": 0, "there_roles": [], "most": 0, "most_t": None,
                     "defenders": {str(h): None for h in self.ARRIVAL_AT}, "stood_s": 0, "longest_s": 0}
-        at = lambda u: there[u] if u in there else [a for a in members if on_g(a, u)]
+        at = lambda u: there[u] if u in there else [a for a in members if on_s(a, u)]
         most_t = max(range(t, min(t + self.ARRIVAL_MOST_S, T) + 1), key=lambda u: (len(at(u)), -u))
         def defenders(u):
             if u > T: return None
             home = [b for b in st.players[foe] if on_g(b, u)]
             v = u - u % SPLIT_STEP
-            sp = {a for a in members if on_g(a, v)}
+            sp = {a for a in members if on_s(a, v)}
             fought = {b for f in self.fights(v) if f["ids"][tm] & sp for b in f["ids"][foe]}
             return {"home": roles(home), "in_fight": roles(b for b in home if b in fought)}
         secs = [u for u in range(t, t1 + 1) if there[u]]
