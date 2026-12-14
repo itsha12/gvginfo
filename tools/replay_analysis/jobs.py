@@ -1443,10 +1443,11 @@ def split_plays(M, K):
                     if not dp or dp == "field": return None
                     if dp in ("pit", "base") and M.lane(z, u): return M.lane(z, u) + " door"
                     return DOOR_OF.get(dp)
-                def by_door(z, u0, u9, doors=None):
+                def by_door(z, u0, u9, doors=None, with_=None):          # with_: he reaches it where a team mate of the split then stands by the same door
                     doors = {way} if doors is None else doors
                     if not any(doors): return False
-                    return any(door_at(z, u) in doors for u in range(min(int(u0), T) - min(int(u0), T) % S_, min(int(u9), T) + 1, S_))
+                    return any(door_at(z, u) in doors and (with_ is None or any(a != z and door_at(a, u) == door_at(z, u) for a in with_))
+                               for u in range(min(int(u0), T) - min(int(u0), T) % S_, min(int(u9), T) + 1, S_))
                 def away(z, sd, j, u0):                   # a joiner not on the split's ground at any reading of his first JOIN_S on it
                     def there(u):
                         if not (M.AL[z][u] and M.P[z][u]): return True
@@ -1482,11 +1483,12 @@ def split_plays(M, K):
                     byd = {z for z in S1 if z not in S0 and by_door(z, a1, b1)}
                     # batch read 12, section 5 (R-1124 (3), "a player is on the split from when he arrives"; his mark f1-c19f-10, "8 Monk, Mes/A (NwAy) join the
                     # split at 6:10", correct): a split joiner told at a change who reaches the split's own door inside that part, the record's door or the
-                    # door its players stand by in the part before, is of the split from the told second: the ground test (`away`) is not applied to him
-                    # (Men v NwAy 6:10: NwAy's Mes/A at home at 6:10, at Men's back door from 6:30, where the Hammer and Dervish stand)
+                    # door its players stand by in the part before, while a team mate of it stands by that door, is of the split from the told second: the ground test (`away`) is not applied to him
+                    # (Men v NwAy 6:10: NwAy's Mes/A at home at 6:10, at Men's back door from 6:30, where the Dervish and 8 Monk stand; not Book v hook 15:10, where Book's Dervish 2
+                    # reaches hook's front door at 15:36 with none of the split there: batch read 12's new split, item 3's)
                     own_doors = {way} | {door_at(a, u) for a in S0 for u in range(min(int(a0), T) - min(int(a0), T) % S_, min(int(b0), T) + 1, S_)}
                     own_doors.discard(None)
-                    byg = {z for z in S1 if z not in S0 and by_door(z, a1, b1, own_doors)}
+                    byg = {z for z in S1 if z not in S0 and by_door(z, a1, b1, own_doors, S1)}
                     for sd, (L0, L1) in enumerate(((S0, S1), (D0, D1))):
                         for z in [z for z in L1 if z not in L0]:
                             r_ = back_from(z, sd, q) or ("res" if fell_rose(z, a1) else None) or ("away" if (away(z, sd, q, a1) and not (sd == 0 and z in byg)) or (not (sd == 0 and z in byd) and other_fight(z, q, a1, b1, byd if sd == 1 else ())) else None)
