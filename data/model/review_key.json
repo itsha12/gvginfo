@@ -19267,6 +19267,28 @@
     {
      "team": "RACK",
      "at": [
+      756,
+      776
+     ],
+     "main_includes": [
+      "Prot",
+      "8 Monk"
+     ],
+     "main_excludes": [
+      "7 Monk",
+      "Hammer",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "Men v RACK 12:32 to 12:56 (R-1139, 'Men v RACK is a.'): RACK's main team is the five at home with the Prot and 8 Monk; the 7 Monk and Hammer who join the Ranger at Men's front door are a split.",
+     "trimmed": "2026-12-14: to 12:36 to 12:56, the seconds his ruling dates the parting (Fable Analysis 74's batch read 12, section 3: the engine dates the parting a few seconds inside the stretch and the trace bears it out; at 12:32 and 12:34 RACK's 7 Monk and Hammer have not left the Prot). Was 12:32 to 12:56; the name is a label (R-1134, R-1189). Decided by Claude, his to overrule; said to him at the checkpoint (R-452)."
+    }
+   ],
+   "retired_checks": [
+    {
+     "team": "RACK",
+     "at": [
       752,
       776
      ],
@@ -19281,7 +19303,8 @@
      ],
      "over": "the stretch",
      "open": true,
-     "why": "Men v RACK 12:32 to 12:56 (R-1139, 'Men v RACK is a.'): RACK's main team is the five at home with the Prot and 8 Monk; the 7 Monk and Hammer who join the Ranger at Men's front door are a split."
+     "why": "Men v RACK 12:32 to 12:56 (R-1139, 'Men v RACK is a.'): RACK's main team is the five at home with the Prot and 8 Monk; the 7 Monk and Hammer who join the Ranger at Men's front door are a split.",
+     "retired": "2026-12-14: trimmed to 12:36 to 12:56 (Fable Analysis 74's batch read 12, section 3); the check above replaces it."
     }
    ]
   },
@@ -31125,6 +31148,31 @@
      "team": "HC",
      "at": [
       108,
+      122
+     ],
+     "main_includes": [
+      "7 Monk",
+      "8 Monk",
+      "Mes/A",
+      "Stand Mes"
+     ],
+     "main_excludes": [
+      "AoB Derv",
+      "Hammer",
+      "Prot",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "HC v cope 1:48 to 2:04 (R-1138, as above): HC's main team is the four at the flag stand with the 7 Monk and 8 Monk.",
+     "trimmed": "2026-12-14: to 1:48 to 2:02, the seconds his ruling dates the parting (Fable Analysis 74's batch read 12, section 3: the engine dates the parting a few seconds inside the stretch and the trace bears it out; at 2:04 the 7 Monk has gone to the three at the door: R-560's own example). Was 1:48 to 2:04; the name is a label (R-1134, R-1189). Decided by Claude, his to overrule; said to him at the checkpoint (R-452)."
+    }
+   ],
+   "retired_checks": [
+    {
+     "team": "HC",
+     "at": [
+      108,
       124
      ],
      "main_includes": [
@@ -31141,7 +31189,8 @@
      ],
      "over": "the stretch",
      "open": true,
-     "why": "HC v cope 1:48 to 2:04 (R-1138, as above): HC's main team is the four at the flag stand with the 7 Monk and 8 Monk."
+     "why": "HC v cope 1:48 to 2:04 (R-1138, as above): HC's main team is the four at the flag stand with the 7 Monk and 8 Monk.",
+     "retired": "2026-12-14: trimmed to 1:48 to 2:02 (Fable Analysis 74's batch read 12, section 3); the check above replaces it."
     }
    ]
   },
@@ -35636,42 +35685,42 @@
       "play": "split",
       "team": "NwAy",
       "start": [
-       256,
-       268
+       224,
+       248
       ]
      },
      "want": {
       "clear": null
      },
-     "auto": true
+     "was": "Men v NwAy, Corrupted (R-1188, 2026-12-14, D-2: \"d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).\"): NwAy's split starts at about 3:50 (3:44 to 4:08 here), when NwAy's Hammer, Mes/A, Dervish and 8 Monk are at Men's back door and the main team falls out the front door; it was 4:22, the push's end (an auto check at 4:16 to 4:28). Tolkano's clock is ours, so his 3:50 is the engine's 3:50."
     },
     {
      "has": {
       "play": "split",
       "team": "Men",
       "start": [
-       256,
-       268
+       224,
+       248
       ]
      },
      "want": {
       "clear": null
      },
-     "auto": true
+     "was": "Men v NwAy, Corrupted (R-1188, 2026-12-14, D-2: \"d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).\"): Men's defence of it starts at about 3:50 (3:44 to 4:08 here), when NwAy's Hammer, Mes/A, Dervish and 8 Monk are at Men's back door and the main team falls out the front door; it was 4:22, the push's end (an auto check at 4:16 to 4:28). Tolkano's clock is ours, so his 3:50 is the engine's 3:50."
     },
     {
      "has": {
       "play": "split",
       "team": "NwAy",
       "start": [
-       256,
-       268
+       224,
+       248
       ]
      },
      "want": {
       "clear": null
      },
-     "auto": true
+     "was": "Men v NwAy, Corrupted (R-1188, 2026-12-14, D-2: \"d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).\"): NwAy's split starts at about 3:50 (3:44 to 4:08 here), when NwAy's Hammer, Mes/A, Dervish and 8 Monk are at Men's back door and the main team falls out the front door; it was 4:22, the push's end (an auto check at 4:16 to 4:28). Tolkano's clock is ours, so his 3:50 is the engine's 3:50."
     },
     {
      "has": {
@@ -35813,7 +35862,60 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "retired_checks": [
+    {
+     "has": {
+      "play": "split",
+      "team": "NwAy",
+      "start": [
+       256,
+       268
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-14, R-1188: the split's start moves from 4:22 to about 3:50 (his D-2 answer)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "team": "Men",
+      "start": [
+       256,
+       268
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-14, R-1188: the split's start moves from 4:22 to about 3:50 (his D-2 answer)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "team": "NwAy",
+      "start": [
+       256,
+       268
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "auto": true,
+     "retired": "2026-12-14, R-1188: the split's start moves from 4:22 to about 3:50 (his D-2 answer)"
+    }
+   ],
+   "answered": {
+    "on": "2026-12-14",
+    "asked": "D-2. Men v NwAy (tolkano 1789851043710915 at 3:50, 4:08, 4:22): when do NwAy's four at Men's back door become a split? a) a split from when they stand at the other door (about 3:50 to 4:08), by his ruling that two doors are two teams; b) part of the push until 4:22. Recommended a).",
+    "said": "d-2 I am not sure if the time is the same on tolkano but yes, it's about 3:50 (when they are at backdoor and mainteam falls out front door).",
+    "ruling": "R-1188"
+   }
   },
   {
    "id": "f1-c19f-11",
@@ -40587,7 +40689,7 @@
      "team": "Men",
      "at": [
       298,
-      366
+      355
      ],
      "main_includes": [
       "7 Monk",
@@ -40596,7 +40698,8 @@
      ],
      "over": "the stretch",
      "open": true,
-     "why": "hdm v Men, Uncharted Isle 4:58 to 6:06 (set 6 card 1, 'the three at the stand with the 7 Monk'): Men's main team over the stretch is 7 Monk, AoB Derv, Mesmer."
+     "why": "hdm v Men, Uncharted Isle 4:58 to 6:06 (set 6 card 1, 'the three at the stand with the 7 Monk'): Men's main team over the stretch is 7 Monk, AoB Derv, Mesmer.",
+     "trimmed": "2026-12-14: to 5:55, what he watched (Fable Analysis 43's read 1, section 2: he saw each card 11 s early, so its last 11 s unseen; Fable Analysis 72's batch read 10, section 2): the check fails only from 6:02, when Men's 7 Monk walks home, in the seconds he did not see. Was 4:58 to 6:06. Decided by Claude, his to overrule."
     }
    ]
   },
@@ -40623,6 +40726,24 @@
      "team": "ohno",
      "at": [
       878,
+      918
+     ],
+     "main_includes": [
+      "7 Monk",
+      "Hammer A",
+      "Prot"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "ohno v Book, Corrupted Isle 14:38 to 15:38 (set 6 card 2, 'the three at Book's front door with the 7 Monk'): ohno's main team over the stretch is 7 Monk, Hammer A, Prot.",
+     "trimmed": "2026-12-14: to 14:38 to 15:18, the seconds his ruling dates the parting (Fable Analysis 74's batch read 12, section 3: the engine dates the parting a few seconds inside the stretch and the trace bears it out; the Prot walks home from 15:20). Was 14:38 to 15:27; the name is a label (R-1134, R-1189). Decided by Claude, his to overrule; said to him at the checkpoint (R-452)."
+    }
+   ],
+   "retired_checks": [
+    {
+     "team": "ohno",
+     "at": [
+      878,
       927
      ],
      "main_includes": [
@@ -40633,7 +40754,8 @@
      "over": "the stretch",
      "open": true,
      "why": "ohno v Book, Corrupted Isle 14:38 to 15:38 (set 6 card 2, 'the three at Book's front door with the 7 Monk'): ohno's main team over the stretch is 7 Monk, Hammer A, Prot.",
-     "trimmed": "2026-12-13: to 15:27, what he watched (Fable Analysis 43's read 1, section 2: the Tolkano fix; he saw each card 11 s early, so its last 11 s unseen): ohno's Prot goes home at 15:27 to 15:38, in the seconds he did not see. Was 14:38 to 15:38. Decided by Claude, his to overrule."
+     "trimmed": "2026-12-13: to 15:27, what he watched (Fable Analysis 43's read 1, section 2: the Tolkano fix; he saw each card 11 s early, so its last 11 s unseen): ohno's Prot goes home at 15:27 to 15:38, in the seconds he did not see. Was 14:38 to 15:38. Decided by Claude, his to overrule.",
+     "retired": "2026-12-14: trimmed to 14:38 to 15:18 (Fable Analysis 74's batch read 12, section 3); the check above replaces it."
     }
    ]
   },
@@ -40933,17 +41055,17 @@
     {
      "team": "RACK",
      "at": [
-      1608,
-      1638
+      1614,
+      1627
      ],
      "main_includes": [
-      "7 Monk",
-      "Hammer A",
-      "Ranger"
+      "Prot",
+      "8 Monk",
+      "Mes/A"
      ],
      "over": "the stretch",
      "open": true,
-     "why": "RACK v chic, Imperial Isle 26:48 to 27:18 (set 6 card 9, 'the three in chic's pit with the 7 Monk', confirmed by him by party slot, R-1140: 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.'): RACK's main team over the stretch is slots 7, 3 and 1 (data/matches pos): the 7 Monk, Ranger and Hammer A."
+     "why": "RACK v chic 26:54 to 27:07 (R-1189): from 26:54 the Prot is at home with the 8 Monk and Mes/A (Fable Analysis 72's batch read 10 trace); the three at home are RACK's main team."
     }
    ],
    "corrected": {
@@ -40953,8 +41075,50 @@
      "7": "7 Monk",
      "3": "Ranger",
      "1": "Hammer A"
+    },
+    "amended": "2026-12-14, R-1189: replaced; the 7 Monk, Ranger and Hammer A (slots 7, 3, 1) are RACK's split joined by the 7 Monk, and the Prot, 8 Monk and Mes/A at home are RACK's main team. His words: \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\""
+   },
+   "retired_checks": [
+    {
+     "team": "RACK",
+     "at": [
+      1608,
+      1627
+     ],
+     "main_includes": [
+      "7 Monk",
+      "Hammer A",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "RACK v chic, Imperial Isle 26:48 to 27:18 (set 6 card 9, 'the three in chic's pit with the 7 Monk', confirmed by him by party slot, R-1140: 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.'): RACK's main team over the stretch is slots 7, 3 and 1 (data/matches pos): the 7 Monk, Ranger and Hammer A.",
+     "trimmed": "2026-12-14: to 27:07, what he watched (Fable Analysis 43's read 1, section 2: he saw each card 11 s early, so its last 11 s unseen; Fable Analysis 72's batch read 10, section 2): the check fails only from 27:14, when more of RACK reach home, in the seconds he did not see. Was 26:48 to 27:18. Decided by Claude, his to overrule.",
+     "retired": "2026-12-14, R-1189: his D-1 answer, \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\" RACK's three in chic's pit with the 7 Monk are a split joined by the 7 Monk; the main team is the players at home. Replaces his set 6 card 9 correction quoted in R-1140."
+    },
+    {
+     "team": "RACK",
+     "at": [
+      1608,
+      1627
+     ],
+     "main_includes": [
+      "8 Monk",
+      "Mes/A"
+     ],
+     "main_excludes": [
+      "7 Monk",
+      "Hammer A",
+      "Ranger"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "RACK v chic, Imperial Isle 26:48 to 27:07 (set 6 card 9; R-1189, 2026-12-14, his D-1 answer: \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\"): RACK's 7 Monk, Hammer A and Ranger in chic's pit are a split joined by the 7 Monk (R-560, R-1139); RACK's main team is the players at home, the Prot, 8 Monk and Mes/A. Tolkano https://tolkano.com/match/1794025541817445 at 25:20 to 26:54.",
+     "trimmed": "2026-12-14: to 27:07, what he watched (Fable Analysis 43's read 1, section 2: he saw each card 11 s early, so its last 11 s unseen; Fable Analysis 72's batch read 10, section 2): the check fails only from 27:14, when more of RACK reach home, in the seconds he did not see. Was 26:48 to 27:18. Decided by Claude, his to overrule.",
+     "retired": "2026-12-14: retired (Fable Analysis 74's batch read 12, section 3): R-1189 as filed dates the home three from 26:54, and the second check (26:54 to 27:07) already says so. Decided by Claude, his to overrule; said to him at the checkpoint (R-452)."
     }
-   }
+   ],
+   "later": "2026-12-14, R-1189, his D-1 answer: \"Both are a split but again, we don't need to get too hung up on the wording of what a split is called. Are we falling into that error again?\" RACK's three in chic's pit are a split joined by the 7 Monk; the main team is the Prot, 8 Monk and Mes/A at home."
   },
   {
    "id": "p7-10",
@@ -41449,6 +41613,31 @@
     {
      "team": "ohno",
      "at": [
+      710,
+      719
+     ],
+     "main_includes": [
+      "Hammer",
+      "Mesmer",
+      "Prot",
+      "7 Monk",
+      "8 Monk"
+     ],
+     "main_excludes": [
+      "Ranger",
+      "Ritualist"
+     ],
+     "over": "the stretch",
+     "open": true,
+     "why": "ohno v One 11:26 to 13:16 (R-1163, Classic, missed): 'That is a split.': ohno's main team is Hammer, Mesmer, Prot, 7 Monk, 8 Monk (the AoB Derv dead at 11:26, resed in ohno's pit by 11:59); the split is not part of it.",
+     "trimmed": "2026-12-14: to 11:50 to 11:59, the seconds his ruling dates the parting (Fable Analysis 74's batch read 12, section 3: the engine dates the parting a few seconds inside the stretch and the trace bears it out; the 8 Monk is crossing ohno's own field until 11:50). Was 11:46 to 11:59; the name is a label (R-1134, R-1189). Decided by Claude, his to overrule; said to him at the checkpoint (R-452)."
+    }
+   ],
+   "named_from_replay": true,
+   "retired_checks": [
+    {
+     "team": "ohno",
+     "at": [
       706,
       719
      ],
@@ -41465,10 +41654,10 @@
      ],
      "over": "the stretch",
      "open": true,
-     "why": "ohno v One 11:26 to 13:16 (R-1163, Classic, missed): 'That is a split.': ohno's main team is Hammer, Mesmer, Prot, 7 Monk, 8 Monk (the AoB Derv dead at 11:26, resed in ohno's pit by 11:59); the split is not part of it."
+     "why": "ohno v One 11:26 to 13:16 (R-1163, Classic, missed): 'That is a split.': ohno's main team is Hammer, Mesmer, Prot, 7 Monk, 8 Monk (the AoB Derv dead at 11:26, resed in ohno's pit by 11:59); the split is not part of it.",
+     "retired": "2026-12-14: trimmed to 11:50 to 11:59 (Fable Analysis 74's batch read 12, section 3); the check above replaces it."
     }
-   ],
-   "named_from_replay": true
+   ]
   }
  ],
  "about_tiers": "R-490: a row with \"tier\": \"borderline\" is reported by `review.py score` and never blocks a change; every other row with a check is clear and must pass. A row he marks No clear decision is borderline when it is filed. \"tier_proposed\" is Claude's proposal, not yet his."
