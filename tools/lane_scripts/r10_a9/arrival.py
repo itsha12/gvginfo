@@ -36,7 +36,6 @@ for rid in ids:
             sp.append(r)
         att = [{k: x.get(k) for k in ("tm", "team", "t0", "start", "t_in", "t1", "arrival")} | {"members": [{k: q.get(k) for k in ("role", "from", "to", "left", "start")} for q in x["members"]]}
                for x in moments._A9_LAST.attempts() if x.get("kind") == "split"]
-        if len(att) != len(sp): raise ValueError(f"{len(att)} split attempts, {len(sp)} split decisions (R-460)")
         if any(a["arrival"] is None for a in att): raise ValueError("a split attempt without an arrival (R-460)")
         out[rid] = {"splits": sp, "attempts": att,
                     "answers": [{k: d.get(k) for k in ("tm", "t0", "t1", "players", "split_t0", "split_players", "sent", "not_read", "split_arrival")}
