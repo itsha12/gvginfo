@@ -171,7 +171,7 @@ and damage) into T3, T12, q9; W4 into H9, H16b (item 10); W6 into the collapse r
 lane N3; W10 (HM24 5:04) into F2 and the back-up rows; W11 into A7 (item 6); W13 into H17, q11, q10; mark 4 into A8
 (the page showed cope's Dervish in reach and its 8 Monk apart at its pit; he read the 8 Monk defending, the Dervish to
 join); mark 5 into H8 (his tick "their flag or boost stopped" given up stands, beside his reason to run a flag out at
-once). **W14** (HM54, HM57 to HM59, the Lord push) is written, not queued: round 11 (R-1179 to R-1181).
+once). **W14** (HM54, HM57 to HM59, the Lord push) is written, not queued: round 11 (R-1180, R-1181, R-1184 to R-1187; R-1179 withdrawn).
 
 ## 3. Queued behind those, by kind of moment (nothing tested yet; each needs a count first)
 His own lines from this table are rows in section 3b. Swing points as counted in `coverage-2.md` (5 December).
@@ -209,7 +209,7 @@ His own lines from this table are rows in section 3b. Swing points as counted in
 | test | held by |
 |---|---|
 | The flag decisions (the flag's standings; a decision as an act or a pass; first runner; no flag sent while their boosts land; a held team's flag; what their boost would be worth; breaking from an even 8v8 to run) | R-1019; the proposal waits. With it: the flag reading's owed checks (Book v Apes 10:11 and 7:58; the 33 stopped boosts with nobody on the flag; the held flag cards at 30 cases a side) |
-| The push on the Lord before 28:00; a Lord attacked with no play holding it; both teams in each other's bases; the Lord proposal's row faults | answered (R-1179 to R-1181): a play of its own, built in round 11, its first print how often a team is on a Lord with no play over it; then his tell for 28:00 (R-1180) and the stops' record (R-1181) with W14's calls as named cases |
+| The push on the Lord before 28:00; a Lord attacked with no play holding it; both teams in each other's bases; the Lord proposal's row faults | answered (R-1184 to R-1187, withdrawing R-1179): no push on the Lord before 28:00; one final Lord play with no clock, built in round 11; a Lord attacked earlier is the result of its ordinary play, which records the Lord damage and kill (R-1185); then his tell for 28:00 (R-1180) and the stops' record (R-1181) with W14's calls as named cases |
 | H30, H19, H21, H4, H5, H6b, H9 as engine readings | the round after the first readings (each needs a spot the records do not mark) |
 | H6b and H19's energy rows on the reliable reading; the yardstick's second version on R-1044's figure | only if a reading comes to need them |
 | **The five stored faults** (res and fakes; res on the Aegis monk; the runner after their cap "within 15 s"; dying again on death penalty "-15% or worse"; the ratio at a split "leans") | being mended on `r9-hyp-mend` (section 1); nothing reads these words yet, so no report is wrong; they join with the round (R-898) |

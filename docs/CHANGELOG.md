@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, his Lord rulings filed: R-1184 to R-1187)
+- RULINGS: R-1184 (one Lord play, the final one, no clock), R-1185 (everything else on a Lord the result of its ordinary play, which gets the credit; answers the question of before 21:00), R-1186 ("hit the Lord or hit players" in a base fight not a call), R-1187 (the in-between kind goes: Crew v cope, hold v RACK, Team v hook are the final play), on his "Yes, file them" (Fable Analysis, notes `lord-talk-answers.md`).
+- Marked where they stand: R-1179 withdrawn; R-641, R-646, R-653 replaced; R-644, R-650 replaced (as amended); R-652, R-656 restated by R-1185.
+- DEFINITIONS "The Lord push" replaced in place (first bullet and As built), its line in the uncited section; PLAN 12's Lord row; TEST-QUEUE W14 and section 4's Lord row; HANDOFF: the Lord question answered, next ruling R-1188. No review key change; his eight marked end rows not checked.
+
 ## 2026-12-14 (Opus, batch read 9 filed; WORKFLOW trim)
 - HANDOFF, from Fable Analysis 71's batch read 9 (builder A's stops on items 2b, 1 and 4): D-1 (Dz v Team 3:28, Team's 7 Monk at Dz's back door: a split, recommended a) and D-2 (Men v NwAy 3:50 to 4:22, when the four at the back door become a split, recommended a) under Open for Denning; neither stops the build.
 - HANDOFF State: round 10's branches (`r10-a` bf679561, `r10-b4` 90ce87bf on `r10-b4-base` e2d2ee8e, WIP `r10-a-4-wip` 2ca1daf3); item 4 re-cut into 4a (a Fable builder, its reason written) and 4b, 4c, 4d (Opus); batch read 9's nine "Decided by Claude" lines.

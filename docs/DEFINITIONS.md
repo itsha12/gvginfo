@@ -538,25 +538,28 @@ energy, degen, execution; the last section says where every ruling no other page
   the snare on the defender (R-121) and the shadow with a snare (R-125; R-434, item 9).
 
 ## The Lord push
-- Two kinds of play, told apart (R-640, R-641, amending R-435). The play for 28:00: late in the match each team
-  decides whom it sends to the enemy's base (for the kill, or for the most Lord damage) and whom it keeps to defend
-  (to protect its Lord and hold Lord damage down), by the Lord damage it already has, its DP and the pit NPCs alive
-  in each pit; where the other team makes its own play in answer, the two are one play, told once (R-640). And a
-  push on the Lord before it, by a team already in a situation, which the other team often answers by waiting to
-  kill the pushers and not by a push of its own (R-641). It is a play of its own, of the pushing team, with the
-  defenders' answer in it as the other team's side, told once for both (R-1179, amending R-644): it begins when the
-  team's players in the enemy's base are on the Lord and ends when they leave the base, die, kill him, or the play
-  for 28:00 is set. A visit to the Lord from 21:00 on that ends before the play for 28:00 is set is this play
-  (R-1179, amending R-652 to that extent); before 21:00 R-652 and R-656 stand until his word, a question that waits
-  on one count. The play it grew out of (the push into the base, the stay after a wipe, the split, the fight
-  won) ends at the second it begins, so each second is in one play. Inside it are stored: the team without the
-  stand stops running; who goes and what each hits; coming off the Lord and going back; who comes home, from where,
-  with his seconds to spare; what the defenders do, each enchantment on their own Lord with its cost; attackers
-  against pit NPCs alive. Its three signs, read together (R-646): it is early (25:00 is his "maybe" for the cut,
-  not a line he has set), one team is already in the enemy's base, and the other team makes no push of its own in
-  return. *Not built:* round 11 (R-1179); until then the engine tells it as R-644 did (below, "As built").
-- Coming off a Lord (R-1181): a team comes off to limit pressure, backing off to let its monks' energy recover when
-  the pit NPCs still up make it take a lot of damage; sometimes to try to kill the defenders instead. Not because of
+- One Lord play only: the final one, the play for 28:00 (R-1184, with R-640; it replaces R-641's two kinds and R-646's
+  three signs, R-1187). Late in the match each team decides whom it sends to the enemy's base (for the kill, or for
+  the most Lord damage) and whom it keeps to defend (to protect its Lord and hold Lord damage down), by the Lord
+  damage it already has, its DP and the pit NPCs alive in each pit; where the other team makes its own play in answer,
+  the two are one play, told once (R-640). It happens at most once a game, has no clock (sometimes at 24:00, sometimes
+  at 26:00, sometimes earlier; very rarely after a base res) and is told by its shape alone (R-1184; R-653's 25:00
+  line is gone). Keeping all eight home to kill the pushers is a choice inside it, not another kind, and the send and
+  keep choices can change inside the one play (Team v hook from about 24:00: hook sends eight and Team keeps eight,
+  then after the wipe Team sends eight and hook keeps eight; R-1187). His three November examples are this play: Crew
+  v cope and Team v hook from about 24:00, hold v RACK 24:48 (R-1187, replacing R-641's sorting of them and R-650's
+  Lord lines). There is no push on the Lord before it: R-1187 withdraws R-1179.
+- Everything else on a Lord is the result of an ordinary play (R-1185, restating R-652 and R-656): a team on a Lord
+  before the final play, at any clock, is told as the play its players are in (the split, the push into the base, the
+  numbers advantage, the wipe), which keeps its name. That play's record carries the Lord damage gained while it ran,
+  credited to the play whose players hit the Lord, and the kill as its result (chic v DUM 17:40: chic's split gets the
+  credit, and a team that stays for a flag while its Lord dies made the wrong call). No third kind. "Hit the Lord or
+  hit players" inside a fight in a base is not measured as a call: its Lord damage and any kill are that play's
+  result, and no choice is read (R-1186). *Not built:* round 11 reads the final play's start from its shape, tested on
+  his seconds (HC v Men 22:37, Team v hook and Crew v cope about 24:00, hold v RACK 24:48, his eight marked end rows;
+  one the engine starts earlier than 22:37 goes to him), and gives every play's record its Lord damage and kill.
+- Coming off a Lord (R-1181), inside the final play: a team comes off to limit pressure, backing off to let its
+  monks' energy recover when the pit NPCs still up make it take a lot of damage; sometimes to try to kill the defenders instead. Not because of
   the defenders' base res: its clock is stored and explains no stop. Each stop stores the pit NPCs alive, the lower
   monk's energy band coming off and going back on, the damage taken just before, a kill attempt begun on a defender
   (never told from where the hits land), and a pushing player's death.
@@ -567,14 +570,14 @@ energy, degen, execution; the last section says where every ruling no other page
   the hits of a team's players in the other's base going on the pit NPCs and the Lord with no kill attempt begun on
   a defender; both teams are playing for 28:00 from the second the later one turns (HC v Men 22:36, his 22:37). Not
   yet the engine's start: printed first on the other plays for 28:00 and his marked Lord rows (round 11).
-- As built (2026-11-23): the end of the match is read from where the players stand, never from hits on a Lord.
-  The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push before it is still a Lord line on
-  the row of the situation it grew out of: the held team's row, the killers' split, or the fight they won before
-  they walked in (R-644, R-650, both amended by R-1179 and so to be replaced in round 11, when R-650's three rows
-  become plays again). An earlier visit to a Lord is not told as a Lord row (R-652), and a Lord kill before
-  21:00 is left told nowhere as a Lord row (R-656). The line between the
-  two is 25:00: a Lord kill by a team that sent its players before 25:00 is a push before it (R-653). The result
-  is the match: the Lord killed first, or more aggressiveness at the end (R-142, R-632).
+- As built (2026-11-23; replaced in round 11 by R-1184 to R-1187): the end of the match is read from where the players
+  stand, never from hits on a Lord. The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push on
+  the Lord before it, told by the 25:00 line (R-653, `common.PLAY28_FROM`), is a Lord line on the row of the situation
+  it grew out of: the held team's row, the killers' split, or the fight they won before they walked in (R-644, R-650);
+  R-650's three rows (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) carry such lines and become the final
+  play. An earlier visit to a Lord is not told as a Lord row (R-652), and a Lord kill before 21:00 is told nowhere as
+  a Lord row (R-656). The result is the match: the Lord killed first, or more aggressiveness at the end (R-142,
+  R-632).
 - Sent: a player whose place while the play is on is in the enemy's base (R-446), read while the play is on and
   not at its last second (R-654: a player who left less than 12 s before the end counts where he stood, R-579),
   or who died on his way into it (his mark on hold v Dz 26:15, Classic: "hold sends 3 but they die before reaching
@@ -1037,8 +1040,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   flags, above. R-1166 to R-1168 (the stay into the engine with no Train batch, round 9 waits, the fit after the readings),
   R-1169 and R-1171 (the grid's new row and the rows to join, in PLAN 12), R-1170 (Men v hold, review key g2-572c),
   R-1172 (a split's start at the parting, round 10's item 2) and R-1173 (falling back, round 10's item 6) are process.
-  R-1179 to R-1181 (the push on the Lord a play of its own, his tell for the play for 28:00, why a team comes off a
-  Lord) are cited under the Lord push, above; R-1182 (the runner's half, parked) under execution, above.
+  R-1179 (withdrawn by R-1187), R-1180 and R-1181 (his tell for the play for 28:00, why a team comes off a Lord) and
+  R-1184 to R-1187 (one Lord play, the final one, with no clock; everything else on a Lord the result of its ordinary
+  play; "hit the Lord or hit players" not a call; the in-between kind gone) are cited under the Lord push, above;
+  R-1182 (the runner's half, parked) under execution, above.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,
