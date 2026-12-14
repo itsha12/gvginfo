@@ -47,3 +47,21 @@ never joined at 15:04; the sentence loses "2 v 1 from 15:04, 1 v 1 from 15:20", 
 Item 5's mend: Opus, two steps, the first a print read by Fable Analysis. Round 11: p4-10, -11, -12 the play for 28:00,
 seconds kept as tests; the three Lord-line rows' checks replaced from R-1187 and his 14 Dec words; who is sent counted
 from setting out. R-1180's "from the second the later one turns" not built as worded; three candidates printed first.
+
+Moved on 14 Dec (batch read 13's filing; batch read 12's Book v hook line had been withdrawn by batch read 13 before the move):
+Marks of 14 Dec (no new rule): R-1010 and R-1030 (R-1179, which released them, withdrawn by R-1187; no longer a
+play, R-1185); R-647's 25:00 line replaced by R-1184; R-1180 built with R-1184 to R-1187, not R-1179; H34's line reworded.
+Batch read 11b: the door is an exemption inside B4's test, not a replacement; "in the field has not joined" (batch read
+11, 1c) withdrawn as against R-1124 (2) and his mark f1-d492-27. hold v OG 20:50, NwAy v Men 21:22 joins as the base told;
+RACK v chic 20:02 and 옷옷옷옷 v Team 12:46 stay gone. Root B is built only if none of its 14 base rows is on a row he marked.
+Batch read 12 (FA74): on the parts R-1093 with R-1094 governs; the lane of R-1124 (2) does not join two groups of a team
+standing in two different fights, only players strung out in one fight or walking in. Men v hold 13:20 to 13:36 is two
+parts (R-1129 stands on its Classic row's two checks); Men v NwAy 7:16 is one split at the record (R-1124 (2)), not one
+part. Step 4b: `main_team` answers with the parts' label under one switch, and a second part of two or more on the
+enemy's ground is a split though the whole team is there; part 1 is a run on a WIP branch, read before it is kept. The
+parts' label is frozen as 4a2 built it; a failing name line is listed, not mended. 4a2's three departures and its R-560
+narrowing stand. Five name checks trimmed to the seconds the parting is dated (Men v RACK 12:36, HC v cope 2:02, ohno v
+Book 15:18, ohno v One 11:50; RACK v chic's 26:48 check retired). Root B is built; root C's TFS v 옷옷옷옷 7:04 is a join;
+root D waits for the Mes/A at 6:10 on f1-c19f-10, mended in `split_plays` on builder B's line. Co-ordinator 13: root B
+of item 5 goes ahead: a row counts as marked only by its own mark, not by lying in a marked row's window (TFS v 옷옷옷옷
+1:12, Men v NwAy 11:02); those rows shown before and after.

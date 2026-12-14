@@ -44,41 +44,41 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452; `docs/fable/`); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.
-- **Round 10 building** (on GitHub): `r10-a` bf679561 (items 2b, 1; item 1's arrival mend building); `r10-b4` 90ce87bf
-  (item 5 re-read, on `r10-b4-base` e2d2ee8e); WIP `r10-a-4-wip` 2ca1daf3. Item 4: **4a again, a Fable builder, one step,
-  from `r10-a-4a-wip` d90e48a2** (not A8's de58fa11; batch read 10 s6), **re-scoped by R-1189: the parts, with the name a
-  label only (R-1134, R-1093 "whatever it is called")**, stored, no play moved; each failing line judges which of his
-  rulings governs on the parts; then Opus: 4b (take out any play the name cuts; D-1 answered), 4c (left behind), 4d (R-1188, with the
-  three left_by overlaps; trace hold v Dz's push first). Item 5: **`r10-b4` does not join as it stands** (batch read 11
-  s1: B4's group test overrules place, R-1124). Its mend is Opus builder B5 in two steps: step 1 a print (building),
-  read by Fable Analysis; step 2 changes `split_plays` only, after that read. 옷옷옷옷 v RACK f1-a8ba-34 settled from the
-  record ("2 v 1 from 15:04" goes, checks stand): said to him at the checkpoint with
+- **Round 10 building** (on GitHub): `r10-a` ba952774 (items 2b, 1; item 1's arrival mend building); WIP `r10-a-4-wip`
+  de58fa11. Item 4: 4a's parts label is a stored fact only, frozen, no play reads it (R-496, R-1134; batch read 13).
+  Step 4b part 1's switch is withdrawn; part 2 building (`r10-a-4b2-wip`, not yet on GitHub); 4c (left behind) and 4d
+  (R-1188, the three left_by overlaps; trace hold v Dz's push first) wait for part 2's read. Item 5: step 2 done
+  (`r10-b4` 37c338b0, on `r10-b4-base` e2d2ee8e; Development check run 49306295237: Classic 321 pass, 6 owed). Item 3's
+  play half is B2's step 2, already on `r10-b4`; a print checks it; Book v hook leaves item 3's tests. 옷옷옷옷 v RACK
+  f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes, checks stand): said to him at the checkpoint with
   https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
-- **Said at the checkpoint, not asked (R-452; batch read 12):** the five trimmed name checks; TFS v 옷옷옷옷 7:04 read as
-  a join (https://tolkano.com/match/1791578304290344 at 6:59); the two rows root B takes out inside windows he marked
-  (Men v NwAy 11:02, https://tolkano.com/match/1789851043710915, our 11:02; TFS v 옷옷옷옷 1:12,
+- **Said at the checkpoint, not asked (R-452; batch reads 12, 13):** the five trimmed name checks; TFS v 옷옷옷옷 7:04
+  read as a join (https://tolkano.com/match/1791578304290344 at 6:59); the two rows root B takes out inside windows he
+  marked (Men v NwAy 11:02, https://tolkano.com/match/1789851043710915, our 11:02; TFS v 옷옷옷옷 1:12,
   https://tolkano.com/match/1791578304290344, our 1:12); the marked rows whose numbers root D changes, once the builder
-  has listed them; Book v hook told as two splits (https://tolkano.com/match/1793213287633406 at 15:05 and 15:38).
+  has listed them; Book v hook told as one split of Book's four outside their held base (R-506; batch read 13),
+  https://tolkano.com/match/1793213287633406 at 15:05 and 15:33.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 11 (FA68 to FA73): their lines, word for word, in `docs/archive/handoff-decided-2026-12.md`.
-Marks of 14 Dec (no new rule): R-1010 and R-1030 (R-1179, which released them, withdrawn by R-1187; no longer a
-play, R-1185); R-647's 25:00 line replaced by R-1184; R-1180 built with R-1184 to R-1187, not R-1179; H34's line reworded.
-Batch read 11b: the door is an exemption inside B4's test, not a replacement; "in the field has not joined" (batch read
-11, 1c) withdrawn as against R-1124 (2) and his mark f1-d492-27. hold v OG 20:50, NwAy v Men 21:22 joins as the base told;
-RACK v chic 20:02 and 옷옷옷옷 v Team 12:46 stay gone. Root B is built only if none of its 14 base rows is on a row he marked.
-Batch read 12 (FA74): on the parts R-1093 with R-1094 governs; the lane of R-1124 (2) does not join two groups of a team
-standing in two different fights, only players strung out in one fight or walking in. Men v hold 13:20 to 13:36 is two
-parts (R-1129 stands on its Classic row's two checks); Men v NwAy 7:16 is one split at the record (R-1124 (2)), not one
-part. Step 4b: `main_team` answers with the parts' label under one switch, and a second part of two or more on the
-enemy's ground is a split though the whole team is there; part 1 is a run on a WIP branch, read before it is kept. The
-parts' label is frozen as 4a2 built it; a failing name line is listed, not mended. 4a2's three departures and its R-560
-narrowing stand. Five name checks trimmed to the seconds the parting is dated (Men v RACK 12:36, HC v cope 2:02, ohno v
-Book 15:18, ohno v One 11:50; RACK v chic's 26:48 check retired). Book v hook 14:22 to 17:28 is two splits with a fight
-at the stand between; it goes to item 3. Root B is built; root C's TFS v 옷옷옷옷 7:04 is a join; root D waits for the Mes/A
-at 6:10 on f1-c19f-10, mended in `split_plays` on builder B's line. Co-ordinator 13: root B of item 5 goes ahead: a row
-counts as marked only by its own mark, not by lying in a marked row's window (TFS v 옷옷옷옷 1:12, Men v NwAy 11:02); those
-rows shown before and after.
+Batch reads 6 to 12 (FA68 to FA74) and the marks of 14 Dec: their lines, word for word, in
+`docs/archive/handoff-decided-2026-12.md`.
+Batch read 13 (FA75): step 4b part 1's switch is withdrawn: no play reads the parts' label. The label stays a stored
+fact (R-496), frozen, its four faults listed in batch read 13 section 2; no further step of round 10 is spent on the
+name. Step 4b part 2: `main_team` stays the old name. Where a whole team is on the enemy's ground, a part of two or more
+that is not the part most of the named players stand in is a split; a held split player who has walked to that part has
+left the split; a named part of one player changes nothing. R-1189's line in the label is wider than his answer (three
+out, three at home); five out with the 7 Monk is R-1132's main team of five: noted on the label, not built. R-1124 (2)
+joins the players of one split; it does not make a split and the team coming in behind it one part (Dz v Team 6:44);
+batch read 12's table line on it is withdrawn. Book v hook 14:22 to 17:28 is one split of Book's four outside their held
+base (R-506, R-1132); batch read 12's "two splits" is withdrawn and Book v hook leaves item 3's tests. Item 3's play
+half is B2's step 2 as built, shown by a print.
+Builder B7 (item 5 step 2; batch read 13: they stand): a defender's turn for the leaver count is no later than the first
+reading of his unbroken stay on the fight (no new number). "The split's own door" is the record's door or the door its
+players stand by, and the joiner reaches it while a team mate of the split stands by it (without the team-mate clause
+Book v hook 15:10 came back, run 49294214374). One count is each part's membership as it stood; a riser or returner is
+not counted in the part before (f1-c19f-30's "1 v 1 from 12:44"); equal-number change rows are swaps and stay. Root B:
+arrivals only (a leave of a collapse player inside the window stays, Men v NwAy 11:02 Prot); the window is the collapse
+play's own stretch.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
