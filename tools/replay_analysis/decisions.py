@@ -436,6 +436,44 @@ def record(M, rid, S, job_stretch=None):
     # ---- A. flag runs, double runs
     rs = M.run_starts()
     runs = []
+
+    def where_for(a, u, tm):
+        """Where a player stands, on his team's side said "own" and on the other's "their" (round 10 item 8c)."""
+        u = min(max(int(u), 0), M.T)
+        v = next((w for w in range(u, max(u - 60, -1), -1) if M.AL[a][w] and M.P[a][w]), None)      # a carrier dead with it: where he fell
+        if v is None: return "not read: its carrier not seen in the last minute"
+        k, s = M.place_at(a, v)
+        if v < u: return f"{'own' if s == st.side.get(tm) else 'their'} {k} (its carrier dead there)" if s is not None else f"{k} (its carrier dead there)"
+        return k if s is None else f"{'own' if s == st.side.get(tm) else 'their'} {k}"
+
+    def no_set_off(L, runner, so):
+        """Round 10 item 8c (R-460: a blank is a reason): why a run has no set-off read. From the spawn's own record (`run_starts`, one a life with a
+        first pickup at the spawn): no record, the flag was taken up where it lay, not at the spawn; a record on another player, or none within 3 s of
+        the life's start on this runner, he took it on from a team mate; a record on him with no walk, he was already near his spawn (the second runner
+        of a double run waiting there, no walk to read); a pickup before the gates opened, nobody set off. Anything else stops the match (R-460)."""
+        own = [r for r in rs if r["tm"] == L["team"] and r["carries"] and tuple(r["carries"][0][:3]) == tuple(L["carries"][0][:3])]
+        if L["start"] < 2: return "picked up before the gates opened"
+        if not own: return "took the flag up where it lay, not at its spawn"
+        if so is None: return "took it on from a team mate"
+        if so.get("set_off") is None: return "already near his spawn: no walk to read"
+        raise ValueError(f"decisions: a run with no set-off read and no reason, {M.m.roles.get(runner)} pickup {L['start']:.1f}")
+
+    def no_end(L):
+        """Round 10 item 8c (R-460): why a flag's life has no end (`how` blank), read after its last carry: a later event of this flag with no pickup
+        before it, a missed pickup (item 9: stays missing and is counted); else the other team still capping after it; else the match ended with it
+        where it was (in hand, or lying where it was put down)."""
+        tm = L["team"]
+        last = max(L["carries"], key=lambda c: c[1])
+        e = last[2] if last[2] is not None else M.T
+        at = where_for(last[0], e if last[2] is not None else M.T, tm)
+        held = last[2] is None
+        if any(t > e + 0.5 and m.team(a) == tm and typ != "flag_picked_up" for t, typ, a in M.flag_ev):
+            why = "a missed pickup: a later event of this flag with no pickup before it"
+        elif any(c > e and h == 3 - tm for c, h in caps):
+            why = "the other team still caps"
+        else:
+            why = "the match ended with it"
+        return {"why": why, "at": at, "in_hand": held, "last_carry_end": round(e, 1)}
     for tm in teams:
         Ls = [L for L in lives if L["team"] == tm]
         prev_cap = None
@@ -471,7 +509,8 @@ def record(M, rid, S, job_stretch=None):
                     held[f["carrier"]] += 1
             held_list = [{"carrier": a, "s": s, "kind": "weapon character" if weapon_character(m, a) else monk_kind(m, a) or "other"} for a, s in held.items()]
             runs.append({"tm": tm, "start": start, "end": end, "players": players, "runner": runner, "life": L, "brought_up": bool(fl and fl.get("brought_up")),
-                         "set_off_read": off is not None, "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
+                         "set_off_read": off is not None, "no_set_off": no_set_off(L, runner, so) if off is None else None,
+                         "no_end": no_end(L) if L["how"] is None else None, "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
                          "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list})
             prev_cap = (L["end"], L.get("capper")) if L["how"] == "captured" else prev_cap
     for r in runs:
@@ -482,8 +521,8 @@ def record(M, rid, S, job_stretch=None):
         L = r["life"]
         add("flag run", r["tm"], r["start"], r["end"], r["players"], runner=r["runner"],
             runner_kind="weapon character" if weapon_character(m, r["runner"]) else monk_kind(m, r["runner"]) or "other",
-            set_off_read=r["set_off_read"], pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1),
-            how=L["how"], life_end=round(L["end"], 1) if L["end"] is not None else None,
+            set_off_read=r["set_off_read"], no_set_off=r["no_set_off"], pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1),
+            how=L["how"], no_end=r["no_end"], life_end=round(L["end"], 1) if L["end"] is not None else None,
             our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"],
             wait_from_our_cap_s=round(r["start"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             pickup_from_our_cap_s=round(r["pickup"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
@@ -493,7 +532,7 @@ def record(M, rid, S, job_stretch=None):
             e2 = back_at(capper, cap_t)[0] if capper is not None and cap_t is not None else r["end"]
             add("double run", r["tm"], r["start"], max(r["end"], e2), r["players"] + ([capper] if capper is not None and capper not in r["players"] else []),
                 second_runner=r["runner"], capper=capper, by_form=r["double_form"], by_set_off=r["after"] == "set off before our cap",
-                late=bool(r["cap_before"] is not None and r["start"] >= r["cap_before"]), set_off_read=r["set_off_read"],
+                late=bool(r["cap_before"] is not None and r["start"] >= r["cap_before"]), set_off_read=r["set_off_read"], no_set_off=r["no_set_off"],
                 pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1))
 
     # ---- B. after our cap: one decision a cap, the wait in seconds and what ended it (Fable Analysis 27, digest 3, section 4: no "stay" class cut by a
