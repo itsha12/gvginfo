@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, batch read 10 filed)
+- HANDOFF, from Fable Analysis 72's batch read 10: D-1 re-asked reworded (Dz v Team 3:28 against RACK v chic 26:48, options a, b, c, recommended a); batch read 9's "two of the three backline monks" withdrawn; item 4a again as a Fable builder from `r10-a-4a-wip` d90e48a2, 4b waits on D-1; B4's departure accepted, three checks owed; nine Decided lines. Batch reads 6 to 8's Decided lines moved word for word to `docs/archive/handoff-decided-2026-12.md`.
+- Review key: name checks p7-1 trimmed to 5:55 and p7-9 to 27:07, what he watched (as cards 2 and 5), each with "trimmed". No RULINGS change; next ruling R-1189.
+
 ## 2026-12-14 (Opus, WORKFLOW's five stale items and D-2 filed: R-1188)
 - WORKFLOW, his yes of 14 Dec to trim-recommendation section 6: hand-over at about 200k tokens (the 100k lines go); spares by kind, not lane; a lane session works from a brief and hands in ("rewrites HANDOFF", "Next" as its brief go); R-1028 and the rule of thumb standing rules ("a trial" and the round 2 comparison go); end-state page and mock report marked suspended with the report sentences. Old text in `docs/archive/workflow-cut-2026-12.md`.
 - RULINGS R-1188 (D-2, his words): Men v NwAy, NwAy's four at Men's back door a split from about 3:50 (R-1093); review key f1-c19f-10's split start 4:22 -> about 3:50 (3:44 to 4:08), old checks retired, no other row touched; DEFINITIONS Splits cites it.

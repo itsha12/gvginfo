@@ -9,17 +9,27 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 Answered 13-14 Dec: R-1151 to R-1188 (round 10's five and its build, R-1183's five facts, the Lord play, D-2). Landing round 10 needs his yes.
-**The Lord question before 21:00: answered 14 Dec, R-1185: no Lord play before the final one** (R-1184 to R-1187, his
-"Yes, file them"): a team on a Lord is the result of its ordinary play, which records the Lord damage and kill.
-**Asked 14 Dec (Fable Analysis 71's batch read 9 s9; neither stopped the build).**
-**D-1. Dz v Team (tolkano 1788982635129939 at 3:24, 3:32, 3:46): is Team's 7 Monk at Dz's back door on a split?** Team's
-Ritualist crosses alone at 3:24; its 7 Monk and Hammer walk over from the stand and stand with him at Dz's back door from
-3:32; its Prot, 8 Monk and Mes/A stay on Team's ground, the Stand Mes at the stand, the Warrior dead. Dz turns five on the
-three; the 7 Monk dies there at 3:46. He marked Team's split correct before the engine showed the 7 Monk on it. a) a split
-of three with the 7 Monk, the main team the Prot, 8 Monk and Mes/A (as his Men v RACK 12:32 ruling); b) the three are the
-main team pushing, the three at home a defence. From a): of a 7 Monk, 8 Monk and Prot, the part with two is the main team;
-all three apart, the 7 Monk's. **On hold 14 Dec: that rule fails two of his marks** (hdm v Men 4:58, Apes v cope 4:00: the
-Prot and 8 Monk together are the split), found by step 4a; D-1 is being re-read (batch read 10) and goes again reworded.
+The Lord question before 21:00 is answered (R-1185, 14 Dec): no Lord play before the final one.
+**Asked 14 Dec, re-asked reworded (FA72 batch read 10 s3; the first wording, "agrees with every ruling on file", withdrawn). Step 4b waits on it.**
+**D-1. A split that the 7 Monk comes to: Dz v Team 3:28 against RACK v chic 26:48.** **Dz v Team**
+(https://tolkano.com/match/1788982635129939 at 3:24, 3:32 and 3:46): Team's Ritualist crosses alone to Dz's back door at
+3:24; Team's 7 Monk and Hammer walk over from the flag stand and stand with him from 3:32; Team's Prot, 8 Monk and Mes/A
+are on Team's own ground, the Stand Mes alone at the stand, the Warrior dead. Dz turns five players on the three; the 7
+Monk dies there at 3:46. He marked the play correct as Team's split, when the engine did not show the 7 Monk on it.
+**RACK v chic** (https://tolkano.com/match/1794025541817445 at 25:20, 25:50 and 26:54): RACK's Ranger stands alone at
+chic's back door from 25:20; RACK's 7 Monk and Hammer A walk over from the flag stand and reach him at 25:50; the three
+are in chic's pit from 26:20; from 26:54 RACK's Prot, 8 Monk and Mes/A are at home, Hammer B and the Stand Mes at the
+stand. He ruled by party slot: "RACK's mainteam is 7 monk, 3 ranger, 1 warrior." The two pictures are the same (one
+player there first, the 7 Monk and one other join him, three at home with the Prot and 8 Monk). His other rulings on
+this shape say split: Men v RACK 12:32 (five of eight at home), HC v Team 12:32 ("a split joined by the 7 monk. When the
+other players go in, it turns into a mainteam push"). **a)** Dz v Team is a split joined by the 7 Monk and RACK v chic is
+different: then the difference in his words (late in the match, in the pit and not at a door, or held there a minute?).
+**b)** The same, both the main team: with the 7 Monk there and less than most of the team at home, the three are the main
+team pushing; his Dz v Team row re-filed, on his yes only. **c)** The same, both a split joined by the 7 Monk, the main
+team the players at home; his RACK v chic card re-filed, on his yes only. *In a report:* a) or c) at Dz v Team "Team
+splits three to Dz's back door with its 7 Monk; Dz collapses five on it and kills the 7 Monk"; b) "Team's main team of
+three pushes Dz's back door and is routed." *Recommended a):* four statements of his say a split the 7 Monk joins stays a
+split; one card says otherwise, and that card likely has a reason not yet told.
 **D-2: answered 14 Dec, R-1188:** NwAy's four at Men's back door are a split from about 3:50 (tolkano 1789851043710915
 at 3:50); review key f1-c19f-10 moved from 4:22. Step 4d builds to it.
 
@@ -41,28 +51,18 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452; `docs/fable/`); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.
 - **Round 10 building** (on GitHub): `r10-a` bf679561 (items 2b, 1; item 1's arrival mend building); `r10-b4` 90ce87bf
-  (item 5 re-read, on `r10-b4-base` e2d2ee8e); WIP `r10-a-4-wip` 2ca1daf3. Item 4 re-cut: **4a a Fable builder, this
-  step only** (the parts and the main-team name, stored, no play moved): each line of its table judges which of his
-  rulings governs where R-1093 and R-1124, R-1131 and R-1139, R-1136 pull apart, and two Opus builders met such rows with
-  conditions of their own (checklist 2); then Opus: 4b (`_over` reads the name), 4c (left behind), 4d (D-2 answered, R-1188).
+  (item 5 re-read, on `r10-b4-base` e2d2ee8e); WIP `r10-a-4-wip` 2ca1daf3. Item 4: **4a again, a Fable builder, one step,
+  from `r10-a-4a-wip` d90e48a2** (not A8's de58fa11; batch read 10 s6: the parts and the main-team name, stored, no play
+  moved, so it does not wait on D-1; each failing line judges which of his rulings governs, and two Opus builders built
+  past the conflict); then Opus: 4b (`_over` reads the name; **waits on D-1**), 4c (left behind), 4d (R-1188, with the
+  three left_by overlaps; trace hold v Dz's push first). **B4's departure accepted** (batch read 10 s5); three checks owed
+  (Opus, from check 49209398713's files) before `r10-b4` joins: the ten gone pairs by eye, the four changed calls against
+  R-511 and R-514, any mark of his on the 30 gone or 22 changed plays.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch read 6 (FA68; ENGINE_NOTES 14 gets them when item 2 lands): a defence apart needs half or more of the enemies in the
-player's group on an enemy split or push record. On the walk back, "with his main team" and "one group at home" count
-only held 12 s (R-1094, R-350). A later joiner of a split is a team mate until he joins. Dz v Team's split told 3:20
-starts 2:41, hdm v HC's 14:22 at 14:12, Men v hold's 20:20 at 19:14. The main team's group on the walk is the largest by
-players not on the split, until item 4. No monk is marked against the Infuse benchmark (nor an unused ready interrupt).
-Batch read 7 (FA69): held rows rerun on round 9 quote round 9's sizes, the filed beside; no month split, no ten a side but
-H34's. H21-cost on two pools: "it fits" is enough when the stand is not held against us; into their hold slack counts. A
-run's route is read by the door taken. R-1179's Lord visit from 21:00 is withdrawn (R-1187); nothing
-before 21:00 is asked. H19 is read from round 10's items 6 and 7; H34's push in comes with round 11's Lord build (R-1184 to R-1187).
-Batch read 8 (FA70): batch read 7's break-out rule withdrawn (fails his TFS example); in its place the whole living team
-past its own doors, as his TFS count does; whether a split already away counts is not known, nothing built on it. N6c
-runs no more passes, waits on round 10's split and main-team items; W7 filed too few, not run before item 9. A death at a
-base res is a waiter's only if he stood in casting range when the res landed (16 of 540). H34's kills line is filed with
-its ten a side; its window opens the second after the spot when built; not re-cut. The Lord question: answered (R-1185).
-Batch read 9 (FA71): R-1131 with R-1139: on a three-monk team the part with two of the backline monks is the main team;
-all three apart, the 7 Monk's part (D-1 asks); R-1136 unchanged for two-monk teams. R-1124 goes into item 4's rule 1:
+Batch reads 6 to 8 (FA68 to FA70): their lines, word for word, in `docs/archive/handoff-decided-2026-12.md`.
+Batch read 9 (FA71): ~~on a three-monk team the part with two of the backline monks is the main team~~ (withdrawn by batch
+read 10: three of his marks are against it); R-1136 unchanged for two-monk teams. R-1124 goes into item 4's rule 1:
 groups at one door or on one lane are one part; two doors or places are two once held 12 s. A7's 12 s hold on the
 main-team name is withdrawn; rule 6 is tested on the table, not built as a hold. 옷옷옷옷 v Team 0:38 to 4:10 is R-1131:
 Team's three at the stand with the 7 Monk are its main team. Item 4 is built as steps 4a (Fable builder), 4b, 4c, 4d
@@ -72,6 +72,13 @@ arrival 17:41" is withdrawn. The seven answers at the crossing stand; 16 is the 
 not his word (14:13 is). a3-stop-read section 6 waits for item 4 whole.
 Marks of 14 Dec (no new rule): R-1010 and R-1030 (R-1179, which released them, withdrawn by R-1187; no longer a
 play, R-1185); R-647's 25:00 line replaced by R-1184; R-1180 built with R-1184 to R-1187, not R-1179; H34's line reworded.
+Batch read 10 (FA72): the main team's name is R-1131 with R-1139 as filed (the 7 Monk's part on the enemy's ground, the
+Prot and more than half the living team at home: the home part) and R-560 (a split the 7 Monk joins stays one). A 7 Monk
+alone names no main team; flags and size then name no part without him. A team's players on its own ground are one part
+though out of casting range. On the enemy's field a lane is the nearest door's by the walk, not the last door passed
+(after its print). Name checks p7-1 and p7-9 trimmed to what he watched (5:55, 27:07), as cards 2 and 5. cope v Team 3:25
+stays an owed name check; nothing built on it alone. B4's ground half and told second kept; meow v One's test withdrawn.
+The left_by test is "his own time on the earlier record ends at his crossing"; the three overlaps go to step 4d.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings

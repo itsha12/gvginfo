@@ -40640,7 +40640,7 @@
      "team": "Men",
      "at": [
       298,
-      366
+      355
      ],
      "main_includes": [
       "7 Monk",
@@ -40649,7 +40649,8 @@
      ],
      "over": "the stretch",
      "open": true,
-     "why": "hdm v Men, Uncharted Isle 4:58 to 6:06 (set 6 card 1, 'the three at the stand with the 7 Monk'): Men's main team over the stretch is 7 Monk, AoB Derv, Mesmer."
+     "why": "hdm v Men, Uncharted Isle 4:58 to 6:06 (set 6 card 1, 'the three at the stand with the 7 Monk'): Men's main team over the stretch is 7 Monk, AoB Derv, Mesmer.",
+     "trimmed": "2026-12-14: to 5:55, what he watched (Fable Analysis 43's read 1, section 2: he saw each card 11 s early, so its last 11 s unseen; Fable Analysis 72's batch read 10, section 2): the check fails only from 6:02, when Men's 7 Monk walks home, in the seconds he did not see. Was 4:58 to 6:06. Decided by Claude, his to overrule."
     }
    ]
   },
@@ -40987,7 +40988,7 @@
      "team": "RACK",
      "at": [
       1608,
-      1638
+      1627
      ],
      "main_includes": [
       "7 Monk",
@@ -40996,7 +40997,8 @@
      ],
      "over": "the stretch",
      "open": true,
-     "why": "RACK v chic, Imperial Isle 26:48 to 27:18 (set 6 card 9, 'the three in chic's pit with the 7 Monk', confirmed by him by party slot, R-1140: 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.'): RACK's main team over the stretch is slots 7, 3 and 1 (data/matches pos): the 7 Monk, Ranger and Hammer A."
+     "why": "RACK v chic, Imperial Isle 26:48 to 27:18 (set 6 card 9, 'the three in chic's pit with the 7 Monk', confirmed by him by party slot, R-1140: 'RACK v chic, RACK's mainteam is 7 monk, 3 ranger, 1 warrior.'): RACK's main team over the stretch is slots 7, 3 and 1 (data/matches pos): the 7 Monk, Ranger and Hammer A.",
+     "trimmed": "2026-12-14: to 27:07, what he watched (Fable Analysis 43's read 1, section 2: he saw each card 11 s early, so its last 11 s unseen; Fable Analysis 72's batch read 10, section 2): the check fails only from 27:14, when more of RACK reach home, in the seconds he did not see. Was 26:48 to 27:18. Decided by Claude, his to overrule."
     }
    ],
    "corrected": {
