@@ -1807,7 +1807,7 @@ class Moments:
             return sum(len(c & set(g)) for _, c in lives[max(i - 3, 0):i + 2])
         most = lambda p, f, u: 2 * sum(1 for a in p if f(a, u)) > len(p)
         N, out, why, prev = len(st.players[tm]), {}, {}, frozenset()
-        p7_was, joined, body_away = None, None, False                           # the 7 Monk's part at the reading before; R-560's state: {"left": those he left, "split": those he came to}
+        p7_was, joined = None, None                           # the 7 Monk's part at the reading before; R-560's state: {"left": those he left, "split": those he came to}
         for u in range(0, self.T + 1, SPLIT_STEP):
             parts = PT[u]
             live = {a for p in parts for a in p}
@@ -1821,10 +1821,9 @@ class Moments:
                     if not away or not (joined["split"] & p7) or (left and 2 * len(left & p7) > len(left)): joined = None
                 if joined is None and p7_was is not None and away and prev:
                     new, came = p7 - p7_was, (p7 & p7_was) - {m7}
-                    if new and not came and not body_away and most(new, self._deep, u - SPLIT_STEP) and set(prev) - p7:
+                    if new and not came and most(new, self._deep, u - SPLIT_STEP) and (set(prev) - p7) & live and not most((set(prev) - p7) & live, self._deep, u):      # those he left are not on the enemy's ground themselves
                         joined = {"left": set(prev) - p7, "split": set(new)}
             p7_was = p7
-            if p7 is not None and len(p7) >= 2: body_away = away      # where the last part of two or more he stood in was: he walks onto the enemy's ground from a part that was not on it
             if not parts: out[u], why[u] = frozenset(), "nobody alive"; continue
             best = None
             if len(parts[0]) >= max(N - 2, 2) or len(parts) == 1: best, why[u] = parts[0], "together"
