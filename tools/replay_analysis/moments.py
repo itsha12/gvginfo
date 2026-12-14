@@ -1835,17 +1835,49 @@ class Moments:
         held = [(s2, e2, a2, g2["t1"]) for k2, g2 in earlier for s2, e2, a2 in g2["iv"]]
         self._walk_why = getattr(self, "_walk_why", {})
         H = self._healers()
-        def parts(v):                                     # his team's groups at reading v and which of them is the main team's
-            gs = [f["ids"][tm] for f in self.fights(v) if f["ids"][tm]]
-            if not gs: return gs, frozenset(), {}
-            key = lambda g_: sum(1 for b in g_ if b not in span)
+        _pc = {}
+        def parts(v, out):                                # his team's groups at reading v and which of them is the main team's, `out` being the players on
+            if (v, out) in _pc: return _pc[(v, out)]      # this split when he goes
+            fs = self.fights(v)
+            gs = [f["ids"][tm] for f in fs if f["ids"][tm]]
+            if not gs: _pc[(v, out)] = (gs, frozenset(), {}); return _pc[(v, out)]
+            key = lambda g_: sum(1 for b in g_ if b not in out)
             best = max(key(g_) for g_ in gs)
             tops = [g_ for g_ in gs if key(g_) == best]
-            foes = {g_: next(f["ids"][foe] for f in self.fights(v) if f["ids"][tm] == g_) for g_ in gs}
-            return gs, (tops[0] if len(tops) == 1 and best > 0 else frozenset()), foes      # two parts of one size: no main team's group at that reading
+            foes = {f["ids"][tm]: f["ids"][foe] for f in fs if f["ids"][tm]}
+            _pc[(v, out)] = (gs, (tops[0] if len(tops) == 1 and best > 0 else frozenset()), foes)      # two parts of one size: no main team's group at that reading
+            return _pc[(v, out)]
+        def held_back(u, holds):                          # `held` of `_followed` (R-579, R-350) read back in time: `holds` at second u and back from it for JOIN_S,
+            if not holds(u): return False                 # breaks shorter than JOIN_S not counted (a shorter touch is walked through)
+            first, gap = u, 0
+            for w in range(u - 1, -1, -1):
+                if holds(w): first, gap = w, 0
+                else:
+                    gap += 1
+                    if gap >= JOIN_S: return False
+                if u - first >= JOIN_S - 1: return True
+            return True                                   # the match's start inside it
         def left_at(a):
             s0 = span[a][0][0]
             if kind != "split": return s0
+            out = frozenset(b for b in span if span[b][0][0] <= max(s0, t_in))      # on the split when he goes: a later joiner is a team mate until he joins (R-511)
+            grp = lambda w: parts(w - w % SPLIT_STEP, out)
+            _wm, _tp = {}, {}
+            def with_main(w):                             # b) at second w: three team mates not on the split near him, or a monk of the main team's group in casting range
+                if w not in _wm:
+                    r = False
+                    if self.AL[a][w] and self.P[a][w]:
+                        near = sum(1 for b in st.players[tm] if b != a and b not in out and self.AL[b][w] and self.P[b][w] and d(self.P[a][w], self.P[b][w]) < FIGHT_LINK)
+                        r = near >= 3 or any(b in H and b != a and b not in out and self.AL[b][w] and self.P[b][w] and self._reach(self.P[a][w], self.P[b][w]) < CAST_R for b in grp(w)[1])
+                    _wm[w] = r
+                return _wm[w]
+            def one_part(w):                              # d) at second w: not his team in two parts at home (his part of two or more, another of two or more)
+                if w not in _tp:
+                    gs, mine = grp(w)[0], None
+                    if self.AL[a][w] and self.P[a][w] and self.at_home(a, w, tm) and not self._deep(a, w):
+                        mine = next((g_ for g_ in gs if a in g_), frozenset())
+                    _tp[w] = not (mine is not None and len(mine) >= 2 and any(len(g_) >= 2 for g_ in gs if g_ != mine))
+                return _tp[w]
             clear = False                                 # a defence he is still in as he crosses has not ended for him: it is the split's own way out
             for u in range(s0, -1, -1):
                 hit = [(e2, t2) for s2, e2, a2, t2 in held if a2 == a and s2 <= u <= e2]
@@ -1854,18 +1886,17 @@ class Moments:
                 if not self.AL[a][u]:
                     self._walk_why[(tm, a, s0)] = "c) res"; return min(u + 1, s0)
                 if not self.P[a][u]: raise ValueError(f"moments: {m.roles[a]} of {m.tag[tm]} has no position at {u} on the walk back from his split at {s0} (R-460)")
-                near = sum(1 for b in st.players[tm] if b != a and b not in span and self.AL[b][u] and self.P[b][u] and d(self.P[a][u], self.P[b][u]) < FIGHT_LINK)
-                if near >= 3: self._walk_why[(tm, a, s0)] = "b) three team mates"; return u
+                if held_back(u, with_main):
+                    self._walk_why[(tm, a, s0)] = "b) with his main team"; return u
                 v = u - u % SPLIT_STEP
-                gs, main, foes = parts(v)
-                if any(b in H and b != a and b not in span and self.AL[b][u] and self.P[b][u] and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for b in main):
-                    self._walk_why[(tm, a, s0)] = "b) main team's monk in range"; return u
+                gs, main, foes = grp(u)
                 mine = next((g_ for g_ in gs if a in g_), frozenset())
-                if u < s0 and mine and mine != main and any(s2 <= v <= e2 and b in foes.get(mine, ()) for s2, e2, b in theirs):
+                f_ = foes.get(mine, frozenset())
+                n_held = sum(1 for b in f_ if any(s2 <= v <= e2 and b == b2 for s2, e2, b2 in theirs))
+                if u < s0 and mine and mine != main and n_held and n_held * 2 >= len(f_):      # a fight against an enemy split or push: half or more of its enemies on one (R-562)
                     if clear: self._walk_why[(tm, a, s0)] = "a) defence apart"; return u
                 elif u < s0: clear = True
-                if self.at_home(a, u, tm) and not self._deep(a, u):
-                    if len(mine) >= 2 and any(len(g_) >= 2 for g_ in gs if g_ != mine): continue      # the team in two parts at home: his part has not left yet
+                if self.at_home(a, u, tm) and not self._deep(a, u) and held_back(u, one_part):      # the team in two parts at home through a one-part reading under JOIN_S
                     self._walk_why[(tm, a, s0)] = "d) at home"; return u
             self._walk_why[(tm, a, s0)] = "0:00"; return 0
         def set_out_at(a):                                # the told rule's straight-across leaving (R-510), not the split's start (R-1174): main's walk, read
