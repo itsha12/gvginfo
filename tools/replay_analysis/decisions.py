@@ -645,7 +645,7 @@ def record(M, rid, S, job_stretch=None):
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
         add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
             groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
-            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`")
+            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"])
         foe = 3 - tm
         dfn = list(x["answer"].get("ids") or [])
         arr, fa_ids = FA.get((foe, x["t_in"], x["t1"], tuple(m.roles[a] for a in x["ids"])), (None, set()))
@@ -656,7 +656,8 @@ def record(M, rid, S, job_stretch=None):
         nm = sum(1 for a in dfn if a in backline); nd = len(dfn) - nm
         cls = "nobody sent" if not dfn else "a monk sent" if (nm, nd) == (1, 0) else "a damage dealer sent" if (nm, nd) == (0, 1) else "more"
         a0 = first if first is not None else (x["t_in"] if not dfn else None)
-        kw = dict(sent=cls, halves_sent={"damage": float(nd), "monks": float(nm)}, split_t0=round(s["t0"], 1), split_players=s["ids"], groups=OLD_GROUPS)
+        kw = dict(sent=cls, halves_sent={"damage": float(nd), "monks": float(nm)}, split_t0=round(s["t0"], 1), split_players=s["ids"], groups=OLD_GROUPS,
+                  split_arrival=x["arrival"])                # round 10, item 1: when the split truly arrived on their ground and how big, beside its told second (`arrived`)
         if a0 is not None and a0 < x["t_in"]:               # the split stood on their ground before it was told (facts3's arrival up to 10 s before): no clamp
             kw["stood_on_their_ground_before_told"] = {"s": round(x["t_in"] - a0, 1), "arrived": round(arr, 1) if arr is not None else None,
                                                        "note": "the split stood on their ground before it was told"}
