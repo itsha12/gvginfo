@@ -4,6 +4,12 @@ before the split's start can be counted. Writes arrival.json {rid: {"splits": [.
 import json, os, sys, time
 import moments
 
+_rec = moments.Moments.records
+def _keep(self, *a, **k):                                 # keep the match's Moments, to read its split attempts (`attempts()`, which carry `start`)
+    moments._A9_LAST = self
+    return _rec(self, *a, **k)
+moments.Moments.records = _keep
+
 ids = [l.strip() for l in open(sys.argv[1]) if l.strip()]
 out, t0_ = {}, time.time()
 for rid in ids:
@@ -29,7 +35,8 @@ for rid in ids:
                 r["stretches"] = d.get("stretches")
             sp.append(r)
         att = [{k: x.get(k) for k in ("tm", "team", "t0", "start", "t_in", "t1", "arrival")} | {"members": [{k: q.get(k) for k in ("role", "from", "to", "left", "start")} for q in x["members"]]}
-               for x in E.get("attempts") or [] if x.get("kind") == "split"]
+               for x in moments._A9_LAST.attempts() if x.get("kind") == "split"]
+        if len(att) != len(sp): raise ValueError(f"{len(att)} split attempts, {len(sp)} split decisions (R-460)")
         if any(a["arrival"] is None for a in att): raise ValueError("a split attempt without an arrival (R-460)")
         out[rid] = {"splits": sp, "attempts": att,
                     "answers": [{k: d.get(k) for k in ("tm", "t0", "t1", "players", "split_t0", "split_players", "sent", "not_read", "split_arrival")}
