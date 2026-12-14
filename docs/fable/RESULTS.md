@@ -910,6 +910,15 @@ line.
   filed -25 and -34). **New: with the res under 30 s off, the push gains kills before the res, +0.52 (+0.19 to
   +0.84); filed +0.31, not clear.** It is a new figure on a pool that grew by a third: **it is not said to him until
   ten a side are read** on the under-30 s pushes (an Opus builder, from lane 4b's case file, each with link and time).
+  **Ten a side read (batch read 8, section 4): the line holds and is filed.** "With their res under 30 s off, the
+  push kills about one more player in two pushes before it lands, nearly all inside their base (ten a side read; 4 of
+  10 pushes kill). Those players are up again within 30 s. No NPC is gained (+0.07), and the flag cost stands (own
+  flag in -29 points, theirs -41, over 90 s). A reading, not advice." The extra kills are kills in their base: 24 in
+  70 pushes (0.34 a spot) against 3 in 123 holds (0.02); 6 of the 10 drawn pushes get nothing, no NPC either. **The
+  window fault:** kills on the spot's own second are counted (5 on pushes, 13 on holds); leaving them out, raw, 46 in
+  70 (0.66) against 23 in 123 (0.19), the gap a little wider. The filed +0.52 is not re-cut; the fault is mended where
+  the reading is built (batch read 7's list B, item 5: the window opens the second after the spot). Not read: whether
+  each push reached their base; the held cells.
 
 **Stand, with today's figures inside the filed range (today; filed):**
 - **H6:** +0.33 kills in 60 s, 1,714 against 1,727 edges; filed +0.31, 1,520 against 1,505. **H6 cut:** one monk at
@@ -973,7 +982,7 @@ rows in 42 matches, share 1.05; hybrid +0.001; spear -0.028.
 **Decided for the reruns (his to overrule, R-899):** a rerun owes no month split for the eight rows that fade in
 November, and no ten a side, except H34, whose pool grew by a third.
 
-## Batch 11 (14 December; source Fable Analysis 69's batch read 7, sections 3 to 5, and the hand-ins `lane-n2b-n5d.md`, `lane-n6.md`, `lane-n6c.md`, `lane-w7.md`, which it corrects)
+## Batch 11 (14 December; source Fable Analysis 69's batch read 7, sections 3 to 5, and the hand-ins `lane-n2b-n5d.md`, `lane-n6.md`, `lane-n6c.md`, `lane-w7.md`, which it corrects; N6c, N6b and W7 replaced from Fable Analysis 70's batch read 8, sections 1 to 3, and the hand-ins `lane-n6-next.md`, `counts-w7-lord-h34.md`)
 
 Round 9's engine (main's `tools/replay_analysis/` as at cb0aa72, the same as 335ec07), the 1,007 counted games; the
 per-second reads on GitHub's Lane pass (runs 49190345957 for N2b, 49184410329 for N6c, 49191542726 for W7); N5d is a
@@ -1008,37 +1017,53 @@ minutes +2.6 (leans).
 **H21-kills (N5d): by the clock, no difference (unchanged); by slack, holds** (+9.5 points per 10 s on the 90 s
 window, the line above).
 
-**N6c. Breaking out of a held base: a count on the mended reading; ten a side failed (3 of 10); the rule is changed and
-run again.** On batch 8's reading, his two examples read as he marked them (TFS v 옷옷옷옷 0:36, four out, lost first;
-cope v Team 9:56, a break-out, not met), but in his cell (four or five out, nothing lost) only 3 of the 10 drawn fit a
-held team breaking out: counting the whole living team also counts a split that stood at the enemy's base through the
-hold (109 of the 138 have two or more on the enemy's side). Clean of round 10's limits: 9.
-- **The rule now (his meaning, from his own examples, not a new question to him):** out = a player who stood inside
-  his own base at some second of the held stretch and is past its doors at +15 s. It adds no cut-off.
-- **Next:** one Lane pass; his two examples first (TFS must read four or five out, lost first; cope v Team a break-out,
-  not met); then ten a side again. If TFS reads two out, the pass stops and TFS's eight are printed by place every 2 s
-  from 0:30 to 1:05; no gap is added to pick them up (R-465).
-- If his cell stays near 9, N6c is filed as a count and waits for round 10's split and main-team items.
+**N6c. Breaking out of a held base: a count on the mended reading (his TFS count); batch read 7's rule withdrawn;
+waits on round 10.** (Fable Analysis 70's batch read 8, section 1.) Batch read 7's rule (out = a player who stood in
+his own base during the hold) fails his TFS example: through 1:16 only two of the six in TFS's base leave it (the
+Mes/A and the 8 Monk); his "4-5 out of back door" (review key row w1p1-bdaa-3) is reached only with the AoB Derv and
+the Ritualist, who left before the hold. So his "out" is the whole living team past its own doors, whenever each left:
+the mended reading of `lane-n6c.md` (sections 1, 2 and 4). **The base-stander rule is withdrawn.**
+- On that reading both of his examples hold: TFS v 옷옷옷옷 0:36 four out, lost first; cope v Team 9:56 seven out at
+  11:44, a knight lost first at 10:39.
+- Ten a side: 3 of 10 fit the lane's sense of a break-out (four at the enemy's base with four held at home read as a
+  failure); his own sense when a split is already away is not known from his words. TFS has the same shape.
+- His cell clean of round 10's limits: 9 crossings. **Too few**; no comparison is printed.
+- No rule is added to tell a split already away from a break-out (R-465). The full pass (run 49198318827,
+  `held2.pkl`) is kept unread, not a result: it holds who stood in the base each second, for round 10's main-team item.
+- **Waits on round 10's split and main-team items.** No more Lane pass for N6c. A question for him (does a split
+  already away count as "out"?) is kept in batch read 8, section 1, and is owed only if a reading is built on it.
 
-**N6b. Who waits at a base res: the 22 were counted, not read.** Of 540 base res moments with one of theirs in casting
-range of the shrine, the waiting team lost a player at the shrine in 22. Nothing to judge yet: they are printed one by
-one (link and time, how many waited and who, who died and how soon after the res, what killed him, how many came back
-at that res), with the 161 one-player cases marked, for the next batch. 22 is too few to cut.
+**N6b (q27's untested part, "why some teams caught at their base res die"). The 22 read: mostly not deaths to the
+res; too few to cut.** (Batch read 8, section 2; the stored death recap, who hit the player in his last 5 s.)
+- 20 of the 27 deaths took most of their damage from players already up: deaths of a base fight already on. 8 died
+  under 5 s after the res, four inside one second (0.1, 0.4, 0.7, 0.8 s).
+- The res itself kills when many come back: the players just resed did the most in 5 deaths (three where six or seven
+  came back: One at push's 12:00, aloo at chic's 4:00, chic at Team's 6:00; RACK's lone 7 Monk at chic's 10:00; one of
+  two in BcS at Crew's 6:00).
+- Pit NPCs and the Lord almost never decide it: 266 damage in 27 deaths; the Lord once.
+- On its own definition the count is smaller: 9 of the 27 dead were not in casting range when the res landed; in six
+  moments (rows 2, 5, 7, 12, 21, 22) no waiter died, only players coming in. **A waiter proper died in 16 of 540
+  moments (3%).** A lone waiter himself died in 2 of the 161 (rows 6 and 16).
+- **Filed, read, not compared:** waiting in range at a base res rarely costs a player (16 of 540); when it does, the
+  team was already fighting the players who were up, and the res counts when six or seven come back. Nothing is said
+  as a rate.
+- Not known: whether the waiters came for the res or were already in that fight, and how the 22 differ from the 518.
+  Both belong to round 10's item 14, not to another lane print.
 
-**W7. The route of a run: the casting-range label does not hold; the door taken does.** W7's label (the runner's path
-from pickup to cap comes within casting range of their main team, or never does) reads all five of his "round" runs
-(HM18, HM25, HM42, HM44, HM47) as "through"; its "round" side is their team being elsewhere, not a route. **It is
-dropped.** The door the run leaves its own base by reads all five as his back door, and HM24 as the front. **That is
-the reading.** Back door: 299 of 9,643 counted runs (3%, 170 games), read on three halls only (Isle of Jade, Isle of
-Meditation, Druid's Isle).
-- **The comparison is named, not run:** runs picked up with their push in our base, on those three halls, the back
-  door (91 runs in 72 games) against the front; runner killed, capped, seconds from pickup to cap, their boost
-  stopped; held: the hall, players alive each side at the pickup, which door their push stands at. A runner takes the
-  back door when the front is blocked, so the sides differ in the spot, not only the choice. Under 30 a side in a cell
-  is too few. His calls are the ten a side's first rows.
-- **Waits:** HM44's cost (the fight the runner left, "HC four on three") needs each fight's own players (round 10,
-  item 7); every other hall needs the route field (item 9) or its doors drawn. For the Reading lane's list (a check):
-  Imperial Isle reads 1,186 of 1,214 pickups as outside the base; the flag spawn is likely outside the drawn base.
+**W7. The route of a run: the back door against the front door: too few.** (Batch read 8, section 3.) His calls HM18,
+HM25, HM42 and HM47 are in the pool, read as his back door, all capped; HM44 is out (HC's main team was not within
+2,500 at the pickup; its cost waits on item 7). The comparison was run as fixed.
+- The door taken reads his five calls. On the three halls with back doors read (Isle of Jade, Isle of Meditation,
+  Druid's Isle): 85 back-door runs (66 games) against 268 front (133 games), with their push in our base. **Too few**:
+  the largest cell is 29 v 70 (no cell with 30 a side); every held gap is inside the shuffle.
+- Raw, as a lean only: a back-door run caps less often (64% v 75%) and stops their boost less often (63% v 77%); the
+  runner dies as often (9.4% v 8.6%). The back door is taken when the front is blocked, so the sides differ in the
+  spot, not only the choice.
+- Limit: the "first own door on the route" label is wrong for 2 of 10 front-door runs (a runner already past a door,
+  BcS's Ranger 18:30; front then back, Team's 8 Monk 1:31). For item 9's route field.
+- A mend to batch read 7: its "91 runs in 72 games" was every hall; on the three halls it is 85 in 66.
+- **Not run again until item 9 reads the route on every hall.** The count session's reading of "their boost stopped"
+  (they held the stand at the pickup and the run capped) stands.
 
 **Not a result:** the Lord push print (round 11's print; its question waits on one count).
 

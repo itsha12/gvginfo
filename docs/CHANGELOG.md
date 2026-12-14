@@ -5,6 +5,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-14 (Opus, RESULTS batch read 8)
+- RESULTS "Batch 11" (Fable Analysis 70's batch read 8, sections 1 to 3): N6c filed as a count on his TFS count (the whole living team past its own doors); batch read 7's base-stander rule withdrawn; his cell 9, too few; waits on round 10's split and main-team items. N6b's 22 read: mostly deaths of a base fight already on; a waiter in range died in 16 of 540. W7 too few (85 back-door runs against 268 front; raw lean only).
+- RESULTS "Batch 10", H34: ten a side read (section 4), the kills line holds and is filed (one more kill in two pushes, nearly all in their base, up again within 30 s); the window fault named, the figure not re-cut.
+- Results list: H34, q27, breakout changed; W7 moved to too few. knowledge/results.md regenerated.
+- PLAN 12: a break-out, who waits at a base res, the route of a run, the Lord push's count (its question open). HANDOFF: batch read 8's eight "Decided by Claude" lines; the Lord question waits on a cold read.
+
 ## 2026-12-14 (Opus, Lane pass fix)
 - Lane pass: a one-shard run joined nothing and still passed (lane N6). Each shard's files now sit under `shard-<k>/`, found by name; the run fails if a shard, a worker or a game is missing or `merged/` is empty (R-460). Tested on GitHub: one shard 3 of 3 joined, four shards 12 of 12, a script writing nothing failed. ENGINE_NOTES s9.
 
