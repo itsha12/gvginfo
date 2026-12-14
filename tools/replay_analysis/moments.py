@@ -1669,17 +1669,18 @@ class Moments:
                 if self.AL[a][u]: g[k].add(a)
             # parts in one fight of the engine's (`_followed`) are one for the name: the rest of the team has come to the same fight (R-560), and a part making
             # for the other part's fight is that push arriving (rule 3: Men v hold 14:04, Ritualist 1 and the Mesmer joining the Hammer, Ranger and Prot)
+            # (only parts on the enemy's ground: a defence between a part at home and a part away links them in one fight, and they are still two teams, R-1093)
+            deep_ = {k: 2 * sum(1 for a in p if self._deep(a, u)) > len(p) for k, p in g.items()}
             fl = {}
             for k, p in g.items():
                 c = collections.Counter(F[u].get(a) for a in p if F[u].get(a) is not None)
-                fl[k] = c.most_common(1)[0][0] if c else None
+                fl[k] = c.most_common(1)[0][0] if c and deep_[k] else None
             # ... and a part making for another part is one with it (rule 3; the turn's reading of the collapse, R-508, `jobs.py`: most of its players TURN_CLOSE
             # nearer, over 4 s, to where the other part stood 4 s before): a push arriving in pieces (P2's ten, 8 and 9: ohno v One 24:28, Apes v cope 6:08)
             key = {k: (("f", fl[k]) if fl[k] is not None else ("g", k)) for k in g}
-            deep_ = {k: 2 * sum(1 for a in p if self._deep(a, u)) > len(p) for k, p in g.items()}      # both parts on the enemy's ground: walking home to a part at home is no push
             if u >= 4 and len(g) > 1:
                 for k, p in g.items():
-                    if not deep_[k]: continue
+                    if not deep_[k]: continue                 # both parts on the enemy's ground: walking home to a part at home is no push
                     mv = [a for a in p if self.AL[a][u - 4] and self.P[a][u - 4] and self.P[a][u]]
                     for k2, q in g.items():
                         was = [self.P[b][u - 4] for b in q if self.AL[b][u - 4] and self.P[b][u - 4]]
