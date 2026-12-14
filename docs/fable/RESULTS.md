@@ -964,7 +964,11 @@ line.
 
 **Still wrong:** H47-reach, -0.079 (filed -0.078).
 
-**Not run again yet:** T2c (its script was still running when lane 4d handed in); a line for the next batch.
+**T2c (finished by lane 4d after the rest, the same day): stands.** A healing or protection Ritualist on their side
+takes 0.193 kills a minute off us, held (-0.273 to -0.120), 9,302 rows in 41 matches; it stays at -0.20 to -0.26 with
+their players, our own Ritualist or their kind of build held too, and is -0.072 in kills in 20 s (holds); as a share
+of a backline monk 1.28. Their hybrid +0.004 (no difference), their spear -0.079 (no difference). Filed: -0.186, 9,595
+rows in 42 matches, share 1.05; hybrid +0.001; spear -0.028.
 
 **Decided for the reruns (his to overrule, R-899):** a rerun owes no month split for the eight rows that fade in
 November, and no ten a side, except H34, whose pool grew by a third.

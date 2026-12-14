@@ -37,7 +37,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   decision of either team in 2.0%; split 48.8% of team-seconds, flag 34.2%, numbers 34.0%.
 - **Round 8 is on main** (123c0c94). The documents clean-up is done (R-1146).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS. Batch 10: the held rows run again on
-  round 9, all stand but H34 (changed; its new kills line waits on ten a side); **T2c owed** (not in yet). Batch 11:
+  round 9, all stand but H34 (changed; its new kills line waits on ten a side); T2c stands (filed after lane 4d). Batch 11:
   H3b's choice held, small; H21-cost's added line (slack, into their hold); N6c run again on the mended rule; W7 read
   by the door taken. R-652 marked amended in part by R-1179. Owed: N6b's 22 printed; W7's comparison.
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
