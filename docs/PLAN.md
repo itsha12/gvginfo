@@ -235,7 +235,9 @@ explained in GvG terms, and he says what is in (R-1194).
     while their boosts land, a held team's flag) in the blind set. With them, hypotheses for doors and flag paths
     (which door or way a run, a split or a collapse takes, and Druid's, Jade's and Imperial's flag-run choices, R-1196,
     R-1198), tested on the held-out set (his word, 14 Dec: "when it comes to hypotheses, we need some for doors and
-    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207).
+    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207). With them, his own review
+    of the tested results: the wrong, the not tested and the too few to tell (R-1162's note; his word, 15 Dec: "I will
+    review the tested results with the new hypotheses").
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
 15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost
     (the runner's usual run time), H57 ("held in base" on a run), the H6 cut (the monks' energy band on a numbers

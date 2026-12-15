@@ -9,8 +9,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 Answered 13-15 Dec: R-1151 to R-1210 (round 11's grid questions: R-1203 to R-1207; Crew v cope 3:41 is not a stay: R-1208; Men v NwAy 11:00, the four defend the back, not firm: R-1209; a player home from a split or a base res can be a second runner: R-1210; the older answers in the archive). Round 10 is on main; the plan after it is PLAN 8. Owed: the final Lord play is put to him before it is built (R-1194).
-**Later, his own review (put off by him, 13 Dec; R-1162's note):** the tested results list (held, did not hold, wrong,
-not tested, too few to tell): "I'll have to review the wrong, not tested, and too few to tell again later." Remind him.
+**Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note): with the new
+hypotheses, PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
