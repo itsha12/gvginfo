@@ -202,7 +202,7 @@ explained in GvG terms, and he says what is in (R-1194).
    one fight, not two with a twelve-second 8 v 7 between (https://tolkano.com/match/1792002004584965 at 0:20); cope v
    hold 0:28 (https://tolkano.com/match/1792529820170126; cope falls back about 3:04, hold engages the footmen about
    3:34), NwAy v Men 20:48 (https://tolkano.com/match/1789804082744405; NwAy falling back, 8 v 8 until Men's Ritualist
-   runs the flag) and Crew v cope 3:41 (https://tolkano.com/match/1792005815733364) are each told as an 8 v 8.
+   runs the flag) and Crew v cope 3:41 (https://tolkano.com/match/1792005815733364; not a stay, R-1208) are each told as an 8 v 8.
    Out: the runner's half of positioning. Left for now: R-1197's list.
 7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view. With it: L-1 and
    L-2 (HANDOFF) and the three pit figures measured again (R-873).

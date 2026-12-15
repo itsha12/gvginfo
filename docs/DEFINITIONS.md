@@ -160,7 +160,8 @@ energy, degen, execution; the last section says where every ruling no other page
   where a team turns from "do we run again" to keeping all eight at the stand to kill. It starts at a flag advantage
   the team recognises, not at a cap: the stand held, a back-up flag in hand or near the stand, and their flag wherever
   it is, at home, on its way or about to land at the stand (R-1165, Fable's choice at his word; his "1.5 flags up";
-  its figure on R-408's tally is to be measured, not taken as 1.5); a stretch where the eight never held the shape
+  its figure on R-408's tally is to be measured, not taken as 1.5); one flag up with no next flag up is no stay but both
+  teams keeping eight, told as a fight (R-1208, Crew v cope 3:41); a stretch where the eight never held the shape
   is a flicker, not a stay: an end already under way when it formed, or the shape held under 12 s (R-1165). The
   other team picks up, caps and goes back for more while the eight stay and try to kill, giving up the flag lead (often
   the lead itself) for kill threat; overcap at once or near their boost, spare flag in hand or on the ground near the
