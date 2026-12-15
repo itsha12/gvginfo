@@ -888,6 +888,102 @@
     "question": "What is this: cope's Ranger, Hammer and Prot?",
     "saved": "2026-12-15T19:53:28.619Z"
    }
+  },
+  "set-10": {
+   "1": {
+    "answers": [
+     {
+      "question": "What is this: RACK's Hammer, Ranger, Prot and 7 Monk?",
+      "choice": "c",
+      "choice_text": "a push on their flagger that turned into going for NPCs:",
+      "text": "3:23"
+     },
+     {
+      "question": "Where is RACK's main team here?",
+      "choice": "a",
+      "choice_text": "with this group"
+     }
+    ],
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "2": {
+    "answers": [
+     {
+      "question": "What is this: ohno's Hammer (1), Mesmer and 7 Monk?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is ohno's main team here?",
+      "choice": "a",
+      "choice_text": "with this group"
+     }
+    ],
+    "why": "mainteam here I would call, but it doesn't have to be a classic row.",
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "3": {
+    "answers": [
+     {
+      "question": "What is this: cope's AoB Derv, Mesmer and 7 Monk?",
+      "choice": "d",
+      "choice_text": "none of these, or it depends:"
+     },
+     {
+      "question": "Where is cope's main team here?",
+      "choice": "a",
+      "choice_text": "with this group"
+     }
+    ],
+    "depends": "mainteam pushing for NPCs that turns into pushing for flagger at around 7:45;",
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "4": {
+    "answers": [
+     {
+      "question": "What is this: Men's Hammer, Ranger and 8 Monk?",
+      "choice": "c",
+      "choice_text": "a push on their flagger that turned into going for NPCs:",
+      "text": "4:35ish"
+     },
+     {
+      "question": "Where is Men's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this group"
+     }
+    ],
+    "why": "full team push on flagger turns into solo split by ranger for NPCs;",
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "5": {
+    "answers": [
+     {
+      "question": "What is this: the guild push's Ritualist and Prot?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is the guild push's main team here?",
+      "choice": "c",
+      "choice_text": "there is no main team here"
+     }
+    ],
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "6": {
+    "answers": [
+     {
+      "question": "What is this: One's Dervish?"
+     },
+     {
+      "question": "Where is One's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this player"
+     }
+    ],
+    "why": "this is a mainteam push into base, that turns into a push onto flagger, that turns into derv solo splitting for NPCs at around 8:26. at 8:26; mainteam is everyone except the derv.",
+    "saved": "2026-12-15T21:14:14.170Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
