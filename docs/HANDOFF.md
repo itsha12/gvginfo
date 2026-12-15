@@ -11,7 +11,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Situations set 7, "Round 10, what changed":** his twelve marks, on the site's Situations page.
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **The final Lord play** is put to him, each part explained in GvG terms, before it is built (R-1194; PLAN 8 item 7, with L-1 and L-2).
+- **Fights and the final Lord play: is the approach right?** His doubt, 15 Dec ("I'm not sure if we are approaching it correctly").
+  He talks it through with Fable in the chat BK1 Fable Analysis 2. Until then round 12's list is not put to him and neither is
+  built (PLAN 8 items 6 and 7, with L-1 and L-2); the Lord play's parts are still explained to him before any build (R-1194).
 - **Situations set 8, "Round 11, what changed":** his fourteen marks, on the same page; our answers (notes, `r11-marks.md`) are
   told to him after he marks. Marks settle PLAN 8 round 12, items g and o.
 
