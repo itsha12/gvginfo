@@ -37,7 +37,6 @@ THROW_S = (-0.2, 2.0)   # an interrupt lands from its own start to this long aft
 SAME_COND_S = 0.3       # a condition's end in the effects record against its removal in the events
 DAZE_HIT_S = 0.2        # the hit that stopped a Dazed caster, against the stop (`Forensics.casts`)
 CONDS = {"blind": "blind", "crippled": "cripple", "dazed": "daze", "weakness": "weakness"}
-ATTACKERS_COND = ("blind", "weakness")
 RES_WORDS = {"finished": "res done", "interrupted": "res interrupted", "broken by death": "res broken by death", "stopped, he was up": "res stopped as he was up",
              "fake": "res fake", "gave up": "res given up"}
 
@@ -72,13 +71,12 @@ def _dagger(m, a):
 
 
 def matters(m, a, cond):
-    """Does this condition shut this player down (R-1197, part 6)? Cripple: a frontliner. Blind: a frontliner, a Ranger or a Paragon. Weakness as Blind (it
-    takes from attacks alike; decided by Claude). Daze: anyone. Anything else, no."""
+    """Does this condition shut this player down (R-1197, part 6)? Cripple: a frontliner. Blind: a frontliner, a Ranger or a Paragon. Daze: anyone. Anything else, Weakness too, no: his list is the list."""
     from common import line
     if cond == "dazed": return True
-    if cond not in ("blind", "crippled", "weakness"): return False
+    if cond not in ("blind", "crippled"): return False
     front = line(m, a) == "frontline" or (m.A[a].get("p") == "Paragon" and _dagger(m, a))
-    return front or (cond in ATTACKERS_COND and m.A[a].get("p") in ("Ranger", "Paragon"))
+    return front or (cond == "blind" and m.A[a].get("p") in ("Ranger", "Paragon"))
 
 
 def _foe_parts(tag):

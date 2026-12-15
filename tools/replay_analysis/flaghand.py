@@ -1,16 +1,19 @@
 """Round 12, job I (R-1207, R-553, R-1095): a flag in hand, a cap nobody answers, and both flags up with nobody capping. Each is a stretch of the match
-with its start, its end, its team, its carrier and where the flag is, and whether the team was held up by enemies or chose to wait. Facts only: whether
+with its start, its end, its team, its carrier and where the flag is, cut wherever the reason it is not going on changes (batch read 26 section 6). Facts only: whether
 the choice was right is a hypothesis's to test (R-1207). Stored, judged by nothing and read by no play (R-496).
 
 One shape, round 12's: t (our second), team, who (agent number or None), on, skill (None here), what, n (how long it lasts, s); and of this job's own:
 end (the last second), where (the place its flag is most of it, from that team's side), stand ("own", "theirs" or "nobody": who has it, most of it),
-word, why, secs ({"held": s, "waits": s, "not told": s}), whys ({reason: s}), by (the enemies who hold him up, where the reading names them).
+why (the reason, one for the whole row), secs ({"held" | "waits" | "in the fight" | "not told": s}) and whys ({reason: s}), by (the enemies who hold him up, where the
+reading names them), whole ([start, end] of the stretch the row was cut from: rows with the same `whole`, team and `what` are one stretch, and its seconds by reason
+are theirs added up). No word is told for a stretch: a runner pushed for 45 s who then waits 15 s at the stand is two rows (NwAy v Men 1:57 to 2:57). A row may be of any length.
 
-`word`, one of three, the reading of more than half of its seconds, else "cannot tell":
-  held up      enemies stop him or his team
-  waits        the flag could go on, or has nowhere further to go, and his team keeps it
-  cannot tell  neither is shown
-and for a cap nobody answers a fourth: "could not run" (R-1014's three tests: his runner dead, no flag at home, too far before their boost).
+What a reason says (the key of `secs`):
+  held          enemies stop him or his team
+  waits         the flag could go on, or has nowhere further to go, and his team keeps it
+  in the fight  he is in his team's fight with the enemy between him and the stand: a flag brought into a fight (R-1085)
+  not told      none of these is shown
+and for a cap nobody answers a fifth, "could not" (R-1014's three tests: his runner dead, no flag at home, too far before their boost).
 
 A carrier at one second (`second`), by the readings the engine already has, the first that is true:
   waits   at the stand: in position to cap, within STAND_R of it (R-486, as `jobs.flag_plays` reads it), so the cap is his to make; or his team has the stand and can only
@@ -25,8 +28,9 @@ A carrier at one second (`second`), by the readings the engine already has, the 
   held    an enemy in his way and on him, on his own ground: stopped at his door (HC v cope 2:53, his "stopped at his door", R-576; a push needs him on his own, R-573, and
           his team may be round him here)
   waits   nobody in his way and nobody on him
-  not told  an enemy in his way, or on him, and none of the above. A carrier in his team's fight with the enemy between him and the stand may be stopped by them, or
-          may be one of eight who fight on with the flag up (R-600, R-1095): nothing the engine reads parts the two
+  in the fight  an enemy in his way, none of the above, and he is in a fight of that second (`Moments.fights`, R-1084) with a team mate and with one of those in his way. Whether
+          they stop him or he is one of eight who fight on with the flag up (R-600, R-1095), nothing the engine reads parts
+  not told  an enemy in his way, or on him, and none of the above
 
   in_hand(M)         "flag in hand": HAND_S or more in which the flag is in a player's hands and is not being run: at the stand (`at_stand`), or no nearer the stand than
                      TOWARDS_S before; a way of GAP_S or less towards it does not end it. It begins at the first second he stops, so a flag walked straight in is none.
@@ -34,12 +38,12 @@ A carrier at one second (`second`), by the readings the engine already has, the 
                      Mesmer inching in at RJT v RACK 2:32 to 2:56 is one stretch. `after`: what came of it.
   lying_up(M)        "flag up, put down": a flag on the ground off its own base's ground (`flagstate.lying`), HAND_S or more: the next flag already up the field with nobody
                      carrying it, a flag in hand too by R-553 (Men v hold 2:07) and R-1151 ("sometimes its on the ground close to stand"). who: he who put it down.
-                     It waits where its team has the stand, and with the stand not its own nothing read says why nobody takes it on: cannot tell.
+                     It waits where its team has the stand, and with the stand not its own nothing read says why nobody takes it on: not told.
   cap_unanswered(M)  "cap nobody answers": the other team caps while this team's flag is at home, and nobody of it sets off for it inside LATER_S. From the cap to the
-                     set-off (`end`; the match's end where none); the word is of the LATER_S. Where R-1014's time test has no pace yet (no captured run of this team), the seconds to its
+                     set-off (`end`; the match's end where none), the reason read all the way. Where R-1014's time test has no pace yet (no captured run of this team), the seconds to its
                      next cap of `flagstate.run_at` (`next_s`) stand for it (SKT v Team 0:35, R-1095). who: the next runner. `free`: those alive with no enemy in their fight for most of the LATER_S.
   both_up(M)         "both flags up": both in hand at the stand, carried within NEAR_S of it, or lying in the stand area, HAND_S or more with no cap. `sides`: each team's
-                     carrier, whether it could cap, and its word. The word is that of the team that can cap; where both can (nobody has the stand), theirs if they agree.
+                     carrier, whether it could cap, and its reason; cut where either side's changes.
 
 Usage: python3 flaghand.py <report id> [...]      every stretch of those matches"""
 import collections, math, sys
@@ -49,7 +53,6 @@ from flagstate import OUT
 HAND_S = 10         # the shortest stretch kept: the count's (round 11, item 7), not a reading of his; `n` is stored, so any longer cut can be made from it
 GAP_S = 3           # the count's: TOWARDS_S, the step over which "towards" is read
 NEAR_S = 10         # the count's: a flag carried this many seconds from the stand is up at it
-WORDS = {"held": "held up", "waits": "waits", "not told": "cannot tell", "could not": "could not run"}
 
 
 def _path(M, p):
@@ -96,7 +99,7 @@ def at_stand(M, f, u):
 
 
 def second(M, tm, f, owner, u):
-    """One second of a flag in hand: ("held" | "waits" | "not told", why, the enemies who hold him up)."""
+    """One second of a flag in hand: ("held" | "waits" | "in the fight" | "not told", why, the enemies who hold him up)."""
     import jobs
     a = f["carrier"]
     if at_stand(M, f, u): return "waits", "at the stand, their cap to wait for" if owner == tm else "at the stand, his to cap", ()
@@ -115,16 +118,12 @@ def second(M, tm, f, owner, u):
     if way is None: return "not told", "no walk to the stand read", ()
     if by and not on: return "waits", "by the stand, nobody on him", ()
     if own and way and on: return "held", "stopped on his own ground", tuple(b for b in on if b in way)
+    if way and any(a in g["ids"][tm] and len(g["ids"][tm]) > 1 and any(b in g["ids"][3 - tm] for b in way) for g in M.fights(u)): return "in the fight", "in his team's fight", ()
     if not way and not on: return "waits", "nobody in his way and nobody on him", ()
     return "not told", "enemies in his way and on him" if way and on else "enemies in his way, nobody on him" if way else "enemies on him, his way clear", ()
 
 
 def _most(c): return max(c, key=lambda k: (c[k], str(k))) if c else None
-
-
-def _word(secs):
-    n = sum(secs.values()); k = _most(secs)
-    return WORDS[k] if n and 2 * secs[k] > n else WORDS["not told"]
 
 
 def _where(M, tm, a, u):
@@ -152,23 +151,34 @@ def _states(M):
 def _ev(t, end, tm, who, what, **kw): return dict({"t": round(float(t), 1), "team": tm, "who": who, "on": None, "skill": None, "what": what, "n": round(float(end - t), 1), "end": round(float(end), 1)}, **kw)
 
 
-def _read(M, tm, us):
-    """The seconds `us` of a team's flag read one by one: the word, its seconds and reasons, the place, the stand, the carrier, the enemies who hold him up."""
-    R = _states(M); secs, whys, where, stand, car, by = (collections.Counter() for _ in range(6))
-    for u in us:
-        f, own = R[u][tm], M.st.stand_owner(u)[0] or 0
-        stand["own" if own == tm else "theirs" if own else "nobody"] += 1
-        if f["standing"] not in OUT:
-            w, y, b = "not told", "on the ground by the stand", (); where["on the ground, stand"] += 1
-        else:
-            w, y, b = second(M, tm, f, own, u); car[f["carrier"]] += 1
-            if M.P[f["carrier"]][u]: where[_where(M, tm, f["carrier"], u)] += 1
-        secs[w] += 1; whys[y] += 1
-        for x in b: by[x] += 1
-    word = _word(secs)
-    k = next((k for k, v in WORDS.items() if v == word))
-    return _most(car), {"where": _most(where), "stand": _most(stand), "word": word, "secs": dict(secs), "whys": dict(whys.most_common()),
-                        "by": sorted(by, key=lambda x: (-by[x], x)) if k == "held" else []}
+def _sec(M, tm, u):
+    """One second of a team's flag: what it says, the reason, the place, the stand, the carrier, the enemies who hold him up."""
+    f, own = _states(M)[u][tm], M.st.stand_owner(u)[0] or 0
+    stand = "own" if own == tm else "theirs" if own else "nobody"
+    if f["standing"] not in OUT: return "not told", "on the ground by the stand", "on the ground, stand", stand, None, ()
+    a = f["carrier"]; w, y, b = second(M, tm, f, own, u)
+    return w, y, _where(M, tm, a, u) if M.P[a][u] else None, stand, a, b
+
+
+def _cut(L, key=lambda x: x[1]):
+    """[(first, one past the last)] of the runs of `L` with one `key`."""
+    at = [i for i in range(len(L)) if not i or key(L[i]) != key(L[i - 1])] + [len(L)]
+    return list(zip(at, at[1:]))
+
+
+def _row(L, step=1):
+    """The carrier and the fields of a row, from its seconds (`_sec`), all of one reason."""
+    c = lambda k: _most(collections.Counter(x[k] for x in L if x[k] is not None))
+    by = collections.Counter(b for x in L for b in x[5])
+    return c(4), {"where": c(2), "stand": c(3), "why": L[0][1], "secs": {L[0][0]: len(L) * step}, "whys": {L[0][1]: len(L) * step}, "by": sorted(by, key=lambda x: (-by[x], x))}
+
+
+def _rows(L, i, end, tm, what, after, **kw):
+    """The rows of one stretch, cut where the reason changes: `L` its seconds from second i on, `after` what came of it (the last row's)."""
+    out = []
+    for a, b in _cut(L):
+        who, x = _row(L[a:b]); out.append(_ev(i + a, i + b, tm, who, what, whole=[i, end], after=after if b == len(L) else "the reason changes", **x, **kw))
+    return out
 
 
 def in_hand(M):
@@ -186,10 +196,9 @@ def in_hand(M):
                 if still[j] or (there[j] and there[last]): last = j
                 j += 1
             if last - i + 1 >= HAND_S:
-                who, x = _read(M, tm, range(i, last + 1))
                 after = ("capped" if any(h == tm and last - 2 <= c <= last + GAP_S for c, h in caps) else "the match ends" if last + 1 >= len(R) else
                          "carried on" if out_(last + 1) else R[last + 1][tm]["standing"])
-                out.append(_ev(i, last + 1, tm, who, "flag in hand", after=after, **x))
+                out += _rows([_sec(M, tm, u) for u in range(i, last + 1)], i, last + 1, tm, "flag in hand", after)
             i = last + 1
     return out
 
@@ -204,12 +213,10 @@ def lying_up(M):
             j = i
             while j < len(R) and up[j]: j += 1
             if j - i >= HAND_S:
-                own = collections.Counter("own" if o == tm else "theirs" if o else "nobody" for o in (M.st.stand_owner(u)[0] or 0 for u in range(i, j)))
-                secs = collections.Counter({"waits": own["own"], "not told": j - i - own["own"]})
                 last = max(((c[1], c[0]) for L in M.flag_lives() if L["team"] == tm for c in L["carries"] if c[1] <= i), default=(0, None))[1]
-                out.append(_ev(i, j, tm, last, "flag up, put down", where=R[i][tm]["lies_in"], stand=_most(own), word=_word(secs), secs=dict(+secs),
-                               whys=dict(+collections.Counter({"its own stand, the next flag lying up the field": own["own"], "nobody carrying it": j - i - own["own"]})), by=[],
-                               after="the match ends" if j >= len(R) else "taken up" if R[j][tm]["standing"] in OUT else R[j][tm]["standing"]))
+                L = [("waits", "its own stand, the next flag lying up the field", R[i][tm]["lies_in"], "own", last, ()) if o == tm else
+                     ("not told", "nobody carrying it", R[i][tm]["lies_in"], "theirs" if o else "nobody", last, ()) for o in (M.st.stand_owner(u)[0] or 0 for u in range(i, j))]
+                out += _rows(L, i, j, tm, "flag up, put down", "the match ends" if j >= len(R) else "taken up" if R[j][tm]["standing"] in OUT else R[j][tm]["standing"])
             i = j
     return out
 
@@ -229,8 +236,9 @@ def cap_unanswered(M):
         row = None if pk is None else min((f for f in FR if f["tm"] == tm and abs(f.get("pick", f["s0"]) - pk) <= 3), key=lambda f: abs(f.get("pick", f["s0"]) - pk), default=None)
         went = None if pk is None else min(pk, row.get("off", row["s0"]) if row else pk)
         if went is not None and went - c < LATER_S: continue
-        secs, whys, free = collections.Counter(), collections.Counter(), collections.Counter()
-        us = range(u, min(int(c) + LATER_S, over) + 1, SPLIT_STEP)
+        free, L, end = collections.Counter(), [], went if went is not None else over
+        soon = range(u, min(int(c) + LATER_S, over) + 1, SPLIT_STEP)      # the seconds `free` is read from
+        us = range(u, max(int(end), u + 1), SPLIT_STEP)
         for v in us:
             r = decisions.could_run(M, tm, v, flag=dict(R[v][tm], tm=tm))
             if r["passes"] is None and r["why"] == ["time not read"] and R[v][tm]["next_s"] is not None and r["time"].get("boost_in") is not None:
@@ -239,15 +247,17 @@ def cap_unanswered(M):
             pin = any(k == tm and s <= v <= e for k, s, e in pins)
             w, y = (("could not", ", ".join(r["why"])) if r["passes"] is False else ("held", "held in its base") if pin else
                     ("not told", ", ".join(r["why"])) if r["passes"] is None else ("waits", "a runner, a flag at home and the time"))
-            secs[w] += SPLIT_STEP; whys[y] += SPLIT_STEP
+            L.append((w, y, None, None, None, ()))
+        for v in soon:
             for g in M.fights(v):
                 if not g["n"][h]: free.update(g["ids"][tm])
         own = M.st.stand_owner(u)[0]
-        end = went if went is not None else over
         runner = next((a for a in M.st.players[tm] if row and m.roles[a] == row["runner"]), None)
-        out.append(_ev(c, end, tm, runner, "cap nobody answers", where="at home", stand="theirs" if own == h else "own" if own == tm else "nobody", word=_word(secs), secs=dict(secs),
-                       whys=dict(whys.most_common()), by=[], after="the match ends" if went is None else "sets off", free=sorted(a for a in free if 2 * free[a] > len(us)),
-                       alive=[sum(1 for a in M.st.players[k] if M.AL[a][u]) for k in (tm, h)]))
+        for a, b in _cut(L):
+            t0, t1 = c if not a else us[a], end if b == len(L) else us[b]
+            out.append(_ev(t0, t1, tm, runner, "cap nobody answers", whole=[round(float(c), 1), round(float(end), 1)], where="at home", stand="theirs" if own == h else "own" if own == tm else "nobody", why=L[a][1],
+                           secs={L[a][0]: round(float(t1 - t0), 1)}, whys={L[a][1]: round(float(t1 - t0), 1)}, by=[], after="the reason changes" if b < len(L) else "the match ends" if went is None else "sets off",
+                           free=sorted(x for x in free if 2 * free[x] > len(soon)), alive=[sum(1 for x in M.st.players[k] if M.AL[x][u]) for k in (tm, h)]))
     return out
 
 
@@ -266,16 +276,15 @@ def both_up(M):
         while j < len(R) and up(1, j) and up(2, j) and not any(i < c <= j for c in caps): j += 1
         j = max(j, i + 1)
         if j - i >= HAND_S:
-            S = {}
-            for tm in (1, 2):
-                who, x = _read(M, tm, range(i, j))
-                S[tm] = dict(x, team=tm, who=who, can_cap=x["stand"] != "own")
-            C = [S[tm] for tm in (1, 2) if S[tm]["can_cap"]]
-            ws = {x["word"] for x in C}
-            lead = C[0] if len(C) == 1 else None
-            out.append(_ev(i, j, lead["team"] if lead else None, lead["who"] if lead else None, "both flags up", where="stand", stand="one team's" if lead else "nobody",
-                           word=ws.pop() if len(ws) == 1 else WORDS["not told"], after="capped" if any(j - 2 <= c <= j + 1 for c in caps) else "the match ends" if j >= len(R) else "a flag away, down or lost",
-                           sides=[S[1], S[2]]))
+            Z = [(_sec(M, 1, u), _sec(M, 2, u)) for u in range(i, j)]
+            end = "capped" if any(j - 2 <= c <= j + 1 for c in caps) else "the match ends" if j >= len(R) else "a flag away, down or lost"
+            for a, b in _cut(Z, lambda z: (z[0][1], z[1][1])):
+                S = []
+                for tm in (1, 2):
+                    who, x = _row([z[tm - 1] for z in Z[a:b]]); S.append(dict(x, team=tm, who=who, can_cap=x["stand"] != "own"))
+                can = [x for x in S if x["can_cap"]]; lead = can[0] if len(can) == 1 else None
+                out.append(_ev(i + a, i + b, lead["team"] if lead else None, lead["who"] if lead else None, "both flags up", whole=[i, j], where="stand", stand="one team's" if lead else "nobody",
+                               after=end if b == len(Z) else "the reason changes", sides=S))
         i = j
     return out
 
@@ -294,8 +303,8 @@ def main(rids):
         mm = lambda t: f"{int(t) // 60}:{int(t) % 60:02d}"
         print(f"== {m.tag[1]} v {m.tag[2]} {rid}")
         for r in stored(M).get("events", ()):
-            print(f"{mm(r['t'])}-{mm(r['end'])} {r['n']:.0f}s {r['what']} | {m.tag.get(r['team'], '-')} {nm(r['who'])} | {r['where']} | stand {r['stand']} | {r['word'].upper()} {r.get('whys', '')} | {r['after']} {[nm(a) for a in r.get('by', ())] or ''}")
-            for s in r.get("sides", ()): print(f"      {m.tag[s['team']]} {nm(s['who'])} can cap {s['can_cap']} {s['word']} {s['whys']}")
+            print(f"{mm(r['t'])}-{mm(r['end'])} {r['n']:.0f}s {r['what']} | {m.tag.get(r['team'], '-')} {nm(r['who'])} | {r['where']} | stand {r['stand']} | {r.get('whys', '')} | {r['after']} {[nm(a) for a in r.get('by', ())] or ''}")
+            for s in r.get("sides", ()): print(f"      {m.tag[s['team']]} {nm(s['who'])} can cap {s['can_cap']} {s['whys']}")
 
 
 if __name__ == "__main__": main(sys.argv[1:])
