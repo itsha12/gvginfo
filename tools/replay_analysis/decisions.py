@@ -16,10 +16,13 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        (`set_off_to_pickup_s`: R-546's clock is not moved, the pickup is stored beside it, step L mend 2) (the run again after our cap is
                        this one record with both clocks, answer 2); the flag held in hand at the stand by the stand's holder (`held_at_stand`: seconds,
                        the carrier and his kind, R-1086; a field on the run, answer 3)
+                       (`ways`, round 11 item 3: the door the flag left by and the door its carrier came home by, and on Druid's Isle, Isle of Jade and
+                       Imperial Isle the way it was run, `ways.run_ways`; R-1196, R-1198)
                        (`home_carries`: every serious carry the engine reads as a part-run, R-535, or held at home, R-576, with where it lies, round 10 8a)
   flag carried at home round 10 item 8a: a flag life whose every serious carry is read as a part-run (R-535) or held at home (R-576): no flag run, no
                        double run, no end to an "after our cap" wait; stored with its reason (`why`), carriers and seconds (R-460)
-  double run           R-1078: the second runner's set-off to both back (the capper of the life before and this runner); his pickup beside the set-off
+  double run           R-1078: the second runner's set-off to both back (the capper of the life before and this runner); his pickup beside the set-off;
+                       `by_home`, R-1210: resed at his base or home from a split (`home_from`), and the flag taken up sooner than the capper could have
   after our cap        one decision a cap of the team (answer 2, and digest 3's first change: no "stay" class cut by a label): from the cap to our next
                        set-off, else our next cap, else the match's end (R-1099: the wait runs from when a team stops running until its next run; step L
                        mend 1); the lead passing zero, its own deaths and the boosts in it are stored inside (`inside`), never an end; the wait to our
@@ -33,6 +36,7 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        team come to them; `jobs.split_plays`' `_split_end`), or the record's end where no split play is told; `end` says which, with
                        the attempt's own end and the play's told stretches; `players` everyone ever on it, `stretches` who was on it when, from the
                        groups (step L mend 5)
+                       (`ways`, round 11 item 3: each player's way in and his way back to his main team, `ways.split_ways`; R-1195, R-1196)
   answer to a split    the first answerer's first second defending this split (the record's answer from its told second, `facts3.split_answer`'s
                        from its arrival; another split's defence is not read, round 10 item 2a), or the split's arrival with nobody sent; one that starts
                        before the told second keeps it and says so (`stood_on_their_ground_before_told`); answerers never read defending this split
@@ -62,6 +66,7 @@ terms of item 11's record over the window, each side: on the old groups); `elsew
 `no_kill` (the job-stretch records over the window, the link only, R-1084). The usual kills on those terms are not stored here: they need item 11's
 table over the counted matches (read by folds); the seconds on each set of terms are stored so the table pass can price them."""
 import collections, statistics
+import ways
 from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_RANGE
 from energy import pool_band
 
@@ -555,6 +560,47 @@ def record(M, rid, S, job_stretch=None):
         n = len(read)
         home = [dict(x, where="first" if i == 0 else "last" if i == n - 1 else "middle") for i, x in enumerate(read) if x["why"]]
         return None, (home or None), read
+    def legs_of(L, read):
+        """Round 11 item 1, step 1b (batch read 18 sections 2, 5 and 7; stored beside the run, read by nothing): the run's legs, one each time a
+        serious carrier takes the flag up (who, from, to, the engine's reading of the carry at home, how it ended: handed on, put down, captured,
+        or not put down), and who took the flag out of his own base and pit while neither part-running nor holding it at home, and when: R-535's
+        runner ("the run begins when a player who is not part-running takes the flag out"), who is not always the record's (NwAy v Men 11:38 to
+        12:55: the Hammer lifts it and hands it to Monk 3 at home)."""
+        tm, own, T, S = L["team"], st.side.get(L["team"]), M.T, SPLIT_STEP
+        ser = sorted((c for c in L["carries"] if c[0] in L["serious"]), key=lambda c: c[1])
+        legs, out_by, out_at = [], None, None
+        for i, (c, x) in enumerate(zip(ser, read)):
+            if c[2] is None: how = "not put down (dead with it, or in hand at the end)"
+            elif i == len(ser) - 1: how = "captured" if L["how"] == "captured" and L.get("capper") == c[0] else "put down"
+            else: how = "handed on" if ser[i + 1][0] != c[0] and M.handed_on(c, ser[i + 1]) else "put down"
+            legs.append({"carrier": c[0], "from": x["from"], "to": x["to"], "home_reading": x["why"], "ended": how})
+            if out_by is not None: continue
+            e0 = c[2] if c[2] is not None else (L["end"] if L["end"] is not None else over)
+            for v in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S):
+                if not (M.AL[c[0]][v] and M.P[c[0]][v]): continue
+                k_, s_ = M.place_at(c[0], v)
+                if not (s_ == own and k_ in ("pit", "base")) and not M.part_run_at(c[0], v) and not M.held_at(c[0], v): out_by, out_at = c[0], v; break
+        return legs, out_by, out_at
+
+    def r1078(r):
+        """Round 11 item 1, step 3 (R-1078 read by the pickup: batch read 17 section 3, batch read 18 sections 1a and 7): on every run by a player
+        other than the capper of the flag before, the capper's own walk home (the hall's walk from the stand to his spawn at the median pace of his
+        own walks home, his team's where none of his is read) and the pickup less the cap. R-472's test, which R-1078 says stands: the next flag
+        "picked up sooner than the first runner could have done it". `late` is a second runner who set off after the cap and still picked it up
+        sooner (R-1199's three are singles by it: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41; Men v Crew 11:32, his single, is 1.4 s inside it). The test
+        is `Moments.picked_up_sooner`, which the plays ask too, of a player resed at his base or home from a split alone (R-1210; `home_from` names which)."""
+        cap, capper, tm = r["cap_before"], r["capper_before"], r["tm"]
+        if cap is None or capper is None or capper == r["runner"]: return None
+        walk_s, pace_from, less, sooner = M.picked_up_sooner(tm, r["pickup"], cap, capper)
+        after = bool(r["start"] >= cap) if r["set_off_read"] else None
+        return {"capper_walk_home_s": walk_s, "pace_from": pace_from, "home_from": r["home_from"],
+                "pickup_less_cap_s": less, "set_off_after_cap": after, "picked_up_sooner": sooner,
+                "late": (after and sooner) if after is not None and sooner is not None else None,
+                # the two tests in their order (Fable's round 11 start): set off before the cap, a double whatever the pickup (R-854, R-856; Dz v Team
+                # 6:08, picked up 26 s after the cap against a walk of 22); set off after the cap, a double only by the pickup (R-472's test)
+                # and a player resed at his base or home from a split a double by the pickup, with or without a walk read on him (R-1210)
+                "double": True if after is False else sooner if after is True or r["home_from"] is not None else None}
+
     for tm in teams:
         Ls = [L for L in lives if L["team"] == tm]
         prev_cap = None
@@ -590,10 +636,14 @@ def record(M, rid, S, job_stretch=None):
                     held[f["carrier"]] += 1
             held_list = [{"carrier": a, "s": s, "kind": "weapon character" if weapon_character(m, a) else monk_kind(m, a) or "other"} for a, s in held.items()]
             runs.append({"tm": tm, "start": start, "end": end, "players": players, "runner": runner, "life": L, "brought_up": bool(fl and fl.get("brought_up")),
+                         "walk": {"left_team": so.get("left_team") if so else None, "walk_from": so.get("walk_from") if so and off is not None else None, "drift_s": (off - so["walk_from"]) if so and off is not None and so.get("walk_from") is not None else None,
+                                  "drift_ground": so.get("drift_ground") if so and off is not None else None, "walk_pace": so.get("walk_pace") if so else None},
                          "set_off_read": off is not None, "no_set_off": no_set_off(L, runner, so) if off is None else None,
-                         "no_end": no_end(L) if L["how"] is None else None, "home": home_reading(L), "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
+                         "no_end": no_end(L) if L["how"] is None else None, "home": home_reading(L), "legs": None, "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
+                         "home_from": M.home_from(so) if so is not None else None, "home_second": M.home_second_runner(so) is not None if so is not None else False,      # R-1210
                          "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list})
             prev_cap = (L["end"], L.get("capper")) if L["how"] == "captured" else prev_cap
+    for r in runs: r["legs"] = legs_of(r["life"], r["home"][2])
     for r in runs:
         nxt = [q for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]]
         if nxt:                                                        # his next set-off ends it, a carry at home included (batch read 18, section 4: the
@@ -621,12 +671,18 @@ def record(M, rid, S, job_stretch=None):
             our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"],
             wait_from_our_cap_s=round(r["start"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             pickup_from_our_cap_s=round(r["pickup"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
-            double={"by_form": r["double_form"], "by_set_off": r["after"] == "set off before our cap"}, back_how=r["back_how"], held_at_stand=r["held"])
-        if r["double_form"] or r["after"] == "set off before our cap":
+            double={"by_form": r["double_form"], "by_set_off": r["after"] == "set off before our cap", "by_home": r["home_second"]}, back_how=r["back_how"], held_at_stand=r["held"],
+            left_team=r["walk"]["left_team"], walk_from=r["walk"]["walk_from"], drift_s=r["walk"]["drift_s"], drift_ground=r["walk"]["drift_ground"], walk_pace=r["walk"]["walk_pace"],      # step 2: the walk's own start beside the set-off (R-1199: he had not left his team yet)
+            legs=r["legs"][0], taken_out_by=r["legs"][1], taken_out_at=r["legs"][2], taken_out_is_runner=r["legs"][1] == r["runner"] if r["legs"][1] is not None else None,
+            taken_out_set_off=round(r["start"], 1) if r["set_off_read"] and r["legs"][1] == r["runner"] else None,
+            taken_out_no_set_off=None if r["set_off_read"] and r["legs"][1] == r["runner"] else "the flag was not taken out of its base" if r["legs"][1] is None
+                                 else r["no_set_off"] if r["legs"][1] == r["runner"] else "not read: he took it on from a team mate, and his own leaving for home is not read yet",
+            r1078=r1078(r), ways=ways.run_ways(M, r["tm"], r["legs"][0], r["legs"][1], r["legs"][2], L.get("capper") if L["how"] == "captured" else None, L["end"], back_at))
+        if r["double_form"] or r["after"] == "set off before our cap" or r["home_second"]:
             cap_t, capper = r["cap_before"], r["capper_before"]
             e2 = back_at(capper, cap_t)[0] if capper is not None and cap_t is not None else r["end"]
             add("double run", r["tm"], r["start"], max(r["end"], e2), r["players"] + ([capper] if capper is not None and capper not in r["players"] else []),
-                second_runner=r["runner"], capper=capper, by_form=r["double_form"], by_set_off=r["after"] == "set off before our cap",
+                second_runner=r["runner"], capper=capper, by_form=r["double_form"], by_set_off=r["after"] == "set off before our cap", by_home=r["home_second"], home_from=r["home_from"],
                 late=bool(r["cap_before"] is not None and r["start"] >= r["cap_before"]), set_off_read=r["set_off_read"], no_set_off=r["no_set_off"],
                 pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1))
 
@@ -787,7 +843,7 @@ def record(M, rid, S, job_stretch=None):
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
         if not lone: add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
             groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
-            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"], end=s["end"])
+            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"], end=s["end"], ways=ways.split_ways(M, x))
         foe = 3 - tm
         dfn = list(x["answer"].get("ids") or [])
         arr, fa_ids = FA.get((foe, x["t_in"], x["t1"], tuple(m.roles[a] for a in x["ids"])), (None, set()))
@@ -944,7 +1000,52 @@ def record(M, rid, S, job_stretch=None):
         d["overlaps"] = [[e["id"], e["kind"]] for e in D if e is not d and e["tm"] == tm and e["t0"] <= b and e["t1"] >= a]
         d["no_kill"] = {"job_stretch": [j for j, x in enumerate(job_stretch or []) if x.get("team") == tm and x["t0"] <= b and x["t1"] >= a],
                         "kills_made": d["numbers"]["their_deaths"], "usual": "not stored: item 11's table over the counted matches prices the terms seconds"}
-    return {"decisions": D, "cells": [list(k) for k, _ in sorted(cells.items(), key=lambda x: x[1])], "bodies": bodies(M, over, team_of, deaths, away, band, AW, LEFT)}
+    return {"decisions": D, "cells": [list(k) for k, _ in sorted(cells.items(), key=lambda x: x[1])], "bodies": bodies(M, over, team_of, deaths, away, band, AW, LEFT),
+            "last_set_off": _last_set_off(M, rs, lives, caps, over), "flag_lives_check": _lives_check(M, lives, team_of)}
+
+
+def _lives_check(M, lives, team_of):
+    """Round 11 item 1, step 1 (one capture, one life): each team's captured lives against the observer's capture events, and the pickups taken out
+    as no carry (`Moments.ghost_caps`). The two counts are stored side by side; where they differ the match stops (R-460: 0 of the 82 differ)."""
+    out = {}
+    for tm in (1, 2):
+        n = sum(1 for L in lives if L["team"] == tm and L["how"] == "captured")
+        e = sum(1 for t, typ, a in M.flag_ev if typ == "flagstand_captured" and team_of.get(a) == tm)
+        if n != e: raise ValueError(f"decisions: {M.m.tag[tm]} has {n} captured flag lives against {e} capture events of the observer (one capture, one life)")
+        out[str(tm)] = {"captured_lives": n, "capture_events": e, "differ": n != e,
+                        "ghost_pickups": [{"carrier": g["a"], "t": round(g["t"], 1), "pickup": round(g["pickup"], 1)} for g in getattr(M, "ghost_caps", []) if g["team"] == tm],
+                        "pickup_just_before_cap": [{"carrier": L.get("capper"), "pickup": round(L["start"], 1), "cap": round(L["end"], 1)} for L in lives
+                                                   if L["team"] == tm and L["how"] == "captured" and L["end"] - L["start"] < 5]}
+    return out
+
+
+def _last_set_off(M, rs, lives, caps, over):
+    """Round 11 item 1, step 4 (R-1193; R-1018's replacement for "their boost 30 s away"): for every boost of the other team that fell due, the last
+    second anybody of this team could still have set off from the stand for a run and capped before it. Measured, not set: the walk home is the
+    hall's walk from the stand to the team's spawn at the median pace of the team's own walks home in this match (`run_starts`); the way in is the
+    team's fastest captured run in this match carried by one player without a put-down, pickup to cap. Where either is missing it is not read, and
+    said (R-460). A boost that fell due and was stopped by a cap first is listed too (`landed` false). Read by nothing."""
+    out = {}
+    if M.hall is None: return {"not_read": "no hall"}
+    allc = sorted(caps) + [(over + 1, None)]
+    for tm in (1, 2):
+        pace = [q["walk_pace"] for q in rs if q["tm"] == tm and q.get("walk_pace")]
+        ins = [L["end"] - L["start"] for L in lives if L["team"] == tm and L["how"] == "captured" and len(L["carries"]) == 1 and L["start"] >= 0 and L["end"] - L["start"] >= 5]
+        home = M.hall.walk(M.hall.stand, M.spawn[tm])
+        if not pace or not ins or home is None:
+            out[str(tm)] = {"not_read": "no walk home of this team is read" if not pace else "no flag of this team was carried in by one player without a put-down" if not ins else "no walk from the stand to the spawn"}
+            continue
+        walk_s, in_s = round(home / statistics.median(pace), 1), round(min(ins), 1)
+        due = []
+        for (c, h), (c2, _) in zip(allc, allc[1:]):
+            if h != 3 - tm: continue
+            k = 1
+            while c + BOOST_EVERY * (k - 1) < c2:
+                b = c + BOOST_EVERY * k
+                if b > over + BOOST_EVERY: break
+                due.append({"boost": round(b, 1), "landed": bool(b < c2 and b <= over), "last_set_off": round(b - walk_s - in_s, 1)}); k += 1
+        out[str(tm)] = {"walk_home_s": walk_s, "way_in_s": in_s, "need_s": round(walk_s + in_s, 1), "walks_read": len(pace), "runs_read": len(ins), "their_boosts": due}
+    return out
 
 
 def _joined(M, D):
@@ -1330,7 +1431,7 @@ def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
 
 
 AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who",
-              "monks_went", "helped", "resed_by", "met_by"}
+              "monks_went", "helped", "resed_by", "met_by", "taken_out_by"}
 
 
 def named(D, nm):
