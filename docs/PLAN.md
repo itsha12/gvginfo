@@ -177,8 +177,10 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    door is a reader fault (the door is read only from the pick-up, and Imperial's flags spawn outside the base); there
    the run is told as short way or long way, not a door (R-1196).
    The ways it reads are the inputs of round 14's door and flag-path hypotheses (item 13).
-4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them, read from one swing landing on two
-   or three NPCs. A count, then a small execution build.
+4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them (R-995, R-1200), read from one swing
+   landing on two or more NPCs. The count is in (`npc-ball-count.md`, notes folder). The build counts swings on two or
+   more NPCs in stretches where a knight or footman was being fought, and leaves out archer-only swings and the Lord's
+   room (the bodyguard with the Guild Lord), which cannot be balled. A small execution build.
 5. **Flag records:** a flag dropped to answer a split (whose drop, how long it lay, whether it was lost); double runs
    and a flag held in hand, stored as decisions; the flag brought into a fight (R-1085) and the two unread forms of
    keeping eight (the team behind does not run; nobody caps first; R-1095); snares and knockdowns on a runner by

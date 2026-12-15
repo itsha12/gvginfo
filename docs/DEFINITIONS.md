@@ -875,7 +875,7 @@ energy, degen, execution; the last section says where every ruling no other page
   attempt, seconds of flag time on a flag run, NPCs on a split that is there to take them (R-909, R-910); at 28:00
   the unit is aggressiveness (R-632, R-634). The attack's setups are a why on a spike that failed, and a figure over a play
   (R-911); a setup may be on the caster himself (Wearying Strike, Golden Fang Strike: R-918; Wounding Strike is not
-  checked, too rare, and stays a figure: R-994). NPCs balled is read on Dervishes only (R-995). A
+  checked, too rare, and stays a figure: R-994). NPCs balled is read on Dervishes only (R-995): a ball is one swing landing on two or more NPCs, at least one a knight or footman; archers with archers and the bodyguard with the Guild Lord cannot be balled and are not counted against a team; good play is the team that made the most damage by balling a knight or footman with another NPC (R-1200; *not built*, round 11). A
   Mind skill that missed its bonus is a fault where the caster's energy with what a double high set would have added
   to the set he held (30 off a wand and focus, 32 off a staff, 42 off a shield set, 10 off a single high: R-667's
   scale) would have been more than the target's, whoever the target is and whether or not the caster showed a high
