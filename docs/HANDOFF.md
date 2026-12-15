@@ -8,31 +8,24 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13 Dec: R-1151 to R-1163 (the stay, and "Still a stay" on their half; the advice list folded in and its page
-dropped; the Lord push choices in round 10; no Train batch at round 9's checkpoint; a runner at home for his flag with
-one enemy on him is pushed; the results list's sort; the coverage grid's four with his four missed splits, set g2;
-ohno v One a split). The swap among defenders needs no ruling (R-511). Commentary: "Not yet". The stay's question on
-one player out to push their runner moves 3 stays and needs no answer. Hypothesis tests in four Opus lanes at his
-word (fable-talk-tests-to-start.md); the win model waits for their readings. Standing authority for round 9,
-landing included, until 11 p.m. Eastern 13 Dec. "Round 9 waits" for the stay stored (R9-8).
-The stay's start: he left it to Fable (no limit on their flag; flickers out by an end already under way or held
-under 12 s, R-350); to be filed with his "both" on why a stay is called off.
-Round 10's list (r10-list.md in the notes folder, section 2 worded for him):
-1. **Grid q1:** a new row "Giving ground: the main team falls back by choice" (rec a, yes).
-2. **Grid q3:** Men v hold 13:52 to 14:51 (https://tolkano.com/match/1793564937212998 at 14:13): what Men's or
-   hold's players did that the play would not hold; and the places check (engine: Men's three at hold's back door,
-   five in the field; his words: three in hold's base, five at the back door area).
-3. **Grid q4:** the "waits" rows: "as recommended" (Lord push choices by a proposal first, R-1030), or rows to move.
-4. **D1:** Men v NwAy 11:00 (https://tolkano.com/match/1788820552239359 at 11:00): NwAy's four on their own ground,
-   a split from 11:00 (a), the same split getting under way with its start at 11:00 (b, rec), or no split yet (c).
-5. **D2:** "falling back" in his words (Fable's reading to confirm or correct).
+Answered 13 Dec: R-1151 to R-1178 (the stay and its start; round 9 landed at his authority; round 10's five, Men v
+NwAy's start at about 10:43, a returned first flag starts R-546's clock; doors stay their whole area, Meditation's
+front door is the flag run side, its collapse routes retyped). Round 10 building at his word (builders A to G).
+1. **Lord push, Q1** (lord-proposal-cold-2.md s4): his ruling of 23 Nov stands, six things inside a push stored
+   on one record (a, rec), or the push before the play for 28:00 a play of its own (b).
+2. **Lord push, Q2:** HC v Men (https://tolkano.com/match/1793918450769290 at 22:01): keep the engine's 23:32 and
+   store "Men stopped running at 22:01" (a, rec), the play begins when the team without the stand stops running
+   (b), or what told him (c).
+3. **Lord push, Q3:** same match 24:46 and 25:13: a reason a team comes off a Lord these two do not show.
+4. **The runner's half** (r10-p8.md): where a runner should stand between runs, and whether a death answering a
+   split or in their pit is ever his positioning; round 11's build waits on it.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-13; rulings to R-1173, SO THE NEXT RULING IS R-1174)
+## State (2026-12-13; rulings to R-1178, SO THE NEXT RULING IS R-1179)
 - **Round 9 is on main** (b1c8aec1: `round-9` 7f9dd71c in one piece, R-898, under his standing authority; the page,
   the plays digest and the coverage tool 7540495f). Joined: who defends a split in the plays (R9-1), what the nearest
   monk was doing on a death with no monk in reach and two silent skips made loud (R9-2), H29's words, TA's and TB's
