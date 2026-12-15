@@ -4275,7 +4275,8 @@ def _split_defended(E, a, t0, t1, rs):
     not a push on him; players who come for a flagger already on his run are the push. A pusher crossed for him unless he crossed before the run began.
     Returns the reading of the span: {run, run_from, pickup, gone, pushers: [{who, id, crossed, stays_s, died, before, stays}], split}, `split` true where
     one pusher both crossed before the run began and stayed SPLIT_GAP_S after the flag had gone, or died there; None where the span has no carry of his
-    to read it on (the span stays a push, and its rows say so: `r530` None).
+    to read it on (the span stays a push, and its rows say so: `r530` None). `end_not_known`, only where the record has no put-down for the carry: what
+    bounds it (`Moments.carry_end`), the end in `run` being then the latest second it can have run to (R-460).
       the run          the runner's carry under the span's first push record when he was carrying, else his next pickup (going back, at his spawn);
                        a carrier who took the flag over from a team mate (`Moments.handed_on`) is on the run begun by the first of those hands; it
                        began at that first runner's set-off (`Moments.run_starts`, the flag life's first run) where one is read, else at his pickup;
@@ -4290,16 +4291,15 @@ def _split_defended(E, a, t0, t1, rs):
     own = M.st.side.get(tm)
     if own is None: return None
     r0 = min(rs, key=lambda r: r["t"])
-    cs = sorted(((c[1], c[2], L) for L in M.flag_lives() if L["team"] == tm for c in L["carries"] if c[0] == a), key=lambda c: c[0])      # by when each began; two begun on the same tenth of a second stay in the order of the record (e796707f 10:37: the flag passed to and fro, one carry with no put-down recorded on it)
-    end = lambda p1, L: p1 if p1 is not None else L["end"] if L["end"] is not None else T
-    if r0["doing"] == "carrying": c = next((c for c in cs if c[0] - 1 <= r0["t"] <= end(c[1], c[2]) + 1), None)
+    cs = sorted(((c[1], L, j) for L in M.flag_lives() if L["team"] == tm for j, c in enumerate(L["carries"]) if c[0] == a), key=lambda c: c[0])      # by when each began; two begun on the same tenth of a second stay in the order of the record (e796707f 10:37: the flag passed to and fro, one carry with no put-down recorded on it)
+    if r0["doing"] == "carrying": c = next((c for c in cs if c[0] - 1 <= r0["t"] <= M.carry_end(c[1], c[2])[0] + 1), None)
     else: c = next((c for c in cs if c[0] >= r0["t"] - 1), None)
     if c is None: return None
-    pk, ce = c[0], end(c[1], c[2])
+    pk, (ce, no_end) = c[0], M.carry_end(c[1], c[2])
     # the run he is on: a carrier who took the flag over from a team mate (`Moments.handed_on`, the one reading of it) is on the run that began with the
     # first of those hands (HC v Men 21:34: the Stand Mes takes up the Mes/A's flag); a flag taken up again after it was left is a run from there
-    cl = [tuple(x[:3]) for x in c[2]["carries"]]
-    i = next(j for j, x in enumerate(cl) if x[0] == a and abs(x[1] - pk) < 1e-6)
+    cl = [tuple(x[:3]) for x in c[1]["carries"]]
+    i = c[2]
     while i > 0 and M.handed_on(cl[i - 1], cl[i]): i -= 1
     rs0 = next((x for x in M.run_starts() if x["tm"] == tm and x["carries"] and tuple(x["carries"][0]) == cl[0]), None) if i == 0 else None
     so = rs0["set_off"] if rs0 is not None else None
@@ -4323,7 +4323,7 @@ def _split_defended(E, a, t0, t1, rs):
         before = x < began
         P.append({"who": m.roles[b], "id": b, "crossed": x, "stays_s": st_s, "died": died, "before": before, "stays": (st_s or 0) >= SPLIT_GAP_S or died})
     return {"run": [round(pk, 1), round(ce, 1)], "run_from": round(began, 1), "set_off": so is not None, "pickup": round(pk, 1), "gone": gone, "pushers": P,
-            "split": any(p["before"] and p["stays"] for p in P)}
+            "split": any(p["before"] and p["stays"] for p in P), **({"end_not_known": no_end} if no_end else {})}
 
 
 SNARE_KINDS = ("snare unused", "snare used")
@@ -4650,7 +4650,8 @@ def say_pushed(r):
         return head + f"no push: a split whose defender carries his flag (R-530), {clk(r['push'][0])} to {clk(r['push'][1])}. His run from {clk(x['run_from'])}" \
             + f" ({'his set-off' if x['set_off'] else 'his pickup'}), the flag gone {clk(x['gone'])}. " + "; ".join(
                 f"{p['who']} " + ("never on his ground" if p["crossed"] is None else f"crossed {clk(p['crossed'])}" + (", before the run" if p["before"] else "")
-                                  + (f", stays {p['stays_s']} s" if p["stays_s"] is not None else ", gone when the flag went") + (" and dies there" if p["died"] else "")) for p in x["pushers"]) + "."
+                                  + (f", stays {p['stays_s']} s" if p["stays_s"] is not None else ", gone when the flag went") + (" and dies there" if p["died"] else "")) for p in x["pushers"]) + "." \
+            + (f" The end of his carry is not known ({x['end_not_known']}, {clk(x['run'][1])})." if x.get("end_not_known") else "")
     return head + f"pushed {clk(r['push'][0])} to {clk(r['push'][1])} by {', '.join(r['pushers'])}: " + ("; ".join(f"{b['who']} {b['hits']} hits" + (", " + ", ".join(b["skills"]) if b["skills"] else "") for b in r["by"]) or "no team mate did anything to them") \
         + f". Knockdowns on them {r['kd']}, interrupts {r['intr']}, his own hits {r['own_hits']}."
 
