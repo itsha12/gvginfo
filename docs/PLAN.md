@@ -176,6 +176,7 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    Nothing for him to draw (R-1195): halls without a collapse route keep R-385's stand test. Imperial Isle's blank flag
    door is a reader fault (the door is read only from the pick-up, and Imperial's flags spawn outside the base); there
    the run is told as short way or long way, not a door (R-1196).
+   The ways it reads are the inputs of round 14's door and flag-path hypotheses (item 13).
 4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them, read from one swing landing on two
    or three NPCs. A count, then a small execution build.
 5. **Flag records:** a flag dropped to answer a split (whose drop, how long it lay, whether it was lost); double runs
@@ -209,7 +210,10 @@ explained in GvG terms, and he says what is in (R-1194).
 13. **Review of the coverage map and new hypotheses,** from the map's largest uncovered rows and from a new commentary
     or blind set of his (the held-out test); the fifteen old figures dropped from the tactics page (R-896) as
     hypotheses; the three blind situations left of the flag proposals (when to send the first runner, no flag sent
-    while their boosts land, a held team's flag) in the blind set.
+    while their boosts land, a held team's flag) in the blind set. With them, hypotheses for doors and flag paths
+    (which door or way a run, a split or a collapse takes, and Druid's, Jade's and Imperial's flag-run choices, R-1196,
+    R-1198), tested on the held-out set (his word, 14 Dec: "when it comes to hypotheses, we need some for doors and
+    flag paths").
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
 15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost
     (the runner's usual run time), H57 ("held in base" on a run), the H6 cut (the monks' energy band on a numbers

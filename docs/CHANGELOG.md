@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, doors hypotheses noted)
+- PLAN 8 round 14 item 13: hypotheses for doors and flag paths (his word, 14 Dec), round 11 item 3 points to it; HANDOFF: R-1199's checks firm and owed (7629422d) (documents only).
+
 ## 2026-12-15 (Opus, R-1199 filed)
 - R-1199: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41 are single runs (a second runner is gone from when he leaves his team for home); R-856 item 1's example taken back. Review key: f1-9b5c-29 gains a name check, two rows added (open, owed by round 11's set-off); DEFINITIONS, PLAN 8 item 1, HANDOFF (Book v hook answered; next ruling R-1200).
 

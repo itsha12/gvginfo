@@ -78,6 +78,7 @@ and renames nothing. B11's rule ("counted from his second in the fight") was wro
 moved): withdrawn; round 11 records each defender's act and counts on the 82 first. `split_plays` running twice is
 R-519's loop. Item 5 on `r10-b4` reads R-441's own example (NwAy v Men 11:48) as a collapse: B12 mends it before the
 landing, or it is said to him at the checkpoint (R-452). `r10-b4-count`, `r10-psetoff` deleted (patches in the notes).
+R-1199's checks: option (b), firm and owed, f1-9b5c-29-name its own row (7629422d); R-1199's "the three are open" superseded.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
