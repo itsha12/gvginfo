@@ -595,9 +595,10 @@ def record(M, rid, S, job_stretch=None):
                          "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list})
             prev_cap = (L["end"], L.get("capper")) if L["how"] == "captured" else prev_cap
     for r in runs:
-        nxt = [q["start"] for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]
-               and not q["home"][0] and not q["brought_up"]]                     # a carry at home (step 2) or a flag brought up is no set-off again
-        if nxt: r["end"] = min(nxt); r["back_how"] = r["back_how"] + ["ran again"]
+        nxt = [q for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]]
+        if nxt:                                                        # his next set-off ends it, a carry at home included (batch read 18, section 4: the
+            q = min(nxt, key=lambda q: q["start"])                     # second he leaves his team again he is no longer on the run he capped), named for what it is
+            r["end"] = q["start"]; r["back_how"] = r["back_how"] + ["left for a flag carried at home" if q["home"][0] else "ran again"]
     for r in runs:
         if r["brought_up"]: continue                                   # a flag only brought up (R-505) is no run
         L = r["life"]
