@@ -4290,7 +4290,7 @@ def _split_defended(E, a, t0, t1, rs):
     own = M.st.side.get(tm)
     if own is None: return None
     r0 = min(rs, key=lambda r: r["t"])
-    cs = sorted((c[1], c[2], L) for L in M.flag_lives() if L["team"] == tm for c in L["carries"] if c[0] == a)
+    cs = sorted(((c[1], c[2], L) for L in M.flag_lives() if L["team"] == tm for c in L["carries"] if c[0] == a), key=lambda c: c[0])      # by when each began; two begun on the same tenth of a second stay in the order of the record (e796707f 10:37: the flag passed to and fro, one carry with no put-down recorded on it)
     end = lambda p1, L: p1 if p1 is not None else L["end"] if L["end"] is not None else T
     if r0["doing"] == "carrying": c = next((c for c in cs if c[0] - 1 <= r0["t"] <= end(c[1], c[2]) + 1), None)
     else: c = next((c for c in cs if c[0] >= r0["t"] - 1), None)
