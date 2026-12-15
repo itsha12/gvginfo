@@ -77,10 +77,11 @@ def _opposite(g, h):
     return d(gi, ho) < d(gi, hi) and d(go, hi) < d(go, ho)
 
 
-def _hop(H, p, q):
-    """The drawn teleporter that took a player from p to q in one second's step, or None: he lands at its way out, and was nearer its way in than its way out."""
+def _hop(M, a, v, p, q):
+    """The drawn teleporter that took player a from p to q in the second before v, or None: he lands at its way out, and was nearer its way in than its way out.
+    One read farther from its way in than a second's reach went by Shadow of Haste where that took him there (R-456; Men's Monk 4, 옷옷옷옷 v Men 5:03)."""
     if d(p, q) <= GROUND_JUMP: return None
-    L = [h for h in H.hops if d(q, mid(h[1])) <= HOP_END and d(p, mid(h[0])) < d(p, mid(h[1]))]
+    L = [h for h in M.hall.hops if d(q, mid(h[1])) <= HOP_END and (d(p, mid(h[0])) <= GROUND_JUMP or d(p, mid(h[0])) < d(p, mid(h[1])) and _step(M, a, v) != HASTE)]
     return min(L, key=lambda h: d(p, mid(h[0])), default=None)
 
 
@@ -112,7 +113,7 @@ def walk(M, a, t0, t1):
     tele, lost = [], []
     for (u, p), (v, q) in zip(S, S[1:]):
         if v - u != 1 or d(p, q) <= GROUND_JUMP: continue
-        hop = _hop(H, p, q)
+        hop = _hop(M, a, v, p, q)
         if hop is None: lost.append(v)
         else: tele.append((v, hop))
     stand = next((u for u in range(t0, t1 + 1) if u % SPLIT_STEP == 0 and M.AL[a][u] and M.P[a][u] and M.place_at(a, u)[0] in ("stand", "greater stand")), None)
@@ -347,7 +348,7 @@ def _jumps(M, S):
     out = {}
     for x, y in zip(S, S[1:]):
         if x[1] != y[1] or y[0] - x[0] != 1 or d(x[2], y[2]) <= GROUND_JUMP: continue
-        out[y[0]] = "by a teleporter" if _hop(M.hall, x[2], y[2]) else _step(M, y[1], y[0])
+        out[y[0]] = "by a teleporter" if _hop(M, y[1], y[0], x[2], y[2]) else _step(M, y[1], y[0])
     return out
 
 
@@ -380,7 +381,7 @@ def _crossings(M, S):
             i = k + 1
     for x, y in zip(S, S[1:]):
         if x[1] == y[1] and y[0] - x[0] == 1 and d(x[2], y[2]) > GROUND_JUMP:
-            if _hop(H, x[2], y[2]): out.append((y[0], 1 if d(y[2], H.stand) < d(x[2], H.stand) else -1, "portal"))
+            if _hop(M, y[1], y[0], x[2], y[2]): out.append((y[0], 1 if d(y[2], H.stand) < d(x[2], H.stand) else -1, "portal"))
     return sorted(out)
 
 
