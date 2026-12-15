@@ -4222,6 +4222,87 @@ def say_targets(r):
     return s
 
 
+NPC_BALL = ("knight", "footman")                     # R-1200: a ball needs one of these; an archer with an archer or the Bodyguard with the Guild Lord cannot be balled
+NPC_BALL_GAP_S = 8                                  # a Dervish's swings on NPCs no further apart than this are told as one stretch (round 11, item 4: the count's own joining, no verdict in it)
+
+
+def npc_swings(E):
+    """Every swing of a Dervish (primary; R-995, R-1201: Dervishes only) at an enemy NPC or landing on one: an attack's start and the finish that follows it, with
+    the enemy NPCs his damage rows landed on within a tenth of the finish. Read from the raw rows, not `dm_npc`: a hit of 0 is a hit. [{a, t, t1, aim (kind), hit {NPC: damage}}]"""
+    if getattr(E, "_npcsw", None) is None:
+        m, out = E.m, []
+        D = {a for a in m.PL if m.A[a].get("p") == "Dervish"}
+        foe = lambda a, z: isinstance(z, int) and z < len(m.A) and m.A[z].get("npc") in NPC_KINDS and m.A[z].get("team") not in (None, m.team(a))
+        atk, rows = collections.defaultdict(list), collections.defaultdict(list)
+        for r in m.o["ev"]:
+            if r[0] is None or r[2] not in D or r[0] / 10 >= E.M.over: continue
+            if r[1] in ("at", "af", "as"): atk[r[2]].append(r)
+            elif r[1] == "dm" and foe(r[2], r[3]): rows[r[2]].append((r[0], r[3], r[5] if len(r) > 5 and isinstance(r[5], (int, float)) else 0))
+        for a in sorted(D):
+            L, R = sorted(atk[a], key=lambda r: r[0]), sorted(rows[a])
+            ts = [r[0] for r in R]
+            for r, e in zip(L, L[1:]):
+                if r[1] != "at" or e[1] != "af": continue
+                hit = collections.defaultdict(float)
+                for _u, z, n in R[bisect.bisect_left(ts, e[0] - 1):bisect.bisect_right(ts, e[0] + 1)]: hit[z] += n
+                aim = m.A[r[3]]["npc"] if foe(a, r[3]) else None
+                if hit or aim: out.append({"a": a, "t": r[0] / 10, "t1": e[0] / 10, "aim": aim, "hit": dict(hit)})
+        E._npcsw = out
+    return E._npcsw
+
+
+def npc_balls(E, who=None, t0=None, t1=None):
+    """NPCs balled by a Dervish (round 11, item 4; R-1200: "Balled means 'more than 1'"): one row for each stretch of his swings on NPCs in which he was on a knight
+    or a footman; of the players `who` alone, and of the swings finished inside t0 to t1 alone, where they are given. A record: no play reads it.
+      on         by kind, the swings that landed on a knight or a footman (the kind he aimed at where it is one of the two, else the knight's where one was
+                 hit): `n`, and `ball` of them, those that landed on two NPCs or more
+      n, ball    the same over both kinds; `with`: the balls by what they landed on ("2 knight", "archer + footman")
+      dmg        what the swings in `n` landed on NPCs, and `ball_dmg` of it by the balls (gvg.report's amounts)
+      missed     swings aimed at a knight or a footman that landed on no NPC (a miss, a block, Blind): kept apart, no failure to ball
+      left_out   the stretch's other swings on NPCs (archers, the Bodyguard, the Guild Lord, with no knight or footman hit): cannot be balled, never counted against him
+    The limit is permanent: the replays hold no place for any NPC, so no row says that a swing on one NPC could have hit a second. Good play (the most damage by
+    balling) is read from the share of the balls and their damage against the usual for the kind; no line between good and bad is set here (R-465)."""
+    m, kind, out = E.m, (lambda z: E.m.A[z]["npc"]), []
+    by = collections.defaultdict(list)
+    for s in npc_swings(E): by[s["a"]].append(s)
+    for a, L in by.items():
+        if who is not None and a not in who: continue
+        S = []
+        for s in L:
+            if S and s["t"] - S[-1][-1]["t1"] <= NPC_BALL_GAP_S: S[-1].append(s)
+            else: S.append([s])
+        for G in S:
+            G = [s for s in G if (t0 is None or s["t1"] >= t0) and (t1 is None or s["t1"] <= t1)]
+            on, wth, n, ball, dmg, bdmg, missed, left = {}, collections.Counter(), 0, 0, 0.0, 0.0, 0, 0
+            for s in G:
+                ks = sorted(kind(z) for z in s["hit"])
+                got = [k for k in NPC_BALL if k in ks]
+                if not got:
+                    if not ks and s["aim"] in NPC_BALL: missed += 1
+                    else: left += 1
+                    continue
+                k, v = s["aim"] if s["aim"] in got else got[0], sum(s["hit"].values())
+                g = on.setdefault(k, {"n": 0, "ball": 0}); g["n"] += 1; n += 1; dmg += v
+                if len(ks) >= 2:
+                    g["ball"] += 1; ball += 1; bdmg += v
+                    wth[" + ".join((f"{c} " if c > 1 else "") + NPC_KINDS[q] for q, c in sorted(collections.Counter(ks).items()))] += 1
+            if not n: continue                             # no knight or footman hit: nothing that could be balled, not judged
+            out.append({"t": [round(G[0]["t"], 1), round(G[-1]["t1"], 1)], "tm": m.team(a), "team": m.tag[m.team(a)], "who": m.roles[a], "id": a, "n": n, "ball": ball, "on": on,
+                        "with": dict(wth.most_common()), "dmg": round(dmg), "ball_dmg": round(bdmg), "missed": missed, "left_out": left})
+    return sorted(out, key=lambda r: (r["t"][0], r["id"]))
+
+
+def say_npc_balls(r):
+    """One row of `npc_balls` in a sentence, for the check of the reading (the report's words are the Sentences lane's)."""
+    clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
+    s = (f"{clk(r['t'][0])} to {clk(r['t'][1])} {r['team']}'s {r['who']} on " + " and ".join(f"{'footmen' if k == 'footman' else 'knights'} ({g['ball']} of {g['n']} swings hit two NPCs or more)" for k, g in r["on"].items())
+         + f": {r['ball_dmg']} of his {r['dmg']} damage came from balls")
+    if r["with"]: s += " (" + ", ".join(f"{k}: {v}" for k, v in r["with"].items()) + ")"
+    if r["missed"]: s += f"; {r['missed']} more landed on nothing"
+    if r["left_out"]: s += f"; {r['left_out']} on NPCs that cannot be balled, left out"
+    return s + "."
+
+
 def _push_spans(E, P):
     """Every span a runner is pushed over, [(the runner, from, to, the push records inside)]: the play "flagger pushed" among the plays `P`, which runs to
     the end of that flag and holds every push record on it (`Moments.flag_pushes`); a push record no play took is its own span. A play that holds no
@@ -5216,6 +5297,8 @@ def record(M, rid, plays, E=None, D=None, FL=None, CT=None, ATT=None, PRS=None, 
         r["figures"] = {"own": figures(E, X, Y, t0, t1), "their": figures(E, Y, X, t0, t1)}
         TH = [h for h in trebuchet_hits(E) if t0 <= h["t"] <= t1]      # R-1137: the trebuchet's hits inside the play, deaths and survived spikes, by whose player was hit; only where there is one
         if TH: r["trebuchet"] = {"own": [h for h in TH if h["id"] in set(X)], "their": [h for h in TH if h["id"] in set(Y)], "others": [h for h in TH if h["id"] not in set(X) | set(Y)]}
+        NB = {k: npc_balls(E, set(Z), t0, t1) for k, Z in (("own", X), ("their", Y))}      # round 11, item 4 (R-1200): the Dervishes' swings on knights and footmen inside the play, each side's; only where there are any; read by nothing
+        if NB["own"] or NB["their"]: r["npc_balls"] = NB
         out[p["id"]] = r
     return out
 
@@ -5377,6 +5460,12 @@ if __name__ == "__main__":
         tagged_parts(E_, A_, P_, T_); position_parts(E_, A_, P_, positions(E_))
         for d in deaths(E_, A_, P_, T_):
             if d["t"] >= frm: print(say_death(d, T_) + "\n")
+        sys.exit()
+    if a[0] == "npcballs":                                # python3 execution.py npcballs <report id>: NPCs balled by a Dervish, stretch by stretch (round 11, item 4)
+        import moments
+        from scoreboard import Scoreboard
+        st = GameState(Match.from_branch(a[1])); M = moments.Moments(st, Scoreboard(st))
+        for r in npc_balls(Exec(M, a[1])): print(say_npc_balls(r))
         sys.exit()
     if a[0] in ("saves", "checks", "pushed", "escapes", "targets", "snares"):                    # python3 execution.py saves <report id> [m:ss]: saving a flag run, row by row (round 2, 3.1); checks <report id>: round 2's checks of the data on one match
         import moments
