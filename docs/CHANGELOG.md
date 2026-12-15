@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, Situations set 11 up)
+- Situations set 11, "Where we were confused" (20 moments, two questions each: main team in parts, untold splits, when a split ended, collapse or join, a flag in hand), checked against the replays; HANDOFF (no engine file).
+
 ## 2026-12-15 (Opus, Situations set 10 up)
 - Situations set 10, "A push on the flagger, or not" (13 moments, two questions each, checked against the replays); the page shows the gain and give-up prompts only for a set that has them; HANDOFF (no engine file).
 

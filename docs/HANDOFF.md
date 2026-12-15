@@ -10,7 +10,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **Situations set 10, "A push on the flagger, or not":** 13 moments, the first seven matter most; the next build (R-1219) is tested on them. Set 11, where we were confused, follows.
+- **Situations set 10, "A push on the flagger, or not":** 13 moments, the first seven matter most; the next build (R-1219) is tested on them.
+- **Situations set 11, "Where we were confused":** 20 moments, the first ten matter most; after set 10.
 - **Situations set 8, "Round 11, what changed":** his fourteen marks, on the site's Situations page ("I will mark set 8", 15 Dec); our answers (notes, `r11-marks.md`) are
   told to him after he marks. Marks settle PLAN 8 round 12, items g and o.
 
