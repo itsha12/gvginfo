@@ -3602,6 +3602,28 @@ class Moments:
         at = self.P[a][te]                                      # where it lies: where its carrier stood when he put it down
         return all(self.AL[b][u] and self.P[b][u] and d(self.P[b][u], at) < FIGHT_CLOSE for u in range(te, tp + 1))
 
+    def carry_end(self, L, j):
+        """When carry j of the flag life L ended, and how that is known: (second, words for the row).
+          {}               the record has his put-down or capture;
+          end_read         it has none, and the replay shows one (`Match._carries`: the flag object lying where he stood, or his team's capture), his last
+                           in this carry where he took the flag up again;
+          end_not_known    neither: the latest second he can still have had it and what bounds it, the first of his death, the flag's next pickup in the
+                           same life (a team has one flag, R-339), the end of the flag's life and, where none of them ends it, the end of the match. That
+                           second is a limit, not a put-down (R-460).
+        The one reading of a carry's end, asked by `execution._split_defended` and by the runs of `decisions.record`."""
+        a, p0, p1 = L["carries"][j][:3]
+        if p1 is not None: return p1, {}
+        by = [(td, "his death") for td in self.st.death_times.get(a, ()) if td >= p0][:1]
+        if j + 1 < len(L["carries"]):
+            b, p = L["carries"][j + 1][:2]
+            by.append((p, "the flag's next pickup, by " + ("himself" if b == a else self.m.roles[b])))
+        if L["end"] is not None: by.append((L["end"], f"the end of the flag's life ({L['how']})"))
+        t, what = min(by, key=lambda x: x[0]) if by else (self.over if p0 <= self.over else self.T, "the end of the match")      # a flag taken up after the match was over: the end of the recording
+        c = max((c for c in self.m.carries if c["a"] == a and p0 - .05 <= c["s"] / 10 < t), key=lambda c: c["s"], default=None)
+        if c is not None and c["how"] in ("unseen put-down", "unseen capture") and c["e"] / 10 <= t:
+            return c["e"] / 10, {"end_read": "no put-down recorded: " + ("the flag object lies where he stood" if c["how"] == "unseen put-down" else "his team's capture, he at the stand")}
+        return t, {"end_not_known": f"no put-down recorded: over at the latest by {what}"}
+
     def _held_carries(self, L):
         """The seconds of this flag's carries in which it is held at home (R-576: "definitely not a flag run; he just holds the flag for a bit whilst he
         and his team wait in base and never attempts to run the flag", cope v hold 14:09; Men v hold 7:46 and 8:12, hold's Air Ele 3, his team round him at

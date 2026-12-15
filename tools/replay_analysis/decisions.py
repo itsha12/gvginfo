@@ -536,11 +536,11 @@ def record(M, rid, S, job_stretch=None):
         from, to, why and its seconds, since R-1100 counts a run's seconds and these are seconds in which nobody was sent (cope v hold 14:09: a middle
         carry, held). Nothing is cut from the run."""
         T, S = M.T, SPLIT_STEP
-        ser = sorted((c for c in L["carries"] if c[0] in L["serious"]), key=lambda c: c[1])
+        ser = sorted(((c, j) for j, c in enumerate(L["carries"]) if c[0] in L["serious"]), key=lambda x: x[0][1])
         read = []
-        for c in ser:
+        for c, j in ser:
             b = c[0]
-            e0 = c[2] if c[2] is not None else T
+            e0, how_end = M.carry_end(L, j)                             # a carry with no put-down recorded says how its end is read, or that it is not known
             us = [u for u in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S) if M.AL[b][u] and M.P[b][u]]
             pr = sum(1 for u in us if M.part_run_at(b, u)); hd = sum(1 for u in us if M.held_at(b, u))
             either = sum(1 for u in us if M.part_run_at(b, u) or M.held_at(b, u))
@@ -548,7 +548,7 @@ def record(M, rid, S, job_stretch=None):
             if us and pr == len(us): why = "part-run (R-535)"
             elif us and hd == len(us): why = "held at home (R-576)"
             elif us and either == len(us): why = "part-run and held at home (R-535, R-576)"
-            read.append({"carrier": b, "from": round(c[1], 1), "to": round(e0, 1), "why": why, "part_run": pr, "held": hd, "of": len(us)})
+            read.append({"carrier": b, "from": round(c[1], 1), "to": round(e0, 1), "why": why, "part_run": pr, "held": hd, "of": len(us), **how_end})
         if read and all(x["why"] for x in read):
             whys = list(dict.fromkeys(x["why"] for x in read))
             return (whys[0] if len(whys) == 1 else "part-run and held at home (R-535, R-576)"), None, read
@@ -569,14 +569,9 @@ def record(M, rid, S, job_stretch=None):
             off = so.get("set_off") if so else None
             start = off if off is not None else L["start"]
             players = list(dict.fromkeys(L["serious"]))
-            def carry_end(c):
-                """Mend 4: a carry with no end in the flag's record (its carrier died holding it, or it went back in his hands) ends at his death
-                inside the life, else at the life's end; only a flag still in hand at the match's end runs to it (before, any such carry was read
-                to the match's end: hold's Air Ele 2 in febccb6c, dead with the flag at 7:37, his run open to 10:56)."""
-                if c[2] is not None: return c[2]
-                e = L["end"] if L["end"] is not None else over
-                return min([dt for dt in deaths[c[0]] if c[1] <= dt <= e] + [e])
-            ends = [back_at(a, min(max(carry_end(c) for c in L["carries"] if c[0] == a), over)) for a in players]
+            # Mend 4: a carry with no end in the flag's record ends at the first thing that bounds it (`Moments.carry_end`), not at the match's end (hold's
+            # Air Ele 2 in febccb6c, dead with the flag at 7:37, his run open to 10:56 before)
+            ends = [back_at(a, min(max(M.carry_end(L, j)[0] for j, c in enumerate(L["carries"]) if c[0] == a), over)) for a in players]
             end = max(e for e, _ in ends)
             cap_before = prev_cap[0] if prev_cap else None
             after = None
