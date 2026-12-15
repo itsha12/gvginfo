@@ -186,10 +186,12 @@ energy, degen, execution; the last section says where every ruling no other page
   who goes back to run the next flag while the first is still capping; a runner who caps and goes back himself is a
   single run, and a player home from a split who picks up the next flag is no second runner (R-472). The second runner sets off
   before the capper could have got back; he is late when he sets off after the cap (R-1078, amending R-472). It is told from
-  when the second player goes back: until then the first run of the pair is a single run (R-485). The test is
+  when the second player goes back: until then the first run of the pair is a single run (R-485). He has gone back when
+  he leaves his team for home, not when he first shifts homeward among them: a team that caps and afterwards sends a
+  different player is a single run (R-1199: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41; Dz v Team 6:08 a double). The test is
   whether a team mate of the capper walked back for the next flag by the cap, not where he stood at the capture; a
   capper's own set-off is never read before his cap; a double run from its start is one run, told when it starts
-  (R-854). There is no minimum lead: a second runner gone 1 s before the cap counts (R-856). A second runner who leaves the field and stops short of his spawn on his way home has gone back from when he turned for home (R-960: hold v RACK 3:04, Men v RACK 0:51). A hand-off and a double run are told apart afterwards, by what the players go on to do (R-340); in the
+  (R-854). There is no minimum lead: a second runner truly gone 1 s before the cap counts (R-856; its HC v Team example taken back by R-1199). A second runner who leaves the field and stops short of his spawn on his way home has gone back from when he turned for home (R-960: hold v RACK 3:04, Men v RACK 0:51). A hand-off and a double run are told apart afterwards, by what the players go on to do (R-340); in the
   flag grid a hand-off counts as a single run (R-426).
 - A flag returned (R-620, R-622): a flag put down goes back only when an enemy player picks it up, never by itself;
   its cost is the delay of the next cap, the boost it can lose and the player sent back, and what is measured is

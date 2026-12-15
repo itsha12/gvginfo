@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1199 filed)
+- R-1199: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41 are single runs (a second runner is gone from when he leaves his team for home); R-856 item 1's example taken back. Review key: f1-9b5c-29 gains a name check, two rows added (open, owed by round 11's set-off); DEFINITIONS, PLAN 8 item 1, HANDOFF (Book v hook answered; next ruling R-1200).
+
 ## 2026-12-15 (Opus, R-1198 filed)
 - R-1198: Jade's portal is R-312's coral way (R-312 marked); on Isle of the Dead front v back door does not really matter (R-1196's list stands without it). DEFINITIONS' halls' ways line and HANDOFF (the Dead question answered; next ruling R-1199) (documents only).
 
