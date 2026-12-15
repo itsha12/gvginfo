@@ -251,7 +251,7 @@ def _flag_rows(M):
                 if left: first = [c for c in first if c[2] > HANDOFF_GAP_S]      # what was put down as the gates opened was not carried in the match
                 home2 = dbl and not went and M.home_second_runner(r) is not None      # R-1210: a second runner resed at his base or home from a split did not walk back for the flag; what he carried before it lay is his run all the same (R-505: "a player who dies, is resurrected at the base and runs a flag")
                 if (went or left or home2) and M.travelled(f["tm"], first) and not brought:
-                    out.append(dict(f, runner=runner, s0=min(int(r["moment"]) if went else s0, s0, int(r["first_end"])), pick=pick, e=int(r["first_end"]), how="put down", form=None, ids=[a for a in ids if a in r["first_ids"]] or r["first_ids"], held_s=0, other_stand=False, double=dbl, soh=soh))
+                    out.append(dict(f, runner=runner, s0=min(int(r["moment"]) if went else s0, s0, int(r["first_end"])), pick=pick, e=int(r["first_end"]), how="put down", form=None, ids=[a for a in ids if a in r["first_ids"]] or r["first_ids"], held_s=0, other_stand=False, double=dbl, soh=soh, first_leg=lead_ if dbl else None))
                 if left: left_at, pre_row = int(r["first_end"]), False
                 if brought: pre_row = False
                 s0, runner, pick, ids, dbl = int(r["under_way"]), m.roles[r["out_by"]], int(r["chain"]), r["chain_ids"], False
