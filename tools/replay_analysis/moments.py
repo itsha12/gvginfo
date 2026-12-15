@@ -5286,6 +5286,8 @@ def match_records(rid):
     EXTRA[rid]["split_left"] = jobs.split_left(M)   # round 11 (R-1193, R-1092): when each told split left, how it ended, and who was still after it; nothing reads it
     EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
     EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
+    import addedsplits; EXTRA[rid]["added_splits"], EXTRA[rid]["told_split_facts"] = addedsplits.record(M, EXTRA[rid]["two_group_splits"], P), addedsplits.told_facts(M, P)      # round 12, job H: the added splits' ways and when they left, and two facts on each told split; stored, read by nothing (R-496)
+    import ways; EXTRA[rid]["run_door_check"] = [[x["team"], round(x["start"], 1), ways.run_door(M, x), next((f["door"] for f in M.flags_record() if f["tm"] == x["team"] and f["pickup"] == next(c for c in x["carries"] if c[0] in x["serious"])[1]), "none")] for x in M.flag_lives() if x.get("serious")]      # THE CHECK BRANCH ONLY
     return recs
 
 
