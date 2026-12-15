@@ -1765,9 +1765,9 @@ class Moments:
                         a9 = who[i + 1][0] if i + 1 < len(who) else g1 + 1
                         ts, (xs,) = [u for u in times if a0 <= u < a9], ids
                         if not ts or not xs: continue
-                        for b, A in jobs.split_acts(self, foe, ts, [sorted(xs)] * len(ts), [a for a in pl if a not in xs], st.players[foe]).items():
+                        for b, A in jobs.group_acts(self, foe, ts, [sorted(xs)] * len(ts), [a for a in pl if a not in xs], st.players[foe]).items():
                             for x in A: acts[b][x].update(A[x])
-                        for b, A in jobs.split_acts(self, tm, ts, [[]] * len(ts), [], sorted(xs)).items(): acts[b]["flag"].update(A["flag"])
+                        for b, A in jobs.split_acts(self, tm, ts, [[]] * len(ts), [], sorted(xs), {}).items(): acts[b]["flag"].update(A["flag"])
                     act, flag = ({role[b]: x for b in q for x in [jobs.act_stretches(acts[b], times)] if x} for q in (st.players[foe], pl))
                     LF, by = LB[foe], collections.defaultdict(lambda: collections.defaultdict(set))
                     for b in st.players[foe]:

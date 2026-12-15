@@ -1064,6 +1064,19 @@ def split_acts(M, foe, times, Ss, mates, who, waits):
     return out
 
 
+def group_acts(M, foe, times, Ss, mates, who):
+    """`split_acts` about a group no split play counts (the two-groups record). Who of `foe` is up from the base res and not in the defence yet is read as the
+    plays read it (`split_plays`): first as if he stood with nobody, then beside those who defend, each pass only shortening a wait."""
+    waits = {b: res_waits(M, foe, b, times, Ss) for b in who}
+    while True:
+        A = split_acts(M, foe, times, Ss, mates, who, waits)
+        Cs = [[c for c in who if u not in waits[c] and any(u in A[c][k] for k in ("way", "trading"))] for u in times]
+        now_ = {b: res_waits(M, foe, b, times, Ss, Cs) for b in who if waits[b]}
+        moved = [b for b in now_ if now_[b] < waits[b]]
+        if not moved: return A
+        for b in moved: waits[b] = now_[b]
+
+
 def act_stretches(acts, times):
     """One player's acts (`split_acts`) as stretches [act, from, to] over `times`, a flag act by its kind."""
     L = []
