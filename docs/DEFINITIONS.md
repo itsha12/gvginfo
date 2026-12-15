@@ -107,7 +107,10 @@ energy, degen, execution; the last section says where every ruling no other page
   held in (R-1132, amending R-506). But a split the 7 Monk joins stays a split while the Prot and most of the team are
   at home: the home part is the main team (R-1189, R-1139, R-560; Dz v Team 3:24 to 3:46, RACK v chic 25:20 to 26:54,
   "Both are a split"). The name is a label on the parts and cuts no play (R-1134, R-1189). *As built:* a label stored beside the plays (`Moments.name_label`, the record's
-  `name_label`, branch `r8-label`), read by nothing; the plays still use the name of the lines above (R-1134 waits).
+  `name_label`, branch `r8-label`), read by nothing; the plays still use the name of the lines above (R-1134 waits), so today the name does cut plays: a main
+  team pushing up in ones and twos is told as a split, with joins and collapses on it (NwAy v hook 0:16 to 1:56, hdm v Men 9:28; batch read 26).
+  *Claude's reading of his set 7 answers 7 and 11, with R-421, his to overrule:* a main team that pushes onto the other team's ground is never
+  told as a split, nobody joins it and nobody collapses on it. Counted first (PLAN 8 round 12, the split piece).
 - A player cannot be in two fights at once, and some are in neither: moving to position with no output (R-488).
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).
 - On a split: the players who came with it and stand with it, its back line included; brief support is not one more

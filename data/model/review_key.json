@@ -42568,37 +42568,41 @@
    "said": "this is a single run but it's by the stand mes, not mes/a.",
    "choice_text": "",
    "link": "https://tolkano.com/match/1788819414049616 at 7:35",
-   "note": "Not told on round 11's engine (trial 49544454678): hook's carrier is told only as carrying for 16 s while defending, then leaving the defence at 7:42. The runner is party place 5, a Mesmer/Ritualist the engine calls 'Mes/A'; place 3 is the Mesmer/Assassin it calls 'Stand Mes'. The names are the wrong way round (the naming looks for 'Dash', the record says 'Dash PvP'). The match is not in the development set, so both checks are open and not on the owed list.",
+   "note": "Right as told (his word, 15 Dec, after he was told that round 11 no longer tells a run here, only that he carries the flag while defending): 'Crew v hook if it says carries the flag while defending that is fine.' So no single run is asked for. Told on round 11's engine (trial 49544454678): 'Mes/A carries his flag for 16 s while defending', then leaving the defence at 7:42. Left: the name. The runner is party place 5, a Mesmer/Ritualist the engine calls 'Mes/A'; place 3 is the Mesmer/Assassin it calls 'Stand Mes' (the naming looks for 'Dash', the record says 'Dash PvP'). The match is not in the development set, so only a full run reads this row.",
    "checks": [
     {
      "has": {
-      "play": "flag",
+      "play": "split",
+      "side": "defender",
       "team": "hook",
-      "start": [
-       454,
-       470
+      "at": [
+       455,
+       490
       ]
      },
      "want": {
-      "scenario~": "hook single run"
+      "scenario~": [
+       "carries his flag",
+       "while defending"
+      ]
      },
-     "open": true,
-     "why": "'this is a single run'"
+     "was": "'if it says carries the flag while defending that is fine' (15 Dec)"
     },
     {
      "has": {
-      "play": "flag",
+      "play": "split",
+      "side": "defender",
       "team": "hook",
-      "start": [
-       454,
-       470
+      "at": [
+       455,
+       490
       ]
      },
      "want": {
-      "scenario~": "hook single run (Stand Mes)"
+      "scenario~": "Stand Mes carries his flag"
      },
      "open": true,
-     "why": "'it's by the stand mes, not mes/a'"
+     "why": "'it's by the stand mes, not mes/a' (the name only)"
     }
    ]
   }

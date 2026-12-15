@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, batch read 26 filed)
+- His set 7 answers read: the splits' progress stands (964 of 1,022 told the same); two faults found, a main team's push told as a split, and one player's turn read too early. PLAN 8 gains round 12's order of what moves plays; DEFINITIONS, HANDOFF, the archive, WRONG-TURNS rows 90 to 92, WORKFLOW checklist 11 (a marking page is checked against that day's plays).
+- Review key p8-12 (Crew v hook 7:35) follows his word: right as told, carrying the flag while defending; only the Mesmer's name is open (documents and the review key).
+
 ## 2026-12-15 (Opus, batch read 25 filed)
 - Fights: no fight is stored and no edge reading is built; the ten parts, who stands with whom and the marks a cut could be made at are. PLAN 8 item 6, DEFINITIONS, HANDOFF, WRONG-TURNS row 89 (documents only).
 
