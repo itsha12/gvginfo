@@ -819,6 +819,7 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
         second_and_monks(M, attempts, pressure)
         target_morale(M, attempts, pressure)
     out["home_moves"] = home_moves(M, C)
+    out["giving_ground"] = giving_ground(M, attempts)      # round 10, item 6 (R-1169, ENGINE_NOTES 57): the main team goes home; stored, read by nothing (R-496)
     out["deaths_before_clock"] = before_clock(M)
     out["main_fight_states"] = main_fight_states(M, attempts)
     if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
@@ -1051,3 +1052,125 @@ def _space_turns(M, rec, raw, foe, d, TURN_S, TURN_CLOSE, FIGHT_LINK, S, stop="o
             out.append(x)
         i = j + 1
     return out
+
+
+# ---- round 10, item 6: giving ground, the main team goes home (R-1169's grid row "Giving ground"; Fable Analysis 61's read, items 6 and 7, and its
+# section 6.5; print P3, r10-p3; ENGINE_NOTES 57). Stored, with no label of chosen or driven; read by nothing (R-496).
+GIVE_KINDS = ("front footies", "back footies", "front door", "back door", "pit", "base")    # a team's own ground (place_at kinds on its own side; a door is its whole area, R-384, R-1176)
+GIVE_DEPTH = {"front footies": "footies", "back footies": "footies", "front door": "a door", "back door": "a door", "pit": "the pit", "base": "the base"}
+GIVE_ORDER = ("footies", "a door", "the pit", "the base")
+GIVE_MID = ("stand", "greater stand", "field")
+GIVE_LOOK_S = 20        # own deaths, their deaths and kill attempts read from this long before the walk began (P3's 20 s)
+GIVE_GAP_S = 3          # the stay on own ground goes on through gaps this long (P3)
+GIVE_DEEP_S = 30        # how deep it went: read over this long from its arrival (P3)
+GIVE_AFTER_S = 10       # how the stay ended: the main team's place within this long after it (P3)
+GIVE_NOTE = ("one record per move of `Moments.ground` that is a main team's (group 'main') going back and that comes to rest on its own ground (footmen, "
+             "a door, the pit, the base: `to_side` its own side, `to_kind` in GIVE_KINDS, `to_own_ground`), or whose main team is on its own ground within "
+             "GIVE_LOOK_S of its end (`home_at`: the walk goes on past where ground() ends it); t0 the walk's start, t1 its end, as ground() reads them. "
+             "The stay is read from `home_at` (t1 where it is not on its own ground then) while more than half of its living main team (R-335, `main_alive`) stands on its own ground, through gaps of "
+             "GIVE_GAP_S; `stay_s` 0 when it is not there at t1. Deaths and kill attempts from GIVE_LOOK_S before t0 to t1. 'In casting range' is a living "
+             "player of their main team within CAST_R of one of its own (`_reach`). Their split: a split record of `attempts` (not a lone 'other', not left "
+             "behind) on its own ground at t1; `on_their_split_s`, the seconds from t0 to the stay's end in which a player of the walk stands within FIGHT_LINK "
+             "of a player of their split on its own ground (a collapse lands on the split; a move home stays on its own ground); its own split: one under way at t0. Its runner away: a flag run of `tested.flag_runs` under way at t0 "
+             "whose runner is not of the walk. No label of chosen or driven; nothing reads these (R-496).")
+
+
+def giving_ground(M, attempts=None):
+    """Round 10, item 6. Every time a main team gives ground to its own base, the fields of print P3 on the engine's own ground-back move. A field which
+    cannot be read carries why (R-460)."""
+    import tested
+    from common import CAST_R, FIGHT_LINK
+    st, m, T, over, AL, P = M.st, M.m, M.T, M.over, M.AL, M.P
+    if M.hall is None: return {"not_read": "no hall", "moves": []}
+    end_s = int(min(T, over))
+    side = dict(st.side)
+    role = lambda a: m.roles[a]
+    pl = lambda a, u: M.place_at(a, u) if 0 <= u <= T and AL[a][u] and P[a][u] else None
+    def on_own(a, u, tm):
+        p = pl(a, u)
+        return p is not None and p[1] == side.get(tm) and p[0] in GIVE_KINDS
+
+    def cat(tm, u):                                          # where the living main team stands: own ground, the enemy's, the middle, mixed; None under two
+        if not 0 <= u <= T: return None
+        L = [a for a in M.main_alive(tm, u) if P[a][u]]
+        if len(L) < 2: return None
+        ps = [pl(a, u) for a in L]
+        n_own = sum(1 for p in ps if p and p[0] in GIVE_KINDS and p[1] == side.get(tm))
+        n_en = sum(1 for p in ps if p and p[0] in GIVE_KINDS and p[1] is not None and p[1] != side.get(tm))
+        n_mid = sum(1 for p in ps if p and p[0] in GIVE_MID)
+        return "own" if n_own * 2 > len(L) else "enemy" if n_en * 2 > len(L) else "mid" if n_mid * 2 > len(L) else "mixed"
+
+    def in_range(tm, u):
+        if not 0 <= u <= T: return False
+        mine = [a for a in M.main_alive(tm, u) if P[a][u]]
+        theirs = [e for e in M.main_alive(3 - tm, u) if P[e][u]]
+        return any(M._reach(P[a][u], P[e][u]) < CAST_R for a in mine for e in theirs)
+
+    splits = [x for x in M.attempts() if x["kind"] == "split" and x.get("solo") != "other" and not x.get("left_behind")]
+    runs = tested.flag_runs(M)
+    deaths = sorted((t, m.team(a), a) for a, ts in st.death_times.items() for t in ts if 0 <= t < over)
+    out = []
+    for g in M.ground():
+        tm = g["tm"]
+        if g["group"] != "main" or g["way"] != "back": continue
+        t0, t1, ids = int(g["t0"]), int(g["t1"]), list(g["ids"])
+        to_own = g["to_side"] == side.get(tm) and g["to_kind"] in GIVE_KINDS
+        home = next((u for u in range(t1, min(t1 + GIVE_LOOK_S, end_s) + 1) if cat(tm, u) == "own"), None)     # it reaches its own ground at its arrival or within P3's 20 s after
+        if not to_own and home is None: continue
+        # the stay on its own ground from the second it is there
+        u, gap, last = (home if home is not None else t1), 0, None
+        while u <= end_s:
+            if cat(tm, u) == "own": last, gap = u, 0
+            else:
+                gap += 1
+                if gap > GIVE_GAP_S: break
+            u += 1
+        stay_end = last
+        h0 = home if home is not None else t1
+        stay_s = 0 if stay_end is None else stay_end - h0 + 1
+        span = range(h0, (stay_end if stay_end is not None else h0) + 1)
+        deep = [GIVE_DEPTH[pl(a, x)[0]] for x in range(h0, min(h0 + GIVE_DEEP_S, stay_end if stay_end is not None else h0) + 1)
+                for a in M.main_alive(tm, x) if on_own(a, x, tm)]
+        rng = [x for x in span if in_range(tm, x)] if stay_s else []
+        best = run_ = 0
+        for i, x in enumerate(rng):
+            run_ = run_ + 1 if i and rng[i - 1] == x - 1 else 1; best = max(best, run_)
+        # how the stay ended
+        if stay_end is None: how = "not on its own ground at its arrival"
+        elif stay_end >= end_s - 2: how = "to the end of the match"
+        else:
+            went = set(ids)
+            dead = [a for a in went if any(h0 <= t <= stay_end + 2 for t in st.death_times.get(a, ()))]
+            after = next((c for c in (cat(tm, x) for x in range(stay_end + 1, min(stay_end + GIVE_AFTER_S, end_s) + 1)) if c != "mixed"), "mixed")
+            if len(went) >= 2 and len(dead) >= max(len(went) - 1, 1): how = "wiped"
+            elif after in ("mid", "enemy"): how = "comes out"
+            elif after is None: how = "main team down to one or none"
+            elif after == "own": how = "a break of more than GIVE_GAP_S, then its own ground again"
+            else: how = "leaves its own ground (mixed)"
+        theirs_on = [x for x in splits if x["tm"] == 3 - tm and x["t_in"] <= t1 <= x["t1"]]
+        their_split_ids = {a for x in theirs_on for a in x["ids"] if on_own(a, t1, tm)}
+        with_split = sorted({role(a) for a in ids for e in their_split_ids if pl(a, t1) and P[e][t1] and M._reach(P[a][t1], P[e][t1]) < FIGHT_LINK})
+        def on_split(u):                                     # a player of the walk within FIGHT_LINK of a player of their split standing on its own ground
+            sp = {a for x_ in splits if x_["tm"] == 3 - tm and x_["t_in"] <= u <= x_["t1"] for a in x_["ids"] if on_own(a, u, tm)}
+            return any(pl(a, u) and P[e][u] and M._reach(P[a][u], P[e][u]) < FIGHT_LINK for a in ids for e in sp)
+        on_split_s = [u for u in range(t0, (stay_end if stay_end is not None else t1) + 1) if on_split(u)]
+        x = {"t": g["t"], "t0": t0, "t1": t1, "tm": tm, "team": m.tag[tm], "from": g["from"], "to": g["to"], "dist": g["dist"],
+             "n": g["n"], "who": [role(a) for a in ids], "pressed": g["pressed"], "followed": g["followed"],
+             "to_own_ground": to_own, "home_at": home, "stay_s": stay_s, "stay_end": stay_end, "deepest": max(deep, key=GIVE_ORDER.index) if deep else None,
+             "own_deaths_before": [[round(t, 1), role(a)] for t, k, a in deaths if k == tm and t0 - GIVE_LOOK_S <= t <= t1],
+             "their_deaths_before": [[round(t, 1), role(a)] for t, k, a in deaths if k != tm and t0 - GIVE_LOOK_S <= t <= t1],
+             "their_main_in_range_at_start": in_range(tm, t0), "their_main_in_range_at_arrival": in_range(tm, t1),
+             "their_main_in_range_s": len(rng), "their_main_in_range_longest_s": best,
+             "their_split_in_base": [[x_["t_in"], x_["t1"], len(x_["ids"])] for x_ in theirs_on],
+             "their_players_in_base": len(M.in_base_of(tm, t1)), "with_their_split_at_arrival": with_split,
+             "on_their_split_s": len(on_split_s), "on_their_split_from": on_split_s[0] if on_split_s else None,
+             "own_split_out": [[x_["t0"], x_["t_in"], x_["t1"], len(x_["ids"])] for x_ in splits if x_["tm"] == tm and x_["t0"] <= t0 <= x_["t1"]],
+             "to_base_res_s": round(st.next_res(t0) - t0),
+             "runner_away": [role(r["runner"]) for r in runs if r["tm"] == tm and r["leave"] <= t0 <= (r["end"] if r["end"] is not None else over) and r["runner"] not in ids],
+             "ends": how}
+        if attempts is None: x["kill_attempts_why"] = "no kill attempts given (execution.attempts not read)"
+        else:
+            x["kill_attempts"] = [[a["t"], a["kind"], a["target"], bool(a["killed"]), a.get("id") in ids] for a in attempts
+                                  if a.get("tm") == 3 - tm and t0 - GIVE_LOOK_S <= a["t"] <= t1]
+        out.append(x)
+    return {"note": GIVE_NOTE, "moves": out}
