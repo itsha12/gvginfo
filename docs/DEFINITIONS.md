@@ -1013,6 +1013,17 @@ energy, degen, execution; the last section says where every ruling no other page
   is no stand-off, for 12 s or longer at that one number, in the seconds no play of either team covers. Execution only.
   The even fight is no play of its own (R-1034, amending R-1015 and R-1016): a fight lies under every decision, a
   decision sets its terms and the fight is where it is carried out; R-1015's start and end conditions fall away.
+- A fight (R-1197, his design; restating R-1034 with the fight as the record): every fight, whatever its size, is one
+  account of how it was won or lost, in his ten parts: spikes offensively, spikes defensively, interrupts by the
+  team's need, shutdown defensive, shutdown offensive (Shame, Migraine, Cry of Frustration among it), cleans (no Deep
+  Wound; Blind and Cripple only on frontliners, Blind on rangers and spear paragons), reses, monk output, damage
+  output (against players of that or similar bars), monk energy; with the terms it is fought on, the dying player's
+  own play, and kill attempts that are not spikes under parts 1 and 2. Each part against the usual of the top third of
+  players (by the team's strength rating, for each kind of bar), judged by category of build faced only where that
+  differs. Its end: the players who can cast on one another (R-1110), from when the sides come into reach until one
+  side is dead or they have been out of reach 12 s, one setting; a player resed in it or back from the base res joins
+  it. It stores each side's deaths and its terms, no word for the winner (round 15). A shortfall is a reading, not
+  advice, until its test shows it. *Not built:* round 12, PLAN 8 item 6; a count of fights on the 82 first.
 - The faults read from the records with the skill tags (stage 3 of the catalogue), as read: a knockdown by Bull's
   Strike (the knockdown names it); a Cripple at a melee hit by an attacker with Harrier's Grasp up, no other Cripple
   skill cast on him then; every hit Empathy did to him (the warrior's fault or the monks', by his team's objective);

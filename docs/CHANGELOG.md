@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, PLAN 12 rounds filed)
+- PLAN 12's grid rows moved to R-1191's rounds 11 to 16 (put off, parked, dropped per R-1192, R-1193; fights R-1197, doors R-1195, R-1196, R-1198, NPCs balled R-1200); DEFINITIONS gains the fights line (R-1197); HANDOFF's Lord play rows to round 12 (documents only).
+
 ## 2026-12-15 (Opus, R-1200 filed)
 - R-1200 (NPCs balled: more than one NPC on a swing, a knight or footman among them; archers and the Lord's room not ballable): DEFINITIONS, PLAN 8 round 11 item 4, HANDOFF next ruling R-1201 (documents only).
 

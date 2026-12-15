@@ -33,11 +33,11 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   whose players hit the Lord; a kill's last seconds to the play that won it (the print's 2,183 s under no play, e.g. Fun
   v hold 11:33 to 11:37, https://tolkano.com/match/1792258899531919); the final play's start tested on his seconds (HC
   v Men 22:37, https://tolkano.com/match/1793918450769290, with DEFINITIONS' three) and his eight marked end rows, any
-  start earlier than 22:37 shown to him. End rows read (batch read 11 s2, 4 hold, 4 move; when round 11 builds, the key
+  start earlier than 22:37 shown to him. End rows read (batch read 11 s2, 4 hold, 4 move; when round 12 builds, the key
   not changed now): Claude rewrites p4-10, p4-11, p4-12 to the play for 28:00, their seconds kept as tests of the start;
   the three Lord-line rows (f1-d492-63, p4-4, p4-8) get new checks from R-1187 and his 14 Dec words; who is sent counted
   from setting out. R-1180's "from the second the later one turns" is not built as worded: a print of three candidate
-  starts first (s2c). Held for round 11's list, nothing waits on him now: L-1 Dz v Crew 21:52, final play or Crew's
+  starts first (s2c). Held for round 12's list (R-1194), nothing waits on him now: L-1 Dz v Crew 21:52, final play or Crew's
   split (`batch-read-11.md`, "For him"); L-2 what starts the final play when one team keeps all home (same place).
 - **His word 14 Dec:** keep building round 10 as long as we can; a spare Fable may serve as an Opus builder.
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
