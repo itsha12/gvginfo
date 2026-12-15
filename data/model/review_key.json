@@ -30368,7 +30368,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
   },
   {
    "id": "f1-3d0f-4",
@@ -30488,7 +30489,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "His newer answer (Situations set 9, card 16, 15 Dec): a push on their flagger, no split. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
   },
   {
    "id": "f1-3d0f-6",
@@ -30568,7 +30570,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
   },
   {
    "id": "f1-3d0f-8",
@@ -30628,7 +30631,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
   },
   {
    "id": "f1-3d0f-9",
@@ -30919,7 +30923,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "His newer answer (Situations set 9, card 18, 15 Dec): a push on their flagger, no split. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
   },
   {
    "id": "f1-3d0f-12",
@@ -31178,7 +31183,7 @@
     "said": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
     "choice_text": "fewer: some within casting range are not defending it (name who in your reason)"
    },
-   "note": "His set-5 card 5 changes this row's defenders: Mes/A, Stand Mes, 8 Monk, not the AoB Derv (was Mes/A, 8 Monk, AoB Derv). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then. His words of 13 Dec confirm the mark ('HC v cope at 1:58: the AoB derv does NOT defend'); the checks stay and still fail: owed (Fable Analysis 50, read 1). His second words of 13 Dec ask whether it is a timing issue ('HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'); the checks stay and still fail: owed.",
+   "note": "His set-5 card 5 changes this row's defenders: Mes/A, Stand Mes, 8 Monk, not the AoB Derv (was Mes/A, 8 Monk, AoB Derv). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then. His words of 13 Dec confirm the mark ('HC v cope at 1:58: the AoB derv does NOT defend'); the checks stay and still fail: owed (Fable Analysis 50, read 1). His second words of 13 Dec ask whether it is a timing issue ('HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'); the checks stay and still fail: owed. His newer answer (Situations set 9, card 18, 15 Dec): a push on their flagger, no split. It stands over the mark 'correct' for the name. The checks change when the push or split build lands.",
    "answered": {
     "on": "2026-12-13",
     "asked": "Fable Analysis 47 (12 Dec) put to him five set-5 rows on who defends a split as still read wrong; this row was one.",
@@ -42603,6 +42608,752 @@
      },
      "open": true,
      "why": "'it's by the stand mes, not mes/a' (the name only)"
+    }
+   ]
+  },
+  {
+   "id": "p10-1",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 1",
+   "question": "What is this: HC's Ranger?",
+   "row": 1,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's Isle",
+   "window": [
+    20,
+    170
+   ],
+   "type": "split",
+   "shown": "HC v cope, Nomad's Isle. https://tolkano.com/match/1793739866203515 Watch 0:20 to 2:50. | HC's Ranger (3) is at cope's front door from 0:30 and goes on into their pit from 1:22. He stays to the end of the clip. He is alone there until HC's AoB Derv (2), Prot (6) and Hammer (1) come to the front door at 1:44 to 1:48. | cope's flag: their Mes/A (4) picks it up at 0:28 and is hit by the Ranger from 0:41 to 0:49. He carries it off their front door at 0:51 and caps at 1:21. They do not carry another before 2:50. | Outside archer: killed by the Ranger at 1:17. Footmen: none hit. | Pit NPCs: the Ranger kills two knights (1:38, 1:53), two archers in the pit (2:11, 2:24) and a bodyguard (2:36). | The rest of HC are at the stand until about 1:40, apart from a defence at home against cope's Ranger. Most of cope are at the stand too. Their Hammer (1) hits HC's Ranger from 0:52 to 0:58, then leaves him. | What is this: HC's Ranger?",
+   "mark": "in his words",
+   "said": "about 1:15.",
+   "choice_text": "a push that turned into a split (say about when)",
+   "link": "https://tolkano.com/match/1793739866203515 at 0:20",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-3, f1-3d0f-7, f1-3d0f-8, f1-3d0f-15. Every check is open until the push or split build.",
+   "checks": [
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       20,
+       70
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "open": true,
+     "why": "'about 1:15.' (Situations set 9; owed until the push or split build)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       75,
+       170
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "open": true,
+     "why": "'about 1:15.' (Situations set 9; owed until the push or split build)"
+    }
+   ]
+  },
+  {
+   "id": "p10-2",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 2",
+   "question": "You have called this a push. From 1:30 the four are in hook's pit, and the AoB Derv hits both knights for about ten seconds. Does that change it?",
+   "row": 2,
+   "rid": "dae60f33-00a0-5b98-ae10-69a8b5424269",
+   "match": "NwAy v hook, Corrupted Isle",
+   "window": [
+    16,
+    116
+   ],
+   "type": "split",
+   "shown": "NwAy v hook, Corrupted Isle. https://tolkano.com/match/1789839560627151 Watch 0:16 to 1:56. | NwAy's AoB Derv (1) is at hook's front door from 0:19 and the 7 Monk (7) from about 0:33. The Stand Mes (5) is there from 0:23 to 0:37 and again from 1:12. The Hammer (2) fights at the stand and comes to hook's front door at 1:14. The four are in hook's pit from 1:30 to 1:36 and back at the front door at 1:51. The Prot (6) stays on NwAy's side until about 1:40. | hook's flag: their Hammer (4) carries it off their ground at about 0:23 and caps at 0:38. The AoB Derv stays. Their Mesmer (5) picks up the next one at 0:49. The AoB Derv hits him from 0:57 and kills him at hook's front door at 1:17. hook do not pick a flag up again before 1:56. | Footmen and outside archer: the AoB Derv kills two footmen (0:40, 0:43) and the outside archer (0:42). | Pit NPCs: the AoB Derv hits both of hook's knights from 1:30 to 1:40. The Hammer and the Stand Mes hit them once or twice at about 1:37. Neither knight dies. | Players: the Hammer and the Stand Mes kill hook's Hammer at 1:23. The 7 Monk heals the AoB Derv and the Hammer. Meanwhile hook's Air Ele (1), Fire Ele (2) and Ritualist (3) are at NwAy's footmen, mostly the back ones, until about 1:20 to 1:40, and their 8 Monk (8) until about 1:05. NwAy's Mes/A (4), Prot and 8 Monk (8) are home against them. NwAy's Dervish (3) is there too, but leaves with NwAy's flag at about 0:50 and caps at 1:08. | You have called this a push. From 1:30 the four are in hook's pit, and the AoB Derv hits both knights for about ten seconds. Does that change it?",
+   "mark": "in his words",
+   "said": "I would say this is mainteam pushing around 1:27 (after they kill flagger). They are still on the flag path, came in through front door, pushed the flagger, killed the flagger, and are taking advantage of the death to take NPCs. They are still in a position to push the flagger again if he reses and tried to run. But honestly, if this is called a split that's fine.",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1789839560627151 at 0:16",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: p8-7 (set 7, play 7), R-1216, R-1217. Every check is open until the push or split build. \"honestly, if this is called a split that's fine\" from about 1:27: either name passes there.",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "NwAy",
+      "at": [
+       49,
+       80
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": "Mesmer"
+     },
+     "open": true,
+     "why": "'I would say this is mainteam pushing around 1:27 (after they kill flagger). They are still on the flag path, came in through front door, pushed the flagger, killed the flagger, and are taking advantage of the death to take NPCs. They are still in a position to push the flagger again if he reses and tried to run. But honestly, if this is called a split that's fine.' (Situations set 9; owed until the push or split build)"
+    }
+   ]
+  },
+  {
+   "id": "p10-3",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 3",
+   "question": "What is this: HC's Hammer, Ranger and Prot?",
+   "row": 3,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's Isle",
+   "window": [
+    265,
+    346
+   ],
+   "type": "split",
+   "shown": "HC v cope, Nomad's Isle. https://tolkano.com/match/1793739866203515 Watch 4:25 to 5:46. | HC's Hammer (1), Ranger (3) and Prot (6) are at cope's front door from about 4:28. The Hammer and the Ranger go into cope's pit at about 5:15 and the Prot stays at the front door behind them. | cope's flag: they do not carry one in the clip. | Footmen and outside archer: none hit. | Pit NPCs: the Hammer hits the Guild Lord for 2 seconds at 5:32. The three hit no other, and kill none. | Who they kill: cope's 8 Monk (8) at 5:02, Hammer (1) at 5:06 and Mes/A (4) at 5:29. The Prot heals the Ranger and the Hammer. | The other five of HC are at home or near the stand until about 5:20, then come to cope's front door. Most of the rest of cope are at the greater stand or HC's front door until about 5:10, then go home. | What is this: HC's Hammer, Ranger and Prot?",
+   "mark": "in his words",
+   "said": "HC's mainteam of 5 is on backside.",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1793739866203515 at 4:25",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-20. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       265,
+       346
+      ]
+     },
+     "want": {},
+     "why": "'HC's mainteam of 5 is on backside.' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-4",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 4",
+   "question": "What is this: RACK's Ranger?",
+   "row": 4,
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's Isle",
+   "window": [
+    655,
+    792
+   ],
+   "type": "split",
+   "shown": "Men v RACK, Nomad's Isle. https://tolkano.com/match/1793648539626584 Watch 10:55 to 13:12. | RACK's Ranger (3) goes alone to Men's front door at 10:59, is by their back door for most of 11:18 to 12:11, and is back at the front door at 12:12. He is in their pit from 12:24 to 12:41, then at their front door to the end. RACK's 7 Monk (7) comes to him there at 12:47 and dies at 13:07. | Neither team carries a flag in the clip. | Outside archer: the Ranger kills him at 11:36. Footmen: none hit. | Pit NPCs: the Ranger hits a knight for 2 seconds at 12:27. The knight does not die. | Men's Mes/A (4) is home against him from 11:32, and Men's Hammer (2) from 12:41. The rest of RACK are in or near their own base, with most of Men at their front door. | What is this: RACK's Ranger?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1793648539626584 at 10:55",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-45cf-22, f1-45cf-24, f1-45cf-25. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       655,
+       792
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-5",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 5",
+   "question": "What is this: RACK's Dervish?",
+   "row": 5,
+   "rid": "a8ba43a8-7703-5131-a6ce-9e274fbd3ac4",
+   "match": "옷옷옷옷 v RACK, Isle of Solitude",
+   "window": [
+    880,
+    972
+   ],
+   "type": "split",
+   "shown": "옷옷옷옷 v RACK, Isle of Solitude. https://tolkano.com/match/1792262302849712 Watch 14:40 to 16:12. | RACK's Dervish (3) goes alone to 옷옷옷옷's front door at 14:48 and into their pit from 15:09 to 15:35. He goes out to open ground, is at their back door from 15:51 to 16:02, and goes into the pit again. He dies there at 16:09. | Neither team carries a flag in the clip. | Footmen and outside archer: he hits none. | Pit NPCs: he hits the Guild Lord for 2 seconds at 15:12. He hits no other, and kills none. | The rest of RACK are defending their own base and losing it. Most of 옷옷옷옷 are in or outside it. All of RACK's other seven die or are already dead at some point in the clip, and only the Ritualist (4) and 8 Monk (8) are alive for most of it. 옷옷옷옷's 7 Monk (7) comes home at about 14:48, hits the Dervish from 14:54 and stays near him to the end. | What is this: RACK's Dervish?",
+   "mark": "in his words",
+   "said": "definitely a split, this is one of the situations it goes through frontdoor.",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1792262302849712 at 14:40",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-a8ba-34. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       880,
+       972
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ]
+     },
+     "why": "'definitely a split, this is one of the situations it goes through frontdoor.' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-6",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 6",
+   "question": "What is this: Team's Hammer and Ritualist?",
+   "row": 6,
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's Isle",
+   "window": [
+    200,
+    252
+   ],
+   "type": "split",
+   "shown": "Dz v Team, Druid's Isle. https://tolkano.com/match/1788982635129939 Watch 3:20 to 4:12. | Team's Hammer (1) and Ritualist (5) are at Dz's back door from 3:30 to 3:42. They cross the open ground on Dz's side, pass Dz's front door at 3:53 to 3:58, and are back at the greater stand by 4:02. | Team's 7 Monk (7) is at the back door with them from 3:32 and dies there at 3:43. The Ritualist heals him and the Hammer. | Dz's flag: their Mesmer (7) picks it up at 3:21, carries it off their front door at about 3:40 and caps at 4:01. | They hit no footman, no outside archer and no pit NPC. | Dz's Prot (6) is on them from about 3:36 and follows them from the back door to the front door and out. Dz's WoC Monks (1), (4) and (5) come to the back door at about 3:36 to 3:40. Nobody of Dz is standing at the front door when they pass it. Team's Mes/A (4), Prot (6) and 8 Monk (8) are at home until about 3:43, and their Warrior (2) is dead. | What is this: Team's Hammer and Ritualist?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1788982635129939 at 3:20",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-15a2-5, f1-15a2-6. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "at": [
+       200,
+       252
+      ]
+     },
+     "want": {},
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-7",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 7",
+   "question": "What is this: Team's Warrior and Mes/A?",
+   "row": 7,
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's Isle",
+   "window": [
+    255,
+    310
+   ],
+   "type": "split",
+   "shown": "Dz v Team, Druid's Isle. https://tolkano.com/match/1788982635129939 Watch 4:15 to 5:10. | Team's Warrior (2) and Mes/A (4) are at Dz's back door from 4:23 to 4:32, cross the open ground on Dz's side, and are at Dz's front door from 4:45 to 4:57. The Mes/A dies on the open ground at 5:05. The Warrior is at Dz's back door again from 5:07. | Dz's flag: Dz do not carry one in the clip. | Who they hit: Dz's Mesmer (7), from 4:48, and they kill him at Dz's front door at 4:56. | Footmen, outside archer and pit NPCs: none hit. | The rest of Dz are at or near the stand, and most of Team. Team cap at 4:41. Team's Hammer (1) dies at 4:34 on the open ground on Dz's side. Team's Prot (6) is at Dz's back door from 5:02 to 5:09. | What is this: Team's Warrior and Mes/A?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1788982635129939 at 4:15",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-15a2-9, f1-15a2-11, f1-15a2-12. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "at": [
+       255,
+       310
+      ]
+     },
+     "want": {},
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-8",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 8",
+   "question": "What is this: Team's Warrior and 7 Monk?",
+   "row": 8,
+   "rid": "15a20f7a-0112-519a-a5f9-797a6822bf1b",
+   "match": "Dz v Team, Druid's Isle",
+   "window": [
+    305,
+    384
+   ],
+   "type": "split",
+   "shown": "Dz v Team, Druid's Isle. https://tolkano.com/match/1788982635129939 Watch 5:05 to 6:24. | Team's Warrior (2) is at Dz's back door from 5:07 and the 7 Monk (7) from 5:21. They go in and out between the back door and the open ground on Dz's side. The Warrior leaves at about 6:13. The 7 Monk dies on the open ground at 6:22. | Dz's flag: their 8 Monk (8) picks it up at the front door at 5:15, puts it down at 5:24, and picks it up again at 5:40. He leaves with it and puts it down at 5:48. Their Mesmer (7) takes it on at 5:50 and caps at 6:10. | Who they hit: Dz's 8 Monk, by the Warrior at 6:02 to 6:06. The 7 Monk heals the Warrior. | Footmen, outside archer and pit NPCs: none hit. | Dz's 8 Monk is the only one near them until more of Dz come at about 6:14. Most of both teams are at or near the stand. Team's Ritualist (5) is at Dz's back door from 5:40 to 5:52. | What is this: Team's Warrior and 7 Monk?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1788982635129939 at 5:05",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-15a2-13. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "at": [
+       305,
+       384
+      ]
+     },
+     "want": {},
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-9",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 9",
+   "question": "What is this: cope's Ranger?",
+   "row": 9,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's Isle",
+   "window": [
+    384,
+    431
+   ],
+   "type": "split",
+   "shown": "HC v cope, Nomad's Isle. https://tolkano.com/match/1793739866203515 Watch 6:24 to 7:11. | cope's Ranger (3) leaves by cope's own back door at about 6:28, crosses the open ground alone and is at HC's back door from 6:45 until the game ends at 7:11. | HC's flag: HC do not carry one in the clip. | Outside archer: the Ranger kills him at 6:56. Footmen: none hit. Pit NPCs: none hit. | HC's Mes/A (4) comes home at 6:48 and is at the back door at about 6:55 to 7:01. The two do not hit each other. | The other seven of HC are in cope's pit and kill their Guild Lord at 7:10. The rest of cope are dead or at home, but for their Hammer (2), who goes to the stand at about 7:02. | What is this: cope's Ranger?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1793739866203515 at 6:24",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-25. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "cope",
+      "at": [
+       384,
+       431
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-10",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 10",
+   "question": "What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+   "row": 10,
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted Isle",
+   "window": [
+    38,
+    180
+   ],
+   "type": "split",
+   "shown": "Men v NwAy, Corrupted Isle. https://tolkano.com/match/1789851043710915 Watch 0:38 to 3:00. | NwAy's Dervish (3) is at Men's back footmen from 0:24. NwAy's Hammer (2), Mes/A (4) and 8 Monk (8) join him by the back door at about 0:41 to 0:43. All four go into Men's base and pit. They come out by the front door: the Hammer at about 2:00, the others at about 2:58. | Men's flag: their Mes/A (4) picks it up at 0:38 and puts it down on their own ground at 0:45. Men do not pick it up again in the clip. | Footmen: the Dervish kills two at the back (0:39, 0:40). | Pit NPCs: the Dervish kills a knight (1:47), an archer in the pit (2:10) and, with the Mes/A, the other knight (2:31). He also hits a second archer in the pit from 2:19 to 2:34, who does not die. | The 8 Monk heals the Dervish and the Mes/A. The Hammer fights Men's Prot (6), 8 Monk (8) and Mes/A, who are home against the four. The rest of NwAy defend their own pit against the other five of Men until about 2:05. Men's five then leave, and NwAy's four follow them out and are at Men's front door from about 2:50. | What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1789851043710915 at 0:38",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-c19f-4. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "NwAy",
+      "at": [
+       38,
+       180
+      ]
+     },
+     "want": {},
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-11",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 11",
+   "question": "What is this: RACK's Ranger?",
+   "row": 11,
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's Isle",
+   "window": [
+    190,
+    250
+   ],
+   "type": "split",
+   "shown": "Men v RACK, Nomad's Isle. https://tolkano.com/match/1793648539626584 Watch 3:10 to 4:10. | RACK's Ranger (3) is at Men's front door from 3:13 to 3:36, at their back door from 3:37 to 4:00, and dies just outside at 4:07. RACK's Hammer (1) is at Men's front door as well, from 3:21 to 3:40, then goes home. | Men's flag: their Mes/A (4) already has it out when the Ranger comes. He is back at Men's front door with it from about 3:21 and puts it down there at 3:52. | Outside archers: the Ranger kills one at 3:36 and hits another for 2 seconds at 3:47. Footmen: none hit. | Pit NPCs: none hit. | Men's Hammer (2) and Mes/A kill him. The rest of RACK are at their own front door or the greater stand. Men have three to five at RACK's front door. | What is this: RACK's Ranger?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1793648539626584 at 3:10",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-45cf-11. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       190,
+       250
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-12",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 12",
+   "question": "What is this: HC's Ranger?",
+   "row": 12,
+   "rid": "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96",
+   "match": "HC v Team, Imperial Isle",
+   "window": [
+    115,
+    250
+   ],
+   "type": "split",
+   "shown": "HC v Team, Imperial Isle. https://tolkano.com/match/1793916787231830 Watch 1:55 to 4:10. | HC's Ranger (3) goes alone from the greater stand to Team's back door at 2:01 and stays to 4:03. He dies just outside at 4:07. | Team's flag: they cap at 2:20 and do not pick up the next one until 4:02, when their Monk (5) has it. | Outside archer: the Ranger hits him from 2:36 to 3:57, on and off. He does not die. Footmen: none hit. | Pit NPCs: the Ranger hits an archer that belongs to the pit from 2:10 to 3:47, on and off. He does not die. No other is hit. | Team's 8 Monk (8) is the only one home against him, from 2:09, and kills him. Nearly everyone else in both teams is at the stand. | What is this: HC's Ranger?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1793916787231830 at 1:55",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-9b5c-5. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       115,
+       250
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-13",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 13",
+   "question": "What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+   "row": 13,
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted Isle",
+   "window": [
+    425,
+    474
+   ],
+   "type": "split",
+   "shown": "Men v NwAy, Corrupted Isle. https://tolkano.com/match/1789851043710915 Watch 7:05 to 7:54. | NwAy's Hammer (2), Dervish (3), Mes/A (4) and 8 Monk (8) are in Men's base and at its front door. They go out by the back door between 7:21 and 7:51. The Dervish turns back to Men's back door at 7:57 and stays; the other three go home. | Men's flag: Men do not carry one in the clip. | Footmen and outside archer: none hit. Pit NPCs: none hit in the clip. The Dervish hit the Guild Lord from 5:04 to 5:27, before the other three came. | Who they hit: Men's Hammer (1), Prot (6) and 8 Monk (8). Nobody dies there. NwAy's 8 Monk heals the Mes/A. | The other four of NwAy are at their own front door, against the other four of Men, who move between that door and the greater stand. Men's Hammer, Mes/A (4), Prot and 8 Monk are home against the four. | What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1789851043710915 at 7:05",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-c19f-15. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "NwAy",
+      "at": [
+       425,
+       474
+      ]
+     },
+     "want": {},
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-14",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 14",
+   "question": "What is this: NwAy's Dervish?",
+   "row": 14,
+   "rid": "c19f13e3-7c93-5ea8-ae4c-16f2d75104da",
+   "match": "Men v NwAy, Corrupted Isle",
+   "window": [
+    854,
+    946
+   ],
+   "type": "split",
+   "shown": "Men v NwAy, Corrupted Isle. https://tolkano.com/match/1789851043710915 Watch 14:14 to 15:46. | NwAy's Dervish (3) is in and around Men's base and pit to 15:23, then at Men's front door to 15:46, when the game ends. He first came by the back door, at 12:46. | Men's flag: their 8 Monk (8) picks it up at 15:26 and has it at the front door. The Dervish hits him from 15:31 to 15:40. | Footmen and outside archer: none hit. Pit NPCs: none hit in the clip. He hit the Guild Lord from 13:09 to 13:29, before it. | He also hits the 8 Monk from 14:36 to 14:49 and the Mes/A (4) at 14:34 and 15:12. Those two are at home against him. | The other six of Men are in NwAy's pit or at its front door, where six of NwAy die. NwAy's Hammer (2) is in Men's base and at its front door as well, from 14:16 to 14:56, then goes home. Men kill NwAy's Guild Lord at 15:44. | What is this: NwAy's Dervish?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1789851043710915 at 14:14",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-c19f-36. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "NwAy",
+      "at": [
+       854,
+       946
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ]
+     },
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-15",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 15",
+   "question": "What is this: hold's Air Ele, Fire Ele and 8 Monk?",
+   "row": 15,
+   "rid": "572c2f95-b108-5dea-a98d-e7f39ae64514",
+   "match": "Men v hold, Isle of Meditation",
+   "window": [
+    181,
+    442
+   ],
+   "type": "split",
+   "shown": "Men v hold, Isle of Meditation. https://tolkano.com/match/1793564937212998 Watch 3:01 to 7:22. | hold's Air Ele (1), Fire Ele (2) and 8 Monk (8) are at Men's back door from 3:16. They step out to the open ground and come back more than once. They are in Men's pit from 5:03 to 5:17, then at or near the back door until they leave at about 7:10. | Men's flag: their Ritualist (4) has it at the greater stand, on and off. Men do not cap in the clip. | Outside archer: killed by the two Eles at 3:46. Footmen: none hit. | Pit NPCs: the two Eles kill a knight at 5:07. The Fire Ele hits an archer that belongs to the pit once, at 6:36, who does not die. | Players: they kill Men's Hammer (2) at 5:37 and Ritualist (8) at 5:59. The 8 Monk heals the two. | The rest of hold are at their own front door against most of Men from about 4:00 to 6:00. Men's Ranger (3) and Ritualist (8) are home against the three, and the Hammer from about 5:28. | What is this: hold's Air Ele, Fire Ele and 8 Monk?",
+   "mark": "in his words",
+   "said": "a split the whole time",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1793564937212998 at 3:01",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-572c-18, f1-572c-23. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "at": [
+       181,
+       442
+      ]
+     },
+     "want": {},
+     "why": "'a split the whole time' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-16",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 16",
+   "question": "What is this: cope's Ranger?",
+   "row": 16,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's Isle",
+   "window": [
+    20,
+    62
+   ],
+   "type": "split",
+   "shown": "HC v cope, Nomad's Isle. https://tolkano.com/match/1793739866203515 Watch 0:20 to 1:02. | cope's Ranger (3) goes alone to HC's front door at 0:32 and dies there at 1:01. | HC's flag: their Mes/A (4) picks it up at 0:32 and is still at the front door with it when the Ranger dies. | Who he hits: the Mes/A, from 0:48 to 0:53. HC's AoB Derv (2) comes back from the stand at 0:51 and kills him with the Mes/A. | Footmen, outside archer and pit NPCs: none hit. | Most of the rest of both teams are at the stand. cope's Mes/A (4) is carrying cope's own flag, and HC's Ranger (3) is at cope's front door. cope's Prot (6) comes to HC's front door too, at 0:56. | What is this: cope's Ranger?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a push on their flagger (push side)",
+   "link": "https://tolkano.com/match/1793739866203515 at 0:20",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-5, R-530 (HC v cope 0:32). Every check is open until the push or split build.",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "cope",
+      "at": [
+       20,
+       62
+      ]
+     },
+     "want": {},
+     "open": true,
+     "why": "'a push on their flagger (push side)' (Situations set 9; owed until the push or split build)"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "cope",
+      "at": [
+       20,
+       62
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "open": true,
+     "why": "'a push on their flagger (push side)' (Situations set 9; owed until the push or split build)"
+    }
+   ]
+  },
+  {
+   "id": "p10-17",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 17",
+   "question": "What is this: RACK's Hammer, Mes/A and 8 Monk?",
+   "row": 17,
+   "rid": "45cf6756-afc8-51fa-ade0-162d7450be1c",
+   "match": "Men v RACK, Nomad's Isle",
+   "window": [
+    1080,
+    1135
+   ],
+   "type": "split",
+   "shown": "Men v RACK, Nomad's Isle. https://tolkano.com/match/1793648539626584 Watch 18:00 to 18:55. | RACK's Hammer (1), Mes/A (4) and 8 Monk (8) are at Men's back door from about 18:03 to 18:16. They go along to Men's front door, are in the pit to 18:39, and come back to the front door. The Hammer dies there at 18:52. RACK's Ranger (3) comes to Men's front door from RACK's own side at about 18:30. | Neither team carries a flag in the clip. | Footmen and outside archer: none hit. | Pit NPCs: the Hammer and the Mes/A hit a knight for about 3 seconds at 18:27. He does not die. | Who they hit: Men's 8 Monk (8) and, from 18:34, Men's Hammer (2). The 8 Monk heals the Hammer and the Mes/A. | The rest of RACK are at their own front door against most of Men. Men's Mes/A (4) and 8 Monk are home, and their Hammer (2) from 18:24. | What is this: RACK's Hammer, Mes/A and 8 Monk?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a split",
+   "link": "https://tolkano.com/match/1793648539626584 at 18:00",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-45cf-37. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       1080,
+       1135
+      ]
+     },
+     "want": {},
+     "why": "'a split' (Situations set 9)"
+    }
+   ],
+   "grade": "classic"
+  },
+  {
+   "id": "p10-18",
+   "set": "p10",
+   "call": "",
+   "card": "set-9 card 18",
+   "question": "What is this: cope's Ranger, Hammer and Prot?",
+   "row": 18,
+   "rid": "3d0f3fc5-d078-50f8-adfa-ba7becc95a8a",
+   "match": "HC v cope, Nomad's Isle",
+   "window": [
+    100,
+    210
+   ],
+   "type": "split",
+   "shown": "HC v cope, Nomad's Isle. https://tolkano.com/match/1793739866203515 Watch 1:40 to 3:30. | cope's Ranger (3) is at HC's front door from 1:45, the Prot (6) from 1:57 and the Hammer (2) from 2:01. They move between the front door and the greater stand. The Prot leaves at about 2:42, the Ranger at about 3:20 and the Hammer at about 3:28. | HC's flag: their Mes/A (4) picks it up at 2:20 and puts it down at the front door at 2:34. It does not leave. The Ranger hits him from 2:25 to 2:38 and again from 3:12. | Outside archer: killed by the Ranger at 2:10. Footmen: none hit. | Pit NPCs: none hit. | Who they kill: HC's 8 Monk (8) at 3:07, at the greater stand, by the Ranger and the Hammer. The Prot heals the Hammer and the Ranger. | HC's Mes/A is home nearly all through, with the 8 Monk and AoB Derv (2) there for part of it. HC's other five are at cope's front door or in their pit for most of it, against most of cope's other five. | What is this: cope's Ranger, Hammer and Prot?",
+   "mark": "in his words",
+   "said": "",
+   "choice_text": "a push on their flagger (push side)",
+   "link": "https://tolkano.com/match/1793739866203515 at 1:40",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-11, f1-3d0f-13. Every check is open until the push or split build.",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "cope",
+      "at": [
+       100,
+       210
+      ]
+     },
+     "want": {},
+     "open": true,
+     "why": "'a push on their flagger (push side)' (Situations set 9; owed until the push or split build)"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "cope",
+      "at": [
+       100,
+       210
+      ]
+     },
+     "want": {},
+     "open": true,
+     "why": "'a push on their flagger (push side)' (Situations set 9; owed until the push or split build)"
     }
    ]
   }

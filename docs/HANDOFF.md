@@ -10,7 +10,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **Situations set 9, "A push or a split":** 18 moments, the first nine matter most; before set 8.
 - **Situations set 8, "Round 11, what changed":** his fourteen marks, on the site's Situations page ("I will mark set 8", 15 Dec); our answers (notes, `r11-marks.md`) are
   told to him after he marks. Marks settle PLAN 8 round 12, items g and o.
 
@@ -19,7 +18,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1218, SO THE NEXT RULING IS R-1219)
+## State (2026-12-15; rulings to R-1219, SO THE NEXT RULING IS R-1220)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
