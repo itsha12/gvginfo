@@ -1650,12 +1650,12 @@ def split_plays(M, K, runs=None):
             # ... a comer is one whose counted stay begins at this stretch: not one already counted, nor one who followed the split out and came back with it, who is its
             # answer still (`already`, R-1092)
             new = [b for b in Dp if b not in prevD and (b in untold or not already(b, idx))]
-            # ... but one home for the flag (R-1202), up from the base res or home already when he turned joins the defence (`comes_as`), and the name stands only
-            # while those who collapse still make it one more than the split
+            # ... but one home for the flag (R-1202), up from the base res or home already when he turned joins the defence (`comes_as`) and never bears the name. The
+            # count is the whole defence, those who join with it (R-441, "the defending team becomes at least one more than the split"; R-1202, "he is counted with
+            # them"; his mark w1p1-149f-9, right: Men v Apes 1:52, four on three, the Dervish home already)
             s0_ = next((Ss[i] for i in idx if Ss[i]), Sp)
             as_ = {b: comes_as(M, foe, b, p0, turn_of_add(b, p0, s0_), runs) for b in new}
             came, joined_d = [b for b in as_ if as_[b] in COMES_TO_COLLAPSE], [b for b in as_ if as_[b] not in COMES_TO_COLLAPSE]
-            if n - len(joined_d) < k + 1: came, joined_d = [], list(as_)
             short = p1 - p0 <= COLLAPSE_VISIT_S
             full = tn is not None or whole_team((k, n), p0, p1) or went_home(p0, p1)
             plus_one = n >= k + 1 and short and pi > 0 and not full
@@ -1832,8 +1832,9 @@ def split_plays(M, K, runs=None):
                         t_at = min([td] + [v for z in c["came_d"] for v in [on_from(z)] if v is not None])
                         c["k_judge"] += sum(1 for z in c["left_s"] if last_on(z) is not None and last_on(z) >= t_at)
                     # one more than the split as it stood when they turned (R-441, NwAy v Men 11:50: a defender who comes as a split player joins, 3 v 3 to 4 v 4, has
-                    # joined), with those who join whatever the numbers (`comes_as`; R-1202) not counted among the comers
-                    c["collapse"] = any(v in COMES_TO_COLLAPSE for v in c["as"].values()) and c["n_judge"] - sum(1 for v in c["as"].values() if v not in COMES_TO_COLLAPSE) >= c["k_judge"] + 1
+                    # joined). The whole defence is counted, those who join whatever the numbers with it (R-1202, "he is counted with them"), and one of those who came has to
+                    # be a collapser (`comes_as`)
+                    c["collapse"] = any(v in COMES_TO_COLLAPSE for v in c["as"].values()) and c["n_judge"] >= c["k_judge"] + 1
                     if c["came_s"]:
                         ts = c["ts"] if c["ts"] is not None else c["a1"]
                         for o in ch:
@@ -1877,14 +1878,16 @@ def split_plays(M, K, runs=None):
                     came_d = [z for z in came_d if not any(f0 <= a1 <= f9 and z in nm for f0, f9, nm in fc_names)]      # step 2 B: told with the full collapse, not again
                     if came_d:
                         kj, nj = c["k_judge"], c["n_judge"]
-                        col = c["collapse"]
+                        hit_ = [z for z in came_d if c["as"][z] in COMES_TO_COLLAPSE] if c["collapse"] else []      # only those who collapse bear the name; those who come with them and join are told as joining (R-1202), in a row of their own (R-514)
                         tw = (f"; {m.tag[foe]} turned at {clock(tt(c, 'td'))}, {m.tag[tm]} at {clock(other('ts', 'came_s'))}: {nj} against the split's {kj} as it stood when {m.tag[foe]} turned") if order else ""
-                        out.append(_play(M, "split", "defender", foe, a1, c1, [role[z] for z in came_d],
-                                         f"{m.tag[foe]}: {names(came_d)} {('collapses on' if len(came_d) == 1 else 'collapse on') if col else ('joins the defence against' if len(came_d) == 1 else 'join the defence against')} {base} at {clock(a1)}: {nums}" + (f", as {names(came_s)} {'joins' if len(came_s) == 1 else 'join'} the split" if came_s else "") + tw,
-                                         "Kill a split player before going back (what it cost at the main fight and in flags is beside it)" if col else "Hold it even or better: lose no pit NPC and no more players than the split does",
-                                         {"a split player dies after they come": lost_c > 0} if col else {"no pit NPC lost": pit_c == 0, "no more defenders die than split players": kill_c <= lost_c},
-                                         beside={"flag_lead": [K.lead(foe, a1), K.lead(foe, c1)]}, ruled=col, call="collapse" if col else "join", **kwc,
-                                         **({"turned": {"own": tt(c, "td"), "other": other("ts", "came_s"), "first": c["first"], "judged": [kj, nj]}} if order else {})))
+                        for col, zs in ((True, hit_), (False, [z for z in came_d if z not in hit_])):
+                            if not zs: continue
+                            out.append(_play(M, "split", "defender", foe, a1, c1, [role[z] for z in zs],
+                                             f"{m.tag[foe]}: {names(zs)} {('collapses on' if len(zs) == 1 else 'collapse on') if col else ('joins the defence against' if len(zs) == 1 else 'join the defence against')} {base} at {clock(a1)}: {nums}" + (f", as {names(came_s)} {'joins' if len(came_s) == 1 else 'join'} the split" if came_s else "") + tw,
+                                             "Kill a split player before going back (what it cost at the main fight and in flags is beside it)" if col else "Hold it even or better: lose no pit NPC and no more players than the split does",
+                                             {"a split player dies after they come": lost_c > 0} if col else {"no pit NPC lost": pit_c == 0, "no more defenders die than split players": kill_c <= lost_c},
+                                             beside={"flag_lead": [K.lead(foe, a1), K.lead(foe, c1)]}, ruled=col, call="collapse" if col else "join", **kwc,
+                                             **({"turned": {"own": tt(c, "td"), "other": other("ts", "came_s"), "first": c["first"], "judged": [kj, nj]}} if order else {})))
                     if came_s:
                         ns = c.get("n_judge_s", c["n_judge"])
                         tw = (f"; {m.tag[tm]} turned at {clock(tt(c, 'ts'))}, {m.tag[foe]} at {clock(other('td', 'came_d'))}: against {ns} defending as it stood when {m.tag[tm]} turned") if order else ""
