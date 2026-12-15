@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Fable, the talk on fights filed)
+- R-1197: fights are told as one account a fight, in his ten parts, each against the usual of the top third of players; data first, the report's form after; no build now. PLAN 8 item 6 rewritten; HANDOFF "Open for Denning" and the next ruling number (documents only).
+
 ## 2026-12-15 (Opus, batch read 17 filed)
 - HANDOFF: batch read 17's Decided lines (A12's step 2; the set-off from the walk failed its count, round 11 stores it; B11's rule withdrawn by R-512; R-441's example on `r10-b4` mended by B12 before the landing or said); State (A12, B12 running; `r10-b4-count`, `r10-psetoff` deleted); Open: Book v hook 18:38; batch read 16 moved to the archive.
 - WORKFLOW checklist 12: examples shown against his ruling, never "unchanged from the base"; WRONG-TURNS row 83 (D) (documents only).

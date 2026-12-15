@@ -185,11 +185,13 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
 
 *Round 12, what decides games.* Items 6 and 7 are each put to him before they are built: the list of contents, each
 explained in GvG terms, and he says what is in (R-1194).
-6. **Fights:** the errors read at a spike today, expanded and read across whole fights, so the even fights with no
-   decision attached are explained. He gives input at its design. The runner's half of positioning goes inside it or
-   is left out. Inside it too (the sweep, R-1193): setups, Spell Breaker and interrupts as figures; spikes saved;
-   energy over a fight; the prot by name and Infuse Health on each kill attempt; the res cast in detail (finished,
-   interrupted or cancelled, the Aegis on it, their interrupts in reach: his "make sure that's in the engine").
+6. **Fights** (his design, R-1197): every fight, whatever its size, told as one account of how it was won or lost, in
+   his ten parts (spikes offensively, spikes defensively, interrupts by the team's need, shutdown defensive, shutdown
+   offensive, cleans, reses, monk output, damage output, monk energy), with the terms it was fought on, the dying
+   player's own play and all three kinds of kill attempt; each part set against the usual of the top third of players
+   by bar, by category of build faced where that matters. The data is pulled first; what a report shows (the major
+   items, the fights that move the win chance) is settled with him after. A count of fights on the 82 games first.
+   Out: the runner's half of positioning. Left for now: R-1197's list.
 7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view. With it: L-1 and
    L-2 (HANDOFF) and the three pit figures measured again (R-873).
 8. **The price fit's preparation**, so round 13 is the fit itself: DIRECTION's "for the next fit" lists (the faults,
