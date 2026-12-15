@@ -147,22 +147,25 @@ class _Ground:
 
 def _goings(M, G, a, t0, t1):
     """Each going out of player a that is still on at t0 or begins by t1: {left, off, at, end, how, ids...}. `left` his last second on his own ground, `off` the second he set out
-    for their base (his last at home or at the stand before it), `at` his first second in it (None: never), `end` and `how`: died, came back, or still on at t1."""
+    for their base (his last at home or at the stand before it), `at` his first second in it (None: never), `end` and `how`: died, came back (home or to the stand), came out (into the field), or still on at t1."""
     s0 = t0
     while s0 > 0 and not all(G(a, u) == "H" for u in range(max(s0 - JOIN_S, 0), s0 + 1)): s0 -= 1
     out, i = [], s0
     while i <= t1:
         if G(a, i) in "DH": i += 1; continue
-        b, j, home, how, inn = i, i, 0, "still out", None
+        b, j, home, away, how, inn = i, i, 0, 0, "still out", None
         while j <= t1:
             z = G(a, j)
             if z == "D": how = "died"; break
             if z == "E" and inn is None: inn = j
             home = home + 1 if z == "H" or (z == "S" and inn is not None) else 0      # back at the stand after being in their base: that going is over, the next is another
             if home >= JOIN_S: how = "came back"; j -= JOIN_S - 1; break
+            away = 0 if z in "EF" or inn is None else away + 1
+            if away > LORD_GAP_S: how = "came out"; j -= away - 1; break      # out of their base that long, in the field: that going is over too
             j += 1
         e = min(j, t1 + 1) - 1
         off = next((u for u in range(inn if inn is not None else e, b - 1, -1) if G(a, u) in "HS"), b - 1)
+        if inn is not None and out and out[-1]["how"] == "came out" and off == b - 1: off = inn - 1      # from the field outside their base, where he had come out: he sets out as he goes back in
         g = {"a": a, "left": max(b - 1, 0), "off": max(off, 0), "at": inn, "end": max(e, b), "how": how, "in_s": sum(1 for u in range(b, e + 1) if G(a, u) == "E"), "died": [e + 1] if how == "died" else []}
         if out and b and G(a, b - 1) == "D" and out[-1]["how"] == "died":      # got up again where he fell, not at home: the same going, and he set out once
             q = out[-1]; q.update(at=q["at"] if q["at"] is not None else inn, end=g["end"], how=how, in_s=q["in_s"] + g["in_s"], died=q["died"] + g["died"])
@@ -182,10 +185,10 @@ def sends(M, t0, t1, G=None):
             for g in _goings(M, G, a, t0, t1):
                 if g["how"] == "still out" and g["at"] is not None:            # he has come out again, to their door or past it, for JOIN_S or longer and is not yet home (R-654: ohno v Book, the 8 Monk); in is `Moments._end_place`'s "sent"
                     back = next((u for u in range(g["end"], g["left"], -1) if M._end_place(a, u, tm) == "sent"), None)
-                    if back is not None and g["end"] - back >= JOIN_S: g["how"] = "left their base"
+                    if back is not None and g["end"] - back >= JOIN_S: g["how"] = "came out"
                 if g["end"] < t0: continue
                 if g["at"] is not None:
-                    if g["how"] != "came back" or g["in_s"] >= JOIN_S: went.append(dict(g, got="their base"))      # a step in and out again is no send
+                    if g["how"] not in ("came back", "came out") or g["in_s"] >= JOIN_S: went.append(dict(g, got="their base"))      # a step in and out again is no send
                     continue
                 if g["how"] != "came back":
                     de, do, d0 = far(a, g["end"], 3 - tm), far(a, g["end"], tm), far(a, g["off"], 3 - tm)
