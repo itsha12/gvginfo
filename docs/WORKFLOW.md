@@ -9,7 +9,11 @@ The coordinator runs down this list at every start and with every batch. Each li
    session finishes its current step, writes a handover section in its hand-in, and takes nothing more. Spares are
    kept ready (a few Opus, a few Fable already switched to Fable) so a handover never waits. Spares are taken only
    from those not under the two back-up co-ordinators; if more are needed, ask him (his word, 14 December). The co-ordinator's own handover
-   goes to one of those spares too (an open Opus spare), never to a back-up co-ordinator kept for the next day (his word, 15 December). The plan's usage meter
+   goes to one of those spares too (an open Opus spare), never to a back-up co-ordinator kept for the next day (his word, 15 December).
+   **A light handover** (15 December: taking over cost 63k tokens on top of the 84k a session starts with): the old
+   co-ordinator writes one file of about a page (what runs and the ids, what he is owed, what comes next); the new one
+   reads that, this file and HANDOFF, and nothing else until a job needs it: not the event log, the running briefs or
+   a full list of sessions (14k alone; use a small `limit`). Spares are checked once, by their reply, not one by one. The plan's usage meter
    is read with each batch and given in the **Running** line.
 2. **Opus builds by default; Fable only for steps that need it** (a deep GvG call, flagged by Fable Analysis with
    its reason written in HANDOFF, and proposed to the coordinator). Several Fable builders may run at once when that
