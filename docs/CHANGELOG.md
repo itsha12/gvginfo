@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, the halls' ways filed)
+- R-1195 (a collapse route is the other way to catch a split during a collapse or to add to one, and works both ways; none on Corrupted, Druid's, Isle of the Dead, Isle of Jade: nothing to draw, R-385's stand test there) and R-1196 (his three hall lists: front v back door, collapse routes, the three flag-run choices; on Imperial the runner's door is not told).
+- DEFINITIONS (Collapse) two lines; PLAN 8 item 3 reworded (no routes for him to draw; Imperial's blank flag door a reader fault) and PLAN 12's route row pointed at them; HANDOFF: the doors check answered, Isle of the Dead's door put to him.
+
 ## 2026-12-15 (Fable, the talk on next steps filed)
 - R-1190 (round 10 may land with the six two-group rows owed; they are round 11's two-groups tests), R-1191 (the plan after round 10, rounds 11 to 16, in his order) and R-1192 (put off, parked, dropped, replaced). PLAN section 8 carries the plan and the list; HANDOFF's Open for Denning and next ruling (R-1193). Owed: PLAN 12's rows still carry their old rounds. Documents only.
 - R-1193: the sweep for more put-off items, nine placed by him (four put off, chains along the flag lead dropped, four in the plan); the sweep's other finds folded into PLAN 8's items by Claude. HANDOFF next ruling R-1195. R-1194: fights and the final Lord play are each put to him, item by item, before they are built.

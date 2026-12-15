@@ -539,6 +539,17 @@ energy, degen, execution; the last section says where every ruling no other page
   the engine reads one defender there: two more are within reach for 10 s each, under the 12 s.
 - Whether to collapse has no fixed line (R-122); a quick collapse that does not kill fails twice (R-123). Not built:
   the snare on the defender (R-121) and the shadow with a snare (R-125; R-434, item 9).
+- A collapse route is the other way, between the middle and a base, taken to catch a split during a collapse or to
+  add a player to a split; it works both ways (a split goes back to its main team by it). It is not the defenders' way
+  home (R-1195). Halls with one: Meditation, Solitude, Uncharted, Weeping Stone, Nomad's, Imperial (there "over the
+  bridge", R-388), Wurms, Frozen (R-1196). "Through mid" is along it there (R-385, R-388, R-1178); on halls without one
+  (Corrupted, Druid's, Isle of the Dead, Isle of Jade, and the rest) it stays the flag stand and the greater stand area
+  (R-385). *Not built:* read only in the story's words (round 11, PLAN 8 item 3).
+- The halls' ways (R-1196): front door against back door matters on Corrupted, Meditation, Solitude, Druid's,
+  Uncharted, Jade, Weeping Stone, Nomad's, Imperial, Warrior's, Wurms, Frozen and Burning (Isle of the Dead: *Open*,
+  put to him). A flag run's front or back door is read but need not be told as a rule; on Imperial Isle the door a
+  runner leaves his base by is not told. The flag-run choices besides the door: Druid's (the vine seed or the front
+  door), Jade (the portal or the bridge), Imperial (the short way or the long way). *Not built:* round 11, PLAN 8 item 3.
 
 ## The Lord push
 - One Lord play only: the final one, the play for 28:00 (R-1184, with R-640; it replaces R-641's two kinds and R-646's
