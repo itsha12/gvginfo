@@ -434,7 +434,8 @@ energy, degen, execution; the last section says where every ruling no other page
   the stand, are read as defending the back, not as a split of their own team (R-1209, his "I think", not firm; Men v
   NwAy 11:00). How it is said waits with the sentences. *Set out, not settled:* R-1174 (earlier) has the same four a split
   from their parting at about 10:43, told at 13:00. The two meet only if R-1209 holds until NwAy is one group again at
-  about 12:10 and the split told at 13:00 is a new one: as built, its stored start is 11:55.
+  about 12:10 and the split told at 13:00 is a new one: as built, its stored start is 11:55,
+  and the stored record shows no such merge: it has two groups from 9:13 to 13:53.
 - A lone player is splitting only when he hits NPCs or trades damage with a defender (R-381). *As built:* asked of the
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the

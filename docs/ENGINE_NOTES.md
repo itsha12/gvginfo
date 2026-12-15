@@ -1044,7 +1044,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   in all and the longest unbroken. "Never stood there" is a stored outcome (270 of 3,746 over the pool). Read by no play (R-496). Whether a
   split never 12 s on their ground (R-350) is a split is not decided.
 - Round 11: Men v NwAy's split told at 13:00 is stored as starting 11:55 (https://tolkano.com/match/1788820552239359; its Fire Ele, the Air Ele
-  at 12:38), after NwAy was last one group at about 12:10. R-1174's figure is 10:43; R-1209 reads the stretch before as defending the back. The
+  at 12:38). The trace behind R-1209 has NwAy one group by about 12:10; the two-groups record has it in two from 9:13 to 13:53 (not settled). R-1174's figure is 10:43; R-1209 reads the stretch before as defending the back. The
   two are set out in DEFINITIONS, not settled.
 
 ### 15. How flags are told on the page
@@ -3675,7 +3675,7 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
 - **Tests:** Men v NwAy 3:50 (told from 3:56, https://tolkano.com/match/1789851043710915); SKT v NwAy 12:30 and NwAy v SKT 15:28 to 16:32
   (https://tolkano.com/match/1789675588805767); Team v BcS 12:12 (https://tolkano.com/match/1792261725927552); Men v hold 13:58
   (https://tolkano.com/match/1793564937212998); ohno v One 11:54 (https://tolkano.com/match/1789837325566566). None told: Men v NwAy 11:00
-  (R-1209) and his four stretches of R-1204.
+  (R-1209; its two groups, three and four, are in the record: the key's row g2-5061-missed-1, `review.py`'s `two_groups` check) and his four stretches of R-1204.
 - **Over the pool** (trial 49512618160): 489 splits added in 283 matches; the seconds in no play of either team 6.2% to 6.0%.
 - **Known:** 41 of the 489 share a player with a split told at the same time; no way in or back, no "when it left" and no job on an added split
   (PLAN 8 round 12, item b); ohno v One is told from 11:54, his 11:26 (item f).

@@ -91,7 +91,7 @@ stand as written.
 
 **The plan from round 10 on (R-1190 to R-1192; his order of 14 December 2026, agreed in the Fable talk on next
 steps).** The rounds are an order, not walls: anything that can run in parallel does, and each item lands when it
-passes. Round 11 is on main with one row owed (HANDOFF State).
+passes. Round 11 is on main with no row owed.
 
 *Round 11, the foundation: on main (15 December).* Its five items as set out, word for word: `docs/archive/plan-cut-2026-12.md`;
 how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
@@ -144,8 +144,8 @@ round 11 not done:
 - **d. hdm v HC 3:46 to 4:38** (https://tolkano.com/match/1793741033246603) is told as one run, two by R-706. Two patches are in the
   notes (`r11-run-starts.patch`, `r11-run-starts-rest.patch`); cope's Warrior, cope v hold 8:06 to 9:27
   (https://tolkano.com/match/1792529820170126), may be his to answer first.
-- **e. Men v NwAy 11:00** (g2-5061-missed-1, https://tolkano.com/match/1788820552239359): the record holds the two groups; the row's
-  check cannot read a record that is a list, so it needs a new form in `review.py`.
+- **e. Men v NwAy 11:00** (g2-5061-missed-1, https://tolkano.com/match/1788820552239359): done, checked against the two-groups record
+  (15 December). Left: the stored record has NwAy in two groups from 9:13 to 13:53, where R-1209's facts have it one group by 12:10.
 - **f. ohno v One 11:26** (https://tolkano.com/match/1789837325566566) is told only from 11:54.
 
 Found on the way:

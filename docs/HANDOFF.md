@@ -27,8 +27,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
 - **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: TRIAL-FIGURES.
   No Train batch (R-1055). Checkpoint count (PLAN 12): TRIAL-FIGURES.
-- **One Classic row owed** (`data/model/owed_rows.json`): g2-5061-missed-1, Men v NwAy 11:00
-  (https://tolkano.com/match/1788820552239359); the record holds what he asks, its check needs a new form (PLAN 8 round 12, item e).
+- **No Classic row is owed**: 332 pass. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
+  The key's new check form needs this `review.py`: a branch cut before it merges main before its next Development check.
 - **Round 12** (PLAN 8 items 6 to 8 and round 11's leftovers, a to o). In preparation, no play moved: the count of fights, the final
   Lord play's list for him, the leftovers traced.
 - **R-1174 against R-1209** (when Men v NwAy's split starts, 10:43 or after 12:10): set out in DEFINITIONS, not settled.
