@@ -3536,7 +3536,7 @@ class Moments:
             # Crew 12:18, Crew's Hammer fights at the greater stand until 12:36; ohno v Fun 2:41, ohno's Dervish falls back with his group to his front door,
             # stands there until 3:19 and leaves alone: "Single run", each told a double run while the walk was read from his first shift). The walk read
             # above stays as it is (every ruling in it: R-548, R-960); on it he has not left while a team mate within an aggro bubble (FIGHT_CLOSE, the
-            # joining and leaving of R-464) is still within it 4 s on, the two moving together, or an enemy is and he makes no ground home (he fights; an
+            # joining and leaving of R-464) is still within it 4 s on and they stand together or make ground home together (a team mate he walks past is not with him), or an enemy is and he makes no ground home (he fights; an
             # enemy chasing a runner who walks does not hold him: Dz v Team 6:08, his Classic row, the 8 Monk turns for home at the cap with Team's player
             # on him the whole way and is a second runner from 6:08). And only while he stands within a bubble's ground of where he was last so held: a
             # team that falls back to him afterwards, or a team mate at home, does not undo a leaving (R-960; Dz v Team 6:18 to 6:30, his team back at
@@ -3546,12 +3546,15 @@ class Moments:
                 seen = lambda b, v: self.AL[b][v] and self.P[b][v]
                 by = lambda b, v: seen(b, v) and d(self.P[a][v], self.P[b][v]) <= FIGHT_CLOSE
                 mates = [b for b in self.m.roles if b != a and self.m.team(b) == tm]
+                dist_of = lambda b, v: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[b][v]), 1e9)
                 foes = [b for b in self.m.roles if self.m.team(b) != tm]
                 ref = dist(u)
                 for v in range(u + 2, tp + 1, 2):
                     w = min(v + 4, tp)
                     if dist(v) is None or dist(w) is None: continue
-                    held = any(by(b, v) and by(b, w) for b in mates) or (dist(v) <= dist(w) + 40 and any(by(b, v) for b in foes) and any(by(b, w) for b in foes))
+                    going = dist(v) > dist(w) + 40                   # he makes ground home over these seconds (`nearer`'s measure)
+                    with_him = lambda b: not going or dist_of(b, v) > dist_of(b, w) + 40      # ... and so does the team mate: they fall back together. A team mate he walks past, who stays where he is, is not with him
+                    held = any(by(b, v) and by(b, w) and with_him(b) for b in mates) or (not going and any(by(b, v) for b in foes) and any(by(b, w) for b in foes))
                     if held and dist(v) > ref - FIGHT_CLOSE: u, ref = v, dist(v)
             runner = L["capper"] if L.get("capper") in L["serious"] else L["serious"][-1]     # who ran it in: the capper, else the last serious carrier (a brief pickup handed on is not a runner: golden hdm v One 17:24)
             # when the flag is under way: it first stands off its own base and pit in the carry that takes it in, counting the carries before that one from which it was
