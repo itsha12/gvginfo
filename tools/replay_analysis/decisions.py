@@ -525,10 +525,10 @@ def record(M, rid, S, job_stretch=None):
         before it, a missed pickup (item 9: stays missing and is counted); else the other team still capping after it; else the match ended with it
         where it was (in hand, or lying where it was put down)."""
         tm = L["team"]
-        last = max(L["carries"], key=lambda c: c[1])
-        e = last[2] if last[2] is not None else M.T
-        at = where_for(last[0], e if last[2] is not None else M.T, tm)
-        held = last[2] is None
+        j, last = max(enumerate(L["carries"]), key=lambda x: x[1][1])
+        e, how_end = M.carry_end(L, j)                                  # with no put-down recorded, when it ended as the replay shows it, or the latest second it can have
+        at = where_for(last[0], e, tm)
+        held = last[2] is None and "end_read" not in how_end            # in hand: nothing shows that he let go of it
         e0 = last[1] if held else e                                     # after the last carry's own pickup (in hand) or put-down: what follows it
         if any(t > e0 + 0.5 and m.team(a) == tm and typ != "flag_picked_up" for t, typ, a in M.flag_ev):
             why = "a missed pickup: a later event of this flag with no pickup before it"
@@ -569,20 +569,20 @@ def record(M, rid, S, job_stretch=None):
     def legs_of(L, read):
         """Round 11 item 1, step 1b (batch read 18 sections 2, 5 and 7; stored beside the run, read by nothing): the run's legs, one each time a
         serious carrier takes the flag up (who, from, to, the engine's reading of the carry at home, how it ended: handed on, put down, captured,
-        or not put down), and who took the flag out of his own base and pit while neither part-running nor holding it at home, and when: R-535's
+        or, with no put-down recorded, what `Moments.carry_end` ends it on), and who took the flag out of his own base and pit while neither
+        part-running nor holding it at home, and when: R-535's
         runner ("the run begins when a player who is not part-running takes the flag out"), who is not always the record's (NwAy v Men 11:38 to
         12:55: the Hammer lifts it and hands it to Monk 3 at home)."""
         tm, own, T, S = L["team"], st.side.get(L["team"]), M.T, SPLIT_STEP
-        ser = sorted((c for c in L["carries"] if c[0] in L["serious"]), key=lambda c: c[1])
+        ser = sorted((c for c in L["carries"] if c[0] in L["serious"]), key=lambda c: c[1])      # the order of `read` (`home_reading`), which holds each carry's end
         legs, out_by, out_at = [], None, None
         for i, (c, x) in enumerate(zip(ser, read)):
-            if c[2] is None: how = "not put down (dead with it, or in hand at the end)"
+            if c[2] is None: how = x.get("end_read") or x["end_not_known"]
             elif i == len(ser) - 1: how = "captured" if L["how"] == "captured" and L.get("capper") == c[0] else "put down"
             else: how = "handed on" if ser[i + 1][0] != c[0] and M.handed_on(c, ser[i + 1]) else "put down"
             legs.append({"carrier": c[0], "from": x["from"], "to": x["to"], "home_reading": x["why"], "ended": how})
             if out_by is not None: continue
-            e0 = c[2] if c[2] is not None else (L["end"] if L["end"] is not None else over)
-            for v in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S):
+            for v in range(max(int(c[1]), 0) // S * S, min(int(x["to"]), T) + 1, S):
                 if not (M.AL[c[0]][v] and M.P[c[0]][v]): continue
                 k_, s_ = M.place_at(c[0], v)
                 if not (s_ == own and k_ in ("pit", "base")) and not M.part_run_at(c[0], v) and not M.held_at(c[0], v): out_by, out_at = c[0], v; break
