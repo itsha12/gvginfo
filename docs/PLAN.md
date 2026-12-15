@@ -147,7 +147,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **A push or a split (R-1216), in place of S1a, S1b, K1 and K2 as they were set out.** S1a, the cut by place, failed and stopped (`r12-divide-count.md`): it was one more rule for a main
   team's name, tested on marks he says call some pushes splits. No further form of that rule is built. The next read starts from R-1216: what a group is doing (pushing along the flag path,
   or sent for NPCs or kills), with no main team needed. Fable first sorts his marked front-door rows against R-1216; only those it cannot sort go to him, on a page. He sees one
-  table against his marks, set 7 and his rulings before any build. Who is on a split and who defends it come after. hold v Dz 18:04 (Dz's five by the back door, untold) stays its test.
+  table against his marks, set 7 and his rulings before any build. Who is on a split and who defends it come after. What the defence owes each kind is R-1218: none sent back for the pit NPCs against a push on the flagger. hold v Dz 18:04 (Dz's five by the back door, untold) stays its test.
 - **Stored facts, joined on `r12-join-facts`, moving no play:** damage prevented; interrupts, cleans, reses; spikes, damage, healing, energy; Lord push facts; the
   added splits' ways; a flag in hand. Changes first: Weakness goes to "clean, other" (R-1197's list is the list); a flag in hand is cut where its reason changes and
   gains "in his team's fight"; Lord damage in the 30 s after a play is kept apart and never added; the team's turn is the clock (R-508; answers item n).
@@ -208,7 +208,8 @@ Found on the way:
     while their boosts land, a held team's flag) in the blind set. With them, hypotheses for doors and flag paths
     (which door or way a run, a split or a collapse takes, and Druid's, Jade's and Imperial's flag-run choices, R-1196,
     R-1198), tested on the held-out set (his word, 14 Dec: "when it comes to hypotheses, we need some for doors and
-    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207). With them, his own review
+    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207). With them, pushes and splits by what the other team does about them (R-1218):
+    sending players back against a push on the flagger; a back-door split that pulls back when a flagger comes home. With them, his own review
     of the tested results: the wrong, the not tested and the too few to tell (R-1162's note; his word, 15 Dec: "I will
     review the tested results with the new hypotheses").
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.

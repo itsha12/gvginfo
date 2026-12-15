@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1218 filed)
+- R-1218 (why a push and a split are told apart: what each can do and what the defence owes it): R-1202 marked, DEFINITIONS, PLAN 8 (the split piece; hypotheses, item 13), HANDOFF (next ruling R-1219) (documents only).
+
 ## 2026-12-15 (Opus, R-1217 filed)
 - R-1217 (the NPCs that turn a push into a split are the pit NPCs; footmen and the outside archer are part of a push): R-1216 marked, DEFINITIONS, HANDOFF (next ruling R-1218) (documents only).
 

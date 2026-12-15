@@ -79,6 +79,9 @@ energy, degen, execution; the last section says where every ruling no other page
   spread out; nobody splits, joins a split or collapses. It becomes a split when a player of the push ignores the flag and goes for the pit NPCs (stays after the flag has gone, or
   goes past it); footmen and the outside archer taken are part of the push (R-1217). A split is a deliberate play for NPCs or kills, generally by the back door and off the flag path, with distance made from the defence. There need
   not be a main team, and a player may be on neither: moving, or lost. Not built; NwAy v hook 0:16 to 1:56 and HC v cope 1:48 to 2:04 are both pushes.
+- **What each one asks of the defence (R-1218).** A push on the flagger can slow him or kill: defend him and help him in; nobody need go back for the pit NPCs, they are not
+  threatened. A split wants pit NPCs or kills: it has to be answered. A main team pushing for NPCs is a third thing. A split by the back door may pull back when a flagger
+  comes home, for fear that he is really coming to collapse on it. Not built.
 - The main team: in an even split, the group on the stand side, responsible for flags; monks only break a tie (R-335,
   R-355). In an uneven divide, the larger part (R-421, R-487). An even divide with both groups on the main flag
   path is a push team (forward, at the enemy's door) and a defence team (at its own), not a main team and a split
