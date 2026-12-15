@@ -8,7 +8,7 @@
    "n": 1,
    "lines": [
     "RJT v RACK, Nomad's Isle. https://tolkano.com/match/1793779842649488 Watch 4:40 to 5:30.",
-    "RACK's Hammer (2), Ranger (3) and Prot (6) are at RJT's front door. RJT's Hammer (2), Mes/A (4) and 8 Monk (8) are there with them.",
+    "RACK's Hammer (2), Ranger (3) and Prot (6) are at RJT's front door. RACK's 7 Monk (7) is with them until about 4:55. RJT's Hammer (2), Mes/A (4) and 8 Monk (8) are there with them.",
     "RJT's Prot (6) is at the greater stand. He walks in to RJT's front door at about 4:59, stands by his 8 Monk at 5:04, and is back at the greater stand by 5:10."
    ],
    "question": "What is RJT's Prot doing from 4:59 to 5:10?",
@@ -80,7 +80,7 @@
    "lines": [
     "OG v Dz, Isle of Meditation. https://tolkano.com/match/1792254371440225 Watch 2:30 to 3:40.",
     "All eight of OG are on Dz's side.",
-    "Assassin 1 (1), Air Ele 1 (3) and 8 Monk (8) are by Dz's back footmen and back door, with the Mesmer (5) near them from about 2:38 to 3:04. Dz's Assassin 2 (2), Stand Mes (5) and Ritualist (8) are there.",
+    "Assassin (1), Air Ele (3) and 8 Monk (8) are by Dz's back footmen and back door, with the Mesmer (5) near them from about 2:38 to 3:04. Dz's Assassin (2), Mesmer/Assassin (5) and Ritualist (8) are there.",
     "The rest of OG are at Dz's front door, against the rest of Dz."
    ],
    "question": "How would you tell this?",
@@ -109,16 +109,16 @@
    "n": 4,
    "lines": [
     "hdm v Men, Uncharted Isle. https://tolkano.com/match/1792268622438647 Watch 16:15 to 25:00. If that is too long, watch 17:45 to 19:35.",
-    "Men's AoB Derv (2), Ranger (3), Ritualist (4) and 7 Monk (7) are at hdm's front door and in hdm's pit, against hdm's Dervish (5), Ritualist 3 (6), Mesmer (7) and 8 Monk (8).",
+    "Men's AoB Derv (2), Ranger (3), Ritualist (4) and 7 Monk (7) are at hdm's front door and in hdm's pit, against hdm's Dervish (5), Ritualist (6), Mesmer (7) and 8 Monk (8).",
     "hdm's other four are at Men's back door and in Men's pit, against Men's other four.",
-    "hdm's Ritualist 1 (3) dies in Men's pit at 17:55 and is resed at 17:59. He stands with hdm's four at home until about 18:40, then goes out by the back door and is at Men's back door again by about 19:20.",
+    "hdm's Ritualist (3) dies in Men's pit at 17:55 and is resed at 17:59. He stands with hdm's four at home until about 18:40, then goes out by the back door and is at Men's back door again by about 19:20.",
     "Men's AoB Derv dies at 24:55."
    ],
-   "question": "Men's four in hdm's base: when does that split end?",
+   "question": "Men's four in hdm's base (AoB Derv, Ranger, Ritualist, 7 Monk): when does that split end?",
    "options": [
     {
      "key": "a",
-     "text": "at about 18:00, when hdm's Ritualist 1 is resed. From there it is the main fight"
+     "text": "at about 18:00, when hdm's Ritualist (3) is resed. From there it is the main fight"
     },
     {
      "key": "b",
@@ -169,12 +169,12 @@
    "n": 6,
    "lines": [
     "BcS v Team, Isle of Solitude. https://tolkano.com/match/1791498422833882 Watch 12:55 to 13:50.",
-    "BcS's Fire Ele (1), Air Ele (2), Ritualist (3) and 8 Monk (8) are at Team's back door. Team's Hammer (1), Stand Mes (3) and 8 Monk (8) are there against them.",
-    "Team's Mes/A (4) and Ritualist (5) come back together to Team's front door at about 13:10.",
-    "The Ritualist goes on to the back door at about 13:30 and reaches BcS's players at about 13:48. The Mes/A stays at the front door and picks up Team's flag at 13:34.",
+    "BcS's Fire Ele (1), Air Ele (2), Ritualist (3) and 8 Monk (8) are at Team's back door. Team's Hammer (1), Mesmer/Assassin (3) and 8 Monk (8) are there against them.",
+    "Team's Mesmer/Ritualist (4) and Ritualist (5) come back together to Team's front door at about 13:10.",
+    "The Ritualist goes on to the back door at about 13:30 and reaches BcS's players at about 13:48. The Mesmer/Ritualist stays at the front door and picks up Team's flag at 13:34.",
     "BcS's 8 Monk dies at 13:33."
    ],
-   "question": "What are Team's Mes/A and Ritualist doing?",
+   "question": "What are Team's Mesmer/Ritualist and Ritualist doing?",
    "options": [
     {
      "key": "a",
@@ -186,11 +186,11 @@
     },
     {
      "key": "c",
-     "text": "the Ritualist collapses; the Mes/A does not"
+     "text": "the Ritualist collapses; the Mesmer/Ritualist does not"
     },
     {
      "key": "d",
-     "text": "the Ritualist joins the defence; the Mes/A does not"
+     "text": "the Ritualist joins the defence; the Mesmer/Ritualist does not"
     },
     {
      "key": "e",
@@ -208,9 +208,9 @@
    "n": 7,
    "lines": [
     "DMG v Free, Corrupted Isle. https://tolkano.com/match/1789331975434328 Watch 6:40 to 7:25.",
-    "DMG's Stand Mes (3) is dead. DMG's Dervish 1 (1), Necromancer (2) and Monk 4 (4) are leaving Free's base by the back door.",
-    "DMG's Dervish 2 (5), Mes/A (6) and 8 Monk (8) are at Free's front door. DMG's 7 Monk (7) is at the stand.",
-    "All eight of Free come from their back door to their front door. They reach DMG's Dervish 2 at about 7:00, and DMG's three are back at the greater stand by about 7:16."
+    "DMG's Mesmer (3) is dead. DMG's Dervish (1), Necromancer (2) and Monk (4) are leaving Free's base by the back door.",
+    "DMG's Dervish (5), Mesmer (6) and 8 Monk (8) are at Free's front door. DMG's 7 Monk (7) is at the stand.",
+    "All eight of Free come from their back door to their front door. They reach DMG's Dervish (5) at about 7:00, and DMG's three are back at the greater stand by about 7:16."
    ],
    "question": "DMG's three at Free's front door, from 6:54 to 7:14: what are they?",
    "options": [
@@ -246,7 +246,7 @@
    "options": [
     {
      "key": "a",
-     "text": "collapsing on chic's split"
+     "text": "collapsing on chic's Water Ele"
     },
     {
      "key": "b",
@@ -276,11 +276,11 @@
     "Apes's Ritualist (5) is home, in the pit, the whole time.",
     "Apes's AoB Derv (1) comes over from the front door side at about 10:00. From about 10:04 he, Apes's Ritualist and Book's Ritualist are together at Apes's back door."
    ],
-   "question": "What is Apes's Ritualist doing from about 10:02?",
+   "question": "What is Apes's Ritualist doing about Book's Ritualist from about 10:02?",
    "options": [
     {
      "key": "a",
-     "text": "collapsing on Book's split"
+     "text": "collapsing on Book's Ritualist"
     },
     {
      "key": "b",
@@ -306,9 +306,9 @@
    "n": 10,
    "lines": [
     "DUM v RV, Corrupted Isle. https://tolkano.com/match/1789807311867860 Watch 2:10 to 2:55.",
-    "DUM's Stand Mes (5), Prot (6) and 7 Monk (7) are at RV's front door. DUM's Dervish 1 (1), Mes/A (4) and 8 Monk (8) have just left RV's back door and are walking home.",
+    "DUM's Mesmer/Ritualist (5), Prot (6) and 7 Monk (7) are at RV's front door. DUM's Dervish (1), Mesmer/Monk (4) and 8 Monk (8) have just left RV's back door and are walking home.",
     "Seven of RV go out by their back door at about 2:26, towards DUM's base. RV's 8 Monk (8) stays at his front footmen.",
-    "DUM's Dervish 3 (3) caps at 2:32. The Prot leaves RV's front door at about 2:28 and goes home. The Stand Mes and 7 Monk stay."
+    "DUM's Dervish (3) caps at 2:32. The Prot leaves RV's front door at about 2:28 and goes home. The Mesmer/Ritualist and 7 Monk stay."
    ],
    "question": "DUM's players at RV's front door, from 2:24 to 2:40: what are they?",
    "options": [
@@ -374,7 +374,7 @@
     "RACK's Hammer (2), Ranger (3) and Prot (6) are at RJT's front door and in RJT's pit.",
     "RJT's AoB Derv (1) dies at 11:53 and is resed at 12:00. RJT's four fall back towards the greater stand from about 12:06. The Ranger dies at 12:10, the 7 Monk at 12:28."
    ],
-   "question": "What should be told of RJT's four, from 11:54 to 12:28?",
+   "question": "What should be told of RJT's four, from 11:54 to 12:16?",
    "options": [
     {
      "key": "a",
@@ -441,7 +441,7 @@
     "Apes's Dervish (1) leaves the stand at about 1:42 and is on Men's Ranger in the pit by about 1:58.",
     "Apes's Mesmer (5), Prot (6) and 7 Monk (7) leave the greater stand at about 1:55 and are at their back door by about 2:00, beside Men's two."
    ],
-   "question": "Who of Apes collapses on Men's split?",
+   "question": "Who of Apes collapses on Men's Ranger, Stand Mes and 7 Monk?",
    "options": [
     {
      "key": "a",

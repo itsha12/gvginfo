@@ -140,6 +140,22 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 8. **The price fit's preparation**, so round 13 is the fit itself: DIRECTION's "for the next fit" lists (the faults,
    the inputs to try, the price's parts by rule), each row's Usual and Faults joining after the fit (R-1171).
 
+*Round 12, the order of what moves plays* (batch read 26, 15 December; one piece at a time, R-1070; items g, h and o below sit under it):
+- **A2, the numbers mend, lands first** (`r12-numbers-second` 6bcbc27f; not landed as it stands): each told count carries its own reason, read over
+  that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
+- **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
+- **S1a, the main team or a split, a count only:** a divided team cut by where its players are (at home, forward on the flag lane, round the back), his
+  order (R-1129 to R-1133, R-1139, R-1189) asked of those sides, checked on every example he has ruled. One that fails stops it. Fable reads it; then **S1b** builds it.
+  With it: `two_group_splits` passes over the larger part of a team round the back, against R-1123 (hold v Dz 18:04, Dz's five, untold).
+- **K1** (when a split player is back with his team, R-502, with which fight he is in, R-519), then **K2** (who defends), after S1b: they rest on which side is the main team.
+- **Stored facts, joined on `r12-join-facts`, moving no play:** damage prevented; interrupts, cleans, reses; spikes, damage, healing, energy; Lord push facts; the
+  added splits' ways; a flag in hand. Changes first: Weakness goes to "clean, other" (R-1197's list is the list); a flag in hand is cut where its reason changes and
+  gains "in his team's fight"; Lord damage in the 30 s after a play is kept apart and never added; the team's turn is the clock (R-508; answers item n).
+- **The Mesmers' names:** the naming looks for "Dash" and the record says "Dash PvP", so two Mesmers are swapped in 10 of the 82 games; the mend renames 45 players
+  in 30 games and goes with the next piece that moves plays.
+- **The price fit's preparation** runs beside it and moves no play (`r13-fit-build` bf7cb4f6; the read's section 7): a plain error is mended even where the score is only
+  "no better", both fits scored on the same readings, those before the result.
+
 *Round 12, left from round 11* (counted or found, not built; notes `r12-from-r11.md`). Each is counted on the 82 first. Parts of
 round 11 not done:
 - **a. A flag in hand, nobody answering a cap, both flags up and nobody capping** (R-1207, R-1095): counted on the 82 only (414
