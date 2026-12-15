@@ -144,10 +144,10 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **A2, the numbers mend, lands first** (`r12-numbers-second` 6bcbc27f; not landed as it stands): each told count carries its own reason, read over
   that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
-- **S1a, the main team or a split, a count only:** a divided team cut by where its players are (at home, forward on the flag lane, round the back), his
-  order (R-1129 to R-1133, R-1139, R-1189) asked of those sides, checked on every example he has ruled. One that fails stops it. Fable reads it; then **S1b** builds it.
-  With it: `two_group_splits` passes over the larger part of a team round the back, against R-1123 (hold v Dz 18:04, Dz's five, untold).
-- **K1** (when a split player is back with his team, R-502, with which fight he is in, R-519), then **K2** (who defends), after S1b: they rest on which side is the main team.
+- **A push or a split (R-1216), in place of S1a, S1b, K1 and K2 as they were set out.** S1a, the cut by place, failed and stopped (`r12-divide-count.md`): it was one more rule for a main
+  team's name, tested on marks he says call some pushes splits. No further form of that rule is built. The next read starts from R-1216: what a group is doing (pushing along the flag path,
+  or sent for NPCs or kills), with no main team needed. Fable first sorts his marked front-door rows against R-1216; only those it cannot sort go to him, on a page. He sees one
+  table against his marks, set 7 and his rulings before any build. Who is on a split and who defends it come after. hold v Dz 18:04 (Dz's five by the back door, untold) stays its test.
 - **Stored facts, joined on `r12-join-facts`, moving no play:** damage prevented; interrupts, cleans, reses; spikes, damage, healing, energy; Lord push facts; the
   added splits' ways; a flag in hand. Changes first: Weakness goes to "clean, other" (R-1197's list is the list); a flag in hand is cut where its reason changes and
   gains "in his team's fight"; Lord damage in the 30 s after a play is kept apart and never added; the team's turn is the clock (R-508; answers item n).
