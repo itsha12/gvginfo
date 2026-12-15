@@ -5238,6 +5238,22 @@ class Moments:
         return out
 
 
+def _lord_f_check(M, EX, ATT, PRS, P):
+    import lordfacts as LF
+    out = {"raw": {}, "split": []}
+    for tm in M.st.teams:                                      # R-707: gvg.report's Lord hits against the replay's own, by player, within a second
+        G = [(u, a) for u, a, n, sk in LF.lord_hits(M, tm)]; R = [(u, a) for u, a, _ in M.lord_hits.get(3 - tm, ())]
+        near = lambda A, B: sum(1 for u, a in A if any(a == b and abs(u - v) <= 1 for v, b in B))
+        out["raw"][M.m.tag[tm]] = [len(G), near(G, R), len(R), near(R, G)]
+    for p in P:
+        s = p.get("split") or {}
+        if p["play"] == "split" and p["side"] == "attacker" and s.get("lord_damage") is not None: out["split"].append([p["tm"], p["t0"], p["t1"], sum(v for _, v in s["lord_damage"]), (p["lord_got"] or {}).get("damage") or 0, (p["lord_got"] or {}).get("after_its_end") or 0])
+    ep = M.end_play(); E = int(ep["end"])
+    out["end"] = {k: ep.get(k) for k in ("end", "lord_killed", "set", "sends", "kind", "short")}
+    if E > 21 * 60: out["push"] = LF.push_facts(M, EX, min(E - 60, int(ep.get("set") or E - 180)), E, ATT, PRS)
+    return out
+
+
 def match_records(rid):
     from replaylib import Match
     from state import GameState
@@ -5286,6 +5302,8 @@ def match_records(rid):
     EXTRA[rid]["split_left"] = jobs.split_left(M)   # round 11 (R-1193, R-1092): when each told split left, how it ended, and who was still after it; nothing reads it
     EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
     EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
+    import lordfacts; EXTRA[rid]["lord_got"] = lordfacts.on_plays(M, P)   # round 12, Job F (R-1185): the Lord damage and the Lord kill on the play that got them, once every play is added; no play reads it (R-496)
+    EXTRA[rid]["lord_f_check"] = _lord_f_check(M, EX_, ATT_, PRS_, P)   # SCRATCH, never merged
     return recs
 
 
