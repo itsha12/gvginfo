@@ -861,6 +861,7 @@ class Moments:
         home (back from a split, defending, resurrected): today both count as a double run."""
         st, m, out = self.st, self.m, []
         ev = self.flag_ev
+        ghosts = self.ghost_caps = []
         for tm in st.teams:
             cur, lives = None, []
             backs = [list(x) + [False] for x in self.flag_backs()[tm]]      # (second, how, already told)
@@ -896,6 +897,7 @@ class Moments:
                     cur["other_stand"] = bool(pos) and not near and any(d(pos, o) < 400 for o in other_stands)
                 else:
                     tc, ac = min(capev, key=lambda c: abs(c[0] - tb))
+                    used.add((tc, ac))                         # one capture, one life (below)
                     at_home = self.P[ac][min(max(int(tc), 0), self.T)] is not None and self.spawn.get(tm) and d(self.P[ac][min(max(int(tc), 0), self.T)], self.spawn[tm]) < SPAWN_R
                     if at_home or ac == last[0]:              # the last carrier capped it
                         ac = last[0]
@@ -913,6 +915,13 @@ class Moments:
                     cur["cap_unseen"] = True                  # counted in the run's output: the capture was not recorded on a carry of this life
                 lives.append(cur)
 
+            # One capture, one life (round 11 item 1, step 1; batch read 17 section 1a): a capture that has closed a life closes no other. The observer
+            # sometimes logs a pickup a fraction of a second before the capture, on the player by the spawn (옷옷옷옷 v hdm 12:07: the Necromancer puts the
+            # flag on the stand, a pickup and then the capture are named on the 8 Monk at his own front door) or on the capper again (Men v NwAy 2:43).
+            # The pickup found the flag gone back, so the life was closed on that capture and a second life opened on the pickup; the capture's own
+            # event then closed that one too: one capture, two captured lives, the second a ghost under a second long that stood as a flag run and a
+            # double run. The carry such a pickup opened is no carry: it is taken out when the same capture's event comes, and counted (`ghost_caps`)
+            used = set()
             for t, typ, a in ev:
                 if m.team(a) != tm: continue
                 u = min(max(int(t), 0), self.T)
@@ -924,6 +933,10 @@ class Moments:
                 if typ == "flag_picked_up":
                     if cur is None: cur = {"team": tm, "start": t, "carries": [], "end": None, "how": None}
                     cur["carries"].append([a, t, None])
+                elif typ == "flagstand_captured" and (t, a) in used and cur is not None and cur["carries"] and cur["carries"][-1][0] == a and cur["carries"][-1][2] is None:
+                    ghosts.append({"team": tm, "t": t, "a": a, "pickup": cur["carries"][-1][1]})
+                    cur["carries"].pop()
+                    if not cur["carries"]: cur = None
                 elif cur is not None and cur["carries"] and cur["carries"][-1][0] == a and cur["carries"][-1][2] is None:
                     cur["carries"][-1][2] = t
                     if typ == "flagstand_captured":
@@ -3554,6 +3567,12 @@ class Moments:
             # a player who has not been out of his own base since the gates opened did not turn for home: he waited back for the flag (his words on Men v RACK 0:51,
             # 2026-11-20: "Warrior was waiting back, he didn't go back at 0:04"; the Hammer A walks from the gate to his spawn at 0:04 and waits there from 0:12).
             # `waited_back` says so wherever his run is told; the run record itself is left as it was (the plays read from it are his Classic rows: Men v RACK 0:51)
+            # the pace of his walk home, over its second half (from his leaving to his spawn; stops on the way are in the first half more often than the
+            # second), and the ground he had drifted homeward among his team before he left it: stored beside the set-off, read by the record of
+            # decisions for R-1078 (the capper's walk home) and by nothing that tells a play
+            mid = set_off + (waited - set_off) // 4 * 2 if set_off is not None else None
+            walk_pace = round((dist(mid) - dist(waited)) / (waited - mid), 1) if mid is not None and waited > mid and dist(mid) is not None and dist(waited) is not None and dist(mid) < 1e8 and dist(mid) > dist(waited) else None
+            drift = round(dist(walk_from) - dist(u)) if set_off is not None and walk_from != u and dist(walk_from) is not None and dist(u) is not None and dist(walk_from) < 1e8 else 0 if set_off is not None else None
             waited_back = set_off is not None and tp - waited >= 10 and all(self.AL[a][v] and self.P[a][v] and home(v) for v in range(0, set_off + 1, 2))      # he waited there: a player sent back for a flag nobody brought turned for home (Men v hold 0:15, a Classic row)
             part = self._part_carries(L)                     # R-535: a defender's part-run is on its way nowhere
             pr |= part
@@ -3601,7 +3620,7 @@ class Moments:
                     v = max(v, int(ser[i0 - 1][2]))
                     if dl(v) is not None and dl(v) >= SENT_MIN: sent_off = v
             out.append({"a": a, "runner": runner, "how": L["how"], "sent_off": sent_off, "serious": list(L["serious"]), "carries": [tuple(c2[:3]) for c2 in L["carries"]], "tm": tm, "pickup": tp, "set_off": set_off, "moment": moment, "moment_rule": rule, "waited_back": waited_back, "left_spawn": left_spawn,
-                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by, "walk_from": walk_from if not pre else None,
+                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by, "walk_from": walk_from if not pre else None, "walk_pace": walk_pace, "drift_ground": drift,
                         "chain": min(max(int(ser[i0][1]), 0), self.T) if ser and i0 > 0 and ser[i0 - 1][2] is not None else None, "first_end": ser[i0 - 1][2] if ser and i0 > 0 else None,      # the flag lay on the ground and was taken up again: when, and until when it had been carried before
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd
@@ -4981,7 +5000,8 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
     if R5_RECORDS["decisions"]:                               # round 5, item 12 (R-1084; brief-r5-12): each decision read by what it did to the numbers; no play reads it
         import decisions
         Dc = decisions.record(M, rid, S, job_stretch=out.get("job_stretch"))
-        out["decisions"] = {"decisions": decisions.named(Dc["decisions"], lambda a: _r4_name(m, a) if a in m.PL else a), "cells": Dc["cells"], "bodies": Dc["bodies"], "note": decisions.NOTE}
+        out["decisions"] = {"decisions": decisions.named(Dc["decisions"], lambda a: _r4_name(m, a) if a in m.PL else a), "cells": Dc["cells"], "bodies": Dc["bodies"], "note": decisions.NOTE,
+                            "last_set_off": Dc["last_set_off"], "flag_lives_check": decisions.named(Dc["flag_lives_check"], lambda a: _r4_name(m, a) if a in m.PL else a)}
         Sy = decisions.stays(M, P, ex.get("deaths"))                                                       # the stay (R-1151, R-1162; R9-8): a stored record, no play reads it (R-496)
         out["decisions"]["stays"] = decisions.named([x for x in Sy if "flicker" not in x], lambda a: _r4_name(m, a) if a in m.PL else a)
         out["decisions"]["stay_flickers"] = [[x["tm"], x["t0"], x["t1"], x["why"], x["flicker"], x["ends_at_start"]] for x in Sy if "flicker" in x]   # the flickers, not stays: kept for the checks only
