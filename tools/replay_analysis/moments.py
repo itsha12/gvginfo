@@ -3518,6 +3518,28 @@ class Moments:
             # so that his two single runs (R-472: "a runner who caps and goes back himself is a single run") stood as a runner gone before the cap
             let_go += [c2[2] for L2 in lives if L2["team"] == tm and L2 is not L for c2 in L2["carries"] if c2[0] == a and c2[2] is not None and c2[1] < tp - 1 and c2[2] <= tp]
             if let_go and u < max(let_go): u = min(tp, int(-(-max(let_go) // 1)))
+            # ... and he has set off when he leaves his team for home, not when he first shifts homeward among them (R-1199, 2026-12-14: HC v Team 10:24, Team's
+            # Warrior drifts homeward among three team mates from 10:23, a second before Monk 5's cap, and leaves them at 10:41: "That is a single run"; Book v
+            # Crew 12:18, Crew's Hammer fights at the greater stand until 12:36; ohno v Fun 2:41, ohno's Dervish falls back with his group to his front door,
+            # stands there until 3:19 and leaves alone: "Single run", each told a double run while the walk was read from his first shift). The walk read
+            # above stays as it is (every ruling in it: R-548, R-960); on it he has not left while a team mate within an aggro bubble (FIGHT_CLOSE, the
+            # joining and leaving of R-464) is still within it 4 s on, the two moving together, or an enemy is and he makes no ground home (he fights; an
+            # enemy chasing a runner who walks does not hold him: Dz v Team 6:08, his Classic row, the 8 Monk turns for home at the cap with Team's player
+            # on him the whole way and is a second runner from 6:08). And only while he stands within a bubble's ground of where he was last so held: a
+            # team that falls back to him afterwards, or a team mate at home, does not undo a leaving (R-960; Dz v Team 6:18 to 6:30, his team back at
+            # its front door around him). The set-off is the last second he was so held; the walk's own start is kept beside it (`walk_from`)
+            walk_from = u
+            if c[1] >= 2 and dist(u) is not None:
+                seen = lambda b, v: self.AL[b][v] and self.P[b][v]
+                by = lambda b, v: seen(b, v) and d(self.P[a][v], self.P[b][v]) <= FIGHT_CLOSE
+                mates = [b for b in self.m.roles if b != a and self.m.team(b) == tm]
+                foes = [b for b in self.m.roles if self.m.team(b) != tm]
+                ref = dist(u)
+                for v in range(u + 2, tp + 1, 2):
+                    w = min(v + 4, tp)
+                    if dist(v) is None or dist(w) is None: continue
+                    held = any(by(b, v) and by(b, w) for b in mates) or (dist(v) <= dist(w) + 40 and any(by(b, v) for b in foes) and any(by(b, w) for b in foes))
+                    if held and dist(v) > ref - FIGHT_CLOSE: u, ref = v, dist(v)
             runner = L["capper"] if L.get("capper") in L["serious"] else L["serious"][-1]     # who ran it in: the capper, else the last serious carrier (a brief pickup handed on is not a runner: golden hdm v One 17:24)
             # when the flag is under way: it first stands off its own base and pit in the carry that takes it in, counting the carries before that one from which it was
             # handed on (put down and taken up by a team mate within HANDOFF_GAP_S). Read from the flag, not from who capped it: a flag carried out at once and handed on
@@ -3579,7 +3601,7 @@ class Moments:
                     v = max(v, int(ser[i0 - 1][2]))
                     if dl(v) is not None and dl(v) >= SENT_MIN: sent_off = v
             out.append({"a": a, "runner": runner, "how": L["how"], "sent_off": sent_off, "serious": list(L["serious"]), "carries": [tuple(c2[:3]) for c2 in L["carries"]], "tm": tm, "pickup": tp, "set_off": set_off, "moment": moment, "moment_rule": rule, "waited_back": waited_back, "left_spawn": left_spawn,
-                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by,
+                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by, "walk_from": walk_from if not pre else None,
                         "chain": min(max(int(ser[i0][1]), 0), self.T) if ser and i0 > 0 and ser[i0 - 1][2] is not None else None, "first_end": ser[i0 - 1][2] if ser and i0 > 0 else None,      # the flag lay on the ground and was taken up again: when, and until when it had been carried before
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd
