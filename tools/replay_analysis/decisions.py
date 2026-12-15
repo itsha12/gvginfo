@@ -29,8 +29,10 @@ The kinds (Fable Analysis 27's four answers, section 5):
   flag on the ground   our flag lying on the ground after our cap, ahead, nobody of ours going for it (answer 4): where it lies and who dropped it
   lone player out      a split record of one player who hits no NPC and trades no damage (`solo` "other", R-381: not splitting): off the split list,
                        stored with its reason and who went to meet him (`met_by`), no "answer to a split" of its own
-  split                its first member's `left` to the split record's end (`Moments.attempts`); `players` everyone ever on it, `stretches` who was on
-                       it when, from the groups (step L mend 5)
+  split                its first member's `left` to the split play's end (round 10 item 3: its players home or with their main team, or the main
+                       team come to them; `jobs.split_plays`' `_split_end`), or the record's end where no split play is told; `end` says which, with
+                       the attempt's own end and the play's told stretches; `players` everyone ever on it, `stretches` who was on it when, from the
+                       groups (step L mend 5)
   answer to a split    the first answerer's first second defending this split (the record's answer from its told second, `facts3.split_answer`'s
                        from its arrival; another split's defence is not read, round 10 item 2a), or the split's arrival with nobody sent; one that starts
                        before the told second keeps it and says so (`stood_on_their_ground_before_told`); answerers never read defending this split
@@ -755,11 +757,18 @@ def record(M, rid, S, job_stretch=None):
         mem = [(y, next((a for a in st.players[tm] if m.roles[a] == y["role"]), None)) for y in x["members"]]
         ids = [a for _, a in mem if a is not None]
         st0 = x["start"]                                    # round 10, item 2b: the split's start (R-1174), the start of the players on it at its told second; a later joiner never moves it
-        t1 = min(x["t1"], over)
+        # round 10, item 3, the record half (R-363, R-560): the record closes when the split play ends, its players gone home or back with their main team or
+        # their main team come to them (`jobs.split_plays`' `M._split_end`, one reading for the play and the record), not when the attempt's window runs out.
+        # An attempt the plays tell no split for (a lone player on no errand, R-381; a chase; a push on the flagger) keeps its window and says why
+        se = (getattr(M, "_split_end", None) or {}).get((x["tm"], int(x["t_in"])))
+        t1 = min(se["end"], over) if se is not None else min(x["t1"], over)
         halves = {"damage": float(sum(1 for a in ids if a not in backline)), "monks": float(sum(1 for a in ids if a in backline))}
         inz = {a: y.get("spans") for y, a in mem if a is not None}      # his own spells where the record keeps them (step 6a): the first read from the leaving
         theirs = any(M.zone(a, t) in THEIRS for a in ids for t in range(int(st0), int(t1) + 1, 2) if M.AL[a][min(t, M.T)] and (not inz[a] or t < inz[a][0][0] or any(s_ <= t <= e_ for s_, e_ in inz[a])))
-        sp.append({"tm": tm, "t0": st0, "t1": t1, "ids": ids, "x": x, "halves": halves, "theirs": theirs, "not_read": [y["role"] for y, a in mem if a is None]})
+        end = ({"by": se["by"], "attempt_t1": round(float(min(x["t1"], over)), 1), "told_stretches": se["stretches"]} if se is not None else
+               {"by": None, "attempt_t1": round(float(min(x["t1"], over)), 1),
+                "not_read": "no split play told for this attempt (a lone player on no errand, a chase or a push on the flagger): the attempt's window kept"})
+        sp.append({"tm": tm, "t0": st0, "t1": t1, "ids": ids, "x": x, "halves": halves, "theirs": theirs, "not_read": [y["role"] for y, a in mem if a is None], "end": end})
     # round 10, item 2a (step 0's trace, r10-item2-rule.md): an answer is read from the defence of its own split only. `situation`'s "defending" pools
     # every split of the other team, so 55 of the 72 answers that started before their told second started on the defence of an earlier split that had
     # ended before this one was told (Men v hold: Men's Ranger from 18:51 on hold's split of 17:38 to 19:14, for hold's split told 20:20). His own
@@ -777,12 +786,12 @@ def record(M, rid, S, job_stretch=None):
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
         if not lone: add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
             groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
-            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"])
+            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"], end=s["end"])
         foe = 3 - tm
         dfn = list(x["answer"].get("ids") or [])
         arr, fa_ids = FA.get((foe, x["t_in"], x["t1"], tuple(m.roles[a] for a in x["ids"])), (None, set()))
         def own(a, t):                                      # his defence of this split at t: the record's answer from the told second, facts3's from its arrival
-            return (x["t_in"] <= t <= x["t1"]) or (a in fa_ids and arr is not None and arr <= t <= x["t1"])
+            return (x["t_in"] <= t <= s["t1"]) or (a in fa_ids and arr is not None and arr <= t <= s["t1"])     # to the split's end (item 3)
         defending = lambda t, a: (away(t) or {}).get(a, {}).get("why") == "defending"
         first = next((t for t in range(int(s["t0"]), int(s["t1"]) + 1) if any(defending(t, a) and own(a, t) for a in dfn)), None)
         nm = sum(1 for a in dfn if a in backline); nd = len(dfn) - nm
