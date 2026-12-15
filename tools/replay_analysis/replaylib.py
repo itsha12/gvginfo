@@ -25,12 +25,12 @@ class Match:
         self.tag = {t["id"]: t["tag"] for t in o["meta"]["teams"]}
         self.PL = [i for i, a in enumerate(self.A) if a.get("player")]
         self.inferred_caps = self._fix_flags()
-        self.carries = self._carries()
         self.stand, self.base = self._geometry()
         if not self.stand or not any(self.stand):      # no located stand: the map's measured one (benchmarks.py spawns)
             from state import _spawn_table
             tab = (_spawn_table().get(self.o["meta"].get("map")) or {}).get("stand")
             if tab: self.stand = (float(tab[0]), float(tab[1]))
+        self.carries = self._carries()                        # after the stand: a carry closed by his team's capture asks whether he stood at it
         self.roles = self._role_names()
         self._res = None                                      # the base res against the stored clock (R-907; `res_clock`)
 
@@ -147,6 +147,10 @@ class Match:
                                   the observer did not record as an event;
           how "unseen death"      else the second he is seen dead (a carried flag falls with its carrier);
           how "unseen hand-on"    else the next event of his team's flag by a team mate (a pickup, put-down or capture: it had left his hands);
+          how "unseen capture"    and never past his team's next capture (`objectives.flagstand_captures`, which holds every capture by team, also those the
+                                  observer named no player for): a team has one flag (R-339), and once it is capped he no longer holds it. "unseen capture"
+                                  where he stands at the stand that second, else "unseen hand-on";
+        a later pickup of his that had been joined to a carry so closed is a carry of its own: he took the flag up again, or it is the next flag;
           how "in hand at the end" else the match's last second.
         A put-down or capture with no open pickup of his is a pickup the observer missed: that carry stays missing (nothing is guessed,
         R-460) and the event is counted in `flag_holes`. Flag objects are read for a match read from a stored replay (`load`,
@@ -156,6 +160,7 @@ class Match:
         objs = [(o[0] * 10, o[3]) for o in self.extras().flag_objects] if self._src is not None else None
         if objs is None: holes.append(dict(t=None, a=None, kind="flag objects not read (no stored replay): an open carry is closed by his death, a team mate's event or the end"))
         ev = [(t, typ, a) for t, typ, a in self.o.get("flags", []) if typ in ("flag_picked_up", "flag_dropped", "flagstand_captured")]
+        caps = [(c["t"], {"party_one": 1, "party_two": 2}[c["party"]]) for c in (self.o.get("objectives") or {}).get("flagstand_captures") or [] if c.get("t") is not None]
         end = max([int(t) for t, _, _ in ev] + [int(self.TR[str(a)]["t"][-1]) for a in self.PL if (self.TR.get(str(a)) or {}).get("t")], default=0)
 
         def died(a, s, e):
@@ -165,25 +170,35 @@ class Match:
         def unseen(a, s, upto):
             """Close an open carry of a, picked up at s, that none of his events closes, by second `upto` at the latest."""
             nxt = next((t for t, typ, b in ev if s < t <= upto and b != a and self.team(b) == self.team(a)), None)      # a team mate's next event of the flag
-            bound = nxt if nxt is not None else upto
+            cap = next((t for t, tm in caps if tm == self.team(a) and s < t <= upto), None)                              # his team's next capture
+            if cap is not None and nxt is not None and nxt < cap: cap = None
+            bound = cap if cap is not None else nxt if nxt is not None else upto
             for t, pos in objs or ():
                 if s < t < bound and (q := self.snap(a, t)) is not None and math.dist((q["x"], q["y"]), pos) < RETURN_R:
                     return dict(s=s, e=t, a=a, how="unseen put-down")
             if (u := died(a, s, bound)) is not None: return dict(s=s, e=u, a=a, how="unseen death")
+            if cap is not None: return dict(s=s, e=cap, a=a, how="unseen capture" if (q := self.snap(a, cap)) is not None and math.dist((q["x"], q["y"]), self.stand) < STAND_R else "unseen hand-on")
             if nxt is not None: return dict(s=s, e=nxt, a=a, how="unseen hand-on")
             return dict(s=s, e=upto, a=a, how="in hand at the end")
+
+        def close(a, picks, upto):
+            """An open carry of a that none of his events closes, with every pickup joined to it: closed by what the replay shows, and his next pickup after
+            that close begins the next carry (BcS v MBP: the 8 Monk puts it down at 14:28, takes it again at 15:29 and puts it down at 15:51)."""
+            while picks:
+                out.append(c := unseen(a, picks[0], upto))
+                picks = [p for p in picks if p > c["e"]]
 
         for t, typ, a in ev:
             if typ == "flag_picked_up":
                 if a in op:
-                    if lastp.get(self.team(a)) == a and all(self.alive(self.snap(a, u)) for u in range(int(op[a]), int(t) + 1, 10)): continue      # the same carry
-                    out.append(unseen(a, op[a], t))            # his earlier pickup, never closed: a team mate took it up between, or he died
-                op[a] = t; lastp[self.team(a)] = a
+                    if lastp.get(self.team(a)) == a and all(self.alive(self.snap(a, u)) for u in range(int(op[a][0]), int(t) + 1, 10)): op[a].append(t); continue      # the same carry
+                    close(a, op[a], t)                         # his earlier pickup, never closed: a team mate took it up between, or he died
+                op[a] = [t]; lastp[self.team(a)] = a
             elif a in op:
-                out.append(dict(s=op.pop(a), e=t, a=a, how=typ))
+                out.append(dict(s=op.pop(a)[0], e=t, a=a, how=typ))
             else:
                 holes.append(dict(t=t, a=a, kind="missed pickup: a " + ("capture" if typ == "flagstand_captured" else "put-down") + " with no open pickup of his"))
-        for a, s in op.items(): out.append(unseen(a, s, end))
+        for a, picks in op.items(): close(a, picks, end)
         self.flag_holes = holes
         return out
 

@@ -58,6 +58,7 @@ from state import d
 from hallmap import _seg_dist, mid, HOP_END
 
 HOME, THEIRS = ("own pit", "own base"), ("enemy pit", "enemy base")
+HOME_ALL_ALONG_DOUBLE = True           # R-1211, Denning 15 Dec 2026 ("Hook v hold is a double run", 14:55, https://tolkano.com/match/1793562839928070): a player who was home all along (`Moments.home_all_along`) is a second runner when he takes the next flag up sooner than the capper could have (R-472's test)
 HOME_GROUND = ("pit", "base", "front door", "back door", "front footies", "back footies")      # a team's own ground, out to its doors and footmen (place_at kinds on its own side)
 LEAD_WORDS = (None, "half a flag", "a flag", "a flag and a half", "two flags")      # the bands of the flag lead (R-408)
 FAMILY = {1: "Flag decision", 2: "Answer to a split", 3: "Numbers advantage"}
@@ -173,6 +174,7 @@ class Moments:
         self._ep = None
         self._bu = {}                                         # run record -> (brought up with the team, when it first stands at the stand) (R-505)
         self._hd = None                                       # (player, second): a flag held at home inside his team: a flag in hand, no run (R-576); built by run_starts
+        self._cto = {}                                      # (player, pickup, None): when a carry with no put-down recorded ended (`carry_to`)
         self._pr = None                                       # (player, second): a defender carries his flag about on his own ground: a part-run, not a run (R-535); built by run_starts
         self._heldout = {}                                    # (team, second) -> the players out of their own base while it is held in (R-506)
         self._fi, self._mv, self._sf, self._gr, self._und = None, None, None, None, None
@@ -861,6 +863,7 @@ class Moments:
         home (back from a split, defending, resurrected): today both count as a double run."""
         st, m, out = self.st, self.m, []
         ev = self.flag_ev
+        ghosts = self.ghost_caps = []
         for tm in st.teams:
             cur, lives = None, []
             backs = [list(x) + [False] for x in self.flag_backs()[tm]]      # (second, how, already told)
@@ -896,6 +899,7 @@ class Moments:
                     cur["other_stand"] = bool(pos) and not near and any(d(pos, o) < 400 for o in other_stands)
                 else:
                     tc, ac = min(capev, key=lambda c: abs(c[0] - tb))
+                    used.add((tc, ac))                         # one capture, one life (below)
                     at_home = self.P[ac][min(max(int(tc), 0), self.T)] is not None and self.spawn.get(tm) and d(self.P[ac][min(max(int(tc), 0), self.T)], self.spawn[tm]) < SPAWN_R
                     if at_home or ac == last[0]:              # the last carrier capped it
                         ac = last[0]
@@ -913,6 +917,13 @@ class Moments:
                     cur["cap_unseen"] = True                  # counted in the run's output: the capture was not recorded on a carry of this life
                 lives.append(cur)
 
+            # One capture, one life (round 11 item 1, step 1; batch read 17 section 1a): a capture that has closed a life closes no other. The observer
+            # sometimes logs a pickup a fraction of a second before the capture, on the player by the spawn (옷옷옷옷 v hdm 12:07: the Necromancer puts the
+            # flag on the stand, a pickup and then the capture are named on the 8 Monk at his own front door) or on the capper again (Men v NwAy 2:43).
+            # The pickup found the flag gone back, so the life was closed on that capture and a second life opened on the pickup; the capture's own
+            # event then closed that one too: one capture, two captured lives, the second a ghost under a second long that stood as a flag run and a
+            # double run. The carry such a pickup opened is no carry: it is taken out when the same capture's event comes, and counted (`ghost_caps`)
+            used = set()
             for t, typ, a in ev:
                 if m.team(a) != tm: continue
                 u = min(max(int(t), 0), self.T)
@@ -924,6 +935,10 @@ class Moments:
                 if typ == "flag_picked_up":
                     if cur is None: cur = {"team": tm, "start": t, "carries": [], "end": None, "how": None}
                     cur["carries"].append([a, t, None])
+                elif typ == "flagstand_captured" and (t, a) in used and cur is not None and cur["carries"] and cur["carries"][-1][0] == a and cur["carries"][-1][2] is None:
+                    ghosts.append({"team": tm, "t": t, "a": a, "pickup": cur["carries"][-1][1]})
+                    cur["carries"].pop()
+                    if not cur["carries"]: cur = None
                 elif cur is not None and cur["carries"] and cur["carries"][-1][0] == a and cur["carries"][-1][2] is None:
                     cur["carries"][-1][2] = t
                     if typ == "flagstand_captured":
@@ -946,7 +961,7 @@ class Moments:
                 order = list(dict.fromkeys(L["serious"]))
                 L["form"] = None
                 if L["how"] != "captured": continue
-                nxt = next((x for x in lives[i + 1:] if any(c[2] is None or c[2] - c[1] >= SERIOUS_CARRY_S for c in x["carries"]) and (x["how"] == "captured" or self.travelled(tm, x["carries"], part=False))), None)
+                nxt = next((x for x in lives[i + 1:] if any(c[2] is None or c[2] - c[1] >= SERIOUS_CARRY_S for c in x["carries"]) and (x["how"] == "captured" or self.travelled(tm, x["carries"], part=False, lives=[x]))), None)
                 n = next((c[0] for c in nxt["carries"] if c[2] is None or c[2] - c[1] >= SERIOUS_CARRY_S), None) if nxt else None
                 tc = min(int(L["end"]), self.T)
                 back = False
@@ -1640,6 +1655,305 @@ class Moments:
         for k in list(open_): close(k)
         return sorted(rows, key=lambda r: (r["t0"], r["tm"], r["gid"]))
 
+    def two_groups(self, defended):
+        """A team in two groups (round 11, item 2, step A; R-1093, R-1094, R-1134, R-1189): one row a spell in which a team stands in two or more
+        groups of two or more living players. The groups are `_team_groups`' (apart by R-1094's test, the 12 s hold), followed by their players; none is
+        named, split or main, here or anywhere it is read from (R-1134: a name cuts nothing). A record only: no play reads it.
+        `defended`: the defenders' record (`jobs.split_defenders`) of the same match: who the told split plays count on the defence, entry by entry.
+
+        A spell: {"tm", "team", "t0", "t1", "apart_s" (its seconds with two such groups; a break shorter than JOIN_S does not end it, R-350), "in_range"
+        ([group, group, from, to]: a monk of either in casting range of a player of the other, too short for a merge), "groups"}. A group, for the seconds
+        of the spell from its first to its last with two living players or more:
+          gid      a number that tells it from the others, the same as `group_names`' (it says nothing of which is the main team)
+          who      [second, its living players], each change dated; a living player out of it for less than JOIN_S and back has not left it (R-350)
+          ground   [from, to, ground, place, door], where more than half of it stands, a change shorter than JOIN_S and back not told: "enemy" the enemy's
+                   ground as the told splits read it (`_deep`: past the stand and the greater stand area, the field on their side included); "own" its own
+                   doors, footmen, base or pit; else "field". `place`: "front door" or "back door" (its footmen with it), "inside" (the base or pit), "stand"
+                   (the greater stand area with it) or "field". `door`: the door it stands at, or inside the one it came by (`lane`); None in the field: no
+                   door is guessed there. `arrived`: the first second one of it stood at the enemy's doors, footmen, base or pit (R-440, R-1124), None if never
+          acts     {enemy player: [act, from, to]}: what each enemy does about it, by the defenders' record's own reading (`jobs.split_acts`)
+          enemy    [enemy group, from, to, players]: the enemy's groups with a player in casting range of it or trading with it, breaks under JOIN_S closed
+          flag     {player: [kind, from, to]}: a flag job of one of its own, by the same reading
+          told     [split play's id, "attacker" or "defender", from, to, players]: the told split plays that count players of it, every change dated."""
+        import jobs
+        m, st, S, over = self.m, self.st, SPLIT_STEP, int(self.over)
+        role, TG, rows = m.roles, self._team_groups(), []
+        H = self._healers()
+        if len(defended) != len(self._split_fights): raise ValueError("two_groups: the defenders' record and the told split fights are not of one run (R-460)")
+        def close(us):                                        # seconds -> [[from, to]], breaks shorter than JOIN_S closed
+            out = []
+            for u in us:
+                if out and u - out[-1][1] <= JOIN_S: out[-1][1] = u
+                else: out.append([u, u])
+            return out
+        def labels(tm):                                       # `_team_groups`' labels with a living player's absence shorter than JOIN_S filled (R-350)
+            L = [dict(x) for x in TG[tm][:over + 1]]
+            for a in st.players[tm]:
+                last = None                                   # his label the second before, while he lives
+                for u in range(over + 1):
+                    k = L[u].get(a)
+                    if k is None: last = None; continue
+                    runs = None
+                    if last is not None and k != last: runs = next((v for v in range(u + 1, min(u + JOIN_S, over + 1)) if L[v].get(a) in (None, last)), None)
+                    if runs is not None and L[runs].get(a) == last:
+                        for v in range(u, runs): L[v][a] = last
+                        k = last
+                    last = k
+            return L
+        def changes(times, at, step):                        # [[from, to, value]] at each change of `at(u)`, empty values left out
+            out = []
+            for u in times:
+                v = at(u)
+                if not v: continue
+                if out and out[-1][2] == v and u - out[-1][1] == step: out[-1][1] = u
+                else: out.append([u, u, v])
+            return out
+        def most(vals):
+            c = collections.Counter(vals).most_common()
+            return min((k for k, n in c if n == c[0][1]), key=str) if c else None
+        LB = {tm: labels(tm) for tm in st.teams}
+        for tm in st.teams:
+            foe = next(k for k in st.teams if k != tm)
+            own, theirs, pl = st.side.get(tm), st.side.get(foe), st.players[tm]
+            if own is None or theirs is None: continue
+            L, G = LB[tm], []
+            for u in range(over + 1):
+                g = collections.defaultdict(set)
+                for a, k in L[u].items(): g[k].add(a)
+                G.append(g)
+            def stands(a, u):                                 # (ground, place, door) of one player
+                k, sd = self.place_at(a, u)
+                pl_ = "front door" if k.startswith("front") else "back door" if k.startswith("back") else "inside" if k in ("pit", "base") else "stand" if k in ("stand", "greater stand") else "field"
+                dr = pl_.split(" ")[0] if pl_.endswith("door") else self.lane(a, u) if pl_ == "inside" else None
+                return ("enemy" if self._deep(a, u) else "own" if sd == own and k in jobs.HOMEG else "field"), pl_, dr
+            two = [u for u in range(over + 1) if sum(1 for xs in G[u].values() if len(xs) >= 2) >= 2]
+            for t0, t1 in close(two):
+                apart = [u for u in two if t0 <= u <= t1]
+                row = {"tm": tm, "team": m.tag[tm], "t0": t0, "t1": t1, "apart_s": len(apart), "in_range": [], "groups": []}
+                gids = sorted({k for u in apart for k, xs in G[u].items() if len(xs) >= 2})
+                for i, k1 in enumerate(gids):
+                    for k2 in gids[i + 1:]:
+                        hit = lambda u: any((a in H or b in H) and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for a in G[u].get(k1, ()) for b in G[u].get(k2, ()))
+                        row["in_range"] += [[k1, k2, a, b] for a, b, _ in changes(apart, hit, 1)]
+                for k in gids:
+                    us = [u for u in apart if len(G[u].get(k, ())) >= 2]
+                    g0, g1 = us[0], us[-1]
+                    at = lambda u: frozenset(G[u].get(k, ()))
+                    who = [(a, v) for a, _, v in changes(range(g0, g1 + 1), lambda u: (at(u),), 1)]
+                    times = list(range(g0 + g0 % S, g1 + 1, S)) or [g0 - g0 % S]
+                    # where it stands
+                    gr = []
+                    for u in times:
+                        v = [stands(a, u) for a in at(u)]
+                        if not v: continue
+                        ks = collections.Counter(x[0] for x in v)
+                        g = next((x for x in ("enemy", "own", "field") if 2 * ks[x] > len(v)), "field")
+                        in_ = [x for x in v if x[0] == g] or v      # no ground holds more than half: it is spread over the field, its place the commonest
+                        p = most(x[1] for x in in_)
+                        gr.append([u, (g, p), most(x[2] for x in in_ if x[2] and x[1] == p)])
+                    gr2 = []
+                    for u, v, dr in gr:
+                        if gr2 and gr2[-1][2] == v: gr2[-1][1] = u; gr2[-1][3].append(dr)
+                        else: gr2.append([u, u, v, [dr]])
+                    while True:                               # a change of place shorter than JOIN_S between two stretches alike is none
+                        i = next((i for i in range(1, len(gr2) - 1) if gr2[i - 1][2] == gr2[i + 1][2] and gr2[i + 1][0] - gr2[i][0] < JOIN_S), None)
+                        if i is None: break
+                        gr2[i - 1][3] += gr2[i + 1][3]; gr2[i - 1][1] = gr2[i + 1][1]; del gr2[i:i + 2]
+                    ground = [[a, b, v[0], v[1], most(x for x in drs if x)] for a, b, v, drs in gr2]
+                    arrived = next((u for u in range(g0, g1 + 1) if any(self._deep(a, u) not in (None, "field") for a in at(u))), None)
+                    # the enemy about it, and its own flag jobs, by the one reading of the acts; asked for each run of the same players
+                    acts = {b: {x: {} for x in jobs.SPLIT_ACTS} for b in st.players[foe] + pl}
+                    for i, (a0, ids) in enumerate(who):
+                        a9 = who[i + 1][0] if i + 1 < len(who) else g1 + 1
+                        ts, (xs,) = [u for u in times if a0 <= u < a9], ids
+                        if not ts or not xs: continue
+                        for b, A in jobs.group_acts(self, foe, ts, [sorted(xs)] * len(ts), [a for a in pl if a not in xs], st.players[foe]).items():
+                            for x in A: acts[b][x].update(A[x])
+                        for b, A in jobs.split_acts(self, tm, ts, [[]] * len(ts), [], sorted(xs), {}).items(): acts[b]["flag"].update(A["flag"])
+                    act, flag = ({role[b]: x for b in q for x in [jobs.act_stretches(acts[b], times)] if x} for q in (st.players[foe], pl))
+                    LF, by = LB[foe], collections.defaultdict(lambda: collections.defaultdict(set))
+                    for b in st.players[foe]:
+                        for u in set(acts[b]["range"]) | set(acts[b]["trading"]):
+                            if b in LF[u]: by[LF[u][b]][u].add(role[b])
+                    enemy = sorted(([e, a, b, sorted(set().union(*(v for u, v in us_.items() if a <= u <= b)))] for e, us_ in by.items() for a, b in close(sorted(us_))), key=lambda x: (x[1], x[0]))
+                    # the told split plays that count its players
+                    told = []
+                    for F, R in zip(self._split_fights, defended):
+                        if F["p1"] < g0 or F["p0"] > g1: continue
+                        if F["tm"] == tm:
+                            on = {u: {role[a] for a in s_} for u, s_ in zip(F["times"], F["Ss"]) if F["p0"] <= u <= F["p1"]}; side = "attacker"
+                        else:
+                            on = {u: {d_["who"] for d_ in e["defenders"]} for e in R["entries"] for u in F["times"] if e["from"] <= u <= e["to"]}; side = "defender"
+                        told += [[F["id"], side, a, b, list(v)] for a, b, v in changes([u for u in times if u in on], lambda u: tuple(sorted(on[u] & {role[a] for a in at(u)})), S)]
+                    row["groups"].append({"gid": k, "t0": g0, "t1": g1, "who": [[a, sorted(role[x] for x in xs)] for a, (xs,) in who], "ground": ground, "arrived": arrived, "acts": act,
+                                          "enemy": enemy, "flag": flag, "told": sorted(told, key=lambda x: (x[2], x[1]))})
+                rows.append(row)
+        return sorted(rows, key=lambda r: (r["t0"], r["tm"]))
+
+    @staticmethod
+    def two_group_splits(rows, step=SPLIT_STEP, join=JOIN_S):
+        """A team's part told as a split from the two-groups record (round 11, item 2, step B; R-350, R-1093, R-1108, R-1124, R-1134, R-1189). `rows`:
+        `Moments.two_groups`' record. Reading by reading of a spell, the groups of two or more living players are put into parts: the groups at the same door
+        of the same base (at it, or inside by it) are one part, strung out on one lane (R-1124 (2), R-1129); any other group is a part. A group counts when
+          1. no group of its team is held then by a told split play (half its living players or more counted by one, on either side: as defenders it is the
+             defenders' record's own count, so a second in which the group answers a told enemy split is never a split's, R-1092);
+          2. it stands on the enemy's ground (`ground`, the told splits' own reading);
+          3. its part is not the larger of its team (R-1108). Even parts: the one a told split play holds at some second of the spell, else the one with no
+             flag job of its own at that second, else both (R-1134: no group is chosen by a name);
+          4. the enemy groups facing it (`enemy`) are none of them faced by another part of its team (R-1093; strung out in one fight is one, R-1124 (2));
+          5. in the open field an enemy group faces it; at a door, the footmen, the base or the pit it counts from its arrival (R-1124 (3)).
+        A group's readings are joined over breaks up to `join` (R-350). A stretch is one part, followed by its players and never by its team: two group
+        stretches are one when half the players of the smaller are in both and the break is no longer than `join`, or when they stand at one door at the same second;
+        two parts of different players are two stretches (R-1093, R-1124 (1)). One shorter than `join` is not told (R-350). Each stretch: {"tm", "team", "t0",
+        "t1", "who" (living in it at its first reading, and who comes to it and stays JOIN_S or more, R-1124 (3), R-350), "parts": its group stretches [{"gid",
+        "t0", "t1", "who" (the same way), "place" (the commonest), "enemy" (the enemy players facing it)}], "held": the told split plays of its own team that
+        hold one of its groups as attackers later in the spell, [split id, from, the group's players counted], earliest first; "before": the last second one of
+        them held it earlier in the spell, None if none}."""
+        def living(g, u):
+            w = []
+            for t, x in g["who"]:
+                if t <= u: w = x
+            return w
+        def told(g, u):
+            L = living(g, u)
+            on = {z for i, sd, a, b, w in g["told"] if a <= u <= b + 1 for z in w}
+            return 2 * len(on & set(L)) >= len(L)
+        def counted(at):                                      # {second: the living players counted at it} -> who was there at the first, and who came and stayed JOIN_S
+            first = at[min(at)]
+            came = collections.Counter(z for w in at.values() for z in w if z not in first)
+            return list(first) + sorted(z for z, n in came.items() if n * step >= join)
+        ground = lambda g, u: next((x for x in g["ground"] if x[0] <= u <= x[1] + 1), None)
+        facing = lambda g, u: {e[0] for e in g["enemy"] if e[1] <= u <= e[2] + 1}
+        flagjob = lambda g, u: any(a <= u <= b + 1 for xs in g["flag"].values() for k, a, b in xs)
+        out = []
+        for r in rows:
+            ever = {g["gid"] for g in r["groups"] if any(told(g, u) for u in range(g["t0"], g["t1"] + 1, step) if len(living(g, u)) >= 2)}
+            hits, beside, parts = collections.defaultdict(dict), collections.defaultdict(set), []      # group -> {second counted: its living players}; group -> {(second, a group at its door then)}
+            for u in range(r["t0"], r["t1"] + 1, step):
+                G = [g for g in r["groups"] if g["t0"] <= u <= g["t1"] and len(living(g, u)) >= 2]
+                if len(G) < 2 or any(told(g, u) for g in G): continue                                  # 1
+                by = collections.defaultdict(list)                                                     # the parts of the team at this second
+                for g in G:
+                    x = ground(g, u)
+                    by[(x[2], x[4]) if x and x[2] != "field" and x[4] else g["gid"]].append(g)
+                size = lambda part: sum(len(living(h, u)) for h in part)
+                for part in by.values():
+                    rest = [q for q in by.values() if q is not part]
+                    n, m = size(part), max((size(q) for q in rest), default=0)
+                    if n > m: continue                                                                  # 3
+                    if n == m and not any(h["gid"] in ever for h in part):
+                        ties = [h for q in rest if size(q) == n for h in q]
+                        if any(h["gid"] in ever for h in ties): continue
+                        if any(flagjob(h, u) for h in part) and not any(flagjob(h, u) for h in ties): continue
+                    for g in part:
+                        x = ground(g, u)
+                        if not x or x[2] != "enemy": continue                                           # 2
+                        e = facing(g, u)
+                        if e and any(e & facing(h, u) for q in rest for h in q): continue               # 4
+                        if x[3] == "field" and not e: continue                                          # 5
+                        hits[g["gid"]][u] = living(g, u)
+                        beside[g["gid"]] |= {(u, h["gid"]) for h in part if h is not g}
+            for gid, at in hits.items():
+                g, us = next(g for g in r["groups"] if g["gid"] == gid), sorted(at)
+                runs = [[us[0], us[0]]]
+                for u in us[1:]:
+                    if u - runs[-1][1] <= join: runs[-1][1] = u
+                    else: runs.append([u, u])
+                for a, b in runs:
+                    on = {u: at[u] for u in us if a <= u <= b}
+                    place = collections.Counter(ground(g, u)[3] for u in on).most_common(1)[0][0]
+                    enemy = sorted({z for u in on for e in g["enemy"] if e[1] <= u <= e[2] + 1 for z in e[3]})
+                    own = [(i, f, t, w) for i, sd, f, t, w in g["told"] if sd == "attacker" and 2 * len(w) >= len(living(g, f))]      # held by a told split of its own team, by clause 1's measure
+                    parts.append({"gid": gid, "t0": a, "t1": b, "who": counted(on), "place": place, "enemy": enemy, "_on": on, "_held": {(f, i, tuple(w)) for i, f, t, w in own if f > b},
+                                  "_before": max((t for i, f, t, w in own if t < a), default=None)})
+            def one(p, q):                                    # two group stretches of one part: the same players, or at one door at the same second
+                few = min(len(p["who"]), len(q["who"]))
+                return (q["t0"] - p["t1"] <= join and p["t0"] - q["t1"] <= join and 2 * len(set(p["who"]) & set(q["who"])) >= few) or any((u, q["gid"]) in beside[p["gid"]] for u in set(p["_on"]) & set(q["_on"]))
+            cur = []
+            for p in sorted(parts, key=lambda p: (p["t0"], p["gid"])):
+                mine = [c for c in cur if any(one(p, q) for q in c)]
+                cur = [c for c in cur if c not in mine] + [[q for c in mine for q in c] + [p]]
+            for c in cur:
+                c.sort(key=lambda p: (p["t0"], p["gid"]))
+                t0, t1 = c[0]["t0"], max(p["t1"] for p in c)
+                if t1 - t0 + step < join: continue
+                on = collections.defaultdict(list)
+                for p in c:
+                    for u, w in p["_on"].items(): on[u] += [z for z in w if z not in on[u]]
+                out.append({"tm": r["tm"], "team": r["team"], "t0": t0, "t1": t1, "who": counted(on), "parts": [{k: v for k, v in p.items() if k[0] != "_"} for p in c],
+                            "held": [[i, f, list(w)] for f, i, w in sorted(set().union(*(p["_held"] for p in c)))], "before": max((p["_before"] for p in c if p["_before"] is not None), default=None)})
+        return sorted(out, key=lambda c: (c["t0"], c["tm"], c["who"]))
+
+    def two_group_plays(self, P, recs):
+        """The stretches of `two_group_splits` put into the plays (round 11, item 2, step B). Read last in `match_records`, from the record as the told
+        plays left it: nothing that is read before it sees them (R-496). No start of a told split is moved, but for the engine's own join (R-350), read from
+        the told group's own seconds: a stretch that ends under JOIN_S before a told split first counts its group, in that split's first play, and has the players it
+        counts then (half of the stretch's or more), is that play, begun at the first second of those players in it (the `t0` of its rows, both sides, and nothing else of them). A split already
+        running is not moved; a stretch before a later play of it, farther before its first, or after its group's told split has ended (a new visit, R-1134) is a
+        play of its own. Every stretch not joined is told as a split play of the existing form (`jobs._play`), an attacker's row (the one part) and
+        a defender's. Who defends it is who is there at that moment (R-439), by the told splits' own readings (`jobs.stretch_defence`): the rows are headed by those
+        who defend it first, each later number is told with its second, and who comes is told as joining or collapsing; the whole of it is kept on both rows
+        (`defence`: "stretches" [from, to, the split's players then, its defenders], "came"). Its job is not judged here: the split's job table is
+        `jobs.split_plays`' and is not written twice (`judged` False, `met` False, `ruled` False; said, never blank, R-460). No door is named for a part in the field or inside. Returns the stretches with what was done ("moved": [play id, t0 before], or "new": the play ids)."""
+        import jobs
+        m, S, rid = self.m, SPLIT_STEP, self.m.o["meta"]["id"]
+        words = lambda k: {1: "one player", 2: "two players", 3: "three players"}.get(k, f"{k} players")
+        out = []
+        for c in self.two_group_splits(self._two_groups):
+            tm, foe = c["tm"], 3 - c["tm"]
+            t0, t1 = c["t0"] - c["t0"] % S, min(c["t1"] + c["t1"] % S, int(self.over))
+            row = dict(c, t0=t0, t1=t1)
+            if c["held"]:
+                sid, f, on = c["held"][0]                     # the split's first second with the group, and the group's players it counts then
+                rows = [p for p in P if p["play"] == "split" and (p.get("split") or {}).get("id") == sid and (p.get("split") or {}).get("tm") == tm]
+                if not any(p["t0"] <= f <= p["t1"] for p in rows): raise ValueError(f"two_group_plays: the told split {sid} of {m.tag[tm]} has no play at {f} (R-460)")
+                first = min(p["t0"] for p in rows)
+                theirs = lambda who: 2 * len(set(on) & set(who)) >= len(who)
+                own = [p["t0"] for p in c["parts"] if theirs(p["who"])]
+                if t0 < first and f - c["t1"] < JOIN_S and own and theirs(c["who"]) and any(p["t0"] == first and f <= p["t1"] for p in rows):
+                    start = min(own) - min(own) % S
+                    row["moved"] = [[p["id"], p["t0"]] for p in rows if p["t0"] == first]
+                    for p in rows:
+                        if p["t0"] == first: p["t0"] = start
+                    out.append(row); continue
+            who = c["who"]
+            # its players second by second over the life of its groups, so that a defender's stay is read whole: inside the stretch those of the parts running then
+            gids, ids = {p["gid"] for p in c["parts"]}, {m.roles[a]: a for a in self.st.players[tm]}
+            G = {g["gid"]: g for g in next(r for r in self._two_groups if r["tm"] == tm and r["t0"] <= c["t0"] <= r["t1"])["groups"] if g["gid"] in gids}
+            living = lambda g, u: next((w for t, w in reversed(g["who"]) if t <= u), []) if g["t0"] <= u <= g["t1"] else []
+            lo, hi = min(g["t0"] for g in G.values()), min(max(g["t1"] for g in G.values()), int(self.over))
+            times = list(range(lo + lo % S, hi + 1, S))
+            running = lambda u: {p["gid"] for p in c["parts"] if p["t0"] <= u <= p["t1"]} if c["t0"] <= u <= c["t1"] else gids
+            dfc = jobs.stretch_defence(self, foe, times, [sorted({ids[z] for k in running(u) for z in living(G[k], u)}) for u in times], t0, t1, self.run_starts())
+            named = lambda L: [m.roles[b] for b in L]
+            dfd = named(next((L for a, b, k, L in dfc["stretches"] if L), []))      # those who defend it first: at its start, or the first to come
+            ck = jobs.clock
+            nums = [x for i, x in enumerate([(k, len(L), a) for a, b, k, L in dfc["stretches"]]) if i == 0 or x[:2] != (dfc["stretches"][i - 1][2], len(dfc["stretches"][i - 1][3]))]
+            along = "; numbers along the way: " + ", ".join(f"{k} v {n} from {ck(a)}" for k, n, a in nums) if len(nums) > 1 else ""
+            for a, call in sorted({(x["at"], x["call"]) for x in dfc["came"]}):
+                L = named(x["who"] for x in dfc["came"] if (x["at"], x["call"]) == (a, call))
+                along += f"; {', '.join(L)} " + (("collapses on it" if len(L) == 1 else "collapse on it") if call == "collapse" else ("joins the defence" if len(L) == 1 else "join the defence")) + f" at {ck(a)}"
+            doors = {p["place"] for p in c["parts"]}
+            door = next(iter(doors)) if len(doors) == 1 and next(iter(doors)).endswith("door") else None
+            base = f"{m.tag[tm]}'s split" + (f" by the {door}" if door else "")
+            k, n = len(who), len(dfd)
+            job = "Not judged: a part of the team told as a split from the two-groups record; the split's job table has not read it"
+            kw = dict(size=k, defenders=n, group="split", judged=False, two_groups=[dict(p) for p in c["parts"]],
+                      defence={"stretches": [[a, b, k_, named(L)] for a, b, k_, L in dfc["stretches"]], "came": [dict(x, who=m.roles[x["who"]]) for x in dfc["came"]]})
+            a_ = jobs._play(self, "split", "attacker", tm, t0, t1, who, f"{base}: {words(k)} ({', '.join(who)}) against {n} defending" + (f" ({', '.join(dfd)})" if n else "") + along, job, {}, ruled=False,
+                            answer="undefended" if n == 0 else "a player or more down" if k < n else "even" if k == n else "a player or more up", **kw)
+            d_ = jobs._play(self, "split", "defender", foe, t0, t1, dfd, (f"{m.tag[foe]} against {base}: {n} ({', '.join(dfd)}) against {words(k)}" if n else f"{m.tag[foe]} against {base}: nobody against {words(k)}") + along, job, {}, ruled=False, **kw)
+            for p in (a_, d_):
+                p["met"] = False
+                p["rid"], p["id"] = rid, f"{rid[:8]}-split-{p['tm']}-{p['t0']}-{len(P)}"
+                near = [x for x in recs if x["tm"] == p["tm"] and abs(x["t"] - p["t0"]) <= READ_TO and not x.get("merged")]
+                p["moment"] = min(near, key=lambda x: abs(x["t"] - p["t0"]))["id"] if near else None
+                P.append(p)
+            row["new"] = [a_["id"], d_["id"]]
+            out.append(row)
+        P.sort(key=lambda p: (p["t0"], p["tm"], p["play"]))
+        return out
+
     def main_lost(self, tm, t):
         """How many of the main team's players are dead at second t, having died as main team (R-392)."""
         self.main_team(tm, t)
@@ -1823,8 +2137,8 @@ class Moments:
         # b) the last second he stood with his main team: a monk of the main team's group within casting range of him (R-1094, the last second it held), or
         #    three team mates from outside this split near him (Dz v Team: Team's Ritualist, loose at the stand area 3:06 to 3:18, left at 3:18);
         # c) his res: dead, he went from the shrine to the split (the first second he stands again);
-        # d) the last second he was at home, except where he stands at home in a group of two or more of his team while the rest of his team stands in another
-        #    group (the team in two parts): then the walk goes on to a), b) or c), the second that part formed or the end of the fight it was in (R-1174).
+        # d) the last second he was at home, whether or not his team stands at home in two parts, and asked before the defence of a) (round 11, brief F: a
+        #    defence stood at home, or a part standing at home apart from the rest, is not the split setting off).
         # "The main team's group" is read from the engine's groups, never from the `main_team` label, which jumps between two parts at home (item 4): of his
         # team's groups (`fights`) at that reading, the one holding most of his living team mates who are not on this split; two parts of one size have none
         # (Men v hold 19:36 to 19:56: hold's 8 Monk and Prot with the two Eles, the 7 Monk and Water Ele apart; the label would make the first the main team).
@@ -1862,7 +2176,7 @@ class Moments:
             if kind != "split": return s0
             out = frozenset(b for b in span if span[b][0][0] <= max(s0, t_in))      # on the split when he goes: a later joiner is a team mate until he joins (R-511)
             grp = lambda w: parts(w - w % SPLIT_STEP, out)
-            _wm, _tp = {}, {}
+            _wm = {}
             def with_main(w):                             # b) at second w: three team mates not on the split near him, or a monk of the main team's group in casting range
                 if w not in _wm:
                     r = False
@@ -1871,13 +2185,6 @@ class Moments:
                         r = near >= 3 or any(b in H and b != a and b not in out and self.AL[b][w] and self.P[b][w] and self._reach(self.P[a][w], self.P[b][w]) < CAST_R for b in grp(w)[1])
                     _wm[w] = r
                 return _wm[w]
-            def two_parts(w):                             # d) at second w: his team in two parts at home (his part of two or more, another of two or more)
-                if w not in _tp:
-                    gs, mine = grp(w)[0], None
-                    if self.AL[a][w] and self.P[a][w] and self.at_home(a, w, tm) and not self._deep(a, w):
-                        mine = next((g_ for g_ in gs if a in g_), frozenset())
-                    _tp[w] = mine is not None and len(mine) >= 2 and any(len(g_) >= 2 for g_ in gs if g_ != mine)
-                return _tp[w]
             clear = False                                 # a defence he is still in as he crosses has not ended for him: it is the split's own way out
             for u in range(s0, -1, -1):
                 hit = [(e2, t2) for s2, e2, a2, t2 in held if a2 == a and s2 <= u <= e2]
@@ -1888,6 +2195,13 @@ class Moments:
                 if not self.P[a][u]: raise ValueError(f"moments: {m.roles[a]} of {m.tag[tm]} has no position at {u} on the walk back from his split at {s0} (R-460)")
                 if held_back(u, with_main):
                     self._walk_why[(tm, a, s0)] = "b) with his main team"; return u
+                # Round 11, brief F (fault 2 of round 10's marks): a second at home ends the walk, before the defence is asked and whether or not his team stands
+                # at home in two parts. A split starts no earlier than its players set off from where they stood with their team or defended: a defence stood
+                # at home is not walked through (Team v hook: the Mes/A defended hook's split at home 0:32 to 3:50 and the start was 0:35), nor is a part
+                # standing at home apart from the rest (hold v Dz: 9:23 for players who left home after 11:00). The defence walked through is the one fought
+                # on the way across (Men v NwAy 12:44 to 13:00, NwAy v SKT 17:44 to 17:50)
+                if self.at_home(a, u, tm) and not self._deep(a, u):
+                    self._walk_why[(tm, a, s0)] = "d) at home"; return u
                 v = u - u % SPLIT_STEP
                 gs, main, foes = grp(u)
                 mine = next((g_ for g_ in gs if a in g_), frozenset())
@@ -1896,9 +2210,6 @@ class Moments:
                 if u < s0 and mine and mine != main and n_held and n_held * 2 >= len(f_):      # a fight against an enemy split or push: half or more of its enemies on one (R-562)
                     if clear: self._walk_why[(tm, a, s0)] = "a) defence apart"; return u
                 elif u < s0: clear = True
-                if self.at_home(a, u, tm) and not self._deep(a, u):
-                    if any(two_parts(w) for w in range(max(u - JOIN_S + 1, 0), u + 1)): continue      # the team in two parts at home: his part has not left yet, through a one-part reading under JOIN_S (R-350)
-                    self._walk_why[(tm, a, s0)] = "d) at home"; return u
             self._walk_why[(tm, a, s0)] = "0:00"; return 0
         def set_out_at(a):                                # the told rule's straight-across leaving (R-510), not the split's start (R-1174): main's walk, read
             s0 = span[a][0][0]                            # over at most SPLIT_GAP_S before the crossing, by its b) and d); None where he does not go straight across
@@ -2594,7 +2905,7 @@ class Moments:
             ser = [c for c in L["carries"] if c[0] in L["serious"]]
             if not ser: continue
             a, tp = ser[0][0], cl(ser[0][1])
-            end = cl(L["end"] if L["end"] is not None else (ser[-1][2] if ser[-1][2] is not None else T))
+            end = cl(L["end"] if L["end"] is not None else self.carry_to(ser[-1], [L]))
             with_team = lambda x, u: self.AL[x][u] and sum(1 for b in st.players[tm] if b != x and self.AL[b][u] and d(self.P[x][u], self.P[b][u]) < FIGHT_LINK) >= 3
             left = next((u for u in range(tp, max(tp - 90, -1), -1) if with_team(a, u)), None)
             back = next((u for u in range(tp, min(end + 20, T) + 1) if with_team(a, u)), None)
@@ -2608,15 +2919,16 @@ class Moments:
                 near = [b for b in st.players[foe] if self.AL[b][end] and self.P[c][end] and d(self.P[b][end], self.P[c][end]) < FIGHT_LINK]
                 over = [b for b in self.main_team(foe, end) if self.AL[b][end] and self._deep(b, end)]
                 back_cap = not near and len(over) >= 3
-            split = any(c[0] in self._over(tm, u)[0] for c in ser for u in range(cl(c[1]) - cl(c[1]) % SPLIT_STEP, cl(c[2] if c[2] is not None else end) + 1, SPLIT_STEP))
+            split = any(c[0] in self._over(tm, u)[0] for c in ser for u in range(cl(c[1]) - cl(c[1]) % SPLIT_STEP, cl(self.carry_to(c, [L])) + 1, SPLIT_STEP))
             died = [m.roles[c[0]] for c in ser if c[2] is not None and any(abs(td - c[2]) <= 2 for td in st.death_times.get(c[0], []))]
             drop = None
-            if L["how"] != "captured" and ser[-1][2] is not None and self.hall is not None and self.P[ser[-1][0]][cl(ser[-1][2])]:
-                drop = self.place_words(*self.place_at(ser[-1][0], cl(ser[-1][2])))
+            e_, how_ = self.carry_end(L, next(j for j, c in enumerate(L["carries"]) if c is ser[-1]))      # a put-down, recorded or shown by the flag object; a limit is none (R-460)
+            if L["how"] != "captured" and "end_not_known" not in how_ and self.hall is not None and self.P[ser[-1][0]][cl(e_)]:
+                drop = self.place_words(*self.place_at(ser[-1][0], cl(e_)))
             owner, since = st.stand_owner(tp)
             clock = round(BOOST_EVERY - (tp - since) % BOOST_EVERY) if owner == foe else None
             # the way it was run (R-373): the drawn flag run followed to the stand and on the walk back for it, and the own door it went out by
-            trk = [self.P[c[0]][u] for c in ser for u in range(cl(c[1]), cl(c[2] if c[2] is not None else end) + 1) if self.AL[c[0]][u]]
+            trk = [self.P[c[0]][u] for c in ser for u in range(cl(c[1]), cl(self.carry_to(c, [L])) + 1) if self.AL[c[0]][u]]
             if self.hall is not None:                          # ... to his arrival at the stand: what he walks while he holds it there is not the route
                 i = next((i for i, p in enumerate(trk) if p and d(p, self.hall.stand) <= ROUTE_ENDS), None)
                 if i is not None: trk = trk[:i + 1]
@@ -2627,7 +2939,7 @@ class Moments:
             door = None
             if self.hall is not None:
                 for c in ser:
-                    for u in range(cl(c[1]), cl(c[2] if c[2] is not None else end) + 1, SPLIT_STEP):
+                    for u in range(cl(c[1]), cl(self.carry_to(c, [L])) + 1, SPLIT_STEP):
                         if not self.AL[c[0]][u]: continue
                         k_, sd_ = self.place_at(c[0], u)
                         if sd_ == st.side.get(tm) and k_ in ("front door", "back door"): door = k_; break
@@ -2637,7 +2949,7 @@ class Moments:
             held, cap_boost = 0, None
             if L["how"] == "captured" and self.hall is not None:
                 u = end
-                while u > tp and any(c[1] <= u <= (c[2] if c[2] is not None else end) and self.AL[c[0]][u] and self.place_at(c[0], u)[0] == "stand" for c in ser): u -= 1      # in the flag stand area itself: the walk across the greater stand area is not a hold
+                while u > tp and any(c[1] <= u <= self.carry_to(c, [L]) and self.AL[c[0]][u] and self.place_at(c[0], u)[0] == "stand" for c in ser): u -= 1      # in the flag stand area itself: the walk across the greater stand area is not a hold
                 held = end - u
                 o2, s2 = st.stand_owner(max(L["end"] - 1, 0))
                 if o2 == foe: cap_boost = round(BOOST_EVERY - (L["end"] - s2) % BOOST_EVERY)
@@ -2885,7 +3197,7 @@ class Moments:
             nxt = next((y for y in lives[i + 1:] if y["team"] == L["team"] and y["serious"]), None)
             n = next((c[0] for c in nxt["carries"] if c[0] in nxt["serious"]), None) if nxt else None
             for k, c in enumerate(ser):
-                e = c[2] if c[2] is not None else end
+                e = self.carry_to(c, [L])                       # with no put-down recorded, the flag lies on the ground from where his carry ends
                 span[L["team"]].append((c[1], e, c[0], None, n, None))
                 after = ser[k + 1][1] if k + 1 < len(ser) else end
                 if e < after: span[L["team"]].append((e, after, None, self.P[c[0]][min(max(int(e), 0), T)], n, ser[k + 1][0] if k + 1 < len(ser) else None))
@@ -3339,7 +3651,7 @@ class Moments:
                         out.append({"t": s0, "tm": tm, "team": m.tag[tm], "kind": "held back", "who": [m.roles[who]], "s": u - s0, "place": self.place_words(*self.place_at(who, s0)),
                                     "capped": L["how"] == "captured" and abs(L["end"] - u) <= 2, "foe": m.tag[3 - tm]})
                 for u in range(max(int(ser[0][1]), 0), end + 1):
-                    a = next((c[0] for c in ser if c[1] <= u <= (c[2] if c[2] is not None else end)), None)
+                    a = next((c[0] for c in ser if c[1] <= u <= self.carry_to(c, [L])), None)
                     held = a is not None and self.AL[a][u] and self.P[a][u] and st.stand_owner(u)[0] == 3 - tm and self.place_at(a, u)[0] in ("stand", "greater stand")
                     if held and s0 is None: s0, who = u, a
                     elif not held: close(u); s0 = None
@@ -3518,6 +3830,40 @@ class Moments:
             # so that his two single runs (R-472: "a runner who caps and goes back himself is a single run") stood as a runner gone before the cap
             let_go += [c2[2] for L2 in lives if L2["team"] == tm and L2 is not L for c2 in L2["carries"] if c2[0] == a and c2[2] is not None and c2[1] < tp - 1 and c2[2] <= tp]
             if let_go and u < max(let_go): u = min(tp, int(-(-max(let_go) // 1)))
+            # ... and he has set off when he leaves his team for home, not when he first shifts homeward among them (R-1199, 2026-12-14: HC v Team 10:24, Team's
+            # Warrior drifts homeward among three team mates from 10:23, a second before Monk 5's cap, and leaves them at 10:41: "That is a single run"; Book v
+            # Crew 12:18, Crew's Hammer fights at the greater stand until 12:36; ohno v Fun 2:41, ohno's Dervish falls back with his group to his front door,
+            # stands there until 3:19 and leaves alone: "Single run", each told a double run while the walk was read from his first shift). The walk read
+            # above stays as it is (every ruling in it: R-548, R-960); on it he has not left while a team mate within an aggro bubble (FIGHT_CLOSE, the
+            # joining and leaving of R-464) is still within it 4 s on and they stand together or make ground home together (a team mate he walks past is not with him), or an enemy is and he makes no ground home (he fights; an
+            # enemy chasing a runner who walks does not hold him: Dz v Team 6:08, his Classic row, the 8 Monk turns for home at the cap with Team's player
+            # on him the whole way and is a second runner from 6:08). And only while he stands within a bubble's ground of where he was last so held: a
+            # team that falls back to him afterwards, or a team mate at home, does not undo a leaving (R-960; Dz v Team 6:18 to 6:30, his team back at
+            # its front door around him). The set-off is the last second he was so held; the walk's own start is kept beside it (`walk_from`)
+            walk_from = u
+            if c[1] >= 2 and dist(u) is not None:
+                seen = lambda b, v: self.AL[b][v] and self.P[b][v]
+                by = lambda b, v: seen(b, v) and d(self.P[a][v], self.P[b][v]) <= FIGHT_CLOSE
+                mates = [b for b in self.m.roles if b != a and self.m.team(b) == tm]
+                dist_of = lambda b, v: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[b][v]), 1e9)
+                foes = [b for b in self.m.roles if self.m.team(b) != tm]
+                ref = dist(u)
+                for v in range(u + 2, tp + 1, 2):
+                    w = min(v + 4, tp)
+                    if dist(v) is None or dist(w) is None: continue
+                    going = dist(v) > dist(w) + 40                   # he makes ground home over these seconds (`nearer`'s measure)
+                    with_him = lambda b: not going or dist_of(b, v) > dist_of(b, w) + 40      # ... and so does the team mate: they fall back together. A team mate he walks past, who stays where he is, is not with him
+                    held = any(by(b, v) and by(b, w) and with_him(b) for b in mates) or (not going and any(by(b, v) for b in foes) and any(by(b, w) for b in foes))
+                    if held and dist(v) > ref - FIGHT_CLOSE: u, ref = v, dist(v)
+            # ... asked where R-1199 asks it, and nowhere else (the first build read it on every run: nine Classic rows of his failed, checks 49450935199
+            # and 49451942521, each on a run that is no second runner's or on a double told a few seconds later that then passed the other team's
+            # runner): of a player other than the capper of his team's flag before, whose walk starts by that cap and who by the act had not left his
+            # team by it. He is then no second runner (R-472, R-854: gone back by the cap) and his set-off is his leaving. Every other run keeps the
+            # walk's start, as told until now (R-1191: the rows already told are left untouched); the leaving is stored beside it (`left_team`)
+            left = u
+            u = walk_from
+            before = [L2["end"] for L2 in lives if L2["team"] == tm and L2["how"] == "captured" and L2["end"] <= tp and L2.get("capper") != a]
+            if before and walk_from <= max(before) + SPLIT_STEP < left: u = left
             runner = L["capper"] if L.get("capper") in L["serious"] else L["serious"][-1]     # who ran it in: the capper, else the last serious carrier (a brief pickup handed on is not a runner: golden hdm v One 17:24)
             # when the flag is under way: it first stands off its own base and pit in the carry that takes it in, counting the carries before that one from which it was
             # handed on (put down and taken up by a team mate within HANDOFF_GAP_S). Read from the flag, not from who capped it: a flag carried out at once and handed on
@@ -3532,6 +3878,12 @@ class Moments:
             # a player who has not been out of his own base since the gates opened did not turn for home: he waited back for the flag (his words on Men v RACK 0:51,
             # 2026-11-20: "Warrior was waiting back, he didn't go back at 0:04"; the Hammer A walks from the gate to his spawn at 0:04 and waits there from 0:12).
             # `waited_back` says so wherever his run is told; the run record itself is left as it was (the plays read from it are his Classic rows: Men v RACK 0:51)
+            # the pace of his walk home, over its second half (from his leaving to his spawn; stops on the way are in the first half more often than the
+            # second), and the ground he had drifted homeward among his team before he left it: stored beside the set-off, read by the record of
+            # decisions for R-1078 (the capper's walk home) and by nothing that tells a play
+            mid = set_off + (waited - set_off) // 4 * 2 if set_off is not None else None
+            walk_pace = round((dist(mid) - dist(waited)) / (waited - mid), 1) if mid is not None and waited > mid and dist(mid) is not None and dist(waited) is not None and dist(mid) < 1e8 and dist(mid) > dist(waited) else None
+            drift = round(dist(walk_from) - dist(u)) if set_off is not None and walk_from != u and dist(walk_from) is not None and dist(u) is not None and dist(walk_from) < 1e8 else 0 if set_off is not None else None
             waited_back = set_off is not None and tp - waited >= 10 and all(self.AL[a][v] and self.P[a][v] and home(v) for v in range(0, set_off + 1, 2))      # he waited there: a player sent back for a flag nobody brought turned for home (Men v hold 0:15, a Classic row)
             part = self._part_carries(L)                     # R-535: a defender's part-run is on its way nowhere
             pr |= part
@@ -3544,7 +3896,7 @@ class Moments:
             if L["start"] < 0:                               # a first flag is read from where it was first left lying longer than FLAG_LEFT_S (R-586), though it was put down again later for less (cope v Team: left 0:11 to 2:58, capped 3:16)
                 i0 = next((k for k in range(1, len(ser)) if ser[k - 1][2] is not None and ser[k - 1][2] >= 0 and ser[k][1] - ser[k - 1][2] > FLAG_LEFT_S), i0)
             for c2 in ser[max(i0, 0):]:
-                for v in range(max(int(c2[1]), 0), min(int(c2[2] if c2[2] is not None else self.T), self.T) + 1, 2):
+                for v in range(max(int(c2[1]), 0), min(int(self.carry_to(c2, [L])), self.T) + 1, 2):
                     if not (self.AL[c2[0]][v] and self.P[c2[0]][v]): continue
                     k_, s_ = self.place_at(c2[0], v)
                     if not (s_ == own and k_ in ("pit", "base")) and (c2[0], v - v % SPLIT_STEP) not in part: out_t, out_by = v, c2[0]; break           # out of its base and pit: on its way out by a door
@@ -3579,7 +3931,7 @@ class Moments:
                     v = max(v, int(ser[i0 - 1][2]))
                     if dl(v) is not None and dl(v) >= SENT_MIN: sent_off = v
             out.append({"a": a, "runner": runner, "how": L["how"], "sent_off": sent_off, "serious": list(L["serious"]), "carries": [tuple(c2[:3]) for c2 in L["carries"]], "tm": tm, "pickup": tp, "set_off": set_off, "moment": moment, "moment_rule": rule, "waited_back": waited_back, "left_spawn": left_spawn,
-                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by,
+                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by, "walk_from": walk_from if not pre else None, "left_team": left if not pre and dist(left) is not None and dist(left) - SPAWN_R > 1500 else None, "walk_pace": walk_pace, "drift_ground": drift,
                         "chain": min(max(int(ser[i0][1]), 0), self.T) if ser and i0 > 0 and ser[i0 - 1][2] is not None else None, "first_end": ser[i0 - 1][2] if ser and i0 > 0 else None,      # the flag lay on the ground and was taken up again: when, and until when it had been carried before
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd
@@ -3602,6 +3954,36 @@ class Moments:
         at = self.P[a][te]                                      # where it lies: where its carrier stood when he put it down
         return all(self.AL[b][u] and self.P[b][u] and d(self.P[b][u], at) < FIGHT_CLOSE for u in range(te, tp + 1))
 
+    def carry_end(self, L, j):
+        """When carry j of the flag life L ended, and how that is known: (second, words for the row).
+          {}               the record has his put-down or capture;
+          end_read         it has none, and the replay shows one (`Match._carries`: the flag object lying where he stood, or his team's capture), his last
+                           in this carry where he took the flag up again;
+          end_not_known    neither: the latest second he can still have had it and what bounds it, the first of his death, the flag's next pickup in the
+                           same life (a team has one flag, R-339), the end of the flag's life and, where none of them ends it, the end of the match. That
+                           second is a limit, not a put-down (R-460).
+        The one reading of a carry's end: every reading of a flag that runs a carry to its end asks it, here, or through `carry_to`."""
+        a, p0, p1 = L["carries"][j][:3]
+        if p1 is not None: return p1, {}
+        by = [(td, "his death") for td in self.st.death_times.get(a, ()) if td >= p0][:1]
+        if j + 1 < len(L["carries"]):
+            b, p = L["carries"][j + 1][:2]
+            by.append((p, "the flag's next pickup, by " + ("himself" if b == a else self.m.roles[b])))
+        if L["end"] is not None: by.append((L["end"], f"the end of the flag's life ({L['how']})"))
+        t, what = min(by, key=lambda x: x[0]) if by else (self.over if p0 <= self.over else self.T, "the end of the match")      # a flag taken up after the match was over: the end of the recording
+        c = max((c for c in self.m.carries if c["a"] == a and p0 - .05 <= c["s"] / 10 < t), key=lambda c: c["s"], default=None)
+        if c is not None and c["how"] in ("unseen put-down", "unseen capture") and c["e"] / 10 <= t:
+            return c["e"] / 10, {"end_read": "no put-down recorded: " + ("the flag object lies where he stood" if c["how"] == "unseen put-down" else "his team's capture, he at the stand")}
+        return t, {"end_not_known": f"no put-down recorded: over at the latest by {what}"}
+
+    def carry_to(self, c, lives=None):
+        """The second the carry c (player, pickup, put-down or None) ended: its put-down or capture, else `carry_end` in the flag life that holds it,
+        one of `lives` (all of the match's, `flag_lives`, where none is given)."""
+        if c[2] is not None: return c[2]
+        k = tuple(c[:3])
+        if k not in self._cto: self._cto[k] = next(self.carry_end(L, j)[0] for L in (lives or self.flag_lives()) for j, x in enumerate(L["carries"]) if tuple(x[:3]) == k)
+        return self._cto[k]
+
     def _held_carries(self, L):
         """The seconds of this flag's carries in which it is held at home (R-576: "definitely not a flag run; he just holds the flag for a bit whilst he
         and his team wait in base and never attempts to run the flag", cope v hold 14:09; Men v hold 7:46 and 8:12, hold's Air Ele 3, his team round him at
@@ -3621,8 +4003,8 @@ class Moments:
         if self.hall is None: return out
         own = self.st.side.get(tm)
         home = lambda a, u: (lambda k_, s_: s_ == own and k_ in HOME_GROUND)(*self.place_at(a, u))
-        cs = sorted((c for c in L["carries"] if c[2] is None or c[2] >= 0), key=lambda c: c[1])
-        secs = [[u for u in range(max(int(c[1]), 0) // S * S, min(int(c[2] if c[2] is not None else T), T) + 1, S) if self.AL[c[0]][u] and self.P[c[0]][u]] for c in cs]
+        cs = sorted((c for c in ((c[0], c[1], self.carry_to(c, [L])) for c in L["carries"]) if c[2] >= 0), key=lambda c: c[1])
+        secs = [[u for u in range(max(int(c[1]), 0) // S * S, min(int(c[2]), T) + 1, S) if self.AL[c[0]][u] and self.P[c[0]][u]] for c in cs]
         goes = [False] * len(cs)                                # the flag leaves its own ground in this carry, or in the hands it is passed to
         for i in range(len(cs) - 1, -1, -1):
             goes[i] = any(not home(cs[i][0], u) for u in secs[i]) or (i + 1 < len(cs) and self.handed_on(cs[i], cs[i + 1]) and goes[i + 1])
@@ -3678,7 +4060,7 @@ class Moments:
         for c in L["carries"]:
             b = c[0]
             if c[1] < 2: continue
-            e0 = c[2] if c[2] is not None else T
+            e0 = self.carry_to(c, [L])
             us = [u for u in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S) if self.AL[b][u] and self.P[b][u]]
             if not us or not all((lambda k_, s_: s_ == own and k_ in HOME_GROUND)(*self.place_at(b, u)) for u in us): continue
             if not any(C.get((b, u)) == "defence" for u in range(max(us[0] - JOIN_S, 0) // S * S, us[-1] + 1, S)): continue
@@ -3694,14 +4076,14 @@ class Moments:
         if self._pr is None: self.run_starts()
         return (a, int(t) - int(t) % SPLIT_STEP) in (self._pr or ())
 
-    def travelled(self, tm, carries, part=True):
+    def travelled(self, tm, carries, part=True, lives=None):
         """Was this flag taken anywhere: carried out of its own base and pit. A flag picked up and put down again by a
         player fighting in his own base is not a run (his mark, hdm v hook 8:46: "the runner never leaves the fight and
         he never runs; the flag is dropped and returned"); nor is a defender's part-run (R-535, `part_run_at`). `part`
-        False asks only where the flag went (the flag's own record, `flag_lives`)."""
+        False asks only where the flag went (the flag's own record, `flag_lives`, which gives the life it asks about as `lives`)."""
         own = self.st.side.get(tm)
         for c in carries:
-            for u in range(max(int(c[1]), 0), min(int(c[2] if c[2] is not None else self.T), self.T) + 1, 2):
+            for u in range(max(int(c[1]), 0), min(int(self.carry_to(c, lives)), self.T) + 1, 2):
                 if not self.AL[c[0]][u]: continue
                 k_, s_ = self.place_at(c[0], u)
                 if not (s_ == own and k_ in ("pit", "base")) and not (part and (self.part_run_at(c[0], u) or self.held_at(c[0], u))): return True
@@ -4227,7 +4609,7 @@ class Moments:
             if self.not_run(r): continue                      # only brought up with the team (R-505)
             if self.not_run_first(r) and t + READ_TO < r["chain"]: continue      # ... or not yet taken up again by the player who runs it
             if t - 10 <= self._went_to_run(r) <= t + READ_TO and not self._held_first(r): out.add(r["runner"])      # (a pickup held at home sends nobody, R-576)
-            out |= {a for a, s0, e0 in r["carries"] if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and (e0 is None or e0 >= t - 10) and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 is not None and e0 >= t))}
+            out |= {a for a, s0, e0 in ((c[0], c[1], self.carry_to(c)) for c in r["carries"]) if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and e0 >= t - 10 and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 >= t))}
         return out
 
     def brought_up(self, r, upto=None):
@@ -4256,11 +4638,11 @@ class Moments:
                 main = [b for b in self.main_team(tm, u) if b != a and self.AL[b][u]]
                 return len(main) >= 2 and sum(hg(b, u) for b in main) >= len(main) - 1
             mates = lambda a: [b for b in self.st.players[tm] if b != a]
-            cs = sorted((c for c in r["carries"] if c[0] in r["serious"] and (upto is None or (c[2] is not None and c[2] <= upto))), key=lambda c: c[1])
+            cs = sorted((c for c in ((c[0], c[1], self.carry_to(c)) for c in r["carries"]) if c[0] in r["serious"] and (upto is None or c[2] <= upto)), key=lambda c: c[1])
             ok, lost, held, worst, reach, first = True, 0, 0, 0, None, True
             for a, s0, e0 in cs:
                 if reach is not None: break
-                for u in range(max(int(s0), 0) // SPLIT_STEP * SPLIT_STEP, min(int(e0 if e0 is not None else T), T) + 1, SPLIT_STEP):
+                for u in range(max(int(s0), 0) // SPLIT_STEP * SPLIT_STEP, min(int(e0), T) + 1, SPLIT_STEP):
                     if not self.AL[a][u] or not self.P[a][u]: continue
                     if self.hall is not None and self.place_at(a, u)[0] in ("stand", "greater stand"): reach = u; break
                     home = hg(a, u) and team_home(a, u)
@@ -4281,7 +4663,7 @@ class Moments:
         own = self.st.side.get(tm)
         for L in self.flag_lives():
             if L["team"] != tm or not L["carries"]: continue
-            cs = sorted(([c[0], max(int(c[1]), 0), min(int(c[2]), self.T) if c[2] is not None else self.T] for c in L["carries"] if c[2] is None or c[2] >= 0), key=lambda c: c[1])
+            cs = sorted(([c[0], max(int(c[1]), 0), min(int(e), self.T)] for c, e in ((c, self.carry_to(c, [L])) for c in L["carries"]) if e >= 0), key=lambda c: c[1])
             if not cs or not (cs[0][1] <= t <= cs[-1][2]): continue
             if L.get("how") == "captured" and L["end"] - t <= FLAG_UP_CAP_S: continue      # going in now or within seconds: that is a cap (said with the stand, R-547), not a flag kept up
             now = next((c for c in cs if c[1] <= t <= c[2]), None)
@@ -4292,6 +4674,95 @@ class Moments:
             if sd == own and k in HOME_GROUND: continue                  # still on its own ground: not brought up
             return {"carried": bool(now), "by": self.m.roles[last[0]], "kind": k, "side": sd, "since": u if not now else now[1], "where": self.place_words(k, sd)}
         return None
+
+    # ---- who can be a second runner, and did he pick the next flag up sooner (R-472, R-1078, R-1210): one reading, asked by the plays and the record
+    def picked_up_sooner(self, tm, pickup, cap, capper):
+        """R-472's test: was the next flag picked up sooner than the player who capped the one before could have done it himself? His walk home is the hall's
+        walk from the stand to his spawn at the median pace of his own walks home in this match (`run_starts`, `walk_pace`), his team's where none of
+        his is read. (walk in seconds, whose pace, the pickup less the cap, sooner); the walk and `sooner` are None where no walk of the team is read."""
+        rs = self.run_starts()
+        own = [q["walk_pace"] for q in rs if q["a"] == capper and q.get("walk_pace")]
+        team = [q["walk_pace"] for q in rs if q["tm"] == tm and q.get("walk_pace")]
+        pace = statistics.median(own) if own else statistics.median(team) if team else None
+        home = self.hall.walk(self.hall.stand, self.spawn[tm]) if self.hall is not None else None
+        walk_s = round(home / pace, 1) if pace and home is not None else None
+        less = round(pickup - cap, 1)
+        return walk_s, "his own walks home" if own else "his team's walks home" if team else "not read: no walk home of this team is read", less, bool(less < walk_s) if walk_s is not None else None
+
+    def home_from(self, r):
+        """Where the runner of this pickup (a `run_starts` record) came from, where R-1210 names it: "resed at his base" (his last return was a base res,
+        and he has not left home since), "home from a split" (he was on a split of his team when he went; or his last spell on one ended, and since
+        then he has not died, not been with his main team away from home and not taken up a flag: whether his split came home with him or goes on
+        without him does not matter, "When did I make the rule that "split didn't carry on without him"?"), else None. A player home all along,
+        or who went back from his main team, is None: R-1210 does not speak of him, and he is read as before."""
+        import jobs
+        a, tm, tp = r["a"], r["tm"], r["pickup"]
+        if tp < 2: return None
+        seen = lambda u: self.AL[a][u] and self.P[a][u]
+        died = max((td for td in self.st.death_times.get(a, []) if td < tp), default=None)
+        if died is not None:
+            down = next((u for u in range(min(int(died), self.T), tp + 1) if not self.AL[a][u]), None)      # (his samples can show him alive for a second or two after the death)
+            up = next((u for u in range(down, tp + 1) if self.AL[a][u]), None) if down is not None else None
+            base_res = up is not None and min(self.st.res_phase(up), RES_EVERY - self.st.res_phase(up)) <= 3      # as `jobs._hard_res` tells a return by a skill from the base res
+            own = self.st.side.get(tm)
+            walk = lambda u: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[a][u]), 1e9)
+            # still at home: on his own ground (`brought_up`'s reading), or no farther from his flag spawn than where the base res stood him up, which is outside
+            # his base in some halls (hold v BcS 12:00 at his front door; TFS v 옷옷옷옷 2:00 a little out on his own side)
+            ground = lambda u: self.at_home(a, u, tm) or (self.place_at(a, u)[1] == own and self.place_at(a, u)[0] in HOME_GROUND) or (seen(up) and walk(u) <= walk(up))
+            if base_res and all(not seen(u) or ground(u) for u in range(up, tp + 1)): return "resed at his base"
+        spells = [s for x in self.attempts() if x["kind"] == "split" and x["tm"] == tm for b, q in zip(x["ids"], x["members"]) if b == a for s in jobs._spans(q) if s[0] <= tp]
+        if not spells: return None
+        went = next(v for v in (r["set_off"], r["waited"], tp) if v is not None)
+        if any(s <= went <= e + SPLIT_GAP_S for s, e in spells): return "home from a split"
+        end = max(e for s, e in spells)
+        if died is not None and died >= end - SPLIT_STEP: return None
+        if any(end < p < tp - 1 for p in self.pick.get(a, ())): return None
+        if any(seen(u) and a in self.main_team(tm, u) and not self.at_home(a, u, tm) for u in range(end - end % SPLIT_STEP + SPLIT_STEP, tp + 1, SPLIT_STEP)): return None
+        return "home from a split"
+
+    def home_second_runner(self, r):
+        """A second runner by the pickup (R-472's test, R-1078's "late"; R-1210: "Let's call those double runs if the res player picks up before the runner
+        could have"): the runner of this pickup took his team's next flag up sooner than the player who capped the one before could have
+        (`picked_up_sooner`). Where he came from does not matter: `home_from` where R-1210 names it (resed at his base, home from a split), else "sooner
+        than the capper" (he went back after the cap, xxx v ohno 15:48). But a flag he then hands on to that same
+        capper is the capper's own half run, a single (R-504; `to_capper`; Men v Crew 11:32, hook v hold 4:39). A second runner too, by R-1211: a player who was
+        home all along (HOME_ALL_ALONG_DOUBLE; `home_all_along`). The hand-on is not asked of the players R-1210 names:
+        he ruled hdm v 옷옷옷옷 6:38 and 18:21 doubles, and both flags were capped by the capper of the one before. None: no second runner by the
+        pickup (R-1199's three singles: each took it up later than the capper could have)."""
+        lives = [L for L in self.flag_lives() if L["team"] == r["tm"]]
+        i = next((i for i, L in enumerate(lives) if L["carries"] and tuple(L["carries"][0][:3]) == tuple(r["carries"][0][:3])), None)
+        before = next((L for L in reversed(lives[:i]) if L["how"] == "captured"), None) if i else None
+        if before is None or before.get("capper") is None or before["capper"] == r["a"]: return None
+        if not self.picked_up_sooner(r["tm"], lives[i]["start"], before["end"], before["capper"])[3]: return None
+        src = self.home_from(r)
+        if src is not None: return src
+        if self.to_capper(r, before["capper"]) or (self.home_all_along(r, before) and not HOME_ALL_ALONG_DOUBLE): return None
+        return "sooner than the capper"
+
+    def home_all_along(self, r, before):
+        """Was the runner of this pickup home all along when his team's flag before (`before`, its life) was capped (hook v hold 14:55: hold's Ritualist at his
+        own front door while the Prot runs the flag in)? Asked of a player neither resed nor home from a split (`home_from` None): on every second he is seen
+        while the capper carried that flag in, he stood on his own ground (HOME_GROUND or `at_home`), and at the cap he was not standing with his main team, which would be a player sent
+        back from it (hdm v Men 14:43: Men's Monk 4 in the fight at Men's own front door)."""
+        a, tm = r["a"], r["tm"]
+        cap = min(max(int(before["end"]), 0), self.T)
+        took = max((int(c[1]) for c in before["carries"] if c[0] == before["capper"] and c[1] <= before["end"]), default=cap)
+        seen = [u for u in range(max(min(took, cap), 0), cap + 1) if self.AL[a][u] and self.P[a][u]]
+        own = self.st.side.get(tm)
+        ground = lambda u: self.at_home(a, u, tm) or (self.place_at(a, u)[1] == own and self.place_at(a, u)[0] in HOME_GROUND)
+        return bool(seen) and all(ground(u) for u in seen) and a not in self.main_team(tm, cap)
+
+    def to_capper(self, r, capper):
+        """Did the runner of this pickup give the flag to the player who capped his team's flag before, who took it from there (R-504, "a single run half run
+        for Men")? Handed on (`handed_on`: Men v Crew 12:20), or put down in his reach, an aggro bubble or less from him (FIGHT_CLOSE; hook v hold 5:12: hold's
+        Ritualist puts it down at the stand beside the Air Ele, who takes it up 30 s later and caps it). Read at the runner's last carry: a flag he took
+        back and ran on himself was not given away (ohno v Fun 5:51: the Dervish holds it 5 s between two carries of Monk 5, who caps it)."""
+        cs = sorted((c for c in r["carries"] if c[0] in r["serious"]), key=lambda c: c[1])
+        i = max((j for j, c in enumerate(cs) if c[0] == r["a"]), default=None)
+        if i is None or i + 1 >= len(cs) or cs[i + 1][0] != capper or cs[i][2] is None: return False
+        if self.handed_on(cs[i], cs[i + 1]): return True
+        u = min(max(int(cs[i][2]), 0), self.T)
+        return bool(self.AL[capper][u] and self.P[capper][u] and self.P[r["a"]][u] and d(self.P[capper][u], self.P[r["a"]][u]) < FIGHT_CLOSE)
 
     def not_run(self, r):
         """A flag that was only brought up with the team and never capped or pushed for the stand: no run, no runner, nothing for the enemy to answer (R-505)."""
@@ -4322,7 +4793,7 @@ class Moments:
             if self.not_run(r): continue                      # only brought up with the team: nobody is running it (R-505)
             if self.not_run_first(r) and t + READ_TO < r["chain"]: continue
             went = t - 10 <= self._went_to_run(r) <= t + READ_TO and not self._held_first(r)
-            who = [a for a, s0, e0 in sorted(r["carries"], key=lambda c: c[1]) if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and (e0 is None or e0 >= t - 10) and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 is not None and e0 >= t))]
+            who = [a for a, s0, e0 in sorted(((c[0], c[1], self.carry_to(c)) for c in r["carries"]), key=lambda c: c[1]) if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and e0 >= t - 10 and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 >= t))]
             if went:                                          # the player who went back for it comes first, then whoever carried it after him, in order
                 first = r["a"] if r["a"] in [c[0] for c in r["carries"]] else r["runner"]
                 who = [first] + [a for a in who if a != first] + ([r["runner"]] if r["runner"] not in who and r["runner"] != first else [])
@@ -4808,7 +5279,13 @@ def match_records(rid):
     import facts3                                            # the third round's facts (Fable Analysis 20, R-1056): `facts3` on each attempt, pressure record, backline monk's death and numbers play covering a fall to four; the match's own beside (ENGINE_NOTES 48)
     EXTRA[rid]["facts3"] = facts3.add(M, EX_, ATT_, DTH_, P, PRS_)
     EXTRA[rid].update(round4(M, rid, P, EX_, ATT_, PRS_))  # engine round 4 (R-1067, R-1070): the state as he reads it, its moments and job stretches; no play reads them
+    import jobs; jobs._flag_rows(M); EXTRA[rid]["r472_exclusion"] = M.r472_count      # round 11 item 1, step 3b: every second runner gone by the cap and what R-472's exclusion read of him (a count; nothing reads it)
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
+    EXTRA[rid]["npc_balls"] = execution.npc_balls(EX_)       # round 11, item 4 (R-1200): every stretch of a Dervish's swings on knights and footmen in the match, once each, those on no play among them (a play's record holds its own, clipped to it); nothing reads it
+    EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
+    EXTRA[rid]["split_left"] = jobs.split_left(M)   # round 11 (R-1193, R-1092): when each told split left, how it ended, and who was still after it; nothing reads it
+    EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
+    EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
     return recs
 
 
@@ -4959,7 +5436,8 @@ def round4(M, rid, P, EX_, ATT_, PRS_):
     if R5_RECORDS["decisions"]:                               # round 5, item 12 (R-1084; brief-r5-12): each decision read by what it did to the numbers; no play reads it
         import decisions
         Dc = decisions.record(M, rid, S, job_stretch=out.get("job_stretch"))
-        out["decisions"] = {"decisions": decisions.named(Dc["decisions"], lambda a: _r4_name(m, a) if a in m.PL else a), "cells": Dc["cells"], "bodies": Dc["bodies"], "note": decisions.NOTE}
+        out["decisions"] = {"decisions": decisions.named(Dc["decisions"], lambda a: _r4_name(m, a) if a in m.PL else a), "cells": Dc["cells"], "bodies": Dc["bodies"], "note": decisions.NOTE,
+                            "last_set_off": Dc["last_set_off"], "flag_lives_check": decisions.named(Dc["flag_lives_check"], lambda a: _r4_name(m, a) if a in m.PL else a)}
         Sy = decisions.stays(M, P, ex.get("deaths"))                                                       # the stay (R-1151, R-1162; R9-8): a stored record, no play reads it (R-496)
         out["decisions"]["stays"] = decisions.named([x for x in Sy if "flicker" not in x], lambda a: _r4_name(m, a) if a in m.PL else a)
         out["decisions"]["stay_flickers"] = [[x["tm"], x["t0"], x["t1"], x["why"], x["flicker"], x["ends_at_start"]] for x in Sy if "flicker" in x]   # the flickers, not stays: kept for the checks only
