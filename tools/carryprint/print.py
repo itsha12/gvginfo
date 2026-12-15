@@ -16,15 +16,9 @@ def one(rid):
             for j, c in enumerate(L["carries"]):
                 if c[2] is None: carries.append({"tm": L["team"], "a": c[0], "who": m.roles.get(c[0]), "from": c[1], "serious": c[0] in L["serious"], "j": j, "n": len(L["carries"]), "how": L["how"], "life_end": L["end"], "end": M.carry_end(L, j), "seen": seen(c[0], c[1])})
         rows = []
-        real = M.carry_end
         for a, t0, t1, rs in execution._push_spans(E, P):
             r = {"tm": m.team(a), "a": a, "who": m.roles[a], "t0": t0, "t1": t1, "doing": min(rs, key=lambda r: r["t"])["doing"], "old": execution_old._split_defended(E, a, t0, t1, rs), "new": execution._split_defended(E, a, t0, t1, rs)}
-            def tight(L, j):
-                t, why = real(L, j); s = seen(L["carries"][j][0], L["carries"][j][1])
-                return (s[0], why + "; " + s[1]) if why and s and s[0] < t else (t, why)
-            M.carry_end = tight
-            r["tight"] = execution._split_defended(E, a, t0, t1, rs)
-            M.carry_end = real
+            r["tight"] = None
             o = r["old"]
             if o:
                 p0 = o["pickup"]
@@ -35,7 +29,7 @@ def one(rid):
         return rid, {"tags": m.tag, "carries": carries, "spans": rows, "deaths": {a: v for a, v in st.death_times.items()}}
     except Exception: return rid, {"error": traceback.format_exc()}
 if __name__ == "__main__":
-    ids = sys.argv[2:] or sorted({r["match"] for r in csv.DictReader(open(os.path.join(H, "wider-mend-pushes.tsv"), encoding="utf8"), delimiter="\t")} | set(EX))
+    ids = sys.argv[2:] or sorted({r["match"] for r in csv.DictReader(open(os.path.join(H, "wider-mend-pushes.tsv"), encoding="utf8"), delimiter="\t")} | set(EX) | set(open(os.path.join(H, "moved.txt")).read().split()))
     with mp.Pool(min(os.cpu_count(), len(ids)), maxtasksperchild=4) as p: D = dict(p.imap_unordered(one, ids))
     json.dump(D, open(sys.argv[1], "w"), default=str)
     print(len(D), "matches;", [(k, v["error"][-600:]) for k, v in D.items() if "error" in v])
