@@ -592,7 +592,10 @@ energy, degen, execution; the last section says where every ruling no other page
   damage it already has, its DP and the pit NPCs alive in each pit; where the other team makes its own play in answer,
   the two are one play, told once (R-640). It happens at most once a game, has no clock (sometimes at 24:00, sometimes
   at 26:00, sometimes earlier; very rarely after a base res) and is told by its shape alone (R-1184; R-653's 25:00
-  line is gone). Keeping all eight home to kill the pushers is a choice inside it, not another kind, and the send and
+  line is gone). A game has one only where it is still open late and a team sends players to stay in the other base, for Lord
+  damage or the kill; a late kill by a team already winning is none, and most games end before one (R-1212). Its timing is
+  loose: what matters is how it ends up (who pushes and who defends on each team, the pit NPCs up, death penalty, the Lord damage
+  lead, the focus on Lord damage against trying to kill, the end). Keeping all eight home to kill the pushers is a choice inside it, not another kind, and the send and
   keep choices can change inside the one play (Team v hook from about 24:00: hook sends eight and Team keeps eight,
   then after the wipe Team sends eight and hook keeps eight; R-1187). His three November examples are this play: Crew
   v cope and Team v hook from about 24:00, hold v RACK 24:48 (R-1187, replacing R-641's sorting of them and R-650's
@@ -603,9 +606,8 @@ energy, degen, execution; the last section says where every ruling no other page
   credited to the play whose players hit the Lord, and the kill as its result (chic v DUM 17:40: chic's split gets the
   credit, and a team that stays for a flag while its Lord dies made the wrong call). No third kind. "Hit the Lord or
   hit players" inside a fight in a base is not measured as a call: its Lord damage and any kill are that play's
-  result, and no choice is read (R-1186). *Not built:* round 12 (PLAN 8 item 7) reads the final play's start from its shape, tested on
-  his seconds (HC v Men 22:37, Team v hook and Crew v cope about 24:00, hold v RACK 24:48, his eight marked end rows;
-  one the engine starts earlier than 22:37 goes to him), and gives every play's record its Lord damage and kill.
+  result, and no choice is read (R-1186). Lord damage outside the final play is expected (R-1212): this credit is bookkeeping.
+  *Not built:* round 12, PLAN 8 item 7.
 - Coming off a Lord (R-1181), inside the final play: a team comes off to limit pressure, backing off to let its
   monks' energy recover when the pit NPCs still up make it take a lot of damage; sometimes to try to kill the defenders instead. Not because of
   the defenders' base res: its clock is stored and explains no stop. Each stop stores the pit NPCs alive, the lower
@@ -614,10 +616,8 @@ energy, degen, execution; the last section says where every ruling no other page
 - "28" is the end of the match, not the clock at 28:00 (R-642): a replay may run to 28:14, and a play for 28:00
   may end in a Lord kill before it, so neither the length of the match nor how it ended tells the play. It is set
   when the match allows, often before the 26:00 base res; about 24:30 is his estimate of the earliest, not a line.
-  His tell (R-1180): the players stop trying to kill the enemy and go for Lord damage and the NPCs, read as most of
-  the hits of a team's players in the other's base going on the pit NPCs and the Lord with no kill attempt begun on
-  a defender; both teams are playing for 28:00 from the second the later one turns (HC v Men 22:36, his 22:37). Not
-  yet the engine's start: printed first on the other plays for 28:00 and his marked Lord rows (round 12).
+  What he saw in HC v Men 22:37 (R-1180): the players stop trying to kill the enemy and go for Lord damage and the NPCs. Where hits
+  land is never the start of the Lord push; it gives one stored figure, the focus on Lord damage against trying to kill (R-1212).
 - As built (2026-11-23; replaced in round 12 by R-1184 to R-1187): the end of the match is read from where the players
   stand, never from hits on a Lord. The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push on
   the Lord before it, told by the 25:00 line (R-653, `common.PLAY28_FROM`), is a Lord line on the row of the situation
@@ -1054,10 +1054,14 @@ energy, degen, execution; the last section says where every ruling no other page
   output (against players of that or similar bars), monk energy; with the terms it is fought on, the dying player's
   own play, and kill attempts that are not spikes under parts 1 and 2. Each part against the usual of the top third of
   players (by the team's strength rating, for each kind of bar), judged by category of build faced only where that
-  differs. Its end: the players who can cast on one another (R-1110), from when the sides come into reach until one
-  side is dead or they have been out of reach 12 s, one setting; a player resed in it or back from the base res joins
-  it, so a death answered by a res does not end it (R-1204, 옷옷옷옷 v cope 0:20). It stores each side's deaths and its terms, no word for the winner (round 15). A shortfall is a reading, not
-  advice, until its test shows it. *Not built:* round 12, PLAN 8 item 6; a count of fights on the 82 first.
+  differs. One fight runs for as long as the kind of game stays the same (R-1213): both teams keeping eight; 7 v 7 with
+  neither capping the first flag; a flag game at about 7 v 7, each run's figures kept underneath; 7 v 7 with a solo split and its
+  defender. A new one starts when that changes: a split of several leaves, a collapse, a wipe and base res, the Lord push. A death
+  answered by a res does not end it (R-1204, 옷옷옷옷 v cope 0:20). No tiny fights, and missed ones are fine; small split fights
+  are stored and shown only where something happened. The engine stores each part as events with the second and the player,
+  damage prevented among them; where a fight is cut is the report's setting. Who can cast on whom (R-1110) is a fight of the second, not its edge.
+  It stores each side's deaths and its terms, no word for the winner (round 15). A shortfall is a reading, not
+  advice, until its test shows it. *Not built:* round 12, PLAN 8 item 6; R-1213's fights counted on the 82 and his four tests first.
 - The faults read from the records with the skill tags (stage 3 of the catalogue), as read: a knockdown by Bull's
   Strike (the knockdown names it); a Cripple at a melee hit by an attacker with Harrier's Grasp up, no other Cripple
   skill cast on him then; every hit Empathy did to him (the warrior's fault or the monks', by his team's objective);
@@ -1104,7 +1108,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   time a main team goes home is stored with its facts and called nothing (`facts3.giving_ground`, ENGINE_NOTES 57).
   R-1179 (withdrawn by R-1187), R-1180 and R-1181 (his tell for the play for 28:00, why a team comes off a Lord) and
   R-1184 to R-1187 (one Lord play, the final one, with no clock; everything else on a Lord the result of its ordinary
-  play; "hit the Lord or hit players" not a call; the in-between kind gone) are cited under the Lord push, above;
+  play; "hit the Lord or hit players" not a call; the in-between kind gone), with R-1212, are cited under the Lord push, above; R-1213 under
+  execution, above; R-1214 (round 12 goes ahead) is process;
   R-1182 (the runner's half, parked) under execution, above.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,

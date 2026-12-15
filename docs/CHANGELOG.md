@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1212 to R-1214 filed)
+- His talk with Fable on the final Lord play and fights: R-1212 (the Lord push found loosely, only in a game still open late), R-1213 (one fight for as long as the kind of game stays the same; the ten parts as events; damage prevented over each fight), R-1214 (round 12 and round 11's leftovers go ahead).
+- R-1105, R-1110, R-1111, R-1180, R-1184, R-1194, R-1197 and R-1204 marked; PLAN 8 items 6 and 7 and the grid's Lord row, DEFINITIONS, WRONG-TURNS rows 87 and 88, HANDOFF (next ruling R-1215) (documents only).
+
 ## 2026-12-15 (Opus, round 11 on main)
 - Round 11 into main in one piece (`r11-landing` bf8865b1) on his word; Development check 49544391833 green, 332 Classic pass, none owed; trial 49544454678 green, 1,009 matches, 60,937 plays (round 10: 59,630).
 - R-1211 filed (hook v hold 14:55 is a double run: a player home all along can be a second runner); R-472, R-1078, R-1210 marked; review key w2-4629-37 gains his words and a check; the eleven owed rows struck, Men v NwAy 11:00 by a new check form in `review.py` (a team in two groups).

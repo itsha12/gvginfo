@@ -104,31 +104,36 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **4. NPCs balled** (R-1200, R-1201): Dervishes only, a knight or footman among the NPCs.
 - **5. Flag records** (R-1207, R-1193): identified, no card and no verdict.
 
-*Round 12, what decides games.* Item 6's contents are settled (R-1197, his answer to R-1194 for fights). Item 7's are put
-to him before it is built: the list, each explained in GvG terms, and he says what is in (R-1194).
-6. **Fights** (his design, R-1197): every fight, whatever its size, told as one account of how it was won or lost, in
-   his ten parts (spikes offensively, spikes defensively, interrupts by the team's need, shutdown defensive, shutdown
-   offensive, cleans, reses, monk output, damage output, monk energy), with the terms it was fought on, the dying
-   player's own play and all three kinds of kill attempt; each part set against the usual of the top third of players
-   by bar, by category of build faced where that matters. The data is pulled first; what a report shows (the major
-   items, the fights that move the win chance) is settled with him after. A count of fights on the 82 games first.
-   Tests (R-1204): a death answered by a res does not end a fight, so 옷옷옷옷 v cope 0:20 until cope falls back is
-   one fight, not two with a twelve-second 8 v 7 between (https://tolkano.com/match/1792002004584965 at 0:20); cope v
-   hold 0:28 (https://tolkano.com/match/1792529820170126; cope falls back about 3:04, hold engages the footmen about
-   3:34), NwAy v Men 20:48 (https://tolkano.com/match/1789804082744405; NwAy falling back, 8 v 8 until Men's Ritualist
-   runs the flag) and Crew v cope 3:41 (https://tolkano.com/match/1792005815733364; not a stay, R-1208) are each told as an 8 v 8.
+*Round 12, what decides games.* Building goes ahead, its leftovers from round 11 included (R-1214). One piece at a time moves plays
+(R-1070); whatever only stores facts runs side by side. Items 6 and 7 are as settled in his talk of 15 December (R-1212, R-1213).
+6. **Fights** (R-1197's ten parts, R-1213's fight). One fight for as long as the kind of game stays the same: both teams keeping
+   eight; 7 v 7 with neither capping the first flag; a flag game at about 7 v 7, each run's figures kept underneath; 7 v 7 with a
+   solo split and its defender. A new one when it changes: a split of several leaves, a collapse, a wipe and base res, the Lord
+   push. Small split fights are stored and shown only where something happened. With it the terms it was fought on, the dying player's
+   own play and all three kinds of kill attempt. In stages:
+   - *A count first, before any build*, no play moved: these fights on the 82 games, read from the plays already told with no new
+     threshold (R-465): how many a game, how long, how many with no death. His tests (R-1204) hold or fail by name and by end:
+     옷옷옷옷 v cope 0:20 until cope falls back, one fight (https://tolkano.com/match/1792002004584965); cope v hold 0:28
+     (https://tolkano.com/match/1792529820170126; cope falls back about 3:04, hold engages the footmen about 3:34); NwAy v Men 20:48
+     (https://tolkano.com/match/1789804082744405; until Men's Ritualist runs the flag); Crew v cope 3:41
+     (https://tolkano.com/match/1792005815733364; not a stay, R-1208); each an 8 v 8. If it fails them, it is said, not tuned.
+   - *The ten parts stored as events* with their second and player, one session a file, so any stretch is a sum. A part with too
+     little in a short fight is told as events, not a rate. Where a fight is cut is the report's setting.
+   - *Damage prevented by the second* (he needs it over each fight): first whether gvg.report gives it by event or time; if not, our
+     estimate from the replay (the prot on the target, the hit that landed), checked against gvg.report's match totals and its
+     recaps (R-707).
+   - *The usual of the top third of players* by bar, by category of build faced where that matters, after every part is stored.
    Out: the runner's half of positioning. Left for now: R-1197's list.
-7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view. With it: the three
-   pit figures measured again (R-873), and what the build is asked (Fable, `lord-talk-answers.md`, "What it asks of a build"; R-1179
-   is withdrawn): the Lord damage credited to the play whose players hit the Lord; a kill's last seconds to the play that won it
-   (the print's 2,183 s under no play, e.g. Fun v hold 11:33 to 11:37, https://tolkano.com/match/1792258899531919); the final
-   play's start tested on his seconds (HC v Men 22:37, https://tolkano.com/match/1793918450769290, with DEFINITIONS' three) and his
-   eight marked end rows, any start earlier than 22:37 shown to him. End rows read (batch read 11 s2: 4 hold, 4 move; the key is
-   changed when this is built, not before): Claude rewrites p4-10, p4-11, p4-12 to the play for 28:00, their seconds kept as tests
-   of the start; the three Lord-line rows (f1-d492-63, p4-4, p4-8) get new checks from R-1187 and his 14 December words; who is
-   sent is counted from setting out. R-1180's "from the second the later one turns" is not built as worded: a print of three
-   candidate starts first (s2c). Put to him with the list (`batch-read-11.md`, "For him"): L-1, Dz v Crew 21:52, the final play or
-   Crew's split; L-2, what starts the final play when one team keeps all home.
+7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181). It replaces the last minutes' view and the 50 Lord lines in 31 games.
+   - *Found loosely* (moves plays, takes its turn): a game still open late where a team sends players to stay in the other base; a
+     late kill by a team already winning is none. "Still open" needs one reading, Claude's to settle. Checked on his twelve games as
+     there or not there, never to the second. Dz v Crew 21:52 reads as one (Fable's reading, his to overrule).
+   - *Stored on it* (moves no play): whom each team sends and keeps, counted from setting out, as a list of sends; pit NPCs up, death
+     penalty, players alive, the Lord damage lead; the focus on Lord damage against trying to kill; the stops of R-1181; how it ended.
+   - *Lord damage and the kill on the ordinary play that got them* (R-1185): small bookkeeping, checked on chic v DUM 17:40
+     (https://tolkano.com/match/1794971825434860) and Fun v hold 11:33 to 11:37 (https://tolkano.com/match/1792258899531919).
+   - The three pit figures measured again (R-873). End rows of the key (batch read 11 s2), changed when this is built and not before:
+     p4-10, p4-11 and p4-12 to the play for 28:00; f1-d492-63, p4-4 and p4-8 get new checks from R-1187.
 8. **The price fit's preparation**, so round 13 is the fit itself: DIRECTION's "for the next fit" lists (the faults,
    the inputs to try, the price's parts by rule), each row's Usual and Faults joining after the fit (R-1171).
 
@@ -272,7 +277,7 @@ price (R-1161); they join the round after the price is fitted (R-1171).
 | A team held in its base (R-621; tactics `P20`); breaking out of it | no decision; the break-out not read | read (the hold and its first 20 s) | the team holding it in | players, NPCs | one line in the report; an execution event with its own time (R-957); breaking out put off, looked at again once the fetched matches are trained (R-1193) | not set | no | n/a | no |
 | The morale boost (taken, or given up) | read (the boost plays) | n/a | the team that denies it or takes its own | morale, kills | one line in the report; its own execution event dropped (R-1192) | his (their boost 30 s) | yes | waits gate | built; waits R-947 |
 | Base res in the danger zone; who waits at the shrine | read; who waits not read | at its own second (step 12, R-907) | the team that bases: its kill attempts; whether it comes out together or one at a time (tactics `P2`) | deaths, flags | read; who waits at the shrine put off, how the basing team comes out dropped (R-1192) | his (leaving before it 30 s) | no | waits gate | built; waits R-947 |
-| The Lord push, the play for 28:00 | read | Lord damage, NPC healing one figure | the defence, in the same units | aggressiveness at 28:00 (R-632, R-635); Lord health for a Lord kill | round 12, item 7: one Lord play, the final one (R-1184 to R-1187, R-1180, R-1181), its contents put to him first (R-1194); anything earlier on a Lord is the result of the play its players are in, whose record carries the Lord damage and the kill (R-1185); the build's tests in HANDOFF State | not set | no | no | no |
+| The Lord push, the play for 28:00 | read | Lord damage, NPC healing one figure | the defence, in the same units | aggressiveness at 28:00 (R-632, R-635); Lord health for a Lord kill | round 12, item 7: one Lord play, the final one (R-1184 to R-1187, R-1180, R-1181), its contents settled (R-1212); anything earlier on a Lord is the result of the play its players are in, whose record carries the Lord damage and the kill (R-1185); the build's tests in HANDOFF State | not set | no | no | no |
 | Aggressiveness: enchantments and weapon spells on a team's own Lord (50 each, 300 under Entourage, R-634); Blind or Blurred Vision on the players attacking a Lord (a miss counts 30; R-917) | n/a | in the score; said nowhere | the defence that Blinds a Lord's attackers; the team that leaves it on them | aggressiveness | round 15, item 16, the report wording (R-1191; R-916) | n/a | n/a | n/a | n/a |
 | The game plan | not read; its first piece is what a build wants | n/a | each team's own plan | win points | round 14, item 12, what a build wants with the decision to split, advice on game plans and answering a turtle (R-1191; R-955) | n/a | n/a | n/a | n/a |
 | Each team's decisions and execution together | n/a | n/a | n/a | | round 2: the team report (R-912) | n/a | n/a | n/a | n/a |
