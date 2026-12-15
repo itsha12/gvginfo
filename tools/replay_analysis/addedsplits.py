@@ -16,7 +16,7 @@ Nothing is measured here that a told split is not measured by: its start and eac
   same_visit the other stretches told from the record with a player of it still out on the same visit
   shares     the splits told of the same team in the same seconds that count one of its players: the told play's id and split id, its seconds, all its players, those
              in both (`both`), those of the told split who are not in this one (`only_told`), those of this one the told split does not count (`only_added`), the
-             those of them the old main-team label has on a push of its team then (`pushing`: why the told split does not count them), the
+             those of them the old main-team label has pushing with the main team then (`pushing`, `_over`: why the told split does not count them), the
              seconds in which both count one of them, and `where`: where the told split's other players stand against this group's"""
 import collections, math
 from common import FIGHT_LINK, JOIN_S, SPLIT_GAP_S, SPLIT_STEP
@@ -51,17 +51,19 @@ def _spells(M, tm, on, told):
             if L and u - L[-1][1] <= SPLIT_GAP_S: L[-1][1] = u
             else: L.append([u, u])
         def run(u, step):
-            last, met, before = u, 0, u                     # met: the seconds he has stood with the rest of his team, unbroken; before: his last second on their ground before that
+            last, met, gap, before = u, None, 0, u          # met: the second he came to the rest of his team, breaks shorter than JOIN_S not counted (as `_attempt`'s `held_back`); before: his last second on their ground before that
             while 0 <= u + step <= M.T and abs(u + step - last) <= SPLIT_GAP_S:
                 u += step
                 if not (M.AL[a][u] and M.P[a][u]) or any(s <= u <= e for s, e, b in told if b == a): break
                 if M.with_rest(a, rest, u):
-                    if not met: before = last
-                    met += SPLIT_STEP
-                    if met >= JOIN_S: return before
-                else: met = 0
+                    if met is None: met, before = u, last
+                    gap = 0
+                    if abs(u - met) >= JOIN_S - SPLIT_STEP: return before
+                elif met is not None:
+                    gap += SPLIT_STEP
+                    if gap >= JOIN_S: met = None
                 if M._deep(a, u) is not None: last = u
-            return before if met else last
+            return last if met is None else before
         L[0][0], L[-1][1] = run(L[0][0], -SPLIT_STEP), run(L[-1][1], SPLIT_STEP)
         out[a] = L
     return out
@@ -90,7 +92,7 @@ def _attempt(M, row, on, A):
     finally: M._walk_why = kept                             # the told splits' reasons stay as they were read
 
 
-def _shares(M, row, on, told, pushes):
+def _shares(M, row, on, told):
     """The told splits of its team that count one of its players in its seconds (`told`: its attackers' plays, with the split they are of)."""
     role, out = M.m.roles, []
     ids = {role[a]: a for a in M.st.players[row["tm"]]}
@@ -103,7 +105,7 @@ def _shares(M, row, on, told, pushes):
         for u in secs:                                      # the told split's other players beside this group, reading by reading
             if any(M.AL[a][u] and M.P[a][u] and any(d(M.P[a][u], M.P[b][u]) < FIGHT_LINK for b in on[u]) for a in others): near += 1
         out.append({"play": p["id"], "split": (p.get("split") or {}).get("id"), "t0": p["t0"], "t1": p["t1"], "who": list(p["who"]), "both": both, "only_told": sorted(set(p["who"]) - set(both)),
-                    "only_added": sorted(set(row["who"]) - set(both)), "pushing": sorted({y["role"] for x in pushes for y in x["members"] if y["role"] in set(row["who"]) - set(both) and any(s <= u <= e for s, e in (y.get("spans") or [(y["from"], y["to"])]) for u in secs)}), "from": secs[0], "to": secs[-1], "s": len(secs) * SPLIT_STEP,
+                    "only_added": sorted(set(row["who"]) - set(both)), "pushing": sorted(z for z in set(row["who"]) - set(both) if any(ids[z] in M._over(row["tm"], u)[1] for u in secs)), "from": secs[0], "to": secs[-1], "s": len(secs) * SPLIT_STEP,
                     "where": "the told split has no other player" if not others else "its other players stand with this group" if 2 * near > len(secs) else "its other players stand apart from this group"})
     return out
 
@@ -130,7 +132,7 @@ def record(M, rows, P):
         for k in ("in", "back"): w[k] = [dict(z, who=role[z["who"]]) for z in w[k]]
         out.append({"plays": r["new"], "tm": r["tm"], "team": r["team"], "t0": r["t0"], "t1": r["t1"], "who": r["who"], "start": x["start"],
                     "members": [{k: y[k] for k in ("role", "start", "left_by", "from", "to", "spans") if k in y} for y in x["members"]],
-                    "ways": w, "left": left[(f["tm"], f["id"])], "shares": _shares(M, r, dict(zip(f["times"], f["Ss"])), told, [y for y in A if y["kind"] == "push" and y["tm"] == r["tm"]])})
+                    "ways": w, "left": left[(f["tm"], f["id"])], "shares": _shares(M, r, dict(zip(f["times"], f["Ss"])), told)})
     for i, r in enumerate(out):                             # two stretches of one visit: the same players still out on it, the stretch between told by neither
         r["same_visit"] = [q["plays"][0] for j, q in enumerate(out) if j != i and q["tm"] == r["tm"] and any(y["role"] == z["role"] and any(a <= d_ and b >= c for a, b in y["spans"] for c, d_ in z["spans"]) for y in r["members"] for z in q["members"])]
     return out
