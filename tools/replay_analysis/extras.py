@@ -119,9 +119,14 @@ class Extras:
         if entry is None:
             entry = json.loads(subprocess.check_output(["git", "-C", repo, "show", "origin/replays:index.json"]))["matches"][report_id]
         p = path_of(entry["file"])
-        try: raw = subprocess.check_output(["git", "-C", repo, "show", "origin/replays:" + p], stderr=subprocess.DEVNULL)
-        except subprocess.CalledProcessError: raise ExtrasMissing(f"extras: no file {p} on the replays branch for {report_id} (fetch the branch again, or run \"Fetch replays\")") from None
-        return cls(json.loads(gzip.decompress(raw)), p)
+        try: r = subprocess.run(["git", "-C", repo, "show", "origin/replays:" + p], capture_output=True)
+        except OSError as ex: raise ExtrasMissing(f"extras: git could not be run to read {p} for {report_id} ({type(ex).__name__}: {ex})") from None
+        if r.returncode:        # git's own words say which fault it is: a file not on the branch, or a git failure (a ref not fetched, a lock, a sandbox)
+            err = r.stderr.decode("utf-8", "replace").strip() or "(git wrote nothing to stderr)"
+            if "does not exist in" in err or "exists on disk, but not in" in err:
+                raise ExtrasMissing(f"extras: no file {p} on the replays branch for {report_id} (fetch the branch again, or run \"Fetch replays\"); git exit {r.returncode}: {err}")
+            raise ExtrasMissing(f"extras: git show origin/replays:{p} failed for {report_id}, not a file known to be missing; git exit {r.returncode}: {err}")
+        return cls(json.loads(gzip.decompress(r.stdout)), p)
 
     @classmethod
     def load(cls, replay_path):
