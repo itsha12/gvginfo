@@ -4808,6 +4808,7 @@ def match_records(rid):
     import facts3                                            # the third round's facts (Fable Analysis 20, R-1056): `facts3` on each attempt, pressure record, backline monk's death and numbers play covering a fall to four; the match's own beside (ENGINE_NOTES 48)
     EXTRA[rid]["facts3"] = facts3.add(M, EX_, ATT_, DTH_, P, PRS_)
     EXTRA[rid].update(round4(M, rid, P, EX_, ATT_, PRS_))  # engine round 4 (R-1067, R-1070): the state as he reads it, its moments and job stretches; no play reads them
+    EXTRA[rid]["psetoff"] = _psetoff(M)                    # PRINT r11 set-off (throwaway branch r11-setoff-print): records only; nothing reads it
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
     return recs
 
@@ -5304,3 +5305,35 @@ if __name__ == "__main__":
             print(f"{Match.f(x['t'] * 10):>5} F{x['family']} {x['team']:5} {x['scenario']['label']}"
                   + (f" ({', '.join(x['who'])})" if x["who"] else "") + f" -> {x['call']['label']}" + (" [forced: " + ", ".join(x["died"]) + "]" if x["forced"] else ""))
     else: print(__doc__)
+
+
+def _psetoff(M):
+    """PRINT r11 set-off (throwaway, records only). Every run_starts record with its walk home reading by reading (his distance to his spawn, his nearest
+    team mates and enemies, his place), the team's flag lives, the hall's walk from the stand to each spawn, the split attempts and each player's deaths."""
+    st, T, hall, m = M.st, M.T, M.hall, M.m
+    if hall is None: return {"not_read": "no hall"}
+    out = {"runs": [], "lives": [], "home": {}, "splits": [], "deaths": {}, "roles": {str(a): f"{m.tag[m.team(a)]} {m.roles[a]}" for a in m.roles}, "caps": [[u, h] for u, h in st.caps]}
+    for tm in st.teams: out["home"][tm] = hall.walk(M.spawn[tm], hall.stand)
+    for L in M.flag_lives():
+        out["lives"].append({"tm": L["team"], "start": L["start"], "end": L["end"], "how": L["how"], "capper": L.get("capper"), "serious": list(L.get("serious") or []),
+                             "form": L.get("form"), "next_runner": L.get("next_runner"), "carries": [list(c[:3]) for c in L["carries"]]})
+    for x in M.attempts():
+        if x.get("kind") == "split": out["splits"].append({"tm": x["tm"], "t0": x["t0"], "t1": x["t1"], "ids": list(x["ids"]), "spans": [q.get("spans") or [[q["from"], q["to"]]] for q in x["members"]]})
+    for a, ts in st.death_times.items(): out["deaths"][a] = [round(t, 1) for t in ts]
+    ids = {tm: [b for b in m.roles if m.team(b) == tm] for tm in st.teams}
+    for r in M.run_starts():
+        a, tm, tp = r["a"], r["tm"], r["pickup"]
+        sp = hall.to(M.spawn[tm])
+        ok = lambda b, u: bool(M.AL[b][u] and M.P[b][u])
+        s0 = r["set_off"] if r["set_off"] is not None else tp
+        lo = max(int(s0) - 40, 0); lo -= lo % 2
+        ser = []
+        for u in range(lo, min(int(tp), T) + 1, 2):
+            if not ok(a, u): ser.append([u, None]); continue
+            mates = sorted((round(d(M.P[a][u], M.P[b][u])), b) for b in ids[tm] if b != a and ok(b, u))[:4]
+            en = sorted(round(d(M.P[a][u], M.P[b][u])) for t2 in st.teams if t2 != tm for b in ids[t2] if ok(b, u))[:2]
+            pl = M.place_at(a, u)
+            ser.append([u, sp.get(hall.snap(M.P[a][u])), mates, en, pl[0], pl[1], a in st.main_group(tm, u)])
+        out["runs"].append({k: r[k] for k in ("a", "runner", "tm", "pickup", "set_off", "moment", "moment_rule", "waited", "waited_back", "sent_off", "how", "under_way", "out_by", "chain", "first_end", "first_ids", "chain_ids")}
+                           | {"went": M._went_to_run(r), "series": ser, "side": st.side.get(tm), "carries": [list(c) for c in r["carries"]], "serious": list(r["serious"])})
+    return out
