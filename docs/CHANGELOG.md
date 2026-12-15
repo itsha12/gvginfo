@@ -6,7 +6,7 @@ Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-15 (Opus, round 11 on main)
-- Round 11 into main in one piece (`r11-landing` bf8865b1) on his word; Development check 49544391833 green, 332 Classic pass, none owed; trial 49544454678: TRIAL-FIGURES.
+- Round 11 into main in one piece (`r11-landing` bf8865b1) on his word; Development check 49544391833 green, 332 Classic pass, none owed; trial 49544454678 green, 1,009 matches, 60,937 plays (round 10: 59,630).
 - R-1211 filed (hook v hold 14:55 is a double run: a player home all along can be a second runner); R-472, R-1078, R-1210 marked; review key w2-4629-37 gains his words and a check; the eleven owed rows struck, Men v NwAy 11:00 by a new check form in `review.py` (a team in two groups).
 - Moves plays: the flag set-off and second runners; a team's second group told as a split; joins and collapses on the whole defence; the main team's name ends no split. Stored only: the defenders' record, when a split left, doors and ways, NPCs balled, flag records.
 - A match that is not whole is out (METHODS). ENGINE_NOTES 8, 13, 14, 44, 51 and new sections 59 to 64; SPEC; EXECUTION; DEFINITIONS as built; R-1174 against R-1209 set out, not settled.

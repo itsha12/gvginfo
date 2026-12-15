@@ -25,8 +25,10 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
-- **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: TRIAL-FIGURES.
-  No Train batch (R-1055). Checkpoint count (PLAN 12): TRIAL-FIGURES.
+- **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: green over 1,009 matches, 60,937 plays; against the trial before R-1211 only
+  102 flag and opening plays in 55 matches differ, each from a single run now read as a double.
+  No Train batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%,
+  flag 34.3%, numbers 34.1%.
 - **No Classic row is owed**: 332 pass. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   The key's new check form needs this `review.py`: a branch cut before it merges main before its next Development check.
 - **Round 12** (PLAN 8 items 6 to 8 and round 11's leftovers, a to o). In preparation, no play moved: the count of fights, the final
@@ -54,4 +56,4 @@ Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-deci
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
   back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
 - Pool-hang launcher under Python 3.14 (checklist 5). Review key: f1-5317-13 set aside (R-527). Fetch before every push.
-- Main's `data/model/plays_digest.json`: a Train batch holds the plays to it; which trial made it: TRIAL-FIGURES.
+- Main's `data/model/plays_digest.json`: a Train batch holds the plays to it; made by round 11's trial 49544454678 (1,009 matches).
