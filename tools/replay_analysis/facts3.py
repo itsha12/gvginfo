@@ -821,6 +821,8 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     out["home_moves"] = home_moves(M, C)
     out["giving_ground"] = giving_ground(M, attempts)      # round 10, item 6 (R-1169, ENGINE_NOTES 57): the main team goes home; stored, read by nothing (R-496)
     out["deaths_before_clock"] = before_clock(M)
+    import flaghand
+    out["flag_hand"] = flaghand.stored(M)      # round 12, job I (R-1207, R-553, R-1095): a flag in hand, a cap nobody answers, both flags up; stored, read by nothing (R-496)
     out["main_fight_states"] = main_fight_states(M, attempts)
     if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
     import common
