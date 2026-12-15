@@ -1788,6 +1788,140 @@ class Moments:
                 rows.append(row)
         return sorted(rows, key=lambda r: (r["t0"], r["tm"]))
 
+    @staticmethod
+    def two_group_splits(rows, step=SPLIT_STEP, join=JOIN_S):
+        """A team's part told as a split from the two-groups record (round 11, item 2, step B; Fable Analysis' batch read 20, section 1; R-350, R-1093,
+        R-1108, R-1124, R-1134, R-1189). `rows`: `Moments.two_groups`' record. Reading by reading of a spell, a group of two or more living players counts when
+          1. no group of its team is held then by a told split play (half its living players or more counted by one, on either side: as defenders it is the
+             defenders' record's own count, so a second in which the group answers a told enemy split is never a split's, R-1092);
+          2. it stands on the enemy's ground (`ground`, the told splits' own reading);
+          3. it is not the larger part of its team (R-1108). Even parts: the one a told split play holds at some second of the spell, else the one with no
+             flag job of its own at that second, else both (R-1134: no group is chosen by a name);
+          4. the enemy groups facing it (`enemy`) are none of them faced by another part of its team (R-1093; strung out in one fight is one, R-1124 (2));
+          5. in the open field an enemy group faces it; at a door, the footmen, the base or the pit it counts from its arrival (R-1124 (3)).
+        A group's readings are joined over breaks up to `join` (R-350), the groups of one team into one stretch the same way (one play a team, R-1134); a
+        stretch shorter than `join` is not told. Each stretch: {"tm", "team", "t0", "t1", "parts": [{"gid", "t0", "t1", "who" (living in it at its start, and who comes to it and stays JOIN_S or more, R-1124 (3), R-350), "place"
+        (the commonest), "enemy" (the enemy players facing it)}], "held": the told split plays of its own team that hold one of its groups as attackers later
+        in the spell, [split id, from, the group's players counted], earliest first; "before": the last second one of them held it earlier in the spell, None if none}."""
+        def living(g, u):
+            w = []
+            for t, x in g["who"]:
+                if t <= u: w = x
+            return w
+        def told(g, u):
+            L = living(g, u)
+            on = {z for i, sd, a, b, w in g["told"] if a <= u <= b + 1 for z in w}
+            return 2 * len(on & set(L)) >= len(L)
+        ground = lambda g, u: next((x for x in g["ground"] if x[0] <= u <= x[1] + 1), None)
+        facing = lambda g, u: {e[0] for e in g["enemy"] if e[1] <= u <= e[2] + 1}
+        flagjob = lambda g, u: any(a <= u <= b + 1 for xs in g["flag"].values() for k, a, b in xs)
+        out = []
+        by = collections.defaultdict(list)
+        for r in rows:
+            ever = {g["gid"] for g in r["groups"] if any(told(g, u) for u in range(g["t0"], g["t1"] + 1, step) if len(living(g, u)) >= 2)}
+            hits = collections.defaultdict(list)
+            for u in range(r["t0"], r["t1"] + 1, step):
+                G = [g for g in r["groups"] if g["t0"] <= u <= g["t1"] and len(living(g, u)) >= 2]
+                if len(G) < 2 or any(told(g, u) for g in G): continue                                  # 1
+                for g in G:
+                    x = ground(g, u)
+                    if not x or x[2] != "enemy": continue                                               # 2
+                    n, others = len(living(g, u)), [h for h in G if h is not g]
+                    m = max(len(living(h, u)) for h in others)
+                    if n > m: continue                                                                  # 3
+                    if n == m and g["gid"] not in ever:
+                        ties = [h for h in others if len(living(h, u)) == n]
+                        if any(h["gid"] in ever for h in ties): continue
+                        if flagjob(g, u) and not any(flagjob(h, u) for h in ties): continue
+                    e = facing(g, u)
+                    if e and any(e & facing(h, u) for h in others): continue                            # 4
+                    if x[3] == "field" and not e: continue                                              # 5
+                    hits[g["gid"]].append(u)
+            for gid, us in hits.items():
+                g = next(g for g in r["groups"] if g["gid"] == gid)
+                runs = [[us[0], us[0]]]
+                for u in us[1:]:
+                    if u - runs[-1][1] <= join: runs[-1][1] = u
+                    else: runs.append([u, u])
+                for a, b in runs:
+                    on = [u for u in us if a <= u <= b]
+                    place = collections.Counter(ground(g, u)[3] for u in on).most_common(1)[0][0]
+                    enemy = sorted({z for u in on for e in g["enemy"] if e[1] <= u <= e[2] + 1 for z in e[3]})
+                    own = [(i, f, t, w) for i, sd, f, t, w in g["told"] if sd == "attacker" and 2 * len(w) >= len(living(g, f))]      # held by a told split of its own team, by clause 1's measure
+                    held, before = sorted({(f, i, tuple(w)) for i, f, t, w in own if f > b}), max((t for i, f, t, w in own if t < a), default=None)
+                    first = living(g, a)
+                    came = collections.Counter(z for u in on for z in living(g, u) if z not in first)
+                    who = list(first) + sorted(z for z, n in came.items() if n * step >= join)
+                    by[(r["tm"], r["team"])].append({"gid": gid, "t0": a, "t1": b, "who": who, "place": place, "enemy": enemy, "_held": held, "_before": before})
+        for (tm, team), parts in by.items():
+            parts.sort(key=lambda p: p["t0"])
+            cur = None
+            for p in parts:
+                if cur and p["t0"] - cur["t1"] <= join: cur["t1"] = max(cur["t1"], p["t1"]); cur["parts"].append(p)
+                else:
+                    cur = {"tm": tm, "team": team, "t0": p["t0"], "t1": p["t1"], "parts": [p]}; out.append(cur)
+        out = [c for c in out if c["t1"] - c["t0"] + step >= join]
+        for c in out:
+            held = sorted({h for p in c["parts"] for h in p.pop("_held")})
+            c["held"] = [[i, f, list(w)] for f, i, w in held]
+            c["before"] = max((b for b in (p.pop("_before") for p in c["parts"]) if b is not None), default=None)
+        return sorted(out, key=lambda c: (c["t0"], c["tm"]))
+
+    def two_group_plays(self, P, recs):
+        """The stretches of `two_group_splits` put into the plays (round 11, item 2, step B). Read last in `match_records`, from the record as the told
+        plays left it: nothing that is read before it sees them (R-496). No start of a told split is moved, but for the
+        engine's own join (R-350): a stretch that ends under JOIN_S before the told play of the same group begins is that play, begun at the stretch's first
+        second (the `t0` of its rows, both sides, and nothing else of them); one that far or farther before it is a play of its own (Denning's marks, HC v cope
+        4:28 and Men v hold 20:20: the told start is right). A play of the group that already ran at the stretch's first second is left as it is ("moved" empty).
+        A stretch whose group a told split of its own team held only earlier in the spell is not told: that split was ended too soon, and a second play would
+        tell one split as two ("waits": "split's end"). Every other stretch is told as a split play of the existing form (`jobs._play`), an attacker's row (the part; even parts, both) and
+        a defender's (the enemy players facing it, from the record's `enemy`, the defenders' record's own acts). Its job is not judged here: the split's
+        job table is `jobs.split_plays`' and is not written twice (`judged` False, `met` False, `ruled` False; said, never blank, R-460). No door is
+        named for a part in the field or inside. Returns the stretches with what was done ("moved": [play id, t0 before], "new": the play ids, or "waits")."""
+        import jobs
+        m, S, rid = self.m, SPLIT_STEP, self.m.o["meta"]["id"]
+        words = lambda k: {1: "one player", 2: "two players", 3: "three players"}.get(k, f"{k} players")
+        out = []
+        for c in self.two_group_splits(self._two_groups):
+            tm, foe = c["tm"], 3 - c["tm"]
+            t0, t1 = c["t0"] - c["t0"] % S, min(c["t1"] + c["t1"] % S, int(self.over))
+            row = dict(c, t0=t0, t1=t1)
+            if c["held"]:
+                sid, f, _ = c["held"][0]
+                rows = [p for p in P if p["play"] == "split" and (p.get("split") or {}).get("id") == sid and (p.get("split") or {}).get("tm") == tm]
+                on = [p["t0"] for p in rows if p["t0"] <= f <= p["t1"]]
+                if not on: raise ValueError(f"two_group_plays: the told split {sid} of {m.tag[tm]} has no play at {f} (R-460)")
+                first = max(on)      # the play its group is first counted in: a split's plays follow one another, and the last begun by then is the one running
+                if first - c["t1"] < JOIN_S:
+                    row["moved"] = [[p["id"], p["t0"]] for p in rows if p["t0"] == first and first > t0]
+                    for p in rows:
+                        if p["t0"] == first and first > t0: p["t0"] = t0
+                    out.append(row); continue
+            elif c["before"] is not None:
+                row["waits"] = "split's end"
+                out.append(row); continue
+            who = [a for i, p in enumerate(c["parts"]) for a in p["who"] if not any(a in q["who"] for q in c["parts"][:i])]
+            dfd = sorted({b for p in c["parts"] for b in p["enemy"]})
+            doors = {p["place"] for p in c["parts"]}
+            door = next(iter(doors)) if len(doors) == 1 and next(iter(doors)).endswith("door") else None
+            base = f"{m.tag[tm]}'s split" + (f" by the {door}" if door else "")
+            k, n = len(who), len(dfd)
+            job = "Not judged: a part of the team told as a split from the two-groups record; the split's job table has not read it"
+            kw = dict(size=k, defenders=n, group="split", judged=False, two_groups=[dict(p) for p in c["parts"]])
+            a_ = jobs._play(self, "split", "attacker", tm, t0, t1, who, f"{base}: {words(k)} ({', '.join(who)}) against {n} defending" + (f" ({', '.join(dfd)})" if n else ""), job, {}, ruled=False,
+                            answer="undefended" if n == 0 else "a player or more down" if k < n else "even" if k == n else "a player or more up", **kw)
+            d_ = jobs._play(self, "split", "defender", foe, t0, t1, dfd, (f"{m.tag[foe]} against {base}: {n} ({', '.join(dfd)}) against {words(k)}" if n else f"{m.tag[foe]} against {base}: nobody against {words(k)}"), job, {}, ruled=False, **kw)
+            for p in (a_, d_):
+                p["met"] = False
+                p["rid"], p["id"] = rid, f"{rid[:8]}-split-{p['tm']}-{p['t0']}-{len(P)}"
+                near = [x for x in recs if x["tm"] == p["tm"] and abs(x["t"] - p["t0"]) <= READ_TO and not x.get("merged")]
+                p["moment"] = min(near, key=lambda x: abs(x["t"] - p["t0"]))["id"] if near else None
+                P.append(p)
+            row["new"] = [a_["id"], d_["id"]]
+            out.append(row)
+        P.sort(key=lambda p: (p["t0"], p["tm"], p["play"]))
+        return out
+
     def main_lost(self, tm, t):
         """How many of the main team's players are dead at second t, having died as main team (R-392)."""
         self.main_team(tm, t)
@@ -5078,7 +5212,8 @@ def match_records(rid):
     import jobs; jobs._flag_rows(M); EXTRA[rid]["r472_exclusion"] = M.r472_count      # round 11 item 1, step 3b: every second runner gone by the cap and what R-472's exclusion read of him (a count; nothing reads it)
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
     EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
-    EXTRA[rid]["two_groups"] = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays; nothing reads it
+    EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
+    EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
     return recs
 
 
