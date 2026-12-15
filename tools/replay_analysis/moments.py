@@ -1653,6 +1653,141 @@ class Moments:
         for k in list(open_): close(k)
         return sorted(rows, key=lambda r: (r["t0"], r["tm"], r["gid"]))
 
+    def two_groups(self, defended):
+        """A team in two groups (round 11, item 2, step A; R-1093, R-1094, R-1134, R-1189): one row a spell in which a team stands in two or more
+        groups of two or more living players. The groups are `_team_groups`' (apart by R-1094's test, the 12 s hold), followed by their players; none is
+        named, split or main, here or anywhere it is read from (R-1134: a name cuts nothing). A record only: no play reads it.
+        `defended`: the defenders' record (`jobs.split_defenders`) of the same match: who the told split plays count on the defence, entry by entry.
+
+        A spell: {"tm", "team", "t0", "t1", "apart_s" (its seconds with two such groups; a break shorter than JOIN_S does not end it, R-350), "in_range"
+        ([group, group, from, to]: a monk of either in casting range of a player of the other, too short for a merge), "groups"}. A group, for the seconds
+        of the spell from its first to its last with two living players or more:
+          gid      a number that tells it from the others, the same as `group_names`' (it says nothing of which is the main team)
+          who      [second, its living players], each change dated; a living player out of it for less than JOIN_S and back has not left it (R-350)
+          ground   [from, to, ground, place, door], where more than half of it stands, a change shorter than JOIN_S and back not told: "enemy" the enemy's
+                   ground as the told splits read it (`_deep`: past the stand and the greater stand area, the field on their side included); "own" its own
+                   doors, footmen, base or pit; else "field". `place`: "front door" or "back door" (its footmen with it), "inside" (the base or pit), "stand"
+                   (the greater stand area with it) or "field". `door`: the door it stands at, or inside the one it came by (`lane`); None in the field: no
+                   door is guessed there. `arrived`: the first second one of it stood at the enemy's doors, footmen, base or pit (R-440, R-1124), None if never
+          acts     {enemy player: [act, from, to]}: what each enemy does about it, by the defenders' record's own reading (`jobs.split_acts`)
+          enemy    [enemy group, from, to, players]: the enemy's groups with a player in casting range of it or trading with it, breaks under JOIN_S closed
+          flag     {player: [kind, from, to]}: a flag job of one of its own, by the same reading
+          told     [split play's id, "attacker" or "defender", from, to, players]: the told split plays that count players of it, every change dated."""
+        import jobs
+        m, st, S, over = self.m, self.st, SPLIT_STEP, int(self.over)
+        role, TG, rows = m.roles, self._team_groups(), []
+        H = self._healers()
+        if len(defended) != len(self._split_fights): raise ValueError("two_groups: the defenders' record and the told split fights are not of one run (R-460)")
+        def close(us):                                        # seconds -> [[from, to]], breaks shorter than JOIN_S closed
+            out = []
+            for u in us:
+                if out and u - out[-1][1] <= JOIN_S: out[-1][1] = u
+                else: out.append([u, u])
+            return out
+        def labels(tm):                                       # `_team_groups`' labels with a living player's absence shorter than JOIN_S filled (R-350)
+            L = [dict(x) for x in TG[tm][:over + 1]]
+            for a in st.players[tm]:
+                last = None                                   # his label the second before, while he lives
+                for u in range(over + 1):
+                    k = L[u].get(a)
+                    if k is None: last = None; continue
+                    runs = None
+                    if last is not None and k != last: runs = next((v for v in range(u + 1, min(u + JOIN_S, over + 1)) if L[v].get(a) in (None, last)), None)
+                    if runs is not None and L[runs].get(a) == last:
+                        for v in range(u, runs): L[v][a] = last
+                        k = last
+                    last = k
+            return L
+        def changes(times, at, step):                        # [[from, to, value]] at each change of `at(u)`, empty values left out
+            out = []
+            for u in times:
+                v = at(u)
+                if not v: continue
+                if out and out[-1][2] == v and u - out[-1][1] == step: out[-1][1] = u
+                else: out.append([u, u, v])
+            return out
+        def most(vals):
+            c = collections.Counter(vals).most_common()
+            return min((k for k, n in c if n == c[0][1]), key=str) if c else None
+        LB = {tm: labels(tm) for tm in st.teams}
+        for tm in st.teams:
+            foe = next(k for k in st.teams if k != tm)
+            own, theirs, pl = st.side.get(tm), st.side.get(foe), st.players[tm]
+            if own is None or theirs is None: continue
+            L, G = LB[tm], []
+            for u in range(over + 1):
+                g = collections.defaultdict(set)
+                for a, k in L[u].items(): g[k].add(a)
+                G.append(g)
+            def stands(a, u):                                 # (ground, place, door) of one player
+                k, sd = self.place_at(a, u)
+                pl_ = "front door" if k.startswith("front") else "back door" if k.startswith("back") else "inside" if k in ("pit", "base") else "stand" if k in ("stand", "greater stand") else "field"
+                dr = pl_.split(" ")[0] if pl_.endswith("door") else self.lane(a, u) if pl_ == "inside" else None
+                return ("enemy" if self._deep(a, u) else "own" if sd == own and k in jobs.HOMEG else "field"), pl_, dr
+            two = [u for u in range(over + 1) if sum(1 for xs in G[u].values() if len(xs) >= 2) >= 2]
+            for t0, t1 in close(two):
+                apart = [u for u in two if t0 <= u <= t1]
+                row = {"tm": tm, "team": m.tag[tm], "t0": t0, "t1": t1, "apart_s": len(apart), "in_range": [], "groups": []}
+                gids = sorted({k for u in apart for k, xs in G[u].items() if len(xs) >= 2})
+                for i, k1 in enumerate(gids):
+                    for k2 in gids[i + 1:]:
+                        hit = lambda u: any((a in H or b in H) and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for a in G[u].get(k1, ()) for b in G[u].get(k2, ()))
+                        row["in_range"] += [[k1, k2, a, b] for a, b, _ in changes(apart, hit, 1)]
+                for k in gids:
+                    us = [u for u in apart if len(G[u].get(k, ())) >= 2]
+                    g0, g1 = us[0], us[-1]
+                    at = lambda u: frozenset(G[u].get(k, ()))
+                    who = [(a, v) for a, _, v in changes(range(g0, g1 + 1), lambda u: (at(u),), 1)]
+                    times = list(range(g0 + g0 % S, g1 + 1, S)) or [g0 - g0 % S]
+                    # where it stands
+                    gr = []
+                    for u in times:
+                        v = [stands(a, u) for a in at(u)]
+                        if not v: continue
+                        ks = collections.Counter(x[0] for x in v)
+                        g = next((x for x in ("enemy", "own", "field") if 2 * ks[x] > len(v)), "field")
+                        in_ = [x for x in v if x[0] == g] or v      # no ground holds more than half: it is spread over the field, its place the commonest
+                        p = most(x[1] for x in in_)
+                        gr.append([u, (g, p), most(x[2] for x in in_ if x[2] and x[1] == p)])
+                    gr2 = []
+                    for u, v, dr in gr:
+                        if gr2 and gr2[-1][2] == v: gr2[-1][1] = u; gr2[-1][3].append(dr)
+                        else: gr2.append([u, u, v, [dr]])
+                    while True:                               # a change of place shorter than JOIN_S between two stretches alike is none
+                        i = next((i for i in range(1, len(gr2) - 1) if gr2[i - 1][2] == gr2[i + 1][2] and gr2[i + 1][0] - gr2[i][0] < JOIN_S), None)
+                        if i is None: break
+                        gr2[i - 1][3] += gr2[i + 1][3]; gr2[i - 1][1] = gr2[i + 1][1]; del gr2[i:i + 2]
+                    ground = [[a, b, v[0], v[1], most(x for x in drs if x)] for a, b, v, drs in gr2]
+                    arrived = next((u for u in range(g0, g1 + 1) if any(self._deep(a, u) not in (None, "field") for a in at(u))), None)
+                    # the enemy about it, and its own flag jobs, by the one reading of the acts; asked for each run of the same players
+                    acts = {b: {x: {} for x in jobs.SPLIT_ACTS} for b in st.players[foe] + pl}
+                    for i, (a0, ids) in enumerate(who):
+                        a9 = who[i + 1][0] if i + 1 < len(who) else g1 + 1
+                        ts, (xs,) = [u for u in times if a0 <= u < a9], ids
+                        if not ts or not xs: continue
+                        for b, A in jobs.split_acts(self, foe, ts, [sorted(xs)] * len(ts), [a for a in pl if a not in xs], st.players[foe]).items():
+                            for x in A: acts[b][x].update(A[x])
+                        for b, A in jobs.split_acts(self, tm, ts, [[]] * len(ts), [], sorted(xs)).items(): acts[b]["flag"].update(A["flag"])
+                    act, flag = ({role[b]: x for b in q for x in [jobs.act_stretches(acts[b], times)] if x} for q in (st.players[foe], pl))
+                    LF, by = LB[foe], collections.defaultdict(lambda: collections.defaultdict(set))
+                    for b in st.players[foe]:
+                        for u in set(acts[b]["range"]) | set(acts[b]["trading"]):
+                            if b in LF[u]: by[LF[u][b]][u].add(role[b])
+                    enemy = sorted(([e, a, b, sorted(set().union(*(v for u, v in us_.items() if a <= u <= b)))] for e, us_ in by.items() for a, b in close(sorted(us_))), key=lambda x: (x[1], x[0]))
+                    # the told split plays that count its players
+                    told = []
+                    for F, R in zip(self._split_fights, defended):
+                        if F["p1"] < g0 or F["p0"] > g1: continue
+                        if F["tm"] == tm:
+                            on = {u: {role[a] for a in s_} for u, s_ in zip(F["times"], F["Ss"]) if F["p0"] <= u <= F["p1"]}; side = "attacker"
+                        else:
+                            on = {u: {d_["who"] for d_ in e["defenders"]} for e in R["entries"] for u in F["times"] if e["from"] <= u <= e["to"]}; side = "defender"
+                        told += [[F["id"], side, a, b, list(v)] for a, b, v in changes([u for u in times if u in on], lambda u: tuple(sorted(on[u] & {role[a] for a in at(u)})), S)]
+                    row["groups"].append({"gid": k, "t0": g0, "t1": g1, "who": [[a, sorted(role[x] for x in xs)] for a, (xs,) in who], "ground": ground, "arrived": arrived, "acts": act,
+                                          "enemy": enemy, "flag": flag, "told": sorted(told, key=lambda x: (x[2], x[1]))})
+                rows.append(row)
+        return sorted(rows, key=lambda r: (r["t0"], r["tm"]))
+
     def main_lost(self, tm, t):
         """How many of the main team's players are dead at second t, having died as main team (R-392)."""
         self.main_team(tm, t)
@@ -4942,6 +5077,8 @@ def match_records(rid):
     EXTRA[rid].update(round4(M, rid, P, EX_, ATT_, PRS_))  # engine round 4 (R-1067, R-1070): the state as he reads it, its moments and job stretches; no play reads them
     import jobs; jobs._flag_rows(M); EXTRA[rid]["r472_exclusion"] = M.r472_count      # round 11 item 1, step 3b: every second runner gone by the cap and what R-472's exclusion read of him (a count; nothing reads it)
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
+    EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
+    EXTRA[rid]["two_groups"] = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays; nothing reads it
     return recs
 
 
