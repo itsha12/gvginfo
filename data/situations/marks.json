@@ -1055,6 +1055,20 @@
     ],
     "why": "not really a clear mainteam. there is a push on the flagger, then hammer warrior runs across the map doing nothing to try to join the defence/split of true but doesn't end up merging with them and dies.",
     "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "12": {
+    "answers": [
+     {
+      "question": "What is this: Team's AoB Derv and Prot?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is Team's main team here?"
+     }
+    ],
+    "why": "not really a clear mainteam here I don't think.",
+    "saved": "2026-12-15T21:25:21.714Z"
    }
   }
  },
