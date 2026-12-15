@@ -12,9 +12,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
 - **The final Lord play** is put to him, each part explained in GvG terms, before it is built (R-1194; PLAN 8 item 7, with L-1 and L-2).
-- **Round 11's marking page**, when made: RJT v RACK 4:56 (a collapse he marked, told now with nobody named), Men v Apes 1:52
-  (a collapse he marked, told now as joining), RJT v RACK 7:26 and 11:54 (PLAN 8
-  round 12, items g and o); the collapses now told as joins; "Decided" below, its last line.
+- **Situations set 8, "Round 11, what changed":** his fourteen marks, on the same page; our answers (notes, `r11-marks.md`) are
+  told to him after he marks. Marks settle PLAN 8 round 12, items g and o.
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -53,6 +52,7 @@ Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-deci
   (https://tolkano.com/match/1793999153370610), hdm v Men 16:22 to 24:58 (https://tolkano.com/match/1792268622438647).
 
 ## Cautions
+- Men v Apes (149fbdc6): Tolkano runs 12 s ahead of our clock (19 of 19 deaths line up); its times are given him in Tolkano's. Other games: ours is Tolkano's.
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
   back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
 - Pool-hang launcher under Python 3.14 (checklist 5). Review key: f1-5317-13 set aside (R-527). Fetch before every push.

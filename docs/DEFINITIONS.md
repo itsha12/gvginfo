@@ -73,7 +73,7 @@ energy, degen, execution; the last section says where every ruling no other page
   it) is never a collapse, whatever the numbers: standing with the defenders he is counted with them and told as
   joining (R-1202, with R-441, R-1156, R-430: NwAy v Men 11:48, the 4 v 4; hdm v hook 6:24 and 7:16). *As built* (round 11,
   ENGINE_NOTES 61): so is a defender up from the base res who has been with the defenders 12 s, and one who was at
-  home already (the last is Claude's reading; his mark at Men v Apes 1:52 stands against it, PLAN 8 round 12, item g).
+  home already (the last is Claude's reading; his mark at Men v Apes 1:52, all four a collapse, stands against it for the Dervish, PLAN 8 round 12, item g).
 - The main team: in an even split, the group on the stand side, responsible for flags; monks only break a tie (R-335,
   R-355). In an uneven divide, the larger part (R-421, R-487). An even divide with both groups on the main flag
   path is a push team (forward, at the enemy's door) and a defence team (at its own), not a main team and a split

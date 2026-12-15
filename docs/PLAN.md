@@ -153,8 +153,8 @@ Found on the way:
   clauses are rebuilt: when a split player is back with his team (R-502's clause, by the one measure of R-1094 and R-1134), and which
   fight a player is in once he stops trading (R-519); the tests are in `batch-read-23.md` s3. Same game 4:56: the collapse he marked is told with
   nobody named, since R-488's 12 s has the Prot already there: on his marking page. With it Men v Apes 1:52
-  (https://tolkano.com/match/1793999153370610), four of Apes he marked as a collapse, told as joining because one was home a few seconds before
-  the others ("a player already home joins" is Claude's reading).
+  (https://tolkano.com/match/1793999153370610), four of Apes he marked as a collapse: told as a collapse by three (Mesmer, Prot, 7 Monk), the
+  Dervish as joining because he was home a few seconds before them ("a player already home joins" is Claude's reading). Both are in Situations set 8.
 - **h. 49 rows he marked right had drifted before round 11** (`r11-unchecked-rows.md` s7): sorted, then mended. The 245 rows he
   marked right that carry no check get one, in his words, never by a script.
 - **i. Two pushes told wrong:** Book v hdm 3:18 "pushed by 8" (R-401, https://tolkano.com/match/1795208410997439); chic v meow 5:46 to
