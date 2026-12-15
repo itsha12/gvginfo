@@ -8,6 +8,8 @@
   {"id": "g2-c553-missed-1", "owed_by": "round 11's two groups (PLAN 8 item 2; R-1190)", "since": "2026-12-13", "what": "ohno v One 11:26 to 13:16 (R-1163): ohno's Ranger and Ritualist on One's side after the push is driven out: 'That is a split.'"},
   {"id": "f1-9b5c-29-name", "owed_by": "round 11's set-off build (PLAN 8 item 1)", "since": "2026-12-15", "what": "HC v Team, Imperial 10:24 to 10:57 (R-1199): '1. That is a single run.' Told today as 'Team double run'."},
   {"id": "g2-6aaa-single-1", "owed_by": "round 11's set-off build (PLAN 8 item 1)", "since": "2026-12-15", "what": "Book v Crew, Jade 12:18 to 12:50 (R-1199): 'Single run.' Told today as 'Crew double run'."},
-  {"id": "g2-1cb7-single-1", "owed_by": "round 11's set-off build (PLAN 8 item 1)", "since": "2026-12-15", "what": "ohno v Fun, Solitude 2:41 to 3:35 (R-1199): 'Single run.' Told today as 'ohno double run'."}
+  {"id": "g2-1cb7-single-1", "owed_by": "round 11's set-off build (PLAN 8 item 1)", "since": "2026-12-15", "what": "ohno v Fun, Solitude 2:41 to 3:35 (R-1199): 'Single run.' Told today as 'ohno double run'."},
+  {"id": "s1-21-join", "owed_by": "round 11's defenders record (PLAN 8 item 2)", "since": "2026-12-15", "what": "NwAy v Men, Corrupted 11:48 (R-441): 'This was a join of defense that lead to and even 4v4.' Passes on main; told a collapse on round 10's item 5."},
+  {"id": "w1p2-8bf4-638-double", "owed_by": "round 11's set-off build (PLAN 8 item 1)", "since": "2026-12-15", "what": "hdm v hook, Uncharted 6:38 to 7:26 (R-472): hook's Mesmer leaves a split that goes on and runs the next flag: a hook double run. Told today as 'hook single run (Mesmer)'."}
  ]
 }

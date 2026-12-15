@@ -134,3 +134,36 @@ moved): withdrawn; round 11 records each defender's act and counts on the 82 fir
 R-519's loop. Item 5 on `r10-b4` reads R-441's own example (NwAy v Men 11:48) as a collapse: B12 mends it before the
 landing, or it is said to him at the checkpoint (R-452). `r10-b4-count`, `r10-psetoff` deleted (patches in the notes).
 R-1199's checks: option (b), firm and owed, f1-9b5c-29-name its own row (7629422d); R-1199's "the three are open" superseded.
+
+Batch read 18 (Fable Analysis 80, 15 Dec), word for word:
+- Item 10's play half (`r10-b12` c8a7d7c4) does not join round 10. It lands on its own after one more step (B13): a
+  push read as a split keeps its play where no split is told in those seconds (Men v hold 14:26).
+- For R-530, a runner's run "began" when he goes for the flag (R-577's flagger), not when he came home; B12's reading
+  stands.
+- Three of this batch's stops are one fault: the player who takes the flag out is not the named runner when another
+  player carried it about at home first (R-535). Round 11's set-off stores the run's legs and who took it out, count
+  first; nothing is renamed.
+- R-1078 is read by the pickup (R-472's test), on R-1199's three answers and Men v Crew 11:32: all four would be
+  doubles by the set-off and are singles by the pickup. The 35 "late" record doubles the plays tell as singles are
+  not a plays fault.
+- R-472's exclusion ("home anyway") is told by the act: a player whose split came home with him, or whose carry is a
+  carry at home, was not sent back; a player who leaves a split that goes on and runs the flag out was. Built in
+  round 11, count first. hdm v hook 6:38 fails until then and goes on the owed list.
+- R-441's example (NwAy v Men 11:48) is not mended in round 10. It goes on the key and the owed list (round 11's
+  defenders record) and is said to him at the checkpoint with one question.
+- A12's "ran again" call is undone: a run ends when its runner leaves his team again, a carry at home included, the
+  end named "left for a flag carried at home". The stored state calling a part-run "running" is owed to round 11.
+- The defenders' record gains the act "home for his flag".
+- `r10-a12-print` and `r11-npcball-print` are deleted; their changes are kept as patch files in the notes folder.
+
+Batch read 18, section 8 (the doors and ways count):
+- The doors count's shape for the three builds holds. Each founder's and each collapser's way is stored by player;
+  no way is taken from what most of them did.
+- The 187 collapsers who stood at home are 181 in full collapses, which list the whole team (R-1102: a turtle is a
+  full collapse in the base). No mend to the collapse reading before the build; the way record says "already at the
+  split", "already at home" or "from the main fight at his own door".
+- "Through mid" is read by the share of the collapse route covered and by passing from one end to the other, not by
+  the length walked along it (which reads pacing at the front door as the route: all seven on Nomad's). No cut is set
+  until his two Men v hold rows (5:18 through mid, 6:11 the front door) are printed on it.
+- Build 1 follows the set-off's step 1b; build 3 follows B13 and the defenders' record (one session a file).
+- `r11-doors-print` is deleted; its change is kept as `doors-count/doors-print.patch`.

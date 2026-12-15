@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, batch read 18 filed)
+- Batch read 18 (Fable Analysis 80): review key and owed list gain s1-21-join (R-441, round 11's defenders record) and w1p2-8bf4-638-double (R-472, round 11's set-off), firm; HANDOFF round 10's Decided (main and section 8), full text archived (documents and the review key).
+
 ## 2026-12-15 (Opus, round 10's cold audit filed)
 - R-1201 (NPCs balled on Dervishes only, his 15 Dec answer): PLAN 12's row and item 4, DEFINITIONS, HANDOFF next ruling R-1202 (documents only).
 - Cold audit fixes: R-1170 marked (the Water Ele, his 13 Dec words); the Lord build round 12 in R-1180, DEFINITIONS, HANDOFF; owed g2 rows to round 11's two groups; WORKFLOW 1 the spare rule; HANDOFF Open his later review of the tested results; batch read 17 archived (documents and the owed list).

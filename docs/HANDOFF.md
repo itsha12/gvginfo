@@ -69,7 +69,15 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   marked correct as a single run, is told as "Team double run" on today's engine against his mark: mended in round 11.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 17 (FA68 to FA79), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
+Batch reads 6 to 18 (FA68 to FA80), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
+Batch read 18: item 10's play half (`r10-b12` c8a7d7c4) lands alone after B13's step, not in round 10; R-530's run "began"
+when he goes for the flag (R-577). One fault under three stops, the player who takes the flag out is not the named runner
+(R-535): round 11's set-off stores the run's legs, count first. R-1078 read by the pickup (R-472): the 35 "late" are no plays
+fault. R-472's "home anyway" told by the act, round 11; hdm v hook 6:38 and R-441's NwAy v Men 11:48 owed on the key. A12's
+"ran again" undone ("left for a flag carried at home"). Defenders' record gains "home for his flag". Doors count (s8): the
+shape holds, each way stored by player, no vote; the 187 at home are 181 full collapses (R-1102); "through mid" by share and
+end to end, no cut before Men v hold 5:18 and 6:11 print; build 1 after step 1b, build 3 after B13. Three print branches gone.
+Claude placed "a play's figures" and the aggressiveness wording at round 15, item 16 (PLAN 12).
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings

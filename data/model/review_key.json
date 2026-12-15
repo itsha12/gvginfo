@@ -683,6 +683,62 @@
    "note": "With a split fight told once (2026-11-14) the check asks that it is read as even and that the 4 v 4 is told in it, not that a phase of its own says so."
   },
   {
+   "id": "s1-21-join",
+   "set": 1,
+   "row": 21,
+   "rid": "862d6629-38f3-5359-a885-0285354ce534",
+   "match": "NwAy v Men, Corrupted",
+   "window": [
+    710,
+    759
+   ],
+   "type": "split attacker",
+   "call": "",
+   "shown": "Men's three by the front door; NwAy's Monk 3 collapses for 44 s | Met: nobody on the split died in those 44 s, and the flag lead gained. Two died later in the same split",
+   "grade": "classic",
+   "mark": "wrong",
+   "said": "Incorrect identification. This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.",
+   "ruling": "R-441",
+   "link": "https://tolkano.com/match/1789804082744405 at 11:36",
+   "note": "R-441's own example as a firm Classic row (R-452, batch read 18 section 6 item 4; 2026-12-15): s1-21 (no grade) keeps its checks; this row binds them. Passes on main, fails on round 10's item 5 (r10-b4), which reads it as a collapse: said to him at the checkpoint before his yes to land.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       704,
+       756
+      ]
+     },
+     "want": {
+      "answer": "even",
+      "scenario~": "4 v 4 from 11:4"
+     },
+     "was": "NwAy v Men 11:36 to 12:25 (R-441): 'This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.' Owed by round 11's defenders record (PLAN 8 item 2; batch read 17 section 4); on data/model/owed_rows.json"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "NwAy",
+      "at": [
+       700,
+       760
+      ],
+      "want": {
+       "call": [
+        "collapse",
+        "full collapse"
+       ]
+      }
+     },
+     "was": "NwAy v Men 11:36 to 12:25 (R-441): 'This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.' Owed by round 11's defenders record (PLAN 8 item 2; batch read 17 section 4); on data/model/owed_rows.json"
+    }
+   ]
+  },
+  {
    "id": "s1-22",
    "set": 1,
    "row": 22,
@@ -5194,6 +5250,42 @@
       "defenders": 4
      },
      "was": "hdm v hook 6:24: the split is retreating and it is still 4 v 4"
+    }
+   ]
+  },
+  {
+   "id": "w1p2-8bf4-638-double",
+   "set": "w1p2",
+   "row": 0,
+   "rid": "8bf4ffae-780e-535e-aa7b-44027b0fa6cc",
+   "match": "hdm v hook, Uncharted",
+   "window": [
+    398,
+    446
+   ],
+   "type": "flag",
+   "call": "",
+   "shown": "(from batch read 18 section 1a: told today 'hook single run (Mesmer)'; the flag record has hook's double run from 6:38, capper Ritualist 2)",
+   "grade": "classic",
+   "mark": "correct",
+   "at": "6:38 to 7:26",
+   "said": "",
+   "ruling": "R-472",
+   "link": "https://tolkano.com/match/1791318826736662 at 6:38",
+   "note": "A firm row from his ruling, not a new mark (R-452, batch read 18 section 6 item 4; 2026-12-15).",
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "start": [
+       392,
+       404
+      ]
+     },
+     "want": {
+      "scenario~": "hook double run"
+     },
+     "was": "hdm v hook 6:38 to 7:26 (R-472): hook's Mesmer leaves a hook split (8 Monk, Dervish) that goes on without him at 6:38, goes home and lifts the next flag at 7:26: sent back, not home anyway, so a hook double run (capper Ritualist 2). Owed by round 11's set-off build (PLAN 8 item 1, step 3b): fails on today's engine, which tells 'hook single run (Mesmer)' (R-460); on data/model/owed_rows.json"
     }
    ]
   },
