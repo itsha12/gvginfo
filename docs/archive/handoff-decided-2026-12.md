@@ -108,3 +108,17 @@ where he fell is no join, whenever he died; he is on the split from the second h
 right skips. Apes v cope 3:28 "4 v 8" is a wrong count (the split by its fight, the defence by its ground); counted by
 B10 before any mend. g2-572c-missed-1's open check "no push on the flagger 14:26 to 15:04" is retired: his mark on
 f1-572c-46 is "correct".
+Batch read 16 (FA78): item 8a as worded (a flag that never leaves home ground opens no run) is withdrawn: it deletes
+runs he named (HC v cope 2:53, R-576; Men v RACK 0:57, R-960; 옷옷옷옷 v RACK 4:58; Men v hold 0:53). A10's narrower rule
+(no run without a set-off) is not taken: it keeps R-535's HC v cope 2:20 as a run and fails Men v NwAy 13:51. In its
+place: the record of decisions opens no flag run where every serious carry is read as a part-run (R-535) or a flag
+held at home (R-576), the readings the plays already use; the entry is kept under its reason. Item 8b as worded is not
+trialled; a print of the record's runner against the plays' comes first. The set-off fault (Book v hook 18:38, 4:06)
+is real; A10's trial rule is dead; a print on all 82 comes before any mend. R-1078's "before the capper could have got
+back" is measured from the hall's walk and the team's own pace. 8c stands: the capper is not misnamed on today's
+engine; Team v Crew 3:59 and item 10's play half are `jobs.py`'s. A defender is counted in a split's numbers from the
+second he is in its fight (R-1110); one who has turned and is not there yet belongs to the collapse (R-508); built as
+a trial in round 10, it leaves the round if it stops. The record's split list loses the lone players who hit nothing
+(R-381) and the chases, each kept under its reason. Item 3's record half waits on the join, not on builder B;
+`split_plays` giving different members on a second run is traced first. `r10-b10-print` and `r10-a-8-setoff` are
+deleted.

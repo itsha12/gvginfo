@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, batch read 17 filed)
+- HANDOFF: batch read 17's Decided lines (A12's step 2; the set-off from the walk failed its count, round 11 stores it; B11's rule withdrawn by R-512; R-441's example on `r10-b4` mended by B12 before the landing or said); State (A12, B12 running; `r10-b4-count`, `r10-psetoff` deleted); Open: Book v hook 18:38; batch read 16 moved to the archive.
+- WORKFLOW checklist 12: examples shown against his ruling, never "unchanged from the base"; WRONG-TURNS row 83 (D) (documents only).
+
 ## 2026-12-15 (Opus, the halls' ways filed)
 - R-1195 (a collapse route is the other way to catch a split during a collapse or to add to one, and works both ways; none on Corrupted, Druid's, Isle of the Dead, Isle of Jade: nothing to draw, R-385's stand test there) and R-1196 (his three hall lists: front v back door, collapse routes, the three flag-run choices; on Imperial the runner's door is not told).
 - DEFINITIONS (Collapse) two lines; PLAN 8 item 3 reworded (no routes for him to draw; Imperial's blank flag door a reader fault) and PLAN 12's route row pointed at them; HANDOFF: the doors check answered, Isle of the Dead's door put to him.

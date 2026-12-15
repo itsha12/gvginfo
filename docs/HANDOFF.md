@@ -10,6 +10,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 Answered 13-14 Dec: R-1151 to R-1196 (the Lord question before 21:00 is R-1185: no Lord play before the final one). Round 10 may land with the six owed (R-1190); the plan after it is PLAN 8 (R-1191 to R-1193, the put-off list with it). Owed: fights and the Lord play are each put to him before they are built (R-1194). The doors drawing check is answered (R-1195, R-1196: nothing for him to draw; the halls' ways for round 11's doors build).
 **Waits on him:** Isle of the Dead is the one hall not on his list of halls where front door against back door matters: does the door matter there (its back door is the one over the bridge, R-313)?
+**Waits on him (batch read 17):** Book v hook 18:38 (https://tolkano.com/match/1790011054270814 at 18:38): (a) a double run from 18:38 as told, or (b, recommended: picked up 45 s after the cap, later than the capper could have walked it) a single run; if (b), what tells it from Dz v Team 6:08, which he marked a double (https://tolkano.com/match/1788982635129939 at 6:08)? In full: `batch-read-17.md` "For him" 1.
 **D-1: answered 14 Dec, R-1189 (c):** Dz v Team 3:24 to 3:46 (tolkano 1788982635129939) and RACK v chic 25:20 to 26:54
 (tolkano 1794025541817445) are both splits joined by the 7 Monk; the main team is the players at home (Prot, 8 Monk,
 Mes/A). His words: "Both are a split but again, we don't need to get too hung up on the wording of what a split is
@@ -49,11 +50,10 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   moved. Steps 4b, 4c and 4d are round 11's first piece: a print on all 82 games first (batch read 15 s4), runnable once
   round 10's join exists; round 10 lands with the six owed at his word. Item 5 done: `r10-b4` ad729830 (builder B9; run
   49327453689: 82 games, 0 errors, Classic 321 pass, 6 owed). Apes v cope 3:28 "4 v 8", a wrong count (counted by B10;
-  B11's trial mends it). Item 3's play half is B2's step 2, on `r10-b4`. Item 8c on `r10-a-8` edf1727d. Item 6 re-run on
-  `r10-e2` d4a1eb9b, nothing moved; owed again with item 4 in round 11. Running (batch read 16): builder A11 (item 8a's
-  record rule, step 1, `r10-a-8`), builder B11 (`split_plays`' second run traced, then the defender count by fight,
-  trial `r10-b4-count`), print P-setoff (all 82, nothing built); `r10-b10-print` and `r10-a-8-setoff` deleted (figures
-  in the notes). Item 10's play half may start. 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes,
+  B11's mend withdrawn, round 11). Item 3's play half is B2's step 2, on `r10-b4`. Item 8c on `r10-a-8` edf1727d. Item 6 re-run on
+  `r10-e2` d4a1eb9b, nothing moved; owed again with item 4 in round 11. Running (batch read 17): builder A12 (`r10-a12`,
+  item 8a step 2), builder B12 (`r10-b12`: Team v Crew 3:59, then R-441's row, then item 10's play half);
+  `r10-b4-count` and `r10-psetoff` deleted (patches in the notes). 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes,
   checks stand): said to him at the checkpoint with https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
 - **Said when round 10's landing is asked (`batch-read-15.md` "For him", in full):** when a team is on the enemy's side
   in two groups the engine tells the bigger fight, not the other group (his Men v hold: the 5 v 4 told from 14:20, the
@@ -62,23 +62,22 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   (1789837325566566), Men v NwAy 11:00 (1788820552239359). Built twice more, stopped on the trap he named; about 92
   stretches untold, most beside rows he marked correct, which the mend leaves alone. Land with the six owed
   (recommended) or hold the landing for round 11's first piece.
+  Also said (`batch-read-17.md` "For him" 1-2): the set-off measure put to him failed its count, nothing built; a defender
+  is sometimes counted while still walking to the split (hdm v hook "4 v 5 from 10:10" where he said about 10:31,
+  https://tolkano.com/match/1791318826736662 at 10:10), measured in round 11.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 15 (FA68 to FA77), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
-Batch read 16 (FA78): item 8a as worded (a flag that never leaves home ground opens no run) is withdrawn: it deletes
-runs he named (HC v cope 2:53, R-576; Men v RACK 0:57, R-960; 옷옷옷옷 v RACK 4:58; Men v hold 0:53). A10's narrower rule
-(no run without a set-off) is not taken: it keeps R-535's HC v cope 2:20 as a run and fails Men v NwAy 13:51. In its
-place: the record of decisions opens no flag run where every serious carry is read as a part-run (R-535) or a flag
-held at home (R-576), the readings the plays already use; the entry is kept under its reason. Item 8b as worded is not
-trialled; a print of the record's runner against the plays' comes first. The set-off fault (Book v hook 18:38, 4:06)
-is real; A10's trial rule is dead; a print on all 82 comes before any mend. R-1078's "before the capper could have got
-back" is measured from the hall's walk and the team's own pace. 8c stands: the capper is not misnamed on today's
-engine; Team v Crew 3:59 and item 10's play half are `jobs.py`'s. A defender is counted in a split's numbers from the
-second he is in its fight (R-1110); one who has turned and is not there yet belongs to the collapse (R-508); built as
-a trial in round 10, it leaves the round if it stops. The record's split list loses the lone players who hit nothing
-(R-381) and the chases, each kept under its reason. Item 3's record half waits on the join, not on builder B;
-`split_plays` giving different members on a second run is traced first. `r10-b10-print` and `r10-a-8-setoff` are
-deleted.
+Batch reads 6 to 16 (FA68 to FA78), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
+Batch read 17 (FA79): A11's two answers taken; A12 builds item 8a step 2 with no guard for captured lives, every carry
+read part-run or held stored on its run. 옷옷옷옷 v hdm 12:07 is one capture read as two flag lives: mended at its root in
+round 11, count first. hdm v hook 6:07 closed (hook's 7, the Ritualist, caps; R-472 holds); its second runner told as
+a single run goes to B12's tests with Team v Crew 3:59. R-1078's "could have got back" is the hall's walk from the stand
+to the spawn at the capper's pace (built in round 11). The set-off from the walk failed its count (five of his rows
+leave their windows; it cannot tell Dz v Team 6:08 from Book v hook 18:38): round 11 stores the walk beside the set-off
+and renames nothing. B11's rule ("counted from his second in the fight") was wrong at its root (R-512; 16 marked rows
+moved): withdrawn; round 11 records each defender's act and counts on the 82 first. `split_plays` running twice is
+R-519's loop. Item 5 on `r10-b4` reads R-441's own example (NwAy v Men 11:48) as a collapse: B12 mends it before the
+landing, or it is said to him at the checkpoint (R-452). `r10-b4-count`, `r10-psetoff` deleted (patches in the notes).
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings

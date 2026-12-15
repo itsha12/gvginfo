@@ -31,6 +31,8 @@ The coordinator runs down this list at every start and with every batch. Each li
     subject in RULINGS and DEFINITIONS, and every example he gave in them (a skill, a game and a time, a shape). The
     hand-in shows each example holding on the built reading, with game, time and the engine's output, before the step
     counts as done; one that fails is the step's stop, not a later mend.
+    Each example is shown holding against what he ruled (main, his mark), never as "unchanged from the base" (batch
+    read 17 s5: R-441's example reported holding against a base that already broke it).
 13. **Engine runs on GitHub, never his PC (his word, 14 December: "Why are the 82 game runs running on my computer?").**
     The development set is read by the Development check (`gh workflow run dev-check.yml --ref <branch> -f
     compare=<base>`, ENGINE_NOTES s9; files by `gh run download <id> -n dev-check`); lanes and prints count on its
