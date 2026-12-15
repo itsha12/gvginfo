@@ -55,7 +55,8 @@ split, a run, a collapse) come from Denning; values and best plays come from dat
   475 of them trained; the win model is fitted on the trained matches that are usable, and each run's report gives
   the count.
 - Integrity (`integrity.py`, inside `Match()`): length repaired, pit roster completed, unobserved Lord damage left
-  blank, unusable matches excluded.
+  blank, unusable matches excluded. A match is whole when its replay holds its end (gvg.report's result, else a Lord's
+  death); one that is not (Men v hook a7d72fe7) leaves the counted pool as a henchman game does (`integrity.whole`).
 - The labelled guild halls (`data/maps/labels/`, Denning's; all 14 labelled): zones, routes, footmen, choke points,
   teleporters (R-306 to R-320).
 
@@ -66,7 +67,7 @@ split, a run, a collapse) come from Denning; values and best plays come from dat
 | The hall | `hallmap.py` | named zones from his labels (the smallest labelled area names the spot, R-306), walked distance over the ground with teleporters as hops of no length (R-316), the footmen reach by hall (R-320, R-326) |
 | Game state every second | `state.py` | positions and zones, alive, morale, groups, NPCs, carriers, stand |
 | Scoreboard | `scoreboard.py` | flag ETA, response, lead, numbers, death penalty and spike threat, NPCs, Lord damage |
-| The records | `moments.py` | the engine's reading of the map (R-362: the record is the work): departures, split attempts and main team pushes, the split fight, joins, leaves and swaps, ground moves, the flag record (lives, routes, doors, holds, hand-offs, part-runs), pushing the flagger, flag lead as a tally that counts the stand (R-408), the opening, stand-offs, timing choices, monk counts, who is on the Guild Lord, a team held in its base, the play for 28:00; who is in which fight (one fight a player, R-464, R-519); when the match is over, from the replay's own result (R-859) |
+| The records | `moments.py` | the engine's reading of the map (R-362: the record is the work): departures, split attempts (each with its start, its told second and its true arrival) and main team pushes, the split fight, joins, leaves and swaps, ground moves, the flag record (lives, routes, doors, holds, hand-offs, part-runs), pushing the flagger, flag lead as a tally that counts the stand (R-408), the opening, stand-offs, timing choices, monk counts, who is on the Guild Lord, a team held in its base, the play for 28:00; who is in which fight (one fight a player, R-464, R-519); when the match is over, from the replay's own result (R-859) |
 | The story | `story.py` | the records printed as Denning tells a match (R-341); it prints, it never reads a second time |
 | Plays and jobs | `jobs.py` | each call as an allocation of plays, each play with its job and its success test (section 5) |
 | Execution | `execution.py` | how each play was carried out, both teams by the same measures; every kill attempt (spike or pressure) with its ledger and the missed chances (section 7) |
@@ -152,7 +153,7 @@ cost elsewhere is kept beside it, never in its test (R-427).
 |---|---|
 | flag | their run (single or double) against ours (stay, single run, double run, a flag already in hand), R-426 |
 | push flagger | stop their flagger, or make him 30% later than the hall's usual; from his side, get him through (R-427, R-434) |
-| split | the attacker's job set by the answer it met (a split that ties up more defenders than its number does its job by losing nobody, as does one collapsed on, R-517, R-523); the defender's by what it sent; a collapse and a full collapse are their own calls (R-429); a part-run (R-536), naming its carrier alone; the defenders are named by who met the split, and a swap among them is a leave and a join, each a row (R-511, R-1110) |
+| split | the attacker's job set by the answer it met (a split that ties up more defenders than its number does its job by losing nobody, as does one collapsed on, R-517, R-523); the defender's by what it sent; a collapse and a full collapse are their own calls (R-429); a part-run (R-536), naming its carrier alone; the defenders are named by who met the split, and a swap among them is a leave and a join, each a row (R-511, R-1110); who came and who turned first is read by place; it ends when its players have left it or it has become the main team (R-560) |
 | numbers | a numbers difference in the main fight from kills, players split elsewhere or a wipe |
 | boost | deny their boost, or concede it for kills |
 | pinned | held in the own base: hold the NPCs and lose nobody until the base res, or break out (R-434, R-478); what it does there is read as execution, not a family (R-621) |

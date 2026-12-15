@@ -61,6 +61,8 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 53. The monks on every fight of a divided team (round 8, step 1; R-1127; `Moments.fight_monks`, a stored fact), and the label: his order of the name (R-1129 to R-1133; `Moments.name_label`, a stored fact)
 - 55. Who defends a split (round 8, steps 5 and 5b; R-512, R-519, R-1110; `jobs.defence`): stored as a label, read by nothing; round 9 (R9-1): the defenders named in the plays
 - 56. The stay, stored (round 9, R9-8; R-1151, R-1162, R-546; `decisions.stays`): beside the record of decisions, read by no play
+- 57. Giving ground: the main team goes home (round 10, item 6; R-1169; `facts3.giving_ground`): stored on the engine's own ground-back move, no label, read by nothing
+- 58. Each fight's own state (round 10, item 7; `fightstate.py`): the fight state over each fight's own players, beside the whole team's, read by nothing
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -221,6 +223,45 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   `tools/golden/compare.py <before> <after> [--skip key,key]` compares the plays of two runs (what "compare the plays
   with the run before" means everywhere in this file). A full run needs the machine to itself: a second run beside
   it gets a worker killed for memory and the run then hangs without a word.
+- **The holes in the flag record, mended in `Match._carries` (round 10, item 9; branch `r10-f`; fa58's part 6, R-460, R-707).**
+  Checked first on the raw record of all 82 development games (every pickup, put-down and capture of every player against the
+  carries): 2,069 pickups closed by the player's own put-down or capture and carried; 115 second pickups on a player still
+  holding it; and the holes: 18 pickups no event of his ever closes (R9-4's 26, its "open carry"); 8 his own put-down closes after
+  a team mate's pickup between, where the old joining kept only his second pickup (R9-4's 5 and its 9 "not traced": the same
+  cause); 1 lost the same way to his death between; and 77 put-downs or captures with no open pickup of his (73 once a repeat by
+  the same player inside a second is taken out; R9-4's 13 "missed pickup" stretches are among them). **The mend:** each
+  player's pickups and closes are joined as the record has them; a pickup none of his events closes is closed by the next thing
+  the replay shows: gvg.report's flag object lying where he stood (within `RETURN_R`; the observer lists one whenever a flag
+  falls, so this is the put-down it did not record as an event), else the second he is seen dead, else his team mate's next
+  event of the flag, else the match's end (`how` says which: "unseen put-down", "unseen death", "unseen hand-on", "in hand at
+  the end"). A close with no pickup is a pickup the observer missed: it stays missing and is counted in `Match.flag_holes`
+  (R-460). The flag objects are read at construction, so `load` and `from_branch` hand the replay's source to `Match()`; a match
+  built from its record alone says in `flag_holes` that they were not read. **On the 82:** no carry of main is lost or moved, 31
+  are added (19 unseen put-downs, 10 hand-ons, 2 in hand at the end), no role name changes on these 82 (over the pool two Mesmers' names swap in 7 matches: below); the flag runs with no carry at their
+  stored pickup go from 17 to 2, and both are a hand-on at the stand with the capper's pickup missing (옷옷옷옷 v hdm 12:07, TFS
+  v 옷옷옷옷 7:58). Plays: 169 changed (the seconds a flag was away and the flag's state in the plays' windows, read through
+  `GameState.carries`), 9 new (four pushes on a flagger, each with its "flagger pushed" pair, on carries that were missing, and
+  cope v Team's flag at 11:31), none gone; Classic rows 322 pass and 5 fail, as on main (all five owed). Checked by place: hold's
+  Earth Ele in Men v hold 17:15 to 17:53 carries to within 359 of the stand while the Prot named as capper stands about 6,000
+  away at home, so the new push on him is real; the capture is the observer's misnaming (a hole of another kind, not mended
+  here). Named cases: ohno v Fun 25:50, the Water Ele's put-down, is a counted missed pickup; hold v OG 24:41 is no hole in the
+  raw record (OG's 8 Monk picks up at 24:40.8 and puts down at 24:42.3, a carry on main too): P4b's "no pickup before it" is
+  `flag_lives`' reading, not the carries'. **Not yet in the state by the second:** R9-4's measure (seconds in which
+  `flagstate` names a carrier with no carry) goes from 1,826 s in 47 stretches to 1,308 s in 35, and 899 s of what is left come
+  after one of the mended closes, because `Moments.flag_lives` builds its own carries from the raw events and keeps a carry open
+  until the life ends (cope's Warrior 8:40 to 18:42); 227 s are missed pickups. `flag_lives` taking the same close is the
+  next step (moments.py). Not checked: whether any of the 31 added carries is on a Shadow of Haste run (fa59:
+  such a return is no hole and is not to be mended as one).
+  **Over the pool (trial 49445126344, 1,008 matches):** 511 carries added in 270 matches (unseen put-down 327, hand-on 126, in hand at the
+  end 36, death 22), none lost. **Role names do change, in 7 matches:** with two Mesmers and no running skill on either bar, `_role_names`
+  calls "Mes/A" the one with more carries, so an added carry can swap the two names through the whole match. Each swap follows a pickup the
+  record holds; it is a label (R-237), and no play is cut by it. **Known fault, owed to round 11 (PLAN 8 item 5):** 75 of 510 added
+  carries, in 48 matches, run on past a capture by the carrier's own team (4,736 s after it; 26 of the 44 carries over two minutes),
+  because the closing reads flag objects, his death, a team mate's flag event and the end, never `objectives.flagstand_captures`, which
+  holds every capture by party even where no player is named. Up to 18 of the 90 new "flagger pushed" plays, 8 changed ones and 39 flag
+  rows rest on the wrong part (Book v hdm, https://tolkano.com/match/1795208410997439 at 3:18: Book capped at 1:26, so the "flagger pushed
+  by 8" there is the main fight in Book's base). The mend: his team's next capture also bounds the carry. Tests: Book v hdm 0:08 ends 1:26;
+  RV v DUM's Mes/A -0:34 ends 2:25; hold v Men's Mesmer -0:12 to 7:31 stays.
 
 ### 9. Checking the reading after every change
 - Check the reading after every change (R-453), on the branch: `moments.py all <file> --dev` (the development
@@ -929,6 +970,25 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     lost collapse at xxx v ohno 29aad8d4 24:28** to 24:44: ohno's Prot, back with his main team since 22:24, comes as the fifth defender for 12 s; the
     hold told "Prot collapse from the main fight" (R-429) and 6b does not, "who came" being read against the defenders of the stretch before, which
     now runs from 18:08 and lists him.
+- Round 10, item 3 (`split_plays`, and the record of decisions; R-560, R-487, R-363, R-392): a split ends when its players leave it. A split
+  player followed past his record's end stops when he is merged with the rest of his team, or when the main team's name holds him and none of the
+  rest (the split has become the main team): the record's own "main team joined" end, read once. The end and the told stretches are kept on
+  `M._split_end`, and the split record of `decisions.py` closes on the same second, its `end` saying by what (left, joined, main team, next
+  record, record end, match over); an attempt no split play is told for keeps its window and says why. The numbers along the way stop when all
+  its players have left. Tests: hdm v Men 16:22 told to 18:08 (was 24:58), its record to 18:04. Over the pool 150 of 3,479 splits end earlier,
+  none later, 37 by a minute or more. With a split's end moved, a carry that was a part-run on the defence (`_part_carries`, R-535) can be a
+  run again (6 matches; ohno v Book 14:17).
+- Round 10, item 5 (`split_plays`, the change rows; R-429, R-441, R-508, R-511, R-1124): who came to a split fight, and who turned first.
+  - Each add's turn is read by place (distance to the split as it stood, read back 45 s to where he was walking away), and the earlier add is
+    judged against the other side as it stood before either add. The judged split counts leavers still on it when the defender is first on the fight.
+  - Not a joiner: a player back with the other side; one resed where he fell, however long before he died, the rise in the `SPLIT_GAP_S` before the
+    change (hold v OG 7:50); one off the split's ground; one the engine's groups hold in another fight who never comes into a group with, or within
+    `FIGHT_LINK` of, the fight's players in that part (NwAy v Men 3:30). One not named is out of the part, so no leave is told for him.
+  - A split joiner by the split's own door is not held in another fight; one who reaches its door while a team mate stands there is of the split
+    from the told second (f1-c19f-10, Men v NwAy 6:10). A defender told with a full collapse has no row of his own.
+  - Change rows and the numbers along the way read one count, the membership.
+  - Known: NwAy v Men 11:48 is told as a collapse against R-441 (owed row s1-21-join, round 11's defenders' record, R-1202); a defender can be
+    counted while still walking to the split (hdm v hook 10:10).
 
 ### 14. When a split starts
 - When a split starts (R-562, `split_plays` on the branch): when its players are committed, and the enemy can know they
@@ -946,15 +1006,23 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   elsewhere are a split (R-561): both are what was already built, and the first two readings "tried and taken out"
   above stay out.
 - Round 10, item 2b (R-1174, R-496; Fable Analysis 69's ruling): a split record carries three seconds. `t0` is round 9's
-  leaving of its first member (main's walk, at most 89 s back), and each member's `left` is his leaving read the same
+  leaving of its first member (round 9's walk, at most 89 s back), and each member's `left` is his leaving read the same
   way: every reader that asks "was the split out yet", "who was home before it" or "did it set out in the opening" reads
-  these, as on main. `start` is the split's start (the earliest leaving of the players on it at its told second, by the
+  these, as in round 9. `start` is the split's start (the earliest leaving of the players on it at its told second, by the
   walk back with no limit: a) an earlier record or a defence apart, b) with his main team held JOIN_S, c) his res,
   d) at home unless the team is in two parts), each member's own under `start` and why the walk stopped under
   `left_by`. Only the play's `split.left` (and from it the split ticks, the case sentence "Leaves at" and decisions'
   tested-answer key) and decisions' split record read `start`; no play's time moves on it. `set_out` is the told rule's
-  straight-across leaving (R-510, builder B3's line), equal to main's on all 469 splits. The readers are switched to
+  straight-across leaving (R-510), read over at most `SPLIT_GAP_S` before the crossing (0:00 for a gate split walked there unstopped), equal to
+  round 9's on all 469 splits of the development set. Over the pool 2,245 of 3,479 splits' starts move, 767 earlier and 1,478 later. The readers are switched to
   `start` one by one after item 4 (the main team by the 7 Monk's part), when the start is ready.
+- The arrival (round 10, item 1; `Moments._arrival`, the attempt's `arrival`, decisions' `arrival` and `split_arrival`): the presence of the
+  split's players on the defender's doors, footmen, pit or base (R-440) that holds the told second, walked back through gaps under 20 s (R-363) to
+  no earlier than the split's start (R-1174), or the first second after the told second; a player counts from his own joining (on it at the told
+  second: his own start; a later joiner: his `from`), so a later joiner never moves the arrival. With it: the players there, the most in the
+  next 30 s, the defenders on their own ground at it, 30 s and 60 s on and those of them in the split's fight by `fights`, and the seconds stood
+  in all and the longest unbroken. "Never stood there" is a stored outcome (270 of 3,746 over the pool). Read by no play (R-496). Whether a
+  split never 12 s on their ground (R-350) is a split is not decided.
 
 ### 15. How flags are told on the page
 - How flags are told on the page (R-520, R-521): the opening is one row, `jobs.opening` (who went where from the
@@ -2047,6 +2115,8 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   points with their spreads, what "one unit ahead" means for the death penalty and a pit NPC, and the stand-in's own
   held-out test (`stand_in_weights`, from `flag_cases.json` `prices`); the Classic line names each failing row, owed
   or not (`classic_fails`, from `families_run.json` `key`), and says so if a run file does not name them (R-460).
+- Round 10 (the fresh read of 13 December): the page's four gaps and nine smaller guesses are mended in `modelpage.py`'s words, except
+  the opening's row labels (`cases.py`, the Sentences lane) and the Classic fails' "owed by" text (the owed list's). No figure rests on it.
 
 ### 36. The decision tier rebuild (REDESIGN.md)
 - Retired: it named files that are gone (`usual.py`, `advice.py`, `tq.py`). The text is in `docs/engine_notes/archive.md`;
@@ -2176,6 +2246,17 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   it: `rows` and the new step `table` (the win model's table, which the `tables` jobs build for every listed game) for a henchman game, every
   step and `table` for the others. Checked on main's engine with the read as it was (46672357028, the 99 henchman games by id): the analysis
   stops on 9deed29a alone; `rows` passes on all 99 (five others stop in the plays' read, which no run does on them).
+- **A match that is not whole (round 10, item 13; branch `r10-f`; `integrity.whole`).** A match is whole when its replay holds its end:
+  gvg.report's result (the match_results objective), else a Lord's death. Read on every stored replay (1,323 on 13 December): 1,321 hold a
+  result, and the two that do not are the two of fa58's read. **Fun v Dz 45dce220 is whole:** observed 0:00 to 18:01, both Lords die 0.4 s
+  apart at 17:47 (Fun's at 17:47.3, Dz's at 17:47.7, each team on the other's Lord from 17:37), the hall cleared at 17:49; who won is not in
+  the record, so it stays in the pool with no winner (nothing is guessed). **Men v hook a7d72fe7 is not:** the observer's window is 0:00 to
+  4:43, its players are tracked to 5:26, no Lord dies, and four stray events at 13:05 had stretched its length (integrity's length repair
+  read 785 s from them). It leaves the counted pool as a henchman game does (R-476): `EXCLUDE_IF` gives "not a whole match", and
+  `integrity.py henchmen` lists it in `henchman_games.json` with `not_whole` (so `common.replay_index`, the read check's steps and the
+  event-layer values treat it as they treat a henchman game; the file keeps its name, no other module changed). Checked: none of the 82
+  development games changes (both are outside it); the 6 replays whose observed window ends early all hold a result with their players
+  tracked to it, so the window alone is not the test.
 
 ### 39. Guild hall maps
 - Guild hall maps: `tools/maps/build_maps.py` builds the site's map data from the replays branch
@@ -2376,6 +2457,22 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
 - Round 9, R9-2b (fa58 section 9; R-460): in `deaths()` a player's death with no time, or on a team neither 1 nor 2,
   raises `ValueError` naming the player; they were silent skips. An NPC's death and a death at or after the match's end
   stay skips by rule. r9-4b counted both at 0 in 1,007 replays; trial 49157416305 read all 1,010 with none stopped.
+- Round 10, item 10, the execution half (builder C; R-530 as written, Fable Analysis 61's read): `runner_pushed` asks R-530 of every push
+  span (`_split_defended`). A pusher crossed for the runner unless he crossed onto the runner's own ground (`HOME_GROUND`, his side) before the
+  run began; if he also stays SPLIT_GAP_S after the flag has gone (the runner off his own ground with it, else the carry's end), or dies there,
+  the span is a split whose defender carries his flag: one row `split defended` (context, `r530`), no defence or help row. Every other span's
+  help row carries `r530`. The run began at the set-off of its first runner (`run_starts`) where read, else at his pickup; a carrier who took
+  the flag over (`Moments.handed_on`) is on the run begun by the first of those hands (HC v Men 21:34 stays a push; the whole flag life was
+  tried and taken out: a flag left and taken up again much later made hold v BcS 8:06 and four others pushes). Crossed: the first second of
+  the pusher's unbroken stretch on that ground holding his first second there inside the span. Development set: 292 spans; 40 split
+  defended (41 on before, stays or dies; one where it is not the same pusher), 19 stay but crossed after the run began (printed, not moved),
+  37 on before and leave, 195 neither. Book v True 14:48, RACK v chic 9:38, MBP v chic 13:26 (the Necromancer) split; Men v RACK 0:36 and
+  1:32, HC v Team 4:24, HC v cope 3:24, R-1156's HC v Men 20:06 pushes. No play moved (`compare.py`: 7,094 the same); the `pushed` places
+  of `execution.record` shift where rows went. The play half (a push play told beside the split) is `moments.py`'s, builder A's.
+  A runner's carries are sorted by when each began: two can begin on the same tenth of a second, one with no recorded end (chic v ohno
+  e796707f, 10:37). Over the pool: 444 spans split defended, in 264 matches. **Known, owed to round 11 (PLAN 8 item 5):** a carry with no
+  recorded end is read to the end of the flag's life, so a runner can be read carrying after a team mate has the flag (5 pushes certain, 207
+  at most in 95 matches; at most 33 of the 444). Stored beside the plays, read by none.
 
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. How they worked is in `docs/engine_notes/archive.md`.
@@ -3144,6 +3241,21 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     "very clear and important collapse", f1-45cf-missed-2) is not read: the split reading, not the record.
 - Round 9, R9-8: the stay, stored beside the record (section 56); "after our cap" decisions inside a stay carry its id
   (R-546).
+- Round 10, item 8a (`decisions.py`; R-535, R-576, R-505): a flag life whose every serious carry is read part-run or held at home is no `flag run`
+  and opens no `double run`. It is stored as `flag carried at home`: why, each serious carry with its carrier and seconds, how the life ended. No
+  "after our cap" wait ends on it. A flag run still ends at its runner's next set-off, a flag carried at home included, and that end is named
+  "left for a flag carried at home" (HC v cope 1:44, Book v Crew 21:17, NwAy v Men 11:31). A run that stays a run carries its part-run or held
+  carries as `home_carries` (first, middle or last). Development set: 24 part-run and 13 held; over the pool 271 in 221 matches. Known: 옷옷옷옷 v
+  hdm 12:07, a second life `flag_lives` makes from the Necromancer's capture, is stored as one.
+- Round 10, item 8a (R-381): a split record of one player who hits no NPC and trades no damage is off the split list and opens no "answer to a
+  split"; stored as `lone player out` with its reason and who went to meet him. Development set 19; over the pool 171.
+- Round 10, item 8c (R-460): blanks are reasons. A run or double run with no set-off read stores `no_set_off` (already near his spawn; took it on
+  from a team mate; took the flag up where it lay; picked up before the gates opened); a flag run with no end stores `no_end` (the match ended
+  with it, the other team still caps, a missed pickup), where the flag was and whether in hand. A blank that fits none stops the match.
+- Round 10, item 12 (R-1183): five held results stored as sizes only beside their decisions (`held_results`): H9 and H32 on every push on their
+  runner, H30 on every flag run, H56 on every answer to a split, T10 on every split (a cost, not a choice). They sit on every entry of the kind,
+  not only where the test's situation holds; read by nothing (R-496).
+- A push on their runner has no arrival where the pushed flag was never captured on the record (about 31% of rows).
 
 ### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
 - What it is. A stored fact only: the key `facts3.split_space` of the match's record, through `facts3.add`; the one key this work adds. No play, job, call or result reads it
@@ -3420,3 +3532,84 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   37.9 usual. The stays called off are those where the kills are not coming (his "both", R-1151's answer 3).
 - **Not built:** the usual kills on the stay's terms (the table pass prices them); R-1161's cut of "a flag already in
   hand" by the stand theirs (needs the stand by the second: the flag design).
+
+### 57. Giving ground: the main team goes home (round 10, item 6; R-1169, R-496, R-384, R-1176; Fable Analysis 61's read, items 6 and 7 and section 6.5; print P3; `facts3.giving_ground`)
+
+- **Report part / grid row:** R-1169's new row "Giving ground: the main team goes home" (decision: stored as fields, no
+  call; execution: n/a; the other team's side: whether it follows; costs in ground, NPCs, flag seconds, deaths). His
+  answer on falling back (R-1169 and section 6.5): the description stands and it is not a huge decision usually, so no
+  label of chosen or driven is drawn. Nothing reads these records (R-496).
+- **Built on the engine's own move, not beside it** (the read: the engine already held a ground-back move at 401 of
+  P3's 523 moves home). `Moments.ground()` is read as it stands (no change to `moments.py`, builder A's file). One
+  record per main-group move with `way` "back" that ends on its own ground (footmen, a door, the pit, the base:
+  `to_own_ground`), or whose main team (R-335, `main_alive`) is more than half on its own ground within 20 s of the
+  move's end (`home_at`; P3's own window: ground() ends a move where the walk slows, and the team walks on in). A door
+  is its whole area (R-384, R-1176): the kinds are `place_at`'s.
+- **Fields** (P3's, as `GIVE_NOTE` says): t0 and t1 of the walk, from, to, distance, who and how many; `pressed` and
+  `followed` (ground()'s own); the stay on own ground from `home_at` (gaps of 3 s, P3) with its length, how deep in the
+  first 30 s, and how it ends (comes out, wiped, main team down to one or none, the match's end, a break then home
+  again, mixed); own and their deaths and the kill attempts on the team from 20 s before t0 to t1 (each attempt with
+  whether its target was of the walk); the other main team within casting range (`_reach` < CAST_R) at the start and
+  arrival, its seconds in range over the stay and the longest run; their split records on its ground at the arrival,
+  their players in its base, the players of the walk standing with their split at the arrival, and `on_their_split_s`
+  (seconds from t0 to the stay's end a player of the walk is within FIGHT_LINK of one of their split on its ground);
+  its own split under way at t0; seconds to its base res; its runner away (a flag run under way whose runner is not of
+  the walk). Kill attempts not given: stored as not read with the reason (R-460).
+- **Test (Development check 49181097584 on 8643a4a1, against main):** 82 matches, 0 errors; plays 7,094, 0 changed;
+  main's key 322 Classic pass, 5 fail, all five owed (as main); every part of every match's record the same as main's
+  but the new `facts3.giving_ground` (read locally, the run before the last field). 666 records in 82 games.
+- **Against print P3:** all 401 of P3's moves home that the engine held are held; the 122 it did not hold are the same
+  122, each with the reason read from ground() (42 walked less than GROUND_MOVE; 24 held by a record outside P3's
+  window; 24 a long walk ground() does not read as one move of the same players within GROUND_S; 16 the depth jumps,
+  the main team changing or a res; 9 a back move ending short of its own ground with no arrival within 20 s; 7 under
+  three in the main team). The 523 seconds and the 122 with their links: the hand-in's folder (`r10-build-E/the122.txt`).
+  P3's ten: nine held; Men v Crew 4:15 is one of the 122 (walked 1,875).
+- **The full collapses told apart** (R-508; the 93 told on the 82 games): every one is still told as before (no play
+  moved). 58 have a record of this reading within 15 s; of the 74 records beside them 46 stand on the split
+  (`on_their_split_s` > 0) and 28 never do (another part of the team went). Of the 595 records at no collapse, 444 never
+  stand on a split of theirs: the move home as Fable described it, a stay on its own ground. The 151 that do are answers
+  to a split at home that are not a whole-team collapse. The field tells landing on the split from staying home; no
+  label is drawn from it.
+- **Not built:** a chosen or driven label (section 6.5: none in round 10); the fight state at the move (item 7,
+  `fightstate.py`, builder D). The 666 records are the same with
+  round 10's split starts joined; run again when round 11's two groups land: ground() reads the main team and the split records.
+
+### 58. Each fight's own state (round 10, item 7; Fable Analysis 61's read, section 1, items 6 and 7; R-496, R-460; `fightstate.py`): stored beside the whole team's figure, read by nothing
+
+- **Report part / grid row:** "The main fight while a split is out" and "Splits and their answer" (who is winning each
+  fight). The whole-team figure (the win model's `fight_state`) sums every player, so a team whose split stands in the
+  enemy's pit reads as losing its main fight (P3: with its own split out the whole team reads in the lowest third in 43%
+  of readings against 33% for the main fight).
+- **Built (`fightstate.py` only):** the same held-out predictions as before, kept per player as well as summed.
+  `_save` writes the team sums exactly as before (`<rid>.json`, the old figure: unchanged, so the win model's tables are
+  unchanged) and beside it `<rid>.players.json`: each player's risk of dying in the next 10 s every 5 s, by his role name
+  within his team (unique in a match; two rows of one player at one second stop the build, R-460). `fight_states(rid, M)`
+  writes `<rid>.fights.json`: every 5 s, every group `Moments.fights` names (as the engine reads them, with the fights
+  switch as it stands), with its numbers, players, place, and for each team in it the other side's expected deaths less
+  its own over that group's players only; `main` names the team(s) whose main fight it is (the group holding most of
+  that team's living main team, `Moments.main_team`; none while it has none alive). A fight's player with no prediction
+  is named under `unread`, never counted as nought silently. `fight_diff(rid, t, tag, ids, m)` gives the figure for any
+  set of players. No cut for "losing" is drawn (P3: the asked cut .02 sits near the 67th percentile; the cut is the
+  fight state's own matter).
+- **When it is written:** `players.json` with the predictions (`build`, `build_group`, `build_extra`: the Train batch's
+  prepare job, `learning.fightstate_extra`). `fights.json` needs each match's `Moments` (about 6 s a match): it is a
+  separate step, `fightstate.py fights [--jobs N]` or `build_fights(ids)`, or on first asking (`fight_states`). Its
+  folder is the predictions' (`_dir`, keyed by the measurement layer and the training set), so a stale record is never
+  read. Decided by the co-ordinator (13 Dec): it is built on first asking (`fight_states`, by the hypothesis lanes), not
+  in the Train batch's prepare job; no play reads it yet (R-496), so the checkpoint needs nothing from it and the
+  workflows are unchanged.
+- **The cost in prepared data** (115 games): the team sums 9.2 KiB a match (1.4 gzipped); the per-player figure 31.4
+  KiB (6.3 gzipped); the fights record 114 KiB (4.8 gzipped). At 1,106 trained matches about 35 MB and 125 MB on disk,
+  7 MB and 5 MB in the `cache` branch's gzipped tar.
+- **Tested** on a scratch training set (P3's: the 82 development games and the named games, six groups, a scratch
+  cache): the per-player figures equal P3's scratch fit at all 414,111 readings; the team sums equal the per-player sums
+  to rounding (largest gap 0.0008 over 53,636 readings); 0 fight players unread. Team v TFS 7:10 to 7:50 for Team: whole
+  +0.08 (4v4 at TFS's front door +0.03, the main fight; 3v4 at TFS's pit +0.05), 7:20 -0.01 (3v4 at the pit -0.04, 3v3
+  on the field +0.02), 7:30 +0.07, 7:40 +0.14 (5v4 at the flag stand +0.13), 7:50 +0.54 (5v3 at the flag stand +0.52):
+  the turn is the flag-stand fight, as P3 had it. Book v hold 17:38: whole -0.67, 2v7 at Book's pit -0.65 (17:28: -0.31,
+  3v7 -0.30). Lane 2's forty printed (`r10-build-d.md`). On the 82, whole against main fight every 5 s from 0:40:
+  178,360 team-seconds, thirds differ 25,920 s, one losing and the other winning 1,855 s, correlation 0.903 (P3 23,625,
+  1,775, 0.928: P3 added their main team's group when the main fight held none of them; the stored record keeps the
+  engine's groups as they are).
+- **Plays:** none move (`compare.py`, the development set against main d2fb1327): nothing in the moments layer reads
+  the fight state.

@@ -209,3 +209,27 @@ HANDOFF State, rounds 10 and 11, as it stood until 15 Dec (moved word for word):
   (https://tolkano.com/match/1792262302849712 at 14:59). Round 11 also takes Apes v cope 3:28 "4 v 8", a wrong count.
 - **Round 11 is building** on branches from 9c651163: `r11-setoff`, `r11-npcball`, `r11-doors-split`, `r11-extras-err` (on
   GitHub) and `r11-defenders` (not on GitHub yet, 15 Dec). Briefs: `round-11-briefs.md`, `round-11-start.md` (notes). A spare Fable may build as an Opus (his word, 14 Dec).
+
+HANDOFF State, rounds 9 and 10, and what was said at round 10's landing, as it stood until the landing (moved word for word):
+- **Round 9 is on main** (b1c8aec1: `round-9` 7f9dd71c, R-898; what joined: CHANGELOG 13 Dec). Trial 49157416305: 0 of
+  1,010 stopped; 322 Classic pass, 5 fail, all owed (g2's missed splits, R-1159, R-1163); read `r9-trial-land.md`.
+- **Checkpoint count** (PLAN 12): no play of either team 6.2% of seconds, no decision 2.0%; of team-seconds split 48.8%,
+  flag 34.2%, numbers 34.0%.
+- **Round 10 is joined** on `round-10` f778032f, the trial's stop on e796707f mended in it (check 49451449523 green, 0 of
+  7,034 plays changed). No second trial: trial 49445126344 read 1,008 matches and e796707f was read alone with the mend
+  (`r10-trial-read.md`; its section 7: which plays digest goes on main). It lands with the six owed, at his word;
+  `r10-b12` (item 10's play half) is not in it. Said to him at the checkpoint (R-452): 옷옷옷옷 v RACK f1-a8ba-34, "2 v 1
+  from 15:04" goes, checks stand (https://tolkano.com/match/1792262302849712 at 14:59). Round 11 also takes Apes v cope
+  3:28 "4 v 8", a wrong count.
+- **Said when round 10's landing is asked (`batch-read-15.md` "For him", in full):** when a team is on the enemy's side
+  in two groups the engine tells the bigger fight, not the other group (his Men v hold: the 5 v 4 told from 14:20, the
+  three in hold's base missed). The six owed rows: SKT v NwAy 12:54 (tolkano 1789675588805767), Men v hold 14:13
+  (1793564937212998), Team v BcS 12:49 (1792261725927552), Men v NwAy 3:50 (1789851043710915), ohno v One 11:26
+  (1789837325566566), Men v NwAy 11:00 (1788820552239359). Built twice more, stopped on the trap he named; about 92
+  stretches untold, most beside rows he marked correct, which the mend leaves alone. Land with the six owed
+  (recommended) or hold the landing for round 11's first piece.
+  Also said (`batch-read-17.md` "For him" 1-2): the set-off measure put to him failed its count, nothing built; a defender
+  is sometimes counted while still walking to the split (hdm v hook "4 v 5 from 10:10" where he said about 10:31,
+  https://tolkano.com/match/1791318826736662 at 10:10), measured in round 11.
+  And (R-452): HC v Team 10:41 (review key f1-9b5c-29, https://tolkano.com/match/1793916787231830 at 10:20), which he
+  marked correct as a single run, is told as "Team double run" on today's engine against his mark: mended in round 11.

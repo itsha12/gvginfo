@@ -5,6 +5,13 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, round 10 on main)
+- Round 10 into main in one piece (25a056c8) on his word; Development check 49456718667 against `round-10`: 0 of 7,034 plays changed, 11 Classic rows fail, all owed.
+- Trial 49445126344 read against round 9's trial play by play: 60,017 plays to 59,630 over 1,009 matches (e796707f read alone), 761 matches moved, each with its cause.
+- `knowledge/model.md` from the trial's files (1,008 matches, so it says one match stopped: the mend came after); the plays digest is the one made over all 1,009.
+- ENGINE_NOTES 8, 13, 14, 35, 38, 44, 51 (round 10 parts), 57 (giving ground), 58 (each fight's own state); SPEC; DEFINITIONS as built. Role names do change in 7 matches (two Mesmers), corrected in 8.
+- RESULTS: q10, q10-late, another runner, q9 and H5's loose end read again, all held; q9's -16% to -30% line weaker. PLAN 8 item 5 gains the carry past a team's own capture (75 of 510). HANDOFF State.
+
 ## 2026-12-15 (Opus, R-1208 filed)
 - R-1208 (one flag up with no next flag up is not a stay; Crew v cope 3:41, a test for the stay): R-1204 marked, DEFINITIONS, PLAN 8 item 6, HANDOFF (the question off Open; next ruling R-1209) (documents only).
 

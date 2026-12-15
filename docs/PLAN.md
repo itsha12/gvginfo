@@ -151,7 +151,7 @@ stand as written.
 
 **The plan from round 10 on (R-1190 to R-1192; his order of 14 December 2026, agreed in the Fable talk on next
 steps).** The rounds are an order, not walls: anything that can run in parallel does, and each item lands when it
-passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
+passes. Round 10 is on main with eleven rows owed, all to round 11 (R-1190; HANDOFF State).
 
 *Round 11, the foundation (four items and the flag records, landed separately).*
 1. **The flag set-off:** the second a player leaves the fight to go home for a flag. A player drifting with his team
@@ -188,7 +188,15 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    and a flag held in hand, identified only (R-1207, R-553): whether either was right is for hypotheses (item 13), no
    card; the flag brought into a fight (R-1085) and the two unread forms of
    keeping eight (the team behind does not run; nobody caps first; R-1095); snares and knockdowns on a runner:
-   only where each landed is stored (R-1193). After the set-off mend, which names a double.
+   only where each landed is stored (R-1193). After the set-off mend, which names a double. With them, a carry with no
+   put-down recorded, read too long in two ways: first, one the engine closes itself runs on past a capture by the
+   carrier's own team (75 of the 510 round 10 added, 48 matches; the team's next capture also bounds it; tests: Book v
+   hdm 0:08 ends 1:26, https://tolkano.com/match/1795208410997439, RV v DUM's Mes/A -0:34 ends 2:25,
+   https://tolkano.com/match/1794647235243035, hold v Men's Mesmer -0:12 to 7:31 stays,
+   https://tolkano.com/match/1794343255461358; count first a flag object on his own spawn inside an open carry, 4 of the 44
+   long ones, no rule yet); then one read to the end of the flag's life though he died or a team mate took the flag up
+   (R-530's rows, 207 pushes at most in 95 matches). The six flag runs a split's new end moves (Crew v hook 7:41 among
+   them) are tests of item 2's "when a split left".
 
 *Round 12, what decides games.* Items 6 and 7 are each put to him before they are built: the list of contents, each
 explained in GvG terms, and he says what is in (R-1194).

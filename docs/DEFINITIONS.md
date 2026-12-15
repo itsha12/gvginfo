@@ -66,7 +66,9 @@ energy, degen, execution; the last section says where every ruling no other page
   split's row (R-511, R-514): a collapse
   when the defence becomes one more than the split as it then stands, else a join (R-441), also when the player comes
   from the main fight and only makes it even (R-516, "for now"); a leave when the player goes alive. The jobs of a join
-  and a leave are drafts.
+  and a leave are drafts. *As built (round 10, ENGINE_NOTES 13):* who turned first is read by place, and the one who
+  turned first is judged against the other side as it stood before either came; a player resed where he fell, one who
+  never reaches the fight and one held in another fight have not come.
 - A player home for his team's flag while a split is in his base (going home for it, at his spawn for it, or carrying
   it) is never a collapse, whatever the numbers: standing with the defenders he is counted with them and told as
   joining (R-1202, with R-441, R-1156, R-430: NwAy v Men 11:48, the 4 v 4; hdm v hook 6:24 and 7:16). *Not built:*
@@ -247,7 +249,9 @@ energy, degen, execution; the last section says where every ruling no other page
   nothing to answer. *As built* (`_held_carries`): the flag does not leave its own ground in the carry or by a
   hand-off; on more than half its seconds all his team but one at most is on that ground, three or more of it with
   him, and five or more enemies are in his base. A team with players out on the map has a runner, though he is
-  stopped at his door (HC v cope 2:53); an unheld team's flag is R-505's.
+  stopped at his door (HC v cope 2:53); an unheld team's flag is R-505's. *In the record of decisions (round 10):* a
+  flag whose every serious carry is held at home or a part-run (R-535) is no flag run and opens no double run; it is
+  stored as `flag carried at home` (ENGINE_NOTES 51).
 - What a one-player push is worth (R-588, his suspicion, borne out as far as the matches go): it does not stop a
   flag (their flag gets in as often as with nobody pushing), and the pushing team is better off in flags where it
   sends a runner of its own. Two or more pushing stop it more than half the time. A reading, not advice.
@@ -273,7 +277,9 @@ energy, degen, execution; the last section says where every ruling no other page
   the enemy's ground with him or within 20 s of the push ending are the push on the flagger and no split (Men v RACK
   0:36, 1:32; HC v Team 4:24; HC v cope 3:24). Players who stay on after the flag has gone ("a true split would
   likely stay and try to take NPCs"), or die there, are a split whose defender carries his flag (R-430; HC v cope
-  0:20, 0:32, Classic).
+  0:20, 0:32, Classic). *As built (round 10, the execution record only; ENGINE_NOTES 44):* such a span is stored
+  `split defended`, with no fault on the runner's defence or his team's help. The plays still tell it as a push: that
+  half is not built.
 - Pushing their flagger is a decision of its own, beside the answer to their run and not one of its answers (R-591):
   it touches more than flags (splits, player advantage). For most games it is part of the main team's fight. It is
   read on his five questions: does it make a flag advantage, more kills, more NPCs, a team more open to a split,
@@ -412,11 +418,18 @@ energy, degen, execution; the last section says where every ruling no other page
   who stay at the enemy's door while the larger part of their team forms elsewhere are a split (R-561; Men v hold
   19:38, Men v Apes 7:10). *As built:* the rest of the
   team is who is not on the split at that second (R-439): a player who went home from it is of the rest (Men v hold
-  11:10, "warrior is just jointing the mainteam fight that is now in pit").
+  11:10, "warrior is just jointing the mainteam fight that is now in pit"). A split that has become its team's main
+  team is over, and the record of decisions closes on the same second as the play (round 10; hdm v Men 16:22, over by
+  18:04; ENGINE_NOTES 13).
+- When a split starts, is told and arrives are three seconds (round 10; ENGINE_NOTES 14). It starts when its players
+  part from the main team, at home too (R-1172, R-1174; Men v NwAy, about 10:43); it is told when the enemy would see
+  it (R-510, R-562), and no play's time moves with the start; it arrives when its players first stand on the
+  defenders' doors, footmen, pit or base (R-440) for good. "Never stood there" is an outcome. The arrival is stored and
+  read by no play (R-496).
 - A lone player is splitting only when he hits NPCs or trades damage with a defender (R-381). *As built:* asked of the
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the
-  crossing.
+  crossing. The record of decisions stores him as `lone player out`, with no answer to a split (ENGINE_NOTES 51).
 - A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
   in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10; Men v NwAy from about 3:50, the four
@@ -1073,7 +1086,8 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   R-1157 (the results list's sort) are process, below. R-1164 and R-1165 (the stay's end and start) are cited under
   flags, above. R-1166 to R-1168 (the stay into the engine with no Train batch, round 9 waits, the fit after the readings),
   R-1169 and R-1171 (the grid's new row and the rows to join, in PLAN 12), R-1170 (Men v hold, review key g2-572c),
-  R-1172 (a split's start at the parting, round 10's item 2) and R-1173 (falling back, round 10's item 6) are process.
+  R-1172 and R-1174 (a split's start at the parting) are under Splits, above; R-1173 (falling back) is process: each
+  time a main team goes home is stored with its facts and called nothing (`facts3.giving_ground`, ENGINE_NOTES 57).
   R-1179 (withdrawn by R-1187), R-1180 and R-1181 (his tell for the play for 28:00, why a team comes off a Lord) and
   R-1184 to R-1187 (one Lord play, the final one, with no clock; everything else on a Lord the result of its ordinary
   play; "hit the Lord or hit players" not a call; the in-between kind gone) are cited under the Lord push, above;

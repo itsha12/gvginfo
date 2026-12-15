@@ -464,11 +464,18 @@ design's part 1 and round 9.
   the map now).
 - **"Another runner" (1,686) is not a side of this test.** It is a slower flag with more fighting round it, and 60%
   of those runners were already home. It is the base line, described and not filed.
+  *Read again on round 10's trial (49445126344, 1,006 matches): held; one step moved at kills while he is away inside one match (+0.07, no difference, to +0.06,
+  leans), within what dropping one match does by itself.*
+- *q10, read again on round 10's trial (49445126344, 1,006 matches): held; moved one step each at their lines: the runner died
+  (-1.4 points, leans, to -1.1, no difference) and seconds away inside one match (+5.3, leans, to +6.3, holds), within what dropping one match does by itself.*
 
 **q10-late. A late double run (the second player sets off after our cap, before the capper could be back): the
 flag gain holds, no cost seen.** Next cap 33 s sooner; flag lead +19 s at 60 s. Kills and own deaths: no
 difference. 97 cases with the set-off read (47 with the fight held alike: thin); 200 more are clocked from the
 pickup and are not in it.
+*Read again on round 10's trial (49445126344, 1,006 matches): held; moved one step each at their lines: own deaths in the 60 s from our cap
+(-0.12, leans, to -0.11, no difference) and our next cap with the fight held alike (-35.8 s, leans, to -37.8 s, holds),
+within what dropping one match does by itself.*
 
 **q9. The usual flagger on -16% or worse: he runs himself against another player runs: no difference shown.**
 **Teams do not change who runs:** another player runs 60% of the time when the usual one is on -16% or worse
@@ -483,6 +490,10 @@ role in these games.
 - Not filed "leans" for the runner's death: by the lane's own words a lean has its range clear of nought or stands
   near the line; this does neither inside one match or with the fight held alike.
 - The cut on -16% to -30% alone that "runs against the swap" inside one match is on few cases: not filed.
+- *Read again on round 10's trial (49445126344, 1,006 matches): held (the runner's death +6.0 points, smaller). One line is weaker:
+  at -16% to -30% the usual flagger dies more leans on the filed carries (+9.3), no difference on round 10's (+6.1, with the
+  carries it adds naming the usual flagger); read again once the carry fault (PLAN 8 item 5) is mended and the carries are
+  stored. Nothing is built on it.*
 
 **H5's loose end (a boosted runner's flag gets in less often): seen again, not filed.** Inside one match a team's
 boosted runs get in 7.7 points less often than its runs at no boost; across games no difference. The likely reason
@@ -615,6 +626,9 @@ of the first leg, with this line added.
 
 **H5's loose end: closed.** The stay's spare runs do not carry it: with the 293 runs whose flag is a stay's spare
 taken out, a team's boosted runs inside one match still get in 8 points less often (-0.08, holds), as with them in.
+*Read again on round 10's trial (49445126344, 1,006 matches): held (-6.2 points inside one match); moved one step each at their lines: own
+deaths (-0.05, holds to leans) and the flag in with the fight held alike (-3.8, leans, to -3.5, no
+difference), within what dropping one match does by itself.*
 
 **q12. After a clean cap: push on to their door, or reset: too few** (7 pushes on at a clean cap over).
 
