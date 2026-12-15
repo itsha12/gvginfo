@@ -12123,7 +12123,31 @@
       "clear": null
      },
      "auto": true
-    },
+    }
+   ]
+  },
+  {
+   "id": "f1-9b5c-29-name",
+   "set": "f1",
+   "scheme": 2,
+   "row": 29,
+   "rid": "9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96",
+   "match": "HC v Team, Imperial",
+   "window": [
+    641,
+    722
+   ],
+   "type": "flag",
+   "call": "",
+   "shown": "They single run (Team's Warrior); HC: single run",
+   "band": "high",
+   "grade": "classic",
+   "mark": "correct",
+   "said": "1. That is a single run.",
+   "ruling": "R-1199",
+   "link": "https://tolkano.com/match/1793916787231830 at 10:20",
+   "note": "The name check of f1-9b5c-29 (his mark: a single run), kept as its own row so the original row's firm check is not masked by the owed list (2026-12-15).",
+   "checks": [
     {
      "none": {
       "play": "flag",
@@ -12135,8 +12159,7 @@
        "scenario~": "Team double run"
       }
      },
-     "open": true,
-     "was": "HC v Team 10:24 to 10:57 (R-1199): '1. That is a single run.' Team's Warrior stays in the fight at the stand until 10:41, 17 s after Monk 5's cap, and picks the next flag up at 10:57: a single run, never 'Team double run'. Added 2026-12-15 so the name is tested, not only the play's start; owed by round 11's set-off build (PLAN 8 item 1): fails on today's engine, which tells a double run here (R-460)"
+     "was": "HC v Team 10:24 to 10:57 (R-1199): '1. That is a single run.' Team's Warrior stays in the fight at the stand until 10:41, 17 s after Monk 5's cap, and picks the next flag up at 10:57: a single run, never 'Team double run'. Added 2026-12-15 so the name is tested, not only the play's start; owed by round 11's set-off build (PLAN 8 item 1, R-1199): fails on today's engine, which tells a double run here (R-460); on data/model/owed_rows.json"
     }
    ]
   },
@@ -41709,8 +41732,7 @@
        "scenario~": "Crew double run"
       }
      },
-     "open": true,
-     "was": "Book v Crew 12:18 to 12:50 (R-1199): 'Single run.' Crew's Stand Mes caps at 12:21; Crew's Hammer fights at the greater stand until 12:36 and picks the next flag up at 12:50: a single run, never 'Crew double run'; owed by round 11's set-off build (PLAN 8 item 1): fails on today's engine, which tells a double run here (R-460)"
+     "was": "Book v Crew 12:18 to 12:50 (R-1199): 'Single run.' Crew's Stand Mes caps at 12:21; Crew's Hammer fights at the greater stand until 12:36 and picks the next flag up at 12:50: a single run, never 'Crew double run'; owed by round 11's set-off build (PLAN 8 item 1, R-1199): fails on today's engine, which tells a double run here (R-460); on data/model/owed_rows.json"
     }
    ]
   },
@@ -41747,8 +41769,7 @@
        "scenario~": "ohno double run"
       }
      },
-     "open": true,
-     "was": "ohno v Fun 2:41 to 3:35 (R-1199): 'Single run.' ohno's Monk 5 caps at 2:46; ohno's Dervish falls back with his group to ohno's front door by 3:07, leaves alone at 3:19 and picks the next flag up at 3:35: a single run, never 'ohno double run'; owed by round 11's set-off build (PLAN 8 item 1): fails on today's engine, which tells a double run here (R-460)"
+     "was": "ohno v Fun 2:41 to 3:35 (R-1199): 'Single run.' ohno's Monk 5 caps at 2:46; ohno's Dervish falls back with his group to ohno's front door by 3:07, leaves alone at 3:19 and picks the next flag up at 3:35: a single run, never 'ohno double run'; owed by round 11's set-off build (PLAN 8 item 1, R-1199): fails on today's engine, which tells a double run here (R-460); on data/model/owed_rows.json"
     }
    ]
   }
