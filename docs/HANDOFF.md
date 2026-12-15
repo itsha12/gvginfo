@@ -9,6 +9,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 Answered 13-15 Dec: R-1151 to R-1210 (round 11's grid questions: R-1203 to R-1207; Crew v cope 3:41 is not a stay: R-1208; Men v NwAy 11:00, the four defend the back, not firm: R-1209; a player home from a split or a base res can be a second runner: R-1210; the older answers in the archive). Round 10 is on main; the plan after it is PLAN 8. Owed: the final Lord play is put to him before it is built (R-1194).
+**May round 11 land on main?** Whole on the branch `r11-join` (c07acbff); trial 49512618160 of 9e9d4bab finished green over 1,009 games (the one
+commit after it is the coverage count, no play moves). Recommended: yes. Known and for round 12: 489 added splits told but not judged; RJT v RACK
+4:56 no longer told as the collapse he marked; hdm v HC 3:46 still one run against R-706. Lost collapses (1,508 to 1,094) go on a page for him.
 **hook v hold 14:55 to 15:40, a double run or a single run?** (https://tolkano.com/match/1793562839928070) hold's Prot caps at 15:01;
 hold's Ritualist, already home, picks up the next flag at 15:16, about 11 s sooner than the Prot could have, and puts it down at 15:36; nobody
 caps it. He marked the row right as a single (w2-4629-37). a) double (recommended: R-472's test, sooner than the first runner could have), or
