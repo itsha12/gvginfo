@@ -58,7 +58,7 @@ permissions:
 
 env:
   PYTHONDONTWRITEBYTECODE: "1"
-  W12: "label"
+  W12: "held"
   # every input read with today's value as the fallback, so a run with no inputs is today's setup
   PY: ${{ inputs.python || '3.14' }}
   REQS: ${{ inputs.requirements || '.github/workflows/train-requirements.txt' }}
