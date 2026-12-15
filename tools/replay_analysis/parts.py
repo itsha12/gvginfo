@@ -117,7 +117,7 @@ def interrupts(F):
             if c is not None and c[4] not in ("finished", None) and c[3] is not None:
                 out.append(_row(m, t, a, tgt, sid, "interrupt not made")); continue
             at = t + X.intr_time(sd)                       # when it was to land: what he was casting at any time from the throw to then
-            on = None if tgt not in pl else next((y for y in reversed(F._by_agent.get(tgt, ())) if y[2] <= at and (y[3] or y[2]) >= t), None)
+            on = None if tgt is None else next((y for y in reversed(F._by_agent.get(tgt, ())) if y[2] <= at and (y[3] or y[2]) >= t), None)
             of = None if on is None else on[1]
             out.append(_row(m, t, a, tgt, sid, "interrupt missed", of=of, side=_side_cast(F, of)))
     have = {(r["on"], r["of"]): [] for r in out}
