@@ -4809,6 +4809,7 @@ def match_records(rid):
     EXTRA[rid]["facts3"] = facts3.add(M, EX_, ATT_, DTH_, P, PRS_)
     EXTRA[rid].update(round4(M, rid, P, EX_, ATT_, PRS_))  # engine round 4 (R-1067, R-1070): the state as he reads it, its moments and job stretches; no play reads them
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
+    EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
     return recs
 
 
