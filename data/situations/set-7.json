@@ -1,0 +1,362 @@
+{
+ "id": "set-7",
+ "title": "Round 10, what changed (seventh set)",
+ "about": "Twelve moments where the engine's reading changed with round 10: when a split starts (1, 2) and ends (3, 4, 11), who came to defend and who turned first (5, 6), what is a collapse (7, 8), a runner being pushed (9, 10) and a flag run (12). Your marks show where the new reading is right and where it is not.",
+ "how": "For each one, open the Tolkano link, watch the times given and answer the question. The times are right to within about 3 seconds on Tolkano. The number after a player is his place in Tolkano's party list, for example Hammer (2). The reason is optional. Do them in any order; a draft stays in this browser until you press Save.",
+ "situations": [
+  {
+   "n": 1,
+   "lines": [
+    "Team v hook, Uncharted Isle. https://tolkano.com/match/1792005977599357 Watch 0:30 to 4:05.",
+    "What it is: Team's split by the back door: Hammer (2), Mes/A (4), Ritualist (5) and 8 Monk (8).",
+    "The engine now: the split started at 0:35.",
+    "Before: it started at 3:35."
+   ],
+   "question": "When did this split start?",
+   "options": [
+    {
+     "key": "a",
+     "text": "about 0:35"
+    },
+    {
+     "key": "b",
+     "text": "about 3:30"
+    },
+    {
+     "key": "c",
+     "text": "neither: the time I see is in my reason"
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/90810e04-6855-5045-a7f4-d32f47815ade#map",
+    "at": "0:30"
+   },
+   "tolkano": "https://tolkano.com/match/1792005977599357"
+  },
+  {
+   "n": 2,
+   "lines": [
+    "Men v NwAy, Isle of Weeping Stone. https://tolkano.com/match/1788543488857760 Watch 3:55 to 5:50.",
+    "What it is: Men's split by the back door: Hammer (1), Ranger (3) and 8 Monk (8).",
+    "The engine now: the split started at 5:27.",
+    "Before: it started at 4:05."
+   ],
+   "question": "When did this split start?",
+   "options": [
+    {
+     "key": "a",
+     "text": "about 5:27"
+    },
+    {
+     "key": "b",
+     "text": "about 4:05"
+    },
+    {
+     "key": "c",
+     "text": "neither: the time I see is in my reason"
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/b5760ac4-e21a-54d0-a6ea-d6b5bb0d0e5d#map",
+    "at": "3:55"
+   },
+   "tolkano": "https://tolkano.com/match/1788543488857760"
+  },
+  {
+   "n": 3,
+   "lines": [
+    "Crew v cope, Uncharted Isle. https://tolkano.com/match/1792005815733364 Watch 16:00 to 17:50.",
+    "What it is: cope's split in Crew's base: AoB Derv (1), Stand Mes (5) and 7 Monk (7).",
+    "The engine now: the split ended at 16:52. From 17:22 it tells cope's whole team as fighting in Crew's pit, 7 v 4.",
+    "Before: it was still a split until about 17:40."
+   ],
+   "question": "When did this split end?",
+   "options": [
+    {
+     "key": "a",
+     "text": "about 16:52"
+    },
+    {
+     "key": "b",
+     "text": "when the rest of cope got there, about 17:30 to 17:40"
+    },
+    {
+     "key": "c",
+     "text": "neither: the time I see is in my reason"
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/cd870ad3-52e8-5de9-a73a-897015fab0dc#map",
+    "at": "16:00"
+   },
+   "tolkano": "https://tolkano.com/match/1792005815733364"
+  },
+  {
+   "n": 4,
+   "lines": [
+    "hold v Dz, Uncharted Isle. https://tolkano.com/match/1791663966877101 Watch 18:10 to 19:05.",
+    "What it is: hold's four at Dz's front footmen: Hammer (1), Stand Mes (5), Prot (6) and 7 Monk (7). hold's other four are at home.",
+    "The engine now: the split ended at about 18:36.",
+    "Before: it ended at about 18:56."
+   ],
+   "question": "When did this split end?",
+   "options": [
+    {
+     "key": "a",
+     "text": "about 18:36"
+    },
+    {
+     "key": "b",
+     "text": "about 18:56"
+    },
+    {
+     "key": "c",
+     "text": "neither: the time I see is in my reason"
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6#map",
+    "at": "18:10"
+   },
+   "tolkano": "https://tolkano.com/match/1791663966877101"
+  },
+  {
+   "n": 5,
+   "lines": [
+    "Apes v hold, Isle of Meditation. https://tolkano.com/match/1792091878787039 Watch 1:28 to 2:40.",
+    "What it is: Apes's split by the back door: Hammer (1), Necromancer (3) and 8 Monk (8). hold's Prot (6) and 8 Monk (8) are at home.",
+    "The engine now: those two are the only defenders.",
+    "Before: hold's Monk 4 (4) also came to defend, from 1:42 to 2:00."
+   ],
+   "question": "Did hold's Monk 4 defend against this split between 1:42 and 2:00?",
+   "options": [
+    {
+     "key": "a",
+     "text": "yes"
+    },
+    {
+     "key": "b",
+     "text": "no"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/541e0951-a43d-5678-ac46-a9d5ae29299a#map",
+    "at": "1:28"
+   },
+   "tolkano": "https://tolkano.com/match/1792091878787039"
+  },
+  {
+   "n": 6,
+   "lines": [
+    "OG v cope, Uncharted Isle. https://tolkano.com/match/1792268603691382 Watch 0:55 to 1:55.",
+    "What it is: OG's split by the back door: Hammer (2) and Ritualist (5). cope's Mes/A (4) goes home to defend.",
+    "The engine now: cope's Mes/A turned for home at 1:04, before OG sent anyone more, so it is a collapse.",
+    "Before: he joined the defence at 1:32, and nothing was said about when he turned."
+   ],
+   "question": "When did cope's Mes/A turn for this split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "about 1:04"
+    },
+    {
+     "key": "b",
+     "text": "about 1:33"
+    },
+    {
+     "key": "c",
+     "text": "neither: the time I see is in my reason"
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/84586253-61c8-5848-ad75-1bfda24302ba#map",
+    "at": "0:55"
+   },
+   "tolkano": "https://tolkano.com/match/1792268603691382"
+  },
+  {
+   "n": 7,
+   "lines": [
+    "NwAy v hook, Corrupted Isle. https://tolkano.com/match/1789839560627151 Watch 0:38 to 1:30.",
+    "What it is: NwAy's AoB Derv (1) and 7 Monk (7) are on hook's side by the front door. hook's Hammer (4) and 7 Monk (7) leave the stand and go back towards their base. NwAy's Hammer (2) and Stand Mes (5) go forward too.",
+    "The engine now: hook's Hammer and 7 Monk collapse on NwAy's split, having turned for it at 0:40. It becomes 4 v 4.",
+    "Before: the two joined the defence, with no collapse."
+   ],
+   "question": "Is this a collapse by hook?",
+   "options": [
+    {
+     "key": "a",
+     "text": "yes"
+    },
+    {
+     "key": "b",
+     "text": "no"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/dae60f33-00a0-5b98-ae10-69a8b5424269#map",
+    "at": "0:38"
+   },
+   "tolkano": "https://tolkano.com/match/1789839560627151"
+  },
+  {
+   "n": 8,
+   "lines": [
+    "meow v One, Uncharted Isle. https://tolkano.com/match/1791060357356907 Watch 10:42 to 11:50.",
+    "What it is: One's split by the back door: Hammer (2), Ranger (3) and 8 Monk (8), against meow's Dervish (3), Mes/A (4) and 8 Monk (8). meow's Hammer (1) caps the flag at 10:44 and goes straight home.",
+    "The engine now: meow's Hammer collapses on the split, having turned for it at 10:46.",
+    "Before: he joined the defence, with no collapse."
+   ],
+   "question": "Is this a collapse by meow's Hammer?",
+   "options": [
+    {
+     "key": "a",
+     "text": "yes"
+    },
+    {
+     "key": "b",
+     "text": "no"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/df4b3126-a073-5a2b-a5a7-a25b92fec2e3#map",
+    "at": "10:42"
+   },
+   "tolkano": "https://tolkano.com/match/1791060357356907"
+  },
+  {
+   "n": 9,
+   "lines": [
+    "hdm v HC, Imperial Isle. https://tolkano.com/match/1793741033246603 Watch 9:55 to 10:25.",
+    "What it is: HC's Mes/A (4) is bringing the flag up on his own.",
+    "The engine now: hdm pushes him with two players, Hammer A (1) and Mes/A (4), and HC's Hammer (1) comes to help him.",
+    "Before: nothing was told here."
+   ],
+   "question": "Is this a push on the runner by two players?",
+   "options": [
+    {
+     "key": "a",
+     "text": "yes"
+    },
+    {
+     "key": "b",
+     "text": "no"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/28447c4a-7cc6-5db5-ac7c-aa2bcc23c62c#map",
+    "at": "9:55"
+   },
+   "tolkano": "https://tolkano.com/match/1793741033246603"
+  },
+  {
+   "n": 10,
+   "lines": [
+    "GW크 v True, Corrupted Isle. https://tolkano.com/match/1795593713972856 Watch 2:15 to 3:30.",
+    "What it is: GW크's Stand Mes (4) has the flag from 2:19 until he dies at the stand at 3:26. Most of both teams are fighting around him.",
+    "The engine now: True pushes the runner with its main team, from 2:20, for as long as he has the flag.",
+    "Before: nothing was told here."
+   ],
+   "question": "Which is it?",
+   "options": [
+    {
+     "key": "a",
+     "text": "a push on the runner"
+    },
+    {
+     "key": "b",
+     "text": "just the main fight, with the runner in it"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/38adce2c-3241-5afa-a692-ce34fc3e608e#map",
+    "at": "2:15"
+   },
+   "tolkano": "https://tolkano.com/match/1795593713972856"
+  },
+  {
+   "n": 11,
+   "lines": [
+    "hdm v Men, Uncharted Isle. https://tolkano.com/match/1792268622438647 Watch 9:55 to 11:35.",
+    "What it is: Men's AoB Derv (2), Ranger and 7 Monk (7) at hdm's front door.",
+    "The engine now: the split ended at about 10:06, and from 10:42 it tells hdm up 5 v 3 in the main fight at hdm's front door.",
+    "Before: it was a split until about 11:40."
+   ],
+   "question": "When did this split end?",
+   "options": [
+    {
+     "key": "a",
+     "text": "about 10:06"
+    },
+    {
+     "key": "b",
+     "text": "about 11:30"
+    },
+    {
+     "key": "c",
+     "text": "neither: the time I see is in my reason"
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/368cb5d2-f517-5137-ae27-0607789747a8#map",
+    "at": "9:55"
+   },
+   "tolkano": "https://tolkano.com/match/1792268622438647"
+  },
+  {
+   "n": 12,
+   "lines": [
+    "Crew v hook, Isle of Weeping Stone. https://tolkano.com/match/1788819414049616 Watch 7:35 to 8:20.",
+    "What it is: hook's Mes/A (5) picks up the flag at home at 7:41, takes it up towards his team, and puts it down on the way back at 8:08.",
+    "The engine now: this is a single flag run by hook's Mes/A.",
+    "Before: no run was told. He was only told as leaving the defence of his base at 7:42."
+   ],
+   "question": "Is this a flag run?",
+   "options": [
+    {
+     "key": "a",
+     "text": "yes"
+    },
+    {
+     "key": "b",
+     "text": "no"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/a25402e0-f61f-5ca3-a2d2-3983344acb8a#map",
+    "at": "7:35"
+   },
+   "tolkano": "https://tolkano.com/match/1788819414049616"
+  }
+ ]
+}
