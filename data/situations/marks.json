@@ -775,6 +775,20 @@
     "question": "Is this a flag run?",
     "saved": "2026-12-15T17:08:40.866Z"
    }
+  },
+  "set-9": {
+   "1": {
+    "choice": "d",
+    "why": "about 1:15.",
+    "choice_text": "a push that turned into a split (say about when)",
+    "question": "What is this: HC's Ranger?",
+    "saved": "2026-12-15T19:36:00.549Z"
+   },
+   "2": {
+    "why": "no, this is mainteam pushing around 1:27 (after they kill flagger). They are still on the flag path, came in through front door, pushed the flagger, killed the flagger, and are taking advantage of the death to take NPCs. They are still in a position to push the flagger again if he reses and tried to run.",
+    "question": "You have called this a push. From 1:30 the four are in hook's pit, and the AoB Derv hits both knights for about ten seconds. Does that change it?",
+    "saved": "2026-12-15T19:36:00.549Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
