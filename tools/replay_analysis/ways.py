@@ -57,6 +57,13 @@ def _line(r):
     return [tuple(q) for q in r["pts"]]
 
 
+def _opposite(g, h):
+    """Does teleporter h take a player back where g took him from: its way out nearer g's way in than its own way in is, and its way in nearer g's way out.
+    Imperial Isle's two one-way teleporters do this, though their ends stand 1,300 apart."""
+    (gi, go), (hi, ho) = [tuple(mid(c) for c in x) for x in (g, h)]
+    return d(gi, ho) < d(gi, hi) and d(go, hi) < d(go, ho)
+
+
 def walk(M, a, t0, t1):
     """Player a's walk from second t0 to t1: {"routes": each collapse route he came along at all, its share covered and whether he passed it, with the
     seconds at its two ends each time; "teleporters": each hop, `way` False where he came straight back; "stand_areas": the first second there, else None; "jumps_not_read": steps over GROUND_JUMP at no teleporter}."""
@@ -89,9 +96,9 @@ def walk(M, a, t0, t1):
         if hop is None: lost.append(v)
         else: tele.append((v, hop))
     stand = next((u for u in range(t0, t1 + 1) if u % SPLIT_STEP == 0 and M.AL[a][u] and M.P[a][u] and M.place_at(a, u)[0] in ("stand", "greater stand")), None)
-    net = []                                              # through one and straight back is not a way (R-442)
+    net = []                                              # through one and back again is not a way (R-442)
     for v, h in tele:
-        if net and d(mid(net[-1][1][1]), mid(h[0])) <= HOP_END and d(mid(net[-1][1][0]), mid(h[1])) <= HOP_END: net.pop()
+        if net and _opposite(net[-1][1], h): net.pop()
         else: net.append((v, h))
     at = {u: p for u, p in S}
     tele = [{"t": v, "whose": whose(H.side(mid(h[0]))), "way": (v, h) in net, "start": [round(c) for c in at[v - 1]], "end": [round(c) for c in at[v]]} for v, h in tele]
