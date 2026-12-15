@@ -162,8 +162,8 @@ def _flag_rows(M):
         if not by_form and f["how"] != "captured": continue
         r2 = min((q for q in M.run_starts() if q["tm"] == f["tm"] and q["pickup"] > int(f["end"]) - 2), key=lambda q: q["pickup"], default=None)
         went_at = r2 and next((v for v in (r2["set_off"], r2["waited"], r2["pickup"]) if v is not None), None)
-        # R-1210: a player resed at his base, or home from a split, is the second runner when he takes the next flag up sooner than the capper could have,
-        # whether or not a walk home is read on him and whenever it began (`Moments.home_second_runner`, the record's own pickup test; `home`: which of the two)
+        # R-472's test, R-1078, R-1210: a player who takes the next flag up sooner than the capper could have is the second runner, wherever he came from,
+        # whether or not a walk home is read on him and whenever it began, unless he hands it on to that capper (`Moments.home_second_runner`, the record's own pickup test; `home`: where he came from)
         home = M.home_second_runner(r2) if r2 is not None and f["how"] == "captured" and not M.not_run(r2) else None
         if not by_form and home is None:
             # A double run is told from when its second player goes back (R-485; R-472: "a second player goes back to run the next flag while the first is
@@ -206,8 +206,8 @@ def _flag_rows(M):
             # opening's run, the play from RACK's cap said "RACK stays")
             their_first = next((u for u, h in M.st.caps if h != f["tm"]), None)
             if went_at <= int(f["start"]) + SPLIT_STEP or (f["pregame"] and went_at <= int(f["end"]) + SPLIT_STEP and (their_first is None or M._went_to_run(r2) <= their_first + SPLIT_STEP)): from_start.add((f["tm"], int(f["start"])))
-            by_cap = went_at <= int(f["end"]) + SPLIT_STEP or home is not None      # gone back by the cap, or, resed or home from a split, the pickup sooner than the capper's (R-1210)
-            if by_cap and not by_form: first_leg[(f["tm"], int(r2["pickup"]))] = {"runner": f["capper"] or f["runner"], "e": int(f["end"])}
+            by_cap = went_at <= int(f["end"]) + SPLIT_STEP or home is not None      # gone back by the cap, or the pickup sooner than the capper's (R-472, R-1210)
+            if by_cap: first_leg[(f["tm"], int(r2["pickup"]))] = {"runner": f["capper"] or f["runner"], "e": int(f["end"])}
             if by_cap: second.add((f["tm"], int(r2["pickup"])))                     # ... and it is a double run only from then (R-484; his mark, RJT v RACK 1:41: "derv single runs twice"): the first run of the pair is a single run when the other team decides against it. The second player has to have gone back by the cap (R-472: "while the first is still capping"; his mark, Men v Crew 11:32, "a single run half run for Men": the AoB Derv caps at 11:36 and the Ranger sets off at 11:43)
     for f in M.flags_record():
         r = next((rs[k] for k in ((f["tm"], int(f["start"]) + dt) for dt in (0, -1, 1)) if k in rs), None)
@@ -250,7 +250,7 @@ def _flag_rows(M):
                 # where it was taken up, with that player (RJT v RACK 4:37)
                 first = [c for c in r["carries"] if c[2] is not None and c[2] <= r["first_end"]]
                 if left: first = [c for c in first if c[2] > HANDOFF_GAP_S]      # what was put down as the gates opened was not carried in the match
-                home2 = dbl and not went and M.home_second_runner(r) is not None      # R-1210: a second runner resed at his base or home from a split did not walk back for the flag; what he carried before it lay is his run all the same (R-505: "a player who dies, is resurrected at the base and runs a flag")
+                home2 = dbl and not went and M.home_second_runner(r) is not None and M.home_from(r) is not None      # R-1210: a second runner resed at his base or home from a split did not walk back for the flag; what he carried before it lay is his run all the same (R-505: "a player who dies, is resurrected at the base and runs a flag")
                 if (went or left or home2) and M.travelled(f["tm"], first) and not brought:
                     out.append(dict(f, runner=runner, s0=min(int(r["moment"]) if went else s0, s0, int(r["first_end"])), pick=pick, e=int(r["first_end"]), how="put down", form=None, ids=[a for a in ids if a in r["first_ids"]] or r["first_ids"], held_s=0, other_stand=False, double=dbl, soh=soh, first_leg=lead_ if dbl else None))
                 if left: left_at, pre_row = int(r["first_end"]), False

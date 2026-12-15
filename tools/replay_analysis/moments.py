@@ -58,6 +58,7 @@ from state import d
 from hallmap import _seg_dist, mid, HOP_END
 
 HOME, THEIRS = ("own pit", "own base"), ("enemy pit", "enemy base")
+HOME_ALL_ALONG_DOUBLE = False          # waits on Denning (hook v hold 14:55, https://tolkano.com/match/1793562839928070): is a player who was home all along (`Moments.home_all_along`) a second runner when he takes the next flag up sooner than the capper could have? "A double": True. "A single": it stays False
 HOME_GROUND = ("pit", "base", "front door", "back door", "front footies", "back footies")      # a team's own ground, out to its doors and footmen (place_at kinds on its own side)
 LEAD_WORDS = (None, "half a flag", "a flag", "a flag and a half", "two flags")      # the bands of the flag lead (R-408)
 FAMILY = {1: "Flag decision", 2: "Answer to a split", 3: "Numbers advantage"}
@@ -4720,16 +4721,48 @@ class Moments:
         return "home from a split"
 
     def home_second_runner(self, r):
-        """R-1210 (Denning, 2026-12-15: "Let's call those double runs if the res player picks up before the runner could have"; "I think those should be
-        double run, no?"): where the runner of this pickup came from (`home_from`), when he took his team's next flag up sooner than the player who
-        capped the one before could have (`picked_up_sooner`); else None. He is then a second runner, whenever he set off. Not asked of anyone else:
-        R-1199's three singles and Men v Crew 11:32 are players who went back from their team after the cap."""
+        """A second runner by the pickup (R-472's test, R-1078's "late"; R-1210: "Let's call those double runs if the res player picks up before the runner
+        could have"): the runner of this pickup took his team's next flag up sooner than the player who capped the one before could have
+        (`picked_up_sooner`). Where he came from does not matter: `home_from` where R-1210 names it (resed at his base, home from a split), else "sooner
+        than the capper" (he went back after the cap, xxx v ohno 15:48). But a flag he then hands on to that same
+        capper is the capper's own half run, a single (R-504; `to_capper`; Men v Crew 11:32, hook v hold 4:39). Nor, until he has answered, a player who was
+        home all along (HOME_ALL_ALONG_DOUBLE; `home_all_along`). Neither is asked of the players R-1210 names:
+        he ruled hdm v 옷옷옷옷 6:38 and 18:21 doubles, and both flags were capped by the capper of the one before. None: no second runner by the
+        pickup (R-1199's three singles: each took it up later than the capper could have)."""
         lives = [L for L in self.flag_lives() if L["team"] == r["tm"]]
         i = next((i for i, L in enumerate(lives) if L["carries"] and tuple(L["carries"][0][:3]) == tuple(r["carries"][0][:3])), None)
         before = next((L for L in reversed(lives[:i]) if L["how"] == "captured"), None) if i else None
         if before is None or before.get("capper") is None or before["capper"] == r["a"]: return None
         if not self.picked_up_sooner(r["tm"], lives[i]["start"], before["end"], before["capper"])[3]: return None
-        return self.home_from(r)
+        src = self.home_from(r)
+        if src is not None: return src
+        if self.to_capper(r, before["capper"]) or (self.home_all_along(r, before) and not HOME_ALL_ALONG_DOUBLE): return None
+        return "sooner than the capper"
+
+    def home_all_along(self, r, before):
+        """Was the runner of this pickup home all along when his team's flag before (`before`, its life) was capped (hook v hold 14:55: hold's Ritualist at his
+        own front door while the Prot runs the flag in)? Asked of a player neither resed nor home from a split (`home_from` None): on every second he is seen
+        while the capper carried that flag in, he stood on his own ground (HOME_GROUND or `at_home`), and at the cap he was not standing with his main team, which would be a player sent
+        back from it (hdm v Men 14:43: Men's Monk 4 in the fight at Men's own front door)."""
+        a, tm = r["a"], r["tm"]
+        cap = min(max(int(before["end"]), 0), self.T)
+        took = max((int(c[1]) for c in before["carries"] if c[0] == before["capper"] and c[1] <= before["end"]), default=cap)
+        seen = [u for u in range(max(min(took, cap), 0), cap + 1) if self.AL[a][u] and self.P[a][u]]
+        own = self.st.side.get(tm)
+        ground = lambda u: self.at_home(a, u, tm) or (self.place_at(a, u)[1] == own and self.place_at(a, u)[0] in HOME_GROUND)
+        return bool(seen) and all(ground(u) for u in seen) and a not in self.main_team(tm, cap)
+
+    def to_capper(self, r, capper):
+        """Did the runner of this pickup give the flag to the player who capped his team's flag before, who took it from there (R-504, "a single run half run
+        for Men")? Handed on (`handed_on`: Men v Crew 12:20), or put down in his reach, an aggro bubble or less from him (FIGHT_CLOSE; hook v hold 5:12: hold's
+        Ritualist puts it down at the stand beside the Air Ele, who takes it up 30 s later and caps it). Read at the runner's last carry: a flag he took
+        back and ran on himself was not given away (ohno v Fun 5:51: the Dervish holds it 5 s between two carries of Monk 5, who caps it)."""
+        cs = sorted((c for c in r["carries"] if c[0] in r["serious"]), key=lambda c: c[1])
+        i = max((j for j, c in enumerate(cs) if c[0] == r["a"]), default=None)
+        if i is None or i + 1 >= len(cs) or cs[i + 1][0] != capper or cs[i][2] is None: return False
+        if self.handed_on(cs[i], cs[i + 1]): return True
+        u = min(max(int(cs[i][2]), 0), self.T)
+        return bool(self.AL[capper][u] and self.P[capper][u] and self.P[r["a"]][u] and d(self.P[capper][u], self.P[r["a"]][u]) < FIGHT_CLOSE)
 
     def not_run(self, r):
         """A flag that was only brought up with the team and never capped or pushed for the stand: no run, no runner, nothing for the enemy to answer (R-505)."""
