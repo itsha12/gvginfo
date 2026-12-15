@@ -81,7 +81,8 @@ energy, degen, execution; the last section says where every ruling no other page
   not be a main team, and a player may be on neither: moving, or lost. Not built; NwAy v hook 0:16 to 1:56 and HC v cope 1:48 to 2:04 are both pushes.
 - **What has to be right (R-1219): a push on the flagger, against the rest.** A split and a main team pushing for NPCs usually want the same thing, NPCs; which of the two is told is
   not worth a build or a risk. By his marks (set 9): in by the back door is a split, NPC hit or not; at the front door with no flagger to push is a split too; on the flagger at the
-  front door is a push, until the group goes on for NPCs (HC's Ranger, about 1:15; NwAy on hook, about 1:27, once the flagger is dead). Not built.
+  front door is a push, until it goes on for NPCs (HC's Ranger, about 1:15; NwAy on hook, about 1:27, once the flagger is dead).
+  It need not hit him (R-1220, BcS's Air Ele); only the players who go on for NPCs have turned, the rest are still the push or the main team (Men's Ranger on hold, One's Dervish). Not built.
 - **What each one asks of the defence (R-1218).** A push on the flagger can slow him or kill: defend him and help him in; nobody need go back for the pit NPCs, they are not
   threatened. A split wants pit NPCs or kills: it has to be answered. A main team pushing for NPCs is a third thing. A split by the back door may pull back when a flagger
   comes home, for fear that he is really coming to collapse on it. Not built.

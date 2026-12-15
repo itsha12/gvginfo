@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, set 10 marked, R-1220)
+- His 13 marks of set 10 in the review key (p11-1 to p11-13; three told right are firm, the rest open until the build); R-1220; DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
+
 ## 2026-12-15 (Opus, Situations set 11 up)
 - Situations set 11, "Where we were confused" (20 moments, two questions each: main team in parts, untold splits, when a split ended, collapse or join, a flag in hand), checked against the replays; HANDOFF (no engine file).
 
