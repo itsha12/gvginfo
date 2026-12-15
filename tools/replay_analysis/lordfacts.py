@@ -6,8 +6,8 @@
    a base res's or a push on the flagger's own names; a numbers play's, the players of that fight (as a death is its result only if it is one of theirs); a main
    team's row, its team less the players of that split or its defence; the play for 28:00, the players it sent. A flag run, a boost, an opening, a team held in its
    base and the defenders of a split are no attack on a Lord, and get none. A hit under two plays is on both, marked `shared`, never to be added across plays.
-   The last seconds belong to the play that won them: a hit under no play goes to the play of his that ended last, where his team had been on that Lord while it
-   ran and had not been off him for more than LORD_GAP_S since. A kill is the result of every play that holds the latest hit any play holds before it.
+   The last seconds belong to the play that won them: a hit under no play goes to the play of his that ended last, where his team was on that Lord as
+   it ended, or within LORD_GAP_S after (hdm v One 25:18: 8 v 1, and on the Lord 3 s later), and has not been off him for longer than that since. A kill is the result of every play that holds the latest hit any play holds before it.
    Damage is gvg.report's (R-632); where the observer did not see it `damage` is None and `unseen` says so. Lord damage on no play stays on none (R-1212: "completely
    expected").
 
@@ -92,8 +92,8 @@ def on_plays(M, plays):
             on.append((u, start))
         for i, (u, a, n, sk) in enumerate(H):
             P = [p for p, ids in mine if a in ids and p["t0"] <= u < p["t1"] + 1]
-            if not P:                                                       # the last seconds: his play that ended last, if his team was on the Lord in it and has been since
-                Q = [p for p, ids in mine if a in ids and p["t1"] + 1 <= u and any(on[i][1] <= v < p["t1"] + 1 and v >= p["t0"] for v, _ in on[:i])]
+            if not P:                                                       # the last seconds: his play that ended last, if his team was on the Lord by then or within LORD_GAP_S of it, and has been since
+                Q = [p for p, ids in mine if a in ids and p["t1"] + 1 <= u and on[i][1] <= p["t1"] + LORD_GAP_S]
                 P = [p for p in Q if p["t1"] == max(q["t1"] for q in Q)]
                 if P: late.add(i)
             for p in P: got[id(p)].append(i)
