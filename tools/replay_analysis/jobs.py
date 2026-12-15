@@ -1106,7 +1106,8 @@ def split_defenders(M):
     the entry, None where never), `flag` (the kind at that second of the flag act), `takes_flag` (his next pickup of a flag at his own spawn, where he is alive
     and on his own ground from the entry's first second to it: the entries the set-off's legs are to be read for). `stretches`: every defender's acts over
     the split's whole life, [act, from, to] (flag acts by their kind). `ways` (round 11, item 3, build 3): the way each player the row or the change names as
-    collapsing took from his turn to the split (`ways.collapse_way`), each his own; a full collapse's are all it names. A player who joins has none. `door_matters`:
+    collapsing took from his turn to the split (`ways.collapse_way`), each his own; a full collapse's are all it names; and the way of each player told as joining
+    (`joins` True: Men v hold 5:18 and 6:11, his two collapses by name, are joins by R-441). `door_matters`:
     False on Isle of the Dead alone (R-1198)."""
     import ways
     m, st, T, S_, rows = M.m, M.st, M.T, SPLIT_STEP, []
@@ -1137,7 +1138,7 @@ def split_defenders(M):
             prev, num = set(Dp), (len(Sp), len(Dp))
         if F["call"] != "full collapse": before[(tm, F["t_in"])] = prev
         chg, on = [], {u: s_ for u, s_ in zip(times, Ss)}
-        way = lambda b, at, t0, t9: dict(ways.collapse_way(M, b, at, t0, t9, on, mates), who=role[b])
+        way = lambda b, at, t0, t9, joins: dict(ways.collapse_way(M, b, at, t0, t9, on, mates), who=role[b], joins=joins)
         def stay(b, q):                                                    # the end of his stay on the defence as the plays tell it, from part q on
             while q + 1 < len(parts) and b in memb[q + 1][1]: q += 1
             return int(parts[q][2])
@@ -1145,10 +1146,10 @@ def split_defenders(M):
             cd = [b for b in c["came_d"] if not any(f0 <= c["a1"] <= f9 and b in nm for f0, f9, nm in F["fc_names"])]
             if cd: chg.append({"at": int(c["a1"]), "came": [role[b] for b in cd], "turned": [None if c["pt"].get(b) is None else int(c["pt"][b]) for b in cd], "judged": [c["k_judge"], c["n_judge"]],
                                "as": [c["as"][b] for b in cd], "counted": [counted(F, b, c["a1"]) for b in cd], "call": "collapse" if c["collapse"] else "join",
-                               "ways": [way(b, int(c["a1"]), c["pt"].get(b), stay(b, c["q"])) for b in cd if c["as"][b] in COMES_TO_COLLAPSE] if c["collapse"] else []})
+                               "ways": [way(b, int(c["a1"]), c["pt"].get(b), stay(b, c["q"]), not (c["collapse"] and c["as"][b] in COMES_TO_COLLAPSE)) for b in cd]})
         stretch = {role[b]: act_stretches(A[b], times) for b in who}
         rows.append({"tm": tm, "split": F["id"], "from": F["p0"], "to": F["p1"], "name": F["name"], "call": F["call"], "collapsed_from_main": [role[b] for b in F["came"]], "as": {role[b]: v for b, v in F["as"].items()},
-                     "ways": [way(b, F["p0"], t_, F["p1"]) for b, t_ in F["turns"].items()], "door_matters": M.hall is None or str(M.hall.id) not in ways.DOORS_DO_NOT_MATTER, "changes": chg, "entries": ents, "stretches": stretch})
+                     "ways": [way(b, F["p0"], t_, F["p1"], F["call"] != "full collapse" and b not in F["came"]) for b, t_ in F["turns"].items()], "door_matters": M.hall is None or str(M.hall.id) not in ways.DOORS_DO_NOT_MATTER, "changes": chg, "entries": ents, "stretches": stretch})
     return rows
 
 
@@ -1941,7 +1942,7 @@ def split_plays(M, K, runs=None):
                                          dict(pit_ok, **{f"flag lead better by {PART_RUN_GAIN} or more": gd is not None and gd >= PART_RUN_GAIN, "the defender does not die": n_kill == 0}), beside=dict(besD, carried_s=carried), ruled=lone, call="part-run", **kw))
             M._split_fights.append(dict(tm=tm, id=srec["id"], t_in=int(x["t_in"]), p0=int(p0), p1=int(p1), name=base, times=times, Ss=Ss, mates=mates, S=Sn, D=Dn, parts=rec_parts, fc_names=fc_names, waits=waits, Ds=Ds,
                                         call="full collapse" if full else "collapse" if collapse else "defended" if n else "nobody", came=came if collapse else [],
-                                        turns={b: turn_of_add(b, p0, s0_) for b in (Dn if full else came)} if full or collapse else {}, **{"as": as_ if plus_one else {}}))
+                                        turns={b: turn_of_add(b, p0, s0_) for b in (Dn if full else as_ if plus_one else ())}, **{"as": as_ if plus_one else {}}))
             if tn is None: prevD = set(Dp)
             if len(out) > mark and first_pi is None: first_pi = pi
             for q_ in out[mark:]:

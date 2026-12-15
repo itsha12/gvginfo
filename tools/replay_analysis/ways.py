@@ -244,7 +244,7 @@ AT_SPLIT, AT_HOME, MAIN_AT_DOOR = "already at the split", "already at home", "fr
 
 
 def collapse_way(M, b, at, t0, t9, on, mates):
-    """One collapser's way to the split: from his own turn (`t0`, `turn_of_add`; R-508) until he has come to it, is dead, or the collapse as told is over (`t9`).
+    """One collapser's way to the split (or that of a player who joins its defence, read the same): from his own turn (`t0`, `turn_of_add`; R-508) until he has come to it, is dead, or the collapse as told is over (`t9`).
     `at`: the second the collapse is told from; `on`: {second: the players on the split then}; `mates`: the rest of the splitting team.
       reached   the first second he stands with a player then on the split (FIGHT_CLOSE, the distance at which a player has joined a fight, R-464). Casting range
                 (CAST_R) cuts the walk short of its way: Men v hold 5:18, the Hammer, "through mid/collapse path", is in casting range 1,100 short of the route's end
