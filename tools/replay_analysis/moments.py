@@ -4346,6 +4346,63 @@ class Moments:
             return {"carried": bool(now), "by": self.m.roles[last[0]], "kind": k, "side": sd, "since": u if not now else now[1], "where": self.place_words(k, sd)}
         return None
 
+    # ---- who can be a second runner, and did he pick the next flag up sooner (R-472, R-1078, R-1210): one reading, asked by the plays and the record
+    def picked_up_sooner(self, tm, pickup, cap, capper):
+        """R-472's test: was the next flag picked up sooner than the player who capped the one before could have done it himself? His walk home is the hall's
+        walk from the stand to his spawn at the median pace of his own walks home in this match (`run_starts`, `walk_pace`), his team's where none of
+        his is read. (walk in seconds, whose pace, the pickup less the cap, sooner); the walk and `sooner` are None where no walk of the team is read."""
+        rs = self.run_starts()
+        own = [q["walk_pace"] for q in rs if q["a"] == capper and q.get("walk_pace")]
+        team = [q["walk_pace"] for q in rs if q["tm"] == tm and q.get("walk_pace")]
+        pace = statistics.median(own) if own else statistics.median(team) if team else None
+        home = self.hall.walk(self.hall.stand, self.spawn[tm]) if self.hall is not None else None
+        walk_s = round(home / pace, 1) if pace and home is not None else None
+        less = round(pickup - cap, 1)
+        return walk_s, "his own walks home" if own else "his team's walks home" if team else "not read: no walk home of this team is read", less, bool(less < walk_s) if walk_s is not None else None
+
+    def home_from(self, r):
+        """Where the runner of this pickup (a `run_starts` record) came from, where R-1210 names it: "resed at his base" (his last return was a base res,
+        and he has not left home since), "home from a split" (he was on a split of his team when he went; or his last spell on one ended, and since
+        then he has not died, not been with his main team away from home and not taken up a flag: whether his split came home with him or goes on
+        without him does not matter, "When did I make the rule that "split didn't carry on without him"?"), else None. A player home all along,
+        or who went back from his main team, is None: R-1210 does not speak of him, and he is read as before."""
+        import jobs
+        a, tm, tp = r["a"], r["tm"], r["pickup"]
+        if tp < 2: return None
+        seen = lambda u: self.AL[a][u] and self.P[a][u]
+        died = max((td for td in self.st.death_times.get(a, []) if td < tp), default=None)
+        if died is not None:
+            down = next((u for u in range(min(int(died), self.T), tp + 1) if not self.AL[a][u]), None)      # (his samples can show him alive for a second or two after the death)
+            up = next((u for u in range(down, tp + 1) if self.AL[a][u]), None) if down is not None else None
+            base_res = up is not None and min(self.st.res_phase(up), RES_EVERY - self.st.res_phase(up)) <= 3      # as `jobs._hard_res` tells a return by a skill from the base res
+            own = self.st.side.get(tm)
+            walk = lambda u: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[a][u]), 1e9)
+            # still at home: on his own ground (`brought_up`'s reading), or no farther from his flag spawn than where the base res stood him up, which is outside
+            # his base in some halls (hold v BcS 12:00 at his front door; TFS v 옷옷옷옷 2:00 a little out on his own side)
+            ground = lambda u: self.at_home(a, u, tm) or (self.place_at(a, u)[1] == own and self.place_at(a, u)[0] in HOME_GROUND) or (seen(up) and walk(u) <= walk(up))
+            if base_res and all(not seen(u) or ground(u) for u in range(up, tp + 1)): return "resed at his base"
+        spells = [s for x in self.attempts() if x["kind"] == "split" and x["tm"] == tm for b, q in zip(x["ids"], x["members"]) if b == a for s in jobs._spans(q) if s[0] <= tp]
+        if not spells: return None
+        went = next(v for v in (r["set_off"], r["waited"], tp) if v is not None)
+        if any(s <= went <= e + SPLIT_GAP_S for s, e in spells): return "home from a split"
+        end = max(e for s, e in spells)
+        if died is not None and died >= end - SPLIT_STEP: return None
+        if any(end < p < tp - 1 for p in self.pick.get(a, ())): return None
+        if any(seen(u) and a in self.main_team(tm, u) and not self.at_home(a, u, tm) for u in range(end - end % SPLIT_STEP + SPLIT_STEP, tp + 1, SPLIT_STEP)): return None
+        return "home from a split"
+
+    def home_second_runner(self, r):
+        """R-1210 (Denning, 2026-12-15: "Let's call those double runs if the res player picks up before the runner could have"; "I think those should be
+        double run, no?"): where the runner of this pickup came from (`home_from`), when he took his team's next flag up sooner than the player who
+        capped the one before could have (`picked_up_sooner`); else None. He is then a second runner, whenever he set off. Not asked of anyone else:
+        R-1199's three singles and Men v Crew 11:32 are players who went back from their team after the cap."""
+        lives = [L for L in self.flag_lives() if L["team"] == r["tm"]]
+        i = next((i for i, L in enumerate(lives) if L["carries"] and tuple(L["carries"][0][:3]) == tuple(r["carries"][0][:3])), None)
+        before = next((L for L in reversed(lives[:i]) if L["how"] == "captured"), None) if i else None
+        if before is None or before.get("capper") is None or before["capper"] == r["a"]: return None
+        if not self.picked_up_sooner(r["tm"], lives[i]["start"], before["end"], before["capper"])[3]: return None
+        return self.home_from(r)
+
     def not_run(self, r):
         """A flag that was only brought up with the team and never capped or pushed for the stand: no run, no runner, nothing for the enemy to answer (R-505)."""
         bu, reach = self.brought_up(r)
