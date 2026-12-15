@@ -821,6 +821,9 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     out["home_moves"] = home_moves(M, C)
     out["giving_ground"] = giving_ground(M, attempts)      # round 10, item 6 (R-1169, ENGINE_NOTES 57): the main team goes home; stored, read by nothing (R-496)
     out["deaths_before_clock"] = before_clock(M)
+    if EX is not None and attempts is not None:
+        import parts2
+        out["parts2"] = parts2.record(M, EX, attempts, pressure)      # round 12, job G (R-1197, R-1213): spikes and their catch, damage, healing landed as events, the groups of each second, monk energy; stored, read by nothing (R-496)
     out["main_fight_states"] = main_fight_states(M, attempts)
     if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
     import common
