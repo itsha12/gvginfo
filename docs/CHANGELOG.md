@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1217 filed)
+- R-1217 (the NPCs that turn a push into a split are the pit NPCs; footmen and the outside archer are part of a push): R-1216 marked, DEFINITIONS, HANDOFF (next ruling R-1218) (documents only).
+
 ## 2026-12-15 (Opus, R-1216 filed)
 - R-1216 (a push side is not a split; a split is a deliberate play; there need not be a main team), his own words: R-487, R-1131, R-1134 and R-1138 marked, DEFINITIONS, HANDOFF (next ruling R-1217). PLAN 8: the cut by place (S1a) failed and no further form of the main team rule is built; the next read starts from R-1216 (documents only).
 

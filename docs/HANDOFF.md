@@ -18,7 +18,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1216, SO THE NEXT RULING IS R-1217)
+## State (2026-12-15; rulings to R-1217, SO THE NEXT RULING IS R-1218)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -28,8 +28,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   A branch merges main before its next Development check, or those four show as failures.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers included; none on main. Batch read 26 is filed: the order of what moves plays is in PLAN 8. Running: S2
-  (`r12-turn-second`), the stored facts (`r12-join-facts`). **The main team or split rule is stopped** after 16 or more failed forms; the next read starts from R-1216, a push is not a split. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
-  first; then the price fit's four pieces. Waiting for a fresh Fable: that read, his words whole. Fights and the Lord push are as
+  (`r12-turn-second`), the stored facts (`r12-join-facts`). **The main team or split rule is stopped** after 16 or more failed forms; the new shape (R-1216, R-1217: read what a group is doing, no main team named) starts with a table, nothing built, then his marks on it. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
+  first; then the price fit's four pieces. Fights and the Lord push are as
   his talk of 15 December settled them (R-1212, R-1213). The count of fights is done and read (batch read 25, PLAN 8 item 6): no fight is stored, the ten parts and the marks a cut could be made at are.
   One piece at a time moves plays (R-1070); landing needs his yes.
 - **R-1174 against R-1209** (when Men v NwAy's split starts, 10:43 or after 12:10): set out in DEFINITIONS, not settled.

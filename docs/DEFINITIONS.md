@@ -76,8 +76,8 @@ energy, degen, execution; the last section says where every ruling no other page
   home already (the last is Claude's reading; his mark at Men v Apes 1:52, all four a collapse, stands against it for the Dervish, PLAN 8 round 12, item g).
 - **Push side, backside, split, main team (R-1216, 15 December; read before the lines below, which are the engine's older order of names).** A team in two groups along the flag
   path or at the front doors is a push side (nearest the enemy base) and a backside: both teams do it, to slow the flagger or catch a monk while damage and monks are
-  spread out; nobody splits, joins a split or collapses. It becomes a split when a player of the push ignores the flag and goes for NPCs (stays after the flag has gone, or
-  goes past it). A split is a deliberate play for NPCs or kills, generally by the back door and off the flag path, with distance made from the defence. There need
+  spread out; nobody splits, joins a split or collapses. It becomes a split when a player of the push ignores the flag and goes for the pit NPCs (stays after the flag has gone, or
+  goes past it); footmen and the outside archer taken are part of the push (R-1217). A split is a deliberate play for NPCs or kills, generally by the back door and off the flag path, with distance made from the defence. There need
   not be a main team, and a player may be on neither: moving, or lost. Not built; NwAy v hook 0:16 to 1:56 and HC v cope 1:48 to 2:04 are both pushes.
 - The main team: in an even split, the group on the stand side, responsible for flags; monks only break a tie (R-335,
   R-355). In an uneven divide, the larger part (R-421, R-487). An even divide with both groups on the main flag
