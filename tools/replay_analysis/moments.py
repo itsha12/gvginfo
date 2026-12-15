@@ -4303,7 +4303,7 @@ class Moments:
                 if "fight" in __import__("jobs").W12:      # scratch, round 12 job K: once he has stopped trading, the one he is moving to (R-519's own order), read over 4 s by TURN_CLOSE
                     for q in idx:
                         t = times[q]
-                        if t < 4 or any(sum(tr[k]) for k in idx if 0 <= times[k] - times[q] <= JOIN_S // 2) or not (self.AL[a][t - 4] and self.P[a][t - 4]): continue
+                        if t < 4 or any(a in xy for v in range(t, min(t + JOIN_S // 2, self.T) + 1) for xy in self.acts.get(v, ())) or not (self.AL[a][t - 4] and self.P[a][t - 4]): continue
                         sp_ = [x for x in on_split(foe_a if kind == "defence" else tm_a, t) if x != a and self.AL[x][t - 4] and self.P[x][t - 4]]
                         mt_ = [b for b in self.main_team(tm_a, t) if b != a and b not in sp_ and self.AL[b][t - 4] and self.P[b][t - 4]]
                         to_ = lambda G: bool(G) and min(d(self.P[a][t - 4], self.P[b][t - 4]) for b in G) - min(d(self.P[a][t], self.P[b][t - 4]) for b in G) >= __import__("common").TURN_CLOSE
@@ -4346,6 +4346,7 @@ class Moments:
                     while len(segs) > 1 and k < len(segs):
                         if len(segs[k][1]) * S < JOIN_S:
                             into = k - 1 if k > 0 else 1
+                            if "fight" in __import__("jobs").W12 and k == 0 and len(segs[1][1]) * S < JOIN_S: segs[1][0] = segs[0][0]      # two short stretches: the first stands until another has lasted 12 s
                             segs[into][1] = sorted(segs[into][1] + segs[k][1]); del segs[k]
                             merged = []
                             for v, qs in segs:
