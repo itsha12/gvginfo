@@ -241,6 +241,14 @@ def record(m):
     return {"events": out, "marks": dict(collections.Counter(e["mark"] for e in out if e.get("mark")))}
 
 
+def stored(m, over=None):
+    """`record` up to the second the match was over, as it is kept on the match's record (`facts3.add`, `prevented`)."""
+    R = record(m)
+    R["events"] = [e for e in R["events"] if e["t"] >= 0 and (over is None or e["t"] <= over)]
+    R["marks"] = dict(collections.Counter(e["mark"] for e in R["events"] if e.get("mark")))
+    return R
+
+
 def total(rec, t0=-1e9, t1=1e9, team=None, on=None, who=None, block="flat"):
     """{"prevented", "blocks"} over a stretch: the hits made smaller or turned into health, and the blocks at 36 ("flat") or at what the attack usually hits for ("usual", 36 where unseen)."""
     n = blocks = 0
