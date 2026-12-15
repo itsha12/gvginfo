@@ -30,7 +30,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **No Classic row is owed**: 332 pass. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   The key's new check form needs this `review.py`: a branch cut before it merges main before its next Development check.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers (PLAN 8, a to o) included; its first pieces are on their branches (`r12-*`), none on main. Fights and the Lord push are as
-  his talk of 15 December settled them (R-1212, R-1213). The count of R-1213's fights is done and failed (one of his four tests fully holds; notes, `r12-fights-count-3.md`): Fable reads it before any fights build.
+  his talk of 15 December settled them (R-1212, R-1213). The count of fights is done and read (batch read 25, PLAN 8 item 6): no fight is stored, the ten parts and the marks a cut could be made at are.
   One piece at a time moves plays (R-1070); landing needs his yes.
 - **R-1174 against R-1209** (when Men v NwAy's split starts, 10:43 or after 12:10): set out in DEFINITIONS, not settled.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;

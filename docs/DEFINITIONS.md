@@ -1061,7 +1061,7 @@ energy, degen, execution; the last section says where every ruling no other page
   are stored and shown only where something happened. The engine stores each part as events with the second and the player,
   damage prevented among them (a blocked attack as what that player's attack usually hits for, R-1215); where a fight is cut is the report's setting. Who can cast on whom (R-1110) is a fight of the second, not its edge.
   It stores each side's deaths and its terms, no word for the winner (round 15). A shortfall is a reading, not
-  advice, until its test shows it. *Not built:* round 12, PLAN 8 item 6; R-1213's fights counted on the 82 and his four tests first.
+  advice, until its test shows it. *Not built:* round 12, PLAN 8 item 6; the parts and the marks are stored, not the fight (batch read 25); falling back is a mark, not an end.
 - The faults read from the records with the skill tags (stage 3 of the catalogue), as read: a knockdown by Bull's
   Strike (the knockdown names it); a Cripple at a melee hit by an attacker with Harrier's Grasp up, no other Cripple
   skill cast on him then; every hit Empathy did to him (the warrior's fault or the monks', by his team's objective);
