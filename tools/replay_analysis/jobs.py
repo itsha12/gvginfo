@@ -2280,7 +2280,8 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         # a numbers difference of JOIN_S or less that comes from players being elsewhere, and not from a kill, is not told (R-585: his "(a)" to "Stop telling every
         # numbers difference of 12 s or less that comes from players being elsewhere. Numbers from a kill are untouched"; none of the seventeen such rows he had
         # graded was Classic). A runner away is the flag decision's (R-431) and is left to it
-        if src in ("split elsewhere", "on the way") and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in e["counts"]):      # (a count made by a death is a kill's)
+        # (asked of the difference, so of its first second as of the count told: Book v Crew 5:08, R-583; and a count made by a death is a kill's, so it is told)
+        if {src, x["scenario"]["parts"]["source_first"]} & {"split elsewhere", "on the way"} and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in e["counts"]):
             x["merged"] = "a brief difference"
             continue
         if pinned_at(tm, t): continue

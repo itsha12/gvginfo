@@ -4607,15 +4607,15 @@ class Moments:
         why, src = self._short_why(short, e["told_ids"][short], told[0]["from"])
         own = lambda c: c if tm == 1 else c[::-1]
         n = own(told[0]["n"])
-        first = f"{n[0]} v {n[1]}" + (f" from {int(told[0]['from']) // 60}:{int(told[0]['from']) % 60:02d}" if told[0]["from"] > e["start"] else "")      # its own second, where the difference began with a count that is not told
+        since = (f", from {int(told[0]['from']) // 60}:{int(told[0]['from']) % 60:02d}" if told[0]["from"] > e["start"] else "")      # the first count's own second, where the difference began with a count that is not told
         then = "".join(f"; then {own(r['n'])[0]} v {own(r['n'])[1]} from {int(r['from']) // 60}:{int(r['from']) % 60:02d}" for r in told[1:])
         # why the side is short is read for each count told: the call and its job are made at the first (`source`), and the numbers are said to be from kills where
         # deaths inside the stretch became the reason (hook v hold 20:00: "it's not from players split elsewhere, it's a 5v6 fight where hook takes 5 deaths")
         src_told = src if src in ("kills", "wipe") or not any(r["death"] and r["why"] in ("kills", "wipe") for r in told[1:]) else "kills"
         words = {"kills": "kills", "runner away": "a runner away", "split elsewhere": "players split elsewhere", "wipe": "a wipe", "on the way": "players on their way to it (in neither fight)"}[src_told]
-        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight ({first}, {self.place_words(*e['told_place'])}{then}), from {words}",
+        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight ({n[0]} v {n[1]}, {self.place_words(*e['told_place'])}{since}{then}), from {words}",
                 "parts": {"side": side, "source": src, "numbers": f"{n[0]}v{n[1]}", "short_because": dict(why), "place": self.place_words(*e["told_place"]), "step": self._ladder(tm, *e["told_place"]), "clear": e["clear"],
-                          "source_told": src_told, "counts": [dict(r, n=list(own(r["n"]))) for r in told]}}
+                          "source_told": src_told, "source_first": self._short_why(short, e["ids"][short], t)[1], "counts": [dict(r, n=list(own(r["n"]))) for r in told]}}
 
     # ---- 2.6 the call, read from the records in the window after the trigger (never from damage or deaths)
     def _runners(self, tm, t):
