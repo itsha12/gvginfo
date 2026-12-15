@@ -18,7 +18,8 @@ How a walk is read (Claude, batch read 18 section 8; no cut is set, R-465):
                         door" distance, is "along it"). Not the length walked: a player pacing between his front door and the stand walks most of a
                         route's length and goes nowhere by it. One who turns round on it has not passed it (Men v hold 6:11, the Dervish: on the route to
                         0.6 of it, back, and in by the front door; 5:18, the Hammer: end to end). The share of the route he came along is stored for every walk
-  a teleporter          one second's step of more than GROUND_JUMP from a drawn teleporter's way in to its way out (HOP_END from each);
+  a teleporter          one second's step of more than GROUND_JUMP that lands at a drawn teleporter's way out (HOP_END) from within a second's reach
+                        of its way in (GROUND_JUMP: he is read a second before he steps on it);
                         a step the other way through a one-way one is not a teleporter, and stays in `jumps_not_read`. On Isle of Solitude it only takes a player
                         out of a base (R-309): his own as he splits, or theirs as he goes back
   the stand areas       he stood at the flag stand or in the greater stand area on the walk
@@ -84,7 +85,7 @@ def walk(M, a, t0, t1):
     tele, lost = [], []
     for (u, p), (v, q) in zip(S, S[1:]):
         if v - u != 1 or d(p, q) <= GROUND_JUMP: continue
-        hop = next((h for h in H.hops if d(p, mid(h[0])) <= HOP_END and d(q, mid(h[1])) <= HOP_END), None)
+        hop = next((h for h in H.hops if d(p, mid(h[0])) <= GROUND_JUMP and d(q, mid(h[1])) <= HOP_END), None)
         if hop is None: lost.append(v)
         else: tele.append((v, hop))
     stand = next((u for u in range(t0, t1 + 1) if u % SPLIT_STEP == 0 and M.AL[a][u] and M.P[a][u] and M.place_at(a, u)[0] in ("stand", "greater stand")), None)
@@ -112,7 +113,7 @@ def _by(M, w):
     return [s for _, s in sorted(out)]
 
 
-def _words(by, door, none="by no collapse route, teleporter or door"):
+def _words(by, door, none="by none of the drawn ways"):
     return ", ".join(by + ([door] if door else [])) or none
 
 
@@ -181,15 +182,15 @@ def _way_back(M, x, a, y, nxt, own_side):
         there = M._deep(a, u0) is not None
         return dict(out, t1=end, how="met by his main team on their ground" if there else "with his main team as he left it", way=None,
                     way_why="no walk back: his main team was with him")
-    if how == "with his main team" and all(M._deep(a, u) is not None for u in range(u0, end + 1)):
-        return dict(out, t1=end, how="met by his main team on their ground", way=None, way_why="no walk back: he never left their ground")
     w = walk(M, a, u0, end)
+    if how == "with his main team" and len({M._deep(a, u) for u in range(u0, end + 1)}) == 1 and M._deep(a, u0) is not None and not _by(M, w):
+        return dict(out, t1=end, how="met by his main team on their ground", way=None, way_why="no walk back: he stayed where he was on their ground")
     spots = _places(M, a, u0, end, own_side)
     door = next((DOOR_OF[k] for u, k in spots if k in DOOR_OF), None)
     foe_door = None
     for u, k in _places(M, a, u0, end, 'B' if own_side == 'A' else 'A'):
         if k in DOOR_OF: foe_door = DOOR_OF[k]
-    return dict(out, t1=int(end), how=how, own_door=door, out_by=foe_door, way=_words(([f"out by their {foe_door}"] if foe_door else []) + _by(M, w), "own " + door if door else None), **w)
+    return dict(out, t1=int(end), how=how, on_their_ground=M.AL[a][end] and M._deep(a, end) is not None, own_door=door, out_by=foe_door, way=_words(([f"out by their {foe_door}"] if foe_door else []) + _by(M, w), "own " + door if door else None), **w)
 
 
 def split_ways(M, x):
