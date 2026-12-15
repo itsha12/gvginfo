@@ -1396,6 +1396,15 @@ def split_left(M):
     return rows
 
 
+W12 = set(filter(None, __import__("os").environ.get("W12", "").split(",")))      # scratch, round 12 job K, never to land: "label", "back", "fight"
+
+
+def _w12_back(M, a, u):
+    """R-1094's merge in place of R-502's clause: his group (`_team_groups`, a monk in casting range, held 12 s) holds more than half of the living rest."""
+    return lambda rest: (lambda g, live: bool(live) and g is not None and sum(1 for b in live if M._team_groups()[M.m.team(a)][u].get(b) == g) * 2 > len(live))(
+        M._team_groups()[M.m.team(a)][u].get(a), [b for b in rest if b != a and M.AL[b][u] and M.P[b][u]])
+
+
 def split_plays(M, K, runs=None):
     """(`runs`: the flag runs with their set-offs, for how each comer to a defence came, `comes_as`. It names a collapse or a join and never changes who is counted:
     the readings that enter here while `run_starts` is still being built ask only who is counted, pass none and have no comer sorted.)"""
@@ -1449,6 +1458,7 @@ def split_plays(M, K, runs=None):
         # second the name held its players and none of the rest of their team, with those players still in the enemy's base and nobody come to them (Crew v cope
         # 16:52, QenK v Fun 9:24, hdm v Men 10:06, push v True 22:36), and the numbers of "the main fight" were then told on the same players in the same place.
         # Taken out: a split ends when its players have left the enemy's ground, are dead, or are joined by the rest of their team (`joined`, R-560, R-1094)
+        if 'back' in W12: joined = lambda a, u, rest: _w12_back(M, a, u)(rest)
         end, gap, stopped, why_end = dict(to), dict.fromkeys(x["ids"], 0), set(), {}      # each player followed past his own end in the record, all of them second by second together
         v = min(to.values())
         while v + S_ <= T and any(a not in stopped for a in x["ids"]):
@@ -1500,7 +1510,9 @@ def split_plays(M, K, runs=None):
             wait = (g0, passed, there_)
         waiting = lambda u: wait is not None and wait[0] <= u < wait[1] and len([a for a in wait[2](u) if a in dturn]) * 2 >= max(len(wait[2](u)), 1)
         mates_at = lambda u, a=None: [p for p in team_ if p != a and not (p in frm and u <= ext[p] and inspan(p, u))] if _by_second() else mates
-        raw = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates_at(u, a), u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
+        w_base = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and deep(a, u) and not waiting(u) and not hop(a, u)
+        w_rest = (lambda a, u: _w12_back(M, a, u)(mates_at(u, a))) if "back" in W12 else (lambda a, u: M.with_rest(a, mates_at(u, a), u))
+        raw = lambda a, u: w_base(a, u) and not w_rest(a, u) and M.fight_side(a, u) != "main"
         def stays(flags, extra=(), to_end=False):         # a player counts once he has been there JOIN_S (R-350: less is support, or passing by), one missed reading allowed; a death in it counts at once; and, for a defender, being there when the game ends (R-459, Book v One 19:28)
             keep, i = [False] * len(flags), 0
             while i < len(flags):
@@ -1544,7 +1556,7 @@ def split_plays(M, K, runs=None):
                             if y_ == a and x_ in foes_all and with_main(x_, td): killers.setdefault(x_, set()).add(int(td))
         killing = lambda b, u: any(td - FIGHT_HOLD_S - S_ < u <= td + S_ for td in killers.get(b, ()))
         waits = {b: res_waits(M, foe, b, times, Ss) for b in st.players[foe]}      # up from the base res and not in the defence yet: first as if he stood with nobody, then (below) beside those counted
-        def defends(b):                                   # a defender is on the split: within reach of a split player, or further off with one of them hitting or casting on the other (Moments' reading of who is in a fight, without the hold: a player hovering at the edge of reach is not defending, 옷옷옷옷 v Men 6:50); for 12 s, or at a death (his own, or the split player's: R-464)
+        def defends(b, side=True):                                   # a defender is on the split: within reach of a split player, or further off with one of them hitting or casting on the other (Moments' reading of who is in a fight, without the hold: a player hovering at the edge of reach is not defending, 옷옷옷옷 v Men 6:50); for 12 s, or at a death (his own, or the split player's: R-464)
             on = lambda a, u: meets(M, b, a, u)
             # R-512: defending a split is keeping it from what it came for. A player on his own ground who stands in his pit, or between the split and his pit NPCs, is
             # defending it though nobody has hit anybody: the split cannot take NPCs past him, and it is holding him there ("they are PREVENTING THE SPLIT FROM
@@ -1555,7 +1567,7 @@ def split_plays(M, K, runs=None):
             # is at home and near his pit, but he is there for the main team, hdm v hook 7:12, hook's Mesmer; one enemy walking up alone draws nobody off the defence,
             # Men v hold 10:48, "5 players defending")
             blocks = lambda u, s: in_the_way(M, foe, b, u, s, mates)
-            reach = [bool(M.AL[b][u]) and bool(M.P[b][u]) and u not in waits[b] and (((any(M.AL[a][u] and on(a, u) for a in s) or blocks(u, s)) and not at_main(b, u)) or killing(b, u)) and M.fight_side(b, u) != "main" for u, s in zip(times, Ss)]
+            reach = [bool(M.AL[b][u]) and bool(M.P[b][u]) and u not in waits[b] and (((any(M.AL[a][u] and on(a, u) for a in s) or blocks(u, s)) and not at_main(b, u)) or killing(b, u)) and (not side or M.fight_side(b, u) != "main") for u, s in zip(times, Ss)]
             return M.visits(times, reach, reach, list(st.death_times.get(b, [])) + split_deaths, to_end=at_end0)      # a defender kites and heals at range: being on the split is enough
         at_end0 = times[-1] >= T - S_ - 1
         d_on = {b: defends(b) for b in st.players[foe]}
@@ -1565,6 +1577,22 @@ def split_plays(M, K, runs=None):
             if not moved: break
             for b in moved: waits[b] = now_[b]
             for b in moved: d_on[b] = defends(b)
+        w_old = dict(d_on)
+        w_lab = defence(M, foe, Ss, times, ids=x["ids"], others=mates, to_end=at_end0)["on"]
+        if "label" in W12: d_on = w_lab
+        def w_runs(new, old):
+            o = []
+            for i_, (n_, o_) in enumerate(zip(new, old)):
+                if bool(n_) == bool(o_): continue
+                if o and o[-1][2] == bool(n_) and o[-1][1] == times[i_] - S_: o[-1][1] = int(times[i_])
+                else: o.append([int(times[i_]), int(times[i_]), bool(n_)])
+            return o
+        w_f = lambda dct: {role[k_]: v_ for k_, v_ in dct.items() if v_}
+        w_on = lambda fl: w_runs(fl, [False] * len(times))
+        w_log = {"end": {role[a]: v_ for a, v_ in why_end.items()}, "ext": {role[a]: int(v_) for a, v_ in ext.items()}, "on": w_f({a: w_on(s_on[a]) for a in x["ids"]}), "old": w_f({b: w_on(w_old[b]) for b in w_old}), "label": w_f({b: w_on(w_lab[b]) for b in w_lab}),
+                 "norest": w_f({a: w_runs(stays([w_base(a, u) and M.fight_side(a, u) != "main" for u in times], st.death_times.get(a, [])), s_on[a]) for a in x["ids"]}),
+                 "noside": w_f({a: w_runs(stays([w_base(a, u) and not w_rest(a, u) for u in times], st.death_times.get(a, [])), s_on[a]) for a in x["ids"]}),
+                 "noside_d": w_f({b: w_runs(defends(b, side=False), w_old[b]) for b in w_old})}
         Ds = [[b for b in st.players[foe] if d_on[b][i]] for i in range(len(times))]
         # its numbers change only when a player's stay on it starts or ends (each stay is JOIN_S or longer, R-350), and a change is told only if it lasts JOIN_S
         # (R-488: "if a 4v4 turns into a 3v4 for 3s and then a 4v4 again, it doesn't really matter"): no smoothing of the counts over that
@@ -1787,7 +1815,7 @@ def split_plays(M, K, runs=None):
             # round 8, step 5b: who defends it by the new reading (`defence`), called once for the record, fed its players over its whole life; a stored label,
             # read by nothing (R-496): the phases, the numbers, the job, the answer and the call above and below are told by `defends` as they were
             dl_ = defence(M, foe, Ss, times, ids=x["ids"], others=mates, to_end=at_end0)
-            srec["defence_label"], srec["came"] = dl_["label"], dl_["came"]
+            srec["defence_label"], srec["came"], srec["w12"] = dl_["label"], dl_["came"], w_log
             def _at_told(k_, u=min(told0, T)):
                 o = {"state": M._state(k_, u), "after": M.consequence(k_, u, FLAG_AFTER_S), "followed": _followed(M, k_, u)}
                 b_ = u - FLAG_BEFORE_S
