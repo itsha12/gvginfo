@@ -129,11 +129,12 @@ def _followed(M, tm, u, have=FLAG_AFTER_S):
 
 def _carried_at_home(M, r):
     """Is every serious carry of this flag, on every second its carrier is seen, a part-run (R-535, `M.part_run_at`) or a flag held at home (R-576,
-    `M.held_at`): a flag carried about at home, no run (the record of decisions stores the same reading as `flag carried at home`)."""
-    n = 0
-    for c in r["carries"]:
+    `M.held_at`): a flag carried about at home, no run (the record of decisions stores the same reading as `flag carried at home`). A carry with no
+    put-down recorded is read to its end as `Moments.carry_end` has it, as that record reads it."""
+    n, L = 0, next(L for L in M.flag_lives() if L["team"] == r["tm"] and [tuple(c[:3]) for c in L["carries"]] == r["carries"])      # the flag life the run was read from
+    for j, c in enumerate(L["carries"]):
         if c[0] not in r["serious"]: continue
-        e0 = c[2] if c[2] is not None else M.T
+        e0 = M.carry_end(L, j)[0]
         for u in range(max(int(c[1]), 0) // SPLIT_STEP * SPLIT_STEP, min(int(e0), M.T) + 1, SPLIT_STEP):
             if not (M.AL[c[0]][u] and M.P[c[0]][u]): continue
             if not (M.part_run_at(c[0], u) or M.held_at(c[0], u)): return False
@@ -2466,8 +2467,9 @@ def flag_hands(M):
         lid = f"{rid8}-life-{tm}-{sec(L['start'])}"
         # when the flag first stood in hand at the stand, and on whom
         arrive = None
-        for c in played:
-            end_ = c[2] if c[2] is not None else (L["end"] if L["end"] is not None else T)
+        for j, c in enumerate(cs):
+            if c not in played: continue
+            end_ = M.carry_end(L, j)[0]                                # the one reading of a carry's end: with no put-down recorded he does not carry it on to the end of the flag's life
             u_ = next((u for u in range(sec(c[1]), sec(end_) + 1) if M.P[c[0]][u] and M.place_at(c[0], u)[0] == "stand"), None)      # the stand as the hall has it labelled, the reading `flags_record` holds a flag on
             if u_ is not None: arrive = {"t": u_, "by": m.roles[c[0]], "line": _line(m, c[0])}; break
         n_put = 0
