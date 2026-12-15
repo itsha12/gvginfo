@@ -41936,6 +41936,671 @@
      "was": "ohno v Fun 2:41 to 3:35 (R-1199): 'Single run.' ohno's Monk 5 caps at 2:46; ohno's Dervish falls back with his group to ohno's front door by 3:07, leaves alone at 3:19 and picks the next flag up at 3:35: a single run, never 'ohno double run'; owed by round 11's set-off build (PLAN 8 item 1, R-1199): fails on today's engine, which tells a double run here (R-460); on data/model/owed_rows.json"
     }
    ]
+  },
+  {
+   "id": "p8-1",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 1",
+   "question": "When did this split start?",
+   "row": 1,
+   "rid": "90810e04-6855-5045-a7f4-d32f47815ade",
+   "match": "Team v hook, Uncharted Isle",
+   "window": [
+    30,
+    245
+   ],
+   "type": "split",
+   "shown": "Team v hook, Uncharted Isle. https://tolkano.com/match/1792005977599357 Watch 0:30 to 4:05. | What it is: Team's split by the back door: Hammer (2), Mes/A (4), Ritualist (5) and 8 Monk (8). | The engine now: the split started at 0:35. | Before: it started at 3:35. | When did this split start? | a) about 0:35; b) about 3:30; c) neither: the time I see is in my reason",
+   "mark": "in his words",
+   "said": "I'm confused by this. Team defends 3v4 (taking 2 deaths), hammer joins defense around 1:48. Team pushes with their own 4 split around 3:58. Is that what the engine is reading?",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1792005977599357 at 0:30",
+   "note": "Told today as he says: hook 4 v 3 from 0:32, Team's Hammer joins 1:44, Team's own split of four from 3:56. The 0:35 of the question is in no told play (a side record's start).",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Team",
+      "start": [
+       98,
+       118
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Hammer joins the defence",
+       "hook's split"
+      ]
+     },
+     "was": "'hammer joins defense around 1:48'"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "start": [
+       228,
+       248
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer",
+       "Mes/A",
+       "Ritualist",
+       "8 Monk"
+      ]
+     },
+     "was": "'Team pushes with their own 4 split around 3:58'"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "at": [
+       35,
+       210
+      ],
+      "want": {}
+     },
+     "was": "'Team defends 3v4': no split of Team's own before its push"
+    }
+   ]
+  },
+  {
+   "id": "p8-2",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 2",
+   "question": "When did this split start?",
+   "row": 2,
+   "rid": "b5760ac4-e21a-54d0-a6ea-d6b5bb0d0e5d",
+   "match": "Men v NwAy, Isle of Weeping Stone",
+   "window": [
+    235,
+    350
+   ],
+   "type": "split",
+   "shown": "Men v NwAy, Isle of Weeping Stone. https://tolkano.com/match/1788543488857760 Watch 3:55 to 5:50. | What it is: Men's split by the back door: Hammer (1), Ranger (3) and 8 Monk (8). | The engine now: the split started at 5:27. | Before: it started at 4:05. | When did this split start? | a) about 5:27; b) about 4:05; c) neither: the time I see is in my reason",
+   "mark": "in his words",
+   "said": "Men was defending and pushes there own split of 4 (your three + prot) around 4:08. They are in a 4v4 with Nway around 5:12. Split ends when mainteam joins. They resplit ranger later joined by warrior and 8 monk. \n\nIs this what the engine sees?",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1788543488857760 at 3:55",
+   "note": "Told today as he says, the first start 14 s before his (3:54 against about 4:08). The question named only the second split.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "start": [
+       230,
+       258
+      ],
+      "end": [
+       305,
+       330
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer",
+       "Ranger",
+       "8 Monk",
+       "Prot"
+      ]
+     },
+     "was": "'pushes there own split of 4 (your three + prot) around 4:08 ... Split ends when mainteam joins'"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "start": [
+       320,
+       350
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "was": "'They resplit ranger later joined by warrior and 8 monk'"
+    }
+   ]
+  },
+  {
+   "id": "p8-3",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 3",
+   "question": "When did this split end?",
+   "row": 3,
+   "rid": "cd870ad3-52e8-5de9-a73a-897015fab0dc",
+   "match": "Crew v cope, Uncharted Isle",
+   "window": [
+    960,
+    1070
+   ],
+   "type": "split",
+   "shown": "Crew v cope, Uncharted Isle. https://tolkano.com/match/1792005815733364 Watch 16:00 to 17:50. | What it is: cope's split in Crew's base: AoB Derv (1), Stand Mes (5) and 7 Monk (7). | The engine now: the split ended at 16:52. From 17:22 it tells cope's whole team as fighting in Crew's pit, 7 v 4. | Before: it was still a split until about 17:40. | When did this split end? | a) about 16:52; b) when the rest of cope got there, about 17:30 to 17:40; c) neither: the time I see is in my reason",
+   "mark": "in his words",
+   "said": "SPlit ends at the merge around 17:31.",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1792005815733364 at 16:00",
+   "note": "Told today to 17:24 as three against three and to 17:42 as three against four.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "cope",
+      "at": [
+       1012,
+       1040
+      ],
+      "end": [
+       1041,
+       1063
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv",
+       "Stand Mes",
+       "7 Monk"
+      ]
+     },
+     "was": "'SPlit ends at the merge around 17:31'"
+    }
+   ]
+  },
+  {
+   "id": "p8-4",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 4",
+   "question": "When did this split end?",
+   "row": 4,
+   "rid": "efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6",
+   "match": "hold v Dz, Uncharted Isle",
+   "window": [
+    1090,
+    1145
+   ],
+   "type": "split",
+   "shown": "hold v Dz, Uncharted Isle. https://tolkano.com/match/1791663966877101 Watch 18:10 to 19:05. | What it is: hold's four at Dz's front footmen: Hammer (1), Stand Mes (5), Prot (6) and 7 Monk (7). hold's other four are at home. | The engine now: the split ended at about 18:36. | Before: it ended at about 18:56. | When did this split end? | a) about 18:36; b) about 18:56; c) neither: the time I see is in my reason",
+   "mark": "in his words",
+   "said": "Which split is this? I see Dz has a split that ends around 18:36 but then they are back on split shortly after with the same 5. I am confused by this one.",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1791663966877101 at 18:10",
+   "grade": "classic",
+   "note": "Owed. The split he names is Dz's Hammer (1), Dervish (3), Mes/A (4), Prot (6) and 8 Monk (8) at hold's back door, about 18:04 to 18:30, back from about 18:52. No play tells it. The two-groups record holds all five; the rule that tells a part as a split passes over the larger part of a team (R-1108), against R-1123 (the larger part round the back is the split, whatever its size). Traced 2026-12-15. The question asked about another split, hold's four. Graded Classic by Claude so that the gate reads the row; he gave no grade. On data/model/owed_rows.json.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Dz",
+      "at": [
+       1084,
+       1110
+      ],
+      "end": [
+       1104,
+       1128
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer",
+       "Dervish",
+       "Mes/A",
+       "Prot",
+       "8 Monk"
+      ]
+     },
+     "was": "'Dz has a split that ends around 18:36'"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Dz",
+      "start": [
+       1116,
+       1150
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer",
+       "Dervish",
+       "Mes/A",
+       "8 Monk"
+      ]
+     },
+     "was": "'but then they are back on split shortly after with the same 5' (the Prot comes after the other four)"
+    }
+   ]
+  },
+  {
+   "id": "p8-5",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 5",
+   "question": "Did hold's Monk 4 defend against this split between 1:42 and 2:00?",
+   "row": 5,
+   "rid": "541e0951-a43d-5678-ac46-a9d5ae29299a",
+   "match": "Apes v hold, Isle of Meditation",
+   "window": [
+    88,
+    160
+   ],
+   "type": "split defender",
+   "shown": "Apes v hold, Isle of Meditation. https://tolkano.com/match/1792091878787039 Watch 1:28 to 2:40. | What it is: Apes's split by the back door: Hammer (1), Necromancer (3) and 8 Monk (8). hold's Prot (6) and 8 Monk (8) are at home. | The engine now: those two are the only defenders. | Before: hold's Monk 4 (4) also came to defend, from 1:42 to 2:00. | Did hold's Monk 4 defend against this split between 1:42 and 2:00? | a) yes; b) no; c) neither, or depends on",
+   "mark": "in his words",
+   "said": "No, you are correct. Monk 4 (4) comes to defend around 3:00.",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1792091878787039 at 1:28",
+   "note": "Told today as he says: Monk 4 joins 2:54.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hold",
+      "start": [
+       165,
+       190
+      ]
+     },
+     "want": {
+      "scenario~": "Monk 4 (WoC) joins the defence"
+     },
+     "was": "'Monk 4 (4) comes to defend around 3:00'"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "hold",
+      "start": [
+       96,
+       126
+      ],
+      "want": {
+       "scenario~": "Monk 4 (WoC) joins the defence"
+      }
+     },
+     "was": "'No, you are correct': he did not defend from 1:42 to 2:00"
+    }
+   ]
+  },
+  {
+   "id": "p8-6",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 6",
+   "question": "When did cope's Mes/A turn for this split?",
+   "row": 6,
+   "rid": "84586253-61c8-5848-ad75-1bfda24302ba",
+   "match": "OG v cope, Uncharted Isle",
+   "window": [
+    55,
+    115
+   ],
+   "type": "split defender",
+   "shown": "OG v cope, Uncharted Isle. https://tolkano.com/match/1792268603691382 Watch 0:55 to 1:55. | What it is: OG's split by the back door: Hammer (2) and Ritualist (5). cope's Mes/A (4) goes home to defend. | The engine now: cope's Mes/A turned for home at 1:04, before OG sent anyone more, so it is a collapse. | Before: he joined the defence at 1:32, and nothing was said about when he turned. | When did cope's Mes/A turn for this split? | a) about 1:04; b) about 1:33; c) neither: the time I see is in my reason",
+   "mark": "b",
+   "said": "",
+   "choice_text": "about 1:33",
+   "link": "https://tolkano.com/match/1792268603691382 at 0:55",
+   "grade": "classic",
+   "note": "Owed. Told today 'Mes/A collapses ... cope turned at 1:04, OG at 1:08'. Turned at about 1:33 he comes after OG's 8 Monk was sent (1:08), to 3 v 3: a join, not a collapse (R-441). Graded Classic by Claude so that the gate reads the row; he gave no grade. On data/model/owed_rows.json.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "cope",
+      "start": [
+       82,
+       104
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Mes/A joins the defence",
+       "OG's split"
+      ]
+     },
+     "was": "'about 1:33': he joins"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "cope",
+      "start": [
+       82,
+       104
+      ],
+      "want": {
+       "scenario~": "Mes/A collapse"
+      }
+     },
+     "was": "'about 1:33': not turned at 1:04, so no collapse"
+    }
+   ]
+  },
+  {
+   "id": "p8-7",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 7",
+   "question": "Is this a collapse by hook?",
+   "row": 7,
+   "rid": "dae60f33-00a0-5b98-ae10-69a8b5424269",
+   "match": "NwAy v hook, Corrupted Isle",
+   "window": [
+    38,
+    90
+   ],
+   "type": "split defender",
+   "shown": "NwAy v hook, Corrupted Isle. https://tolkano.com/match/1789839560627151 Watch 0:38 to 1:30. | What it is: NwAy's AoB Derv (1) and 7 Monk (7) are on hook's side by the front door. hook's Hammer (4) and 7 Monk (7) leave the stand and go back towards their base. NwAy's Hammer (2) and Stand Mes (5) go forward too. | The engine now: hook's Hammer and 7 Monk collapse on NwAy's split, having turned for it at 0:40. It becomes 4 v 4. | Before: the two joined the defence, with no collapse. | Is this a collapse by hook? | a) yes; b) no; c) neither, or depends on",
+   "mark": "in his words",
+   "said": "I don't understand this at all. NwAy's mainteam just pushes up for NPCs, it's not a split. Then the AoB derv flag pushes the Mes (5) of hook. I don't see any splits or collapses of those players at that time.",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1789839560627151 at 0:38",
+   "grade": "classic",
+   "note": "Owed for the collapse. Told today 'Hammer, 7 Monk collapse on NwAy's split by the front door' at 1:08. That NwAy's players are told as a split and not the main team is open: a name is a label (R-1134), so no build is owed for the name alone. The push he describes (NwAy's AoB Derv on hook's Mesmer, who carries from 0:49 to 1:17) is not told either. Graded Classic by Claude so that the gate reads the row; he gave no grade. On data/model/owed_rows.json.",
+   "checks": [
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "hook",
+      "start": [
+       38,
+       90
+      ],
+      "want": {
+       "scenario~": "collapse"
+      }
+     },
+     "was": "'I don't see any splits or collapses of those players at that time'"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "NwAy",
+      "at": [
+       38,
+       90
+      ],
+      "want": {}
+     },
+     "open": true,
+     "why": "'NwAy's mainteam just pushes up for NPCs, it's not a split' (R-1134: the name is a label)"
+    },
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "NwAy",
+      "at": [
+       49,
+       80
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": "Mesmer"
+     },
+     "open": true,
+     "why": "'Then the AoB derv flag pushes the Mes (5) of hook'"
+    }
+   ]
+  },
+  {
+   "id": "p8-8",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 8",
+   "question": "Is this a collapse by meow's Hammer?",
+   "row": 8,
+   "rid": "df4b3126-a073-5a2b-a5a7-a25b92fec2e3",
+   "match": "meow v One, Uncharted Isle",
+   "window": [
+    642,
+    710
+   ],
+   "type": "split defender",
+   "shown": "meow v One, Uncharted Isle. https://tolkano.com/match/1791060357356907 Watch 10:42 to 11:50. | What it is: One's split by the back door: Hammer (2), Ranger (3) and 8 Monk (8), against meow's Dervish (3), Mes/A (4) and 8 Monk (8). meow's Hammer (1) caps the flag at 10:44 and goes straight home. | The engine now: meow's Hammer collapses on the split, having turned for it at 10:46. | Before: he joined the defence, with no collapse. | Is this a collapse by meow's Hammer? | a) yes; b) no; c) neither, or depends on",
+   "mark": "a",
+   "said": "",
+   "choice_text": "yes",
+   "link": "https://tolkano.com/match/1791060357356907 at 10:42",
+   "note": "Told today as he says.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "meow",
+      "start": [
+       664,
+       686
+      ]
+     },
+     "want": {
+      "scenario~": "Hammer collapses on One's split"
+     },
+     "was": "'yes': a collapse by meow's Hammer"
+    }
+   ]
+  },
+  {
+   "id": "p8-9",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 9",
+   "question": "Is this a push on the runner by two players?",
+   "row": 9,
+   "rid": "28447c4a-7cc6-5db5-ac7c-aa2bcc23c62c",
+   "match": "hdm v HC, Imperial Isle",
+   "window": [
+    595,
+    625
+   ],
+   "type": "push flagger",
+   "shown": "hdm v HC, Imperial Isle. https://tolkano.com/match/1793741033246603 Watch 9:55 to 10:25. | What it is: HC's Mes/A (4) is bringing the flag up on his own. | The engine now: hdm pushes him with two players, Hammer A (1) and Mes/A (4), and HC's Hammer (1) comes to help him. | Before: nothing was told here. | Is this a push on the runner by two players? | a) yes; b) no; c) neither, or depends on",
+   "mark": "a",
+   "said": "",
+   "choice_text": "yes",
+   "link": "https://tolkano.com/match/1793741033246603 at 9:55",
+   "note": "Told today as he says.",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "side": "own",
+      "team": "hdm",
+      "at": [
+       608,
+       622
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer A",
+       "Mes/A"
+      ],
+      "who#": 2
+     },
+     "was": "'yes': a push on the runner by two players"
+    }
+   ]
+  },
+  {
+   "id": "p8-10",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 10",
+   "question": "Which is it?",
+   "row": 10,
+   "rid": "38adce2c-3241-5afa-a692-ce34fc3e608e",
+   "match": "GW크 v True, Corrupted Isle",
+   "window": [
+    135,
+    210
+   ],
+   "type": "push flagger",
+   "shown": "GW크 v True, Corrupted Isle. https://tolkano.com/match/1795593713972856 Watch 2:15 to 3:30. | What it is: GW크's Stand Mes (4) has the flag from 2:19 until he dies at the stand at 3:26. Most of both teams are fighting around him. | The engine now: True pushes the runner with its main team, from 2:20, for as long as he has the flag. | Before: nothing was told here. | Which is it? | a) a push on the runner; b) just the main fight, with the runner in it; c) neither, or depends on",
+   "mark": "a",
+   "said": "",
+   "choice_text": "a push on the runner",
+   "link": "https://tolkano.com/match/1795593713972856 at 2:15",
+   "note": "Told as he says in trial 49544454678 (round 11). The match is not in the development set, so the check is read only by a full run.",
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "side": "own",
+      "team": "True",
+      "at": [
+       139,
+       206
+      ]
+     },
+     "want": {
+      "scenario~": "GW크's flagger (Stand Mes"
+     },
+     "was": "'a push on the runner'"
+    }
+   ]
+  },
+  {
+   "id": "p8-11",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 11",
+   "question": "When did this split end?",
+   "row": 11,
+   "rid": "368cb5d2-f517-5137-ae27-0607789747a8",
+   "match": "hdm v Men, Uncharted Isle",
+   "window": [
+    595,
+    695
+   ],
+   "type": "split",
+   "shown": "hdm v Men, Uncharted Isle. https://tolkano.com/match/1792268622438647 Watch 9:55 to 11:35. | What it is: Men's AoB Derv (2), Ranger and 7 Monk (7) at hdm's front door. | The engine now: the split ended at about 10:06, and from 10:42 it tells hdm up 5 v 3 in the main fight at hdm's front door. | Before: it was a split until about 11:40. | When did this split end? | a) about 10:06; b) about 11:30; c) neither: the time I see is in my reason",
+   "mark": "in his words",
+   "said": "I don't understand, this is not a split, this is just mainteam pushing. hdm has a three man split which joins to mainteam around 11:35.",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1792268622438647 at 9:55",
+   "grade": "classic",
+   "note": "Owed for the split's end. Told today: hdm's split by the back door ends at 11:14 (two players), as they leave Men's door; he ends it when they join their main team, about 11:35. That Men's three at hdm's front door are told as a split is open: a name is a label (R-1134). Graded Classic by Claude so that the gate reads the row; he gave no grade. On data/model/owed_rows.json.",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hdm",
+      "at": [
+       640,
+       674
+      ],
+      "end": [
+       682,
+       708
+      ]
+     },
+     "want": {
+      "who~": [
+       "Fire Ele",
+       "Ritualist 2"
+      ]
+     },
+     "was": "'hdm has a three man split which joins to mainteam around 11:35'"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       595,
+       695
+      ],
+      "want": {}
+     },
+     "open": true,
+     "why": "'this is not a split, this is just mainteam pushing' (R-1134: the name is a label)"
+    }
+   ]
+  },
+  {
+   "id": "p8-12",
+   "set": "p8",
+   "call": "",
+   "card": "set-7 card 12",
+   "question": "Is this a flag run?",
+   "row": 12,
+   "rid": "a25402e0-f61f-5ca3-a2d2-3983344acb8a",
+   "match": "Crew v hook, Isle of Weeping Stone",
+   "window": [
+    455,
+    500
+   ],
+   "type": "flag",
+   "shown": "Crew v hook, Isle of Weeping Stone. https://tolkano.com/match/1788819414049616 Watch 7:35 to 8:20. | What it is: hook's Mes/A (5) picks up the flag at home at 7:41, takes it up towards his team, and puts it down on the way back at 8:08. | The engine now: this is a single flag run by hook's Mes/A. | Before: no run was told. He was only told as leaving the defence of his base at 7:42. | Is this a flag run? | a) yes; b) no; c) neither, or depends on",
+   "mark": "in his words",
+   "said": "this is a single run but it's by the stand mes, not mes/a.",
+   "choice_text": "",
+   "link": "https://tolkano.com/match/1788819414049616 at 7:35",
+   "note": "Not told on round 11's engine (trial 49544454678): hook's carrier is told only as carrying for 16 s while defending, then leaving the defence at 7:42. The runner is party place 5, a Mesmer/Ritualist the engine calls 'Mes/A'; place 3 is the Mesmer/Assassin it calls 'Stand Mes'. The names are the wrong way round (the naming looks for 'Dash', the record says 'Dash PvP'). The match is not in the development set, so both checks are open and not on the owed list.",
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hook",
+      "start": [
+       454,
+       470
+      ]
+     },
+     "want": {
+      "scenario~": "hook single run"
+     },
+     "open": true,
+     "why": "'this is a single run'"
+    },
+    {
+     "has": {
+      "play": "flag",
+      "team": "hook",
+      "start": [
+       454,
+       470
+      ]
+     },
+     "want": {
+      "scenario~": "hook single run (Stand Mes)"
+     },
+     "open": true,
+     "why": "'it's by the stand mes, not mes/a'"
+    }
+   ]
   }
  ],
  "about_tiers": "R-490: a row with \"tier\": \"borderline\" is reported by `review.py score` and never blocks a change; every other row with a check is clear and must pass. A row he marks No clear decision is borderline when it is filed. \"tier_proposed\" is Claude's proposal, not yet his."
