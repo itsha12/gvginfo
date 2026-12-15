@@ -3,6 +3,8 @@ it (R-496). It identifies ways; whether one way is better than another is round 
 
     split_ways(M, x) -> the `ways` field of a "split" decision (`decisions.record`), x a split record of `Moments.attempts`
     walk(M, a, t0, t1) -> what one player's walk between two seconds went by: used for both directions and testable on any walk
+    run_ways(M, tm, legs, taken_by, taken_at, capper, end, back_at) -> the `ways` field of a "flag run" decision (item 3, build 1): the door out and back, and the
+                             way on the three halls with a choice
 
 His rulings:
   R-1195, R-385, R-388  a collapse route is a way between the middle and a base; "through mid" is along it where one is drawn ("over the bridge" on
@@ -12,6 +14,10 @@ His rulings:
   R-877, R-309, R-312   a teleporter is a route choice (Isle of Solitude's are one way; Isle of Jade's portal is its coral way, R-1198)
   R-315, R-312          Isle of Weeping Stone's gate: every collapse route drawn there runs through it, so a walk along one is a walk through the gate. The
                         gate stands beside the flag stand: standing near it is not going through it
+  R-1196, R-1198        three halls have a choice of way for the flag: Druid's (the vine or the front door way), Jade (portal, his "coral" of R-312, or
+                        bridge), Imperial (short or long). On Imperial no door is told, the flag spawns outside the base. Isle of the Dead's two runs are
+                        no choice (R-313)
+  R-438, R-456          Shadow of Haste took carriers from their base to the stand in one step until 22 October 2026: such a run went by no door and no way
 
 How a walk is read (Claude, batch read 18 section 8; no cut is set, R-465):
   the collapse route    passed when the player comes by one end of it and leaves by the other in one unbroken walk along it (DOOR_R, the engine's "at a
@@ -27,8 +33,8 @@ How a walk is read (Claude, batch read 18 section 8; no cut is set, R-465):
 Each player's way is his own, never what most of them did; the split has one way only where the players who set out on it agree.
 The replay holds no event for a gate or a teleporter: what is read is where a player walked. A locked gate nobody walks through is not read."""
 import math
-from common import DOOR_R, GROUND_JUMP, JOIN_S, SPLIT_STEP
-from hallmap import HOP_END, _seg_dist, mid
+from common import DOOR_R, GROUND_JUMP, JOIN_S, ROUTE_ENDS, SPAWN_R, SPLIT_STEP
+from hallmap import HOP_END, _seg_dist, in_poly, mid
 
 d = math.dist
 ROUTE_HALLS = {"358", "542", "533", "355", "174", "357", "534", "170"}      # R-1196: Meditation, Solitude, Uncharted, Weeping Stone, Nomad's, Imperial, Wurms, Frozen
@@ -38,6 +44,10 @@ OUT_ONLY = {"542"}                                                              
 DOORS_DO_NOT_MATTER = {"175"}                                                  # R-1198
 DOOR_OF = {"front door": "front door", "front footies": "front door", "back door": "back door", "back footies": "back door"}      # as `Moments.attempts` reads a split's door
 INSIDE = ("pit", "base")
+CHOICE = {"168": ("over the vine", "front door way"), "356": ("portal", "bridge"), "357": ("short way", "long way")}      # R-1196: Druid's, Jade, Imperial
+NO_DOOR = {"357": "not told: on Imperial Isle the flag spawns outside the base (R-1196)"}
+HASTE = "Shadow of Haste took him back to where he had cast it (R-456)"
+SHADOW_OF_HASTE = 929                                                          # its end shadow steps the player to where he cast it
 
 
 def collapse_routes(H):
@@ -225,3 +235,208 @@ def split_ways(M, x):
         out["way_back_why"] = ("those who walked back to their main team went by different ways (each in `back`)" if any(r["how"] == "with his main team" for r in back)
                                else "nobody walked back to the main team")
     return out
+
+
+# ---- a flag run's door and way (round 11, item 3, build 1)
+def _pos(M, a, u):
+    """Where player a is at second u, before the gates opened too (the tracks begin about 0:58 before 0:00); None when dead or not seen."""
+    if u >= 0: return M.P[a][u] if u <= M.T and M.AL[a][u] and M.P[a][u] else None
+    s = M.m.snap(a, u * 10)
+    return (s["x"], s["y"]) if s else None
+
+
+def _place(M, a, u, p):
+    """`Moments.place_at`; before 0:00, which it does not read, the hall's own place with his own footmen named first, all of them alive (R-391)."""
+    if u >= 0: return M.place_at(a, u)
+    H, own = M.hall, M.st.side.get(M.m.team(a))
+    k, s = H.place(p, {})
+    if k not in ("pit", "stand") and H.reach():
+        for g in ("front", "back"):
+            if any(d(p, f) <= H.reach() for f in H.footies[own][g]): return g + " footies", own
+    return k, s
+
+
+def _track(M, legs, end):
+    """The flag's own walk over these legs: [(second, carrier, where, place, whose ground)], one a second it is seen in hand. A carry stored with no end
+    of its own stops at its carrier's death or the flag's (`end`)."""
+    out = []
+    for g in legs:
+        for u in range(math.floor(g["from"]), min(int(g["to"]), M.T if end is None else int(end), M.T) + 1):
+            if u > g["from"] + SPLIT_STEP and not M.AL[g["carrier"]][max(u, 0)]: break
+            p = _pos(M, g["carrier"], u)
+            if p and (not out or u > out[-1][0]): out.append((u, g["carrier"], p, *_place(M, g["carrier"], u, p)))
+    return out
+
+
+def _step(M, a, v):
+    """What took player a more than GROUND_JUMP in the second before v, where it was no teleporter: in words."""
+    p = _pos(M, a, v)
+    cast = max((e[0] / 10 for e in M.m.o["ev"] if e[1] == "ca" and e[2] == a and e[4] == SHADOW_OF_HASTE and e[0] / 10 <= v), default=None)
+    if cast is not None and any(q and p and d(p, q) <= GROUND_JUMP for q in (_pos(M, a, int(cast) + k) for k in (-1, 0, 1))): return HASTE      # he is read once a second
+    return "he was moved in one step by neither a teleporter nor Shadow of Haste"
+
+
+def _jumps(M, S):
+    """The seconds of the track at which its carrier was moved in one step (`walk`'s own measure): {second: "by a teleporter" or `_step`'s words}."""
+    out = {}
+    for x, y in zip(S, S[1:]):
+        if x[1] != y[1] or y[0] - x[0] != 1 or d(x[2], y[2]) <= GROUND_JUMP: continue
+        tele = any(d(x[2], mid(h[0])) <= GROUND_JUMP and d(y[2], mid(h[1])) <= HOP_END for h in M.hall.hops)
+        out[y[0]] = "by a teleporter" if tele else _step(M, y[1], y[0])
+    return out
+
+
+def _at_spawn(M, tm, p):
+    """At his flag spawn, on a hall whose spawn lies at home."""
+    return str(M.hall.id) not in NO_DOOR and bool(M.spawn.get(tm)) and d(p, M.spawn[tm]) < SPAWN_R
+
+
+def _crossings(M, S):
+    """[(second, +1 toward the stand or -1 toward home, "portal" or "bridge")]: each time the track goes through a teleporter, or over a drawn bridge: onto it
+    past one end and off it past the other (Druid's Isle's drawn bridges are its vines). Onto it and back off the same end is no crossing."""
+    H, out = M.hall, []
+    for l in H.labels:
+        if l["kind"] != "area" or l["type"] != "Bridge": continue
+        pts = [tuple(q) for q in l["pts"]]
+        cx, cy = (sum(v) / len(pts) for v in zip(*pts))
+        xx, yy, xy = sum((x - cx) ** 2 for x, _ in pts), sum((y - cy) ** 2 for _, y in pts), sum((x - cx) * (y - cy) for x, y in pts)
+        w = math.atan2(2 * xy, xx - yy) / 2                        # along the bridge, the way its drawn outline is long
+        ax, ay = math.cos(w), math.sin(w)
+        if ax * (H.stand[0] - cx) + ay * (H.stand[1] - cy) < 0: ax, ay = -ax, -ay
+        past = lambda p: ax * (p[0] - cx) + ay * (p[1] - cy) > 0   # on the stand's half of it, or beyond that end
+        on = [in_poly(*x[2], pts) for x in S]
+        i = 0
+        while i < len(S):
+            if not on[i]: i += 1; continue
+            k = i
+            while k + 1 < len(S) and on[k + 1]: k += 1
+            a, b = past(S[i - 1 if i else i][2]), past(S[k + 1 if k + 1 < len(S) else k][2])      # the second before he is on it and the second after
+            if a != b: out.append((S[k][0], 1 if b else -1, "bridge"))
+            i = k + 1
+    for x, y in zip(S, S[1:]):
+        if x[1] == y[1] and y[0] - x[0] == 1 and d(x[2], y[2]) > GROUND_JUMP:
+            if any(d(x[2], mid(h[0])) <= GROUND_JUMP and d(y[2], mid(h[1])) <= HOP_END for h in H.hops): out.append((y[0], 1 if d(y[2], H.stand) < d(x[2], H.stand) else -1, "portal"))
+    return sorted(out)
+
+
+def _choice(M, tm, S, J, way, door, whole):
+    """Which of the hall's two ways a walk between base and stand went by: (way, why not). `J` its one-second steps (`_jumps`), `way` +1 to the stand, -1
+    home, `door` the own door it went by, `whole` whether it went all the way. Druid's and Jade by what R-1196 names them by, the last crossing on the way;
+    Imperial by the drawn run it followed (`Moments._flag_route`, R-403). Where Shadow of Haste took him past it, no way was walked. Any other step
+    is no reason of its own: most are a track catching up on a player (1,200 to 1,600 in a second)."""
+    hid = str(M.hall.id)
+    haste = max((u for u, w in J.items() if w == HASTE), default=None)
+    X = [] if hid == "357" else _crossings(M, S)
+    if haste is not None and not any(x[0] > haste for x in X): return None, "no way was walked: " + HASTE
+    part = "" if whole else ": the walk did not go all the way"
+    if hid == "357":
+        if way == 1: S = S[:next((i for i, x in enumerate(S) if d(x[2], M.hall.stand) <= ROUTE_ENDS), len(S)) + 1]      # to his arrival, as `flags_record` reads the route that is told
+        r = M._flag_route(tm, [x[2] for x in S])
+        return (r["name"], None) if r else (None, "his walk kept to neither of the two drawn runs" + part)
+    last = X[-1] if X else None
+    if last and last[1] == way: return (last[2] if hid == "356" else "over the vine"), None
+    if hid == "168" and whole and door == "front door": return "front door way", None
+    what = "the portal or the bridge" if hid == "356" else "the vine"
+    if last: return None, f"he crossed {what} and came back{part}"
+    return None, ("he went through neither the portal nor over the bridge" if hid == "356" else f"not over the vine, and by {'the ' + door if door else 'no door of his'}") + part
+
+
+def _run_out(M, tm, legs, taken_by, taken_at, end):
+    """The door the flag left its base by and, where the hall has a choice, the way it went to the stand: from the leg in which it is taken out (the set-off's
+    reading, R-535) to its first second in the flag stand area, over every leg between."""
+    own, hid = M.st.side[tm], str(M.hall.id)
+    out = {"who": taken_by, "t": None, "door": None, "reached_stand": None}
+    if hid in CHOICE: out["way"] = None
+    def stop(why):
+        out["door_why"] = NO_DOOR.get(hid, why)
+        if hid in CHOICE: out["way_why"] = why
+        return out
+    if taken_by is None: return stop("the flag was not taken out of its base")
+    i = next(i for i, g in enumerate(legs) if g["carrier"] == taken_by and math.floor(g["from"]) - SPLIT_STEP <= taken_at <= g["to"] + SPLIT_STEP)
+    S = _track(M, legs[i:], end)
+    if not S: return stop("no second of the carry was read")
+    n = next((j for j, x in enumerate(S) if x[3] == "stand"), None)
+    out["reached_stand"] = S[n][0] if n is not None else None
+    if n is not None: S = S[:n + 1]
+    J = _jumps(M, S)
+    at_home = lambda x: x[4] == own and x[3] in INSIDE or _at_spawn(M, tm, x[2])
+    home = at_home(S[0]) or S[0][4] == own and S[0][3] in DOOR_OF
+    door, exits = None, []
+    if not home: first = S[0]
+    for x in S:                                           # the last door he is on before he is out: a door he goes by later is not the one he left by (`Moments.way_out`)
+        ours = x[4] == own and x[3] in DOOR_OF
+        if x[0] in J:                                     # a teleporter past his door goes by that door (Jade's and Nomad's back doors run through theirs)
+            if home and not at_home(x) and (J[x[0]] == HASTE or not ours): exits.append((x[0], x[1], door if J[x[0]] != HASTE else None, J[x[0]])); home = False
+            elif J[x[0]] == HASTE: door = None
+        if at_home(x) and not home: home, door = True, None
+        if home and ours: door = DOOR_OF[x[3]]
+        elif home and x[4] == own and x[3] in INSIDE: door = None
+        elif home and not at_home(x): exits.append((x[0], x[1], door, None)); home, door = False, None
+    if exits:
+        t, a, dr, how = exits[-1]
+        out.update(t=t, who=a, door=dr)
+        if dr is None: out["door_why"] = ("out by a teleporter" if how == "by a teleporter" else "by no door: " + how) if how else "out of his base with no drawn door of his on the way"
+    elif door: out.update(t=S[-1][0], who=S[-1][1], door=door, stopped_at_door=True)      # the flag came to the door and no further
+    elif home: out["door_why"] = "the flag never left the base"
+    else: out["door_why"] = f"he took the flag up outside his base, {dict(stand='at the flag stand', **{'greater stand': 'in the greater stand area'}).get(first[3], 'on the field')}"
+    if len(exits) > 1: out["times_out"] = len(exits)      # taken out, back in and out again: the last is told, the one that went on
+    if hid in CHOICE:
+        out["way"], why = _choice(M, tm, S, J, 1, out["door"], n is not None)
+        if why: out["way_why"] = why
+    if hid in NO_DOOR: out.update(door=None, door_why=NO_DOOR[hid]); out.pop("stopped_at_door", None)
+    return out
+
+
+def _run_home(M, tm, a, t0):
+    """The door the capper (else the last carrier) comes home by: from the flag's end to his first second in his own base or pit or at his flag spawn."""
+    own, hid = M.st.side[tm], str(M.hall.id)
+    t0 = min(max(int(t0), 0), M.T)
+    out = {"who": a, "t0": t0, "t1": None, "door": None}
+    if hid in CHOICE: out["way"] = None
+    def stop(why, t=None):
+        out["t1"], out["door_why"] = t, NO_DOOR.get(hid, why)
+        if hid in CHOICE: out["way_why"] = why
+        return out
+    if not M.AL[a][t0] or any(t0 - 1 <= td <= t0 + SPLIT_STEP for td in M.st.death_times.get(a, [])): return stop("he died as the run ended", t0)
+    near = lambda p: bool(M.spawn.get(tm)) and d(p, M.spawn[tm]) < SPAWN_R
+    S, end = [], None
+    for u in range(t0, M.T + 1):
+        if not M.AL[a][u]: return stop("he died before he was home", u)
+        if not M.P[a][u]: continue
+        x = (u, a, M.P[a][u], *M.place_at(a, u)); S.append(x)
+        if (x[4] == own and x[3] in INSIDE and hid not in NO_DOOR) or near(x[2]): end = u; break
+        if u > t0 + SPLIT_STEP and any(u - 1 < q <= u for q in M.pick.get(a, ())): return stop("he took up the next flag before he was home", u)
+    if end is None: return stop("the match ended before he was home", M.T)
+    if end == S[0][0]: return stop("already at home as the run ended", end)
+    J, door = _jumps(M, S), None
+    for x in S[:-1]:
+        if x[3] in ("stand", "greater stand") or x[4] not in (own, None): door = None
+        elif x[4] == own and x[3] in DOOR_OF: door = DOOR_OF[x[3]]
+    if door is None and S[-1][4] == own and S[-1][0] not in J: door = DOOR_OF.get(S[-1][3])
+    out.update(t1=end, door=door)
+    if door is None:
+        how = next((J[x[0]] for x in reversed(S) if x[0] in J), None)
+        out["door_why"] = "home by a teleporter" if how == "by a teleporter" else "by no door: " + how if how else "home with no drawn door of his on the way"
+    if hid in CHOICE:
+        v = max((j for j, x in enumerate(S) if x[3] == "stand"), default=None)      # from his last second at the stand
+        out["way"], why = _choice(M, tm, S[v or 0:], {}, -1, door, v is not None)
+        if why: out["way_why"] = why
+    if hid in NO_DOOR: out.update(door=None, door_why=NO_DOOR[hid])
+    return out
+
+
+def run_ways(M, tm, legs, taken_by, taken_at, capper, end, back_at):
+    """A flag run's doors and ways: {"out": the door the flag left by, who carried it and when, with the way where the hall has a choice; "back": the same for
+    the capper's (else the last carrier's) walk home after it, however late, with what he was back at first (`first`: `back_at`, the one reading of a run's
+    end, R-1099); "door_matters"}. A door or way not read says why (R-460)."""
+    if M.hall is None: raise ValueError("ways: a flag run read on a hall that is not labelled (R-460)")
+    if str(M.hall.id) in ("168", "356") and not any(l["kind"] == "area" and l["type"] == "Bridge" for l in M.hall.labels):
+        raise ValueError(f"ways: {M.hall.name} has no bridge drawn: its two flag ways cannot be told apart (R-460)")
+    if str(M.hall.id) == "357" and any(sum(r["type"] == "Flag run" and r["side"] == x for r in M.hall.routes) < 2 for x in "AB"):
+        raise ValueError(f"ways: {M.hall.name} has not its two flag runs a side drawn (R-460)")
+    last = legs[-1]
+    who, t = (capper, end) if capper is not None and end is not None else (last["carrier"], last["to"] if end is None else min(last["to"], end))
+    back = _run_home(M, tm, who, t)
+    at, how = back_at(who, min(max(t, 0), M.T))
+    back["first"] = {"t": at, "how": how} if at < back["t1"] else None      # back with his main team, or on another errand, before he went home
+    return {"out": _run_out(M, tm, legs, taken_by, taken_at, end), "back": back, "door_matters": str(M.hall.id) not in DOORS_DO_NOT_MATTER}

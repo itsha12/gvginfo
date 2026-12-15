@@ -16,6 +16,8 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        (`set_off_to_pickup_s`: R-546's clock is not moved, the pickup is stored beside it, step L mend 2) (the run again after our cap is
                        this one record with both clocks, answer 2); the flag held in hand at the stand by the stand's holder (`held_at_stand`: seconds,
                        the carrier and his kind, R-1086; a field on the run, answer 3)
+                       (`ways`, round 11 item 3: the door the flag left by and the door its carrier came home by, and on Druid's Isle, Isle of Jade and
+                       Imperial Isle the way it was run, `ways.run_ways`; R-1196, R-1198)
                        (`home_carries`: every serious carry the engine reads as a part-run, R-535, or held at home, R-576, with where it lies, round 10 8a)
   flag carried at home round 10 item 8a: a flag life whose every serious carry is read as a part-run (R-535) or held at home (R-576): no flag run, no
                        double run, no end to an "after our cap" wait; stored with its reason (`why`), carriers and seconds (R-460)
@@ -680,7 +682,7 @@ def record(M, rid, S, job_stretch=None):
             taken_out_set_off=round(r["start"], 1) if r["set_off_read"] and r["legs"][1] == r["runner"] else None,
             taken_out_no_set_off=None if r["set_off_read"] and r["legs"][1] == r["runner"] else "the flag was not taken out of its base" if r["legs"][1] is None
                                  else r["no_set_off"] if r["legs"][1] == r["runner"] else "not read: he took it on from a team mate, and his own leaving for home is not read yet",
-            r1078=r1078(r))
+            r1078=r1078(r), ways=ways.run_ways(M, r["tm"], r["legs"][0], r["legs"][1], r["legs"][2], L.get("capper") if L["how"] == "captured" else None, L["end"], back_at))
         if r["double_form"] or r["after"] == "set off before our cap":
             cap_t, capper = r["cap_before"], r["capper_before"]
             e2 = back_at(capper, cap_t)[0] if capper is not None and cap_t is not None else r["end"]
