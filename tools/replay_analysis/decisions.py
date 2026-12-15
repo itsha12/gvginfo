@@ -598,7 +598,10 @@ def record(M, rid, S, job_stretch=None):
         sooner = bool(less < walk_s) if walk_s is not None else None
         return {"capper_walk_home_s": walk_s, "pace_from": "his own walks home" if own else "his team's walks home" if team else "not read: no walk home of this team is read",
                 "pickup_less_cap_s": less, "set_off_after_cap": after, "picked_up_sooner": sooner,
-                "late": (after and sooner) if after is not None and sooner is not None else None}
+                "late": (after and sooner) if after is not None and sooner is not None else None,
+                # the two tests in their order (Fable's round 11 start): set off before the cap, a double whatever the pickup (R-854, R-856; Dz v Team
+                # 6:08, picked up 26 s after the cap against a walk of 22); set off after the cap, a double only by the pickup (R-472's test)
+                "double": True if after is False else sooner if after is True else None}
 
     for tm in teams:
         Ls = [L for L in lives if L["team"] == tm]
