@@ -16,6 +16,9 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        (`set_off_to_pickup_s`: R-546's clock is not moved, the pickup is stored beside it, step L mend 2) (the run again after our cap is
                        this one record with both clocks, answer 2); the flag held in hand at the stand by the stand's holder (`held_at_stand`: seconds,
                        the carrier and his kind, R-1086; a field on the run, answer 3)
+                       (`home_carries`: every serious carry the engine reads as a part-run, R-535, or held at home, R-576, with where it lies, round 10 8a)
+  flag carried at home round 10 item 8a: a flag life whose every serious carry is read as a part-run (R-535) or held at home (R-576): no flag run, no
+                       double run, no end to an "after our cap" wait; stored with its reason (`why`), carriers and seconds (R-460)
   double run           R-1078: the second runner's set-off to both back (the capper of the life before and this runner); his pickup beside the set-off
   after our cap        one decision a cap of the team (answer 2, and digest 3's first change: no "stay" class cut by a label): from the cap to our next
                        set-off, else our next cap, else the match's end (R-1099: the wait runs from when a team stops running until its next run; step L
@@ -479,8 +482,11 @@ def record(M, rid, S, job_stretch=None):
     def home_reading(L):
         """Round 10 item 8a, step 1 (batch read 16, section 1; a field, nothing removed): the engine's own reading of each serious carry of this life on
         the seconds `_part_carries` and `_held_carries` read (every SPLIT_STEP s its carrier is alive and seen): a part-run (R-535, `M.part_run_at`), a
-        flag held at home (R-576, `M.held_at`), or neither. `not_run` names the reason when every serious carry is so read on all its seconds (R-505's
-        flag brought up stays `brought_up`); `part_carries` lists, for a life where only its first serious carries are so read, who and their seconds."""
+        flag held at home (R-576, `M.held_at`), or neither. Returns (`not_run`, `home_carries`, every carry read): `not_run` names the reason when every
+        serious carry is so read on all its seconds (R-505's flag brought up stays `brought_up`); step 2 (batch read 17, section 1): `home_carries` lists,
+        for any other life, every serious carry so read wherever it lies in the life (`where`: first, middle or last of its serious carries), with who,
+        from, to, why and its seconds, since R-1100 counts a run's seconds and these are seconds in which nobody was sent (cope v hold 14:09: a middle
+        carry, held). Nothing is cut from the run."""
         T, S = M.T, SPLIT_STEP
         ser = sorted((c for c in L["carries"] if c[0] in L["serious"]), key=lambda c: c[1])
         read = []
@@ -497,12 +503,10 @@ def record(M, rid, S, job_stretch=None):
             read.append({"carrier": b, "from": round(c[1], 1), "to": round(e0, 1), "why": why, "part_run": pr, "held": hd, "of": len(us)})
         if read and all(x["why"] for x in read):
             whys = list(dict.fromkeys(x["why"] for x in read))
-            return (whys[0] if len(whys) == 1 else "part-run and held at home (R-535, R-576)"), None
-        lead = []
-        for x in read:
-            if not x["why"]: break
-            lead.append(x)
-        return None, (lead or None)
+            return (whys[0] if len(whys) == 1 else "part-run and held at home (R-535, R-576)"), None, read
+        n = len(read)
+        home = [dict(x, where="first" if i == 0 else "last" if i == n - 1 else "middle") for i, x in enumerate(read) if x["why"]]
+        return None, (home or None), read
     for tm in teams:
         Ls = [L for L in lives if L["team"] == tm]
         prev_cap = None
@@ -543,15 +547,28 @@ def record(M, rid, S, job_stretch=None):
                          "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list})
             prev_cap = (L["end"], L.get("capper")) if L["how"] == "captured" else prev_cap
     for r in runs:
-        nxt = [q["start"] for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]]
+        nxt = [q["start"] for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]
+               and not q["home"][0] and not q["brought_up"]]                     # a carry at home (step 2) or a flag brought up is no set-off again
         if nxt: r["end"] = min(nxt); r["back_how"] = r["back_how"] + ["ran again"]
     for r in runs:
         if r["brought_up"]: continue                                   # a flag only brought up (R-505) is no run
         L = r["life"]
+        if r["home"][0]:
+            # round 10 item 8a, step 2 (batch read 16 section 1, batch read 17 section 1): a life whose every serious carry the engine reads as a
+            # part-run (R-535) or a flag held at home (R-576) is no flag run and opens no double run; it is stored under its reason, its carriers
+            # and their seconds (R-460: nothing dropped silently), and no "after our cap" wait ends on it. A captured life is not guarded (R-465):
+            # the one known (a second life `flag_lives` makes from one capture, 옷옷옷옷 v hdm 12:07) is owed to round 11's `flag_lives` mend
+            cs = r["home"][2]
+            add("flag carried at home", r["tm"], cs[0]["from"], max(x["to"] for x in cs), list(dict.fromkeys(x["carrier"] for x in cs)),
+                why=r["home"][0], carrier=cs[0]["carrier"], carries=cs, carried_s=round(sum(x["to"] - x["from"] for x in cs), 1),
+                pickup=round(r["pickup"], 1), set_off_read=r["set_off_read"], set_off=round(r["start"], 1) if r["set_off_read"] else None,
+                how=L["how"], life_end=round(L["end"], 1) if L["end"] is not None else None,
+                our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"])
+            continue
         add("flag run", r["tm"], r["start"], r["end"], r["players"], runner=r["runner"],
             runner_kind="weapon character" if weapon_character(m, r["runner"]) else monk_kind(m, r["runner"]) or "other",
             set_off_read=r["set_off_read"], no_set_off=r["no_set_off"], pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1),
-            how=L["how"], no_end=r["no_end"], not_run=r["home"][0], part_carries=r["home"][1], life_end=round(L["end"], 1) if L["end"] is not None else None,
+            how=L["how"], no_end=r["no_end"], home_carries=r["home"][1], life_end=round(L["end"], 1) if L["end"] is not None else None,
             our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"],
             wait_from_our_cap_s=round(r["start"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             pickup_from_our_cap_s=round(r["pickup"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
@@ -581,7 +598,7 @@ def record(M, rid, S, job_stretch=None):
     CL = {(x["t"], x["tm"]): x for x in flagstate.cap_links(M)}
     for i, (ct, tm) in enumerate(caps):
         nxt_cap = next((c for c, h in caps[i + 1:] if h == tm), over)
-        setoffs = [r for r in runs if r["tm"] == tm and not r["brought_up"] and r["cap_before"] is not None and abs(r["cap_before"] - ct) < 0.5]
+        setoffs = [r for r in runs if r["tm"] == tm and not r["brought_up"] and not r["home"][0] and r["cap_before"] is not None and abs(r["cap_before"] - ct) < 0.5]
         so = min(setoffs, key=lambda r: r["start"]) if setoffs else None
         t_cap = min(int(ct) + 1, over)
         f = flag(t_cap, tm)
