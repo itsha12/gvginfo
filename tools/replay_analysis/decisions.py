@@ -33,6 +33,7 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        team come to them; `jobs.split_plays`' `_split_end`), or the record's end where no split play is told; `end` says which, with
                        the attempt's own end and the play's told stretches; `players` everyone ever on it, `stretches` who was on it when, from the
                        groups (step L mend 5)
+                       (`ways`, round 11 item 3: each player's way in and his way back to his main team, `ways.split_ways`; R-1195, R-1196)
   answer to a split    the first answerer's first second defending this split (the record's answer from its told second, `facts3.split_answer`'s
                        from its arrival; another split's defence is not read, round 10 item 2a), or the split's arrival with nobody sent; one that starts
                        before the told second keeps it and says so (`stood_on_their_ground_before_told`); answerers never read defending this split
@@ -62,6 +63,7 @@ terms of item 11's record over the window, each side: on the old groups); `elsew
 `no_kill` (the job-stretch records over the window, the link only, R-1084). The usual kills on those terms are not stored here: they need item 11's
 table over the counted matches (read by folds); the seconds on each set of terms are stored so the table pass can price them."""
 import collections, statistics
+import ways
 from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_RANGE
 from energy import pool_band
 
@@ -844,7 +846,7 @@ def record(M, rid, S, job_stretch=None):
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
         if not lone: add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
             groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
-            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"], end=s["end"])
+            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"], end=s["end"], ways=ways.split_ways(M, x))
         foe = 3 - tm
         dfn = list(x["answer"].get("ids") or [])
         arr, fa_ids = FA.get((foe, x["t_in"], x["t1"], tuple(m.roles[a] for a in x["ids"])), (None, set()))
