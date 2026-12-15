@@ -995,6 +995,66 @@
     ],
     "why": "the very beginning was a split by the ranger. Then  RJT pushes RACK's flagger, it sort of ends up as a regular fight, then they push flagger again. It would be fine to call this one push (minus the beginning solo split by ranger).",
     "saved": "2026-12-15T21:17:06.985Z"
+   },
+   "8": {
+    "answers": [
+     {
+      "question": "What is this: BcS's Air Ele?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is BcS's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this player"
+     }
+    ],
+    "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "9": {
+    "answers": [
+     {
+      "question": "What is this: ohno's Water Ele and Fire Ele?",
+      "choice": "b",
+      "choice_text": "a split, or the main team pushing for NPCs"
+     },
+     {
+      "question": "Where is ohno's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this group"
+     }
+    ],
+    "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "10": {
+    "answers": [
+     {
+      "question": "What is this: NwAy's Dervish?"
+     },
+     {
+      "question": "Where is NwAy's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this player"
+     }
+    ],
+    "why": "solo split turns briefly into 1 player pushing flagger, then back to solo split. Would be fine if this was just called a split.",
+    "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "11": {
+    "answers": [
+     {
+      "question": "What is this: True's Hammer, Prot and 7 Monk?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is True's main team here?",
+      "choice": "c",
+      "choice_text": "there is no main team here"
+     }
+    ],
+    "why": "not really a clear mainteam. there is a push on the flagger, then hammer warrior runs across the map doing nothing to try to join the defence/split of true but doesn't end up merging with them and dies.",
+    "saved": "2026-12-15T21:23:48.912Z"
    }
   }
  },
