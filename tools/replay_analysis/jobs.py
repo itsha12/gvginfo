@@ -127,6 +127,20 @@ def _followed(M, tm, u, have=FLAG_AFTER_S):
     """What followed the second u for team tm at the times of FOLLOWED_S that the play's `after` does not hold (`Moments.consequence`, the same reading)."""
     return M.consequence(tm, u, tuple(h for h in FOLLOWED_S if h not in have))
 
+def _carried_at_home(M, r):
+    """Is every serious carry of this flag, on every second its carrier is seen, a part-run (R-535, `M.part_run_at`) or a flag held at home (R-576,
+    `M.held_at`): a flag carried about at home, no run (the record of decisions stores the same reading as `flag carried at home`)."""
+    n = 0
+    for c in r["carries"]:
+        if c[0] not in r["serious"]: continue
+        e0 = c[2] if c[2] is not None else M.T
+        for u in range(max(int(c[1]), 0) // SPLIT_STEP * SPLIT_STEP, min(int(e0), M.T) + 1, SPLIT_STEP):
+            if not (M.AL[c[0]][u] and M.P[c[0]][u]): continue
+            if not (M.part_run_at(c[0], u) or M.held_at(c[0], u)): return False
+            n += 1
+    return n > 0
+
+
 def _flag_rows(M):
     """The flags that were run, each with when its runner went for it: the second he set off for his spawn
     (run_starts: his walk there, not the last time he stood with his team, which can be a minute earlier), else the
@@ -138,6 +152,7 @@ def _flag_rows(M):
     pin = lambda tm, t: any(k == tm and a <= t <= b for k, a, b in pinned(M))
     splits = [x for x in M.attempts() if x["kind"] == "split"]
     others = [tuple(x["pts"][0]) for x in (M.hall.labels or []) if x.get("type") == "Flag stand" and x.get("pts") and d(tuple(x["pts"][0]), M.hall.stand) > 500]
+    M.r472_count = []                                                     # round 11 item 1, step 3b: every second runner gone by the cap, with what R-472's exclusion read of him (a count; nothing reads it)
     first_leg = {}                                                        # ... and, for a second runner told from his going back (R-485), the flag he left his team mate capping
     from_start = set()                                                    # ... and the flags that are a double run from their start (the pair is one run, told when it starts)
     second = set()                                                        # a double run is a pair of runs (his marks, cope v Team 2:43: "derv 1 going back for next flag before 2 warrior has even capped"): the flag its second player goes back for is part of it
@@ -146,7 +161,10 @@ def _flag_rows(M):
         if not by_form and f["how"] != "captured": continue
         r2 = min((q for q in M.run_starts() if q["tm"] == f["tm"] and q["pickup"] > int(f["end"]) - 2), key=lambda q: q["pickup"], default=None)
         went_at = r2 and next((v for v in (r2["set_off"], r2["waited"], r2["pickup"]) if v is not None), None)
-        if not by_form:
+        # R-1210: a player resed at his base, or home from a split, is the second runner when he takes the next flag up sooner than the capper could have,
+        # whether or not a walk home is read on him and whenever it began (`Moments.home_second_runner`, the record's own pickup test; `home`: which of the two)
+        home = M.home_second_runner(r2) if r2 is not None and f["how"] == "captured" and not M.not_run(r2) else None
+        if not by_form and home is None:
             # A double run is told from when its second player goes back (R-485; R-472: "a second player goes back to run the next flag while the first is
             # still capping"), whatever the flag's own record says of its form: that record (`flag_lives`) asks where the next runner stood at the capture,
             # nearer his spawn than the stand, and a player who turned for home a few seconds before the cap still stands nearer the stand. So a team mate
@@ -157,8 +175,25 @@ def _flag_rows(M):
             # his own cap), and a player who was at home already, and takes the next flag, is told by the form as before (DOUBLE_NEXT_S)
             if r2 is None or r2["set_off"] is None or M.m.roles[r2["a"]] == f["capper"] or M.not_run(r2) or pin(f["tm"], r2["set_off"]) or pin(f["tm"], r2["pickup"]): continue
             went_at = r2["set_off"]
-        # ... a second player who goes back to run the next flag (his account of hdm v hook 5:52 to 7:24: hook's Mesmer "already on the way"); a player who is home because he came back from a split is not one (R-472)
-        if r2 is not None and not any(x["tm"] == f["tm"] and a_ == r2["a"] and any(s_ <= went_at and e_ >= went_at - SPLIT_GAP_S for s_, e_ in _spans(qm)) for x in splits for a_, qm in zip(x["ids"], x["members"])):
+        # ... a second player who goes back to run the next flag (his account of hdm v hook 5:52 to 7:24: hook's Mesmer "already on the way"). Where he came
+        # from does not matter (R-1210, which takes back the exclusion of a player "home anyway" in R-472 and R-1078, Claude's reading): a player on his own
+        # team's split who leaves it for home with a walk still before him was sent back (hdm v hook 6:38: hook's Mesmer leaves hook's 8 Monk and Dervish
+        # out on the map, goes home and lifts the next flag at 7:26, Ritualist 2 capping at 7:07: a hook double run); one whose split came home with him
+        # is asked R-472's test, the pickup (`home`; hdm v 옷옷옷옷 6:38 and 18:21, "I think those should be double run, no?"). But a player whose flag is only carried about at home, a part-run or a
+        # flag held at home (R-535, R-576), has run nothing: there is no second run to pair (Team v Crew 3:59: Crew's Monk 1, home to defend, carries
+        # the next flag about his base from 4:08 to 4:27). Every case is kept on `M.r472_count` with what was read, for the count
+        if r2 is not None:
+            on = [x for x in splits if x["tm"] == f["tm"] and any(a_ == r2["a"] and any(s_ <= went_at and e_ >= went_at - SPLIT_GAP_S for s_, e_ in _spans(qm)) for a_, qm in zip(x["ids"], x["members"]))]
+            left_it = r2["set_off"] is not None and went_at == r2["set_off"] and r2.get("left_team") is not None      # he left his team mates with a walk home still before him (`left_team`)
+            at_home = _carried_at_home(M, r2)
+            if went_at <= int(f["end"]) + SPLIT_STEP or home is not None:
+                u_ = min(max(int(went_at), 0), M.T)
+                M.r472_count.append({"tm": f["tm"], "capper": f["capper"] or f["runner"], "second": m.roles[r2["a"]], "cap": int(f["end"]), "went_at": int(went_at), "set_off": r2["set_off"], "walk_from": r2.get("walk_from"),
+                                     "pickup": r2["pickup"], "by_form": by_form, "on_split": bool(on), "left_it": left_it, "carried_at_home": at_home, "home": home,
+                                     "stood": list(M.place_at(r2["a"], u_)) if M.AL[r2["a"]][u_] and M.P[r2["a"]][u_] else None,
+                                     "split_others": [[m.roles[a_], max(e_ for s_, e_ in _spans(qm))] for x in on for a_, qm in zip(x["ids"], x["members"]) if a_ != r2["a"]],
+                                     "excluded_before": bool(on), "excluded_now": bool((on and not left_it and home is None) or at_home)})
+        if r2 is not None and not (on and not left_it and home is None) and not at_home:
             # ... and at the opening, where the first flag is one decision from the gates to its cap (R-479), a second player who turns back for the next flag before that
             # cap makes it a double run (his mark, Men v RACK 0:00, Classic: "Men double ran with warrior waiting back": Hammer A turns back at 0:04 and waits at the spawn from 0:12, the first flag capped at 0:30)
             if went_at <= int(f["start"]) + SPLIT_STEP or (f["pregame"] and went_at <= int(f["end"]) + SPLIT_STEP): second.add((f["tm"], int(f["start"])))
@@ -170,8 +205,9 @@ def _flag_rows(M):
             # opening's run, the play from RACK's cap said "RACK stays")
             their_first = next((u for u, h in M.st.caps if h != f["tm"]), None)
             if went_at <= int(f["start"]) + SPLIT_STEP or (f["pregame"] and went_at <= int(f["end"]) + SPLIT_STEP and (their_first is None or M._went_to_run(r2) <= their_first + SPLIT_STEP)): from_start.add((f["tm"], int(f["start"])))
-            if went_at <= int(f["end"]) + SPLIT_STEP and not by_form: first_leg[(f["tm"], int(r2["pickup"]))] = {"runner": f["capper"] or f["runner"], "e": int(f["end"])}
-            if went_at <= int(f["end"]) + SPLIT_STEP: second.add((f["tm"], int(r2["pickup"])))                     # ... and it is a double run only from then (R-484; his mark, RJT v RACK 1:41: "derv single runs twice"): the first run of the pair is a single run when the other team decides against it. The second player has to have gone back by the cap (R-472: "while the first is still capping"; his mark, Men v Crew 11:32, "a single run half run for Men": the AoB Derv caps at 11:36 and the Ranger sets off at 11:43)
+            by_cap = went_at <= int(f["end"]) + SPLIT_STEP or home is not None      # gone back by the cap, or, resed or home from a split, the pickup sooner than the capper's (R-1210)
+            if by_cap and not by_form: first_leg[(f["tm"], int(r2["pickup"]))] = {"runner": f["capper"] or f["runner"], "e": int(f["end"])}
+            if by_cap: second.add((f["tm"], int(r2["pickup"])))                     # ... and it is a double run only from then (R-484; his mark, RJT v RACK 1:41: "derv single runs twice"): the first run of the pair is a single run when the other team decides against it. The second player has to have gone back by the cap (R-472: "while the first is still capping"; his mark, Men v Crew 11:32, "a single run half run for Men": the AoB Derv caps at 11:36 and the Ranger sets off at 11:43)
     for f in M.flags_record():
         r = next((rs[k] for k in ((f["tm"], int(f["start"]) + dt) for dt in (0, -1, 1)) if k in rs), None)
         s0, runner, pick, ids, carries = int(f["start"]), f["runner"], int(f["start"]), f["ids"], (r["carries"] if r is not None else [])
@@ -213,8 +249,9 @@ def _flag_rows(M):
                 # where it was taken up, with that player (RJT v RACK 4:37)
                 first = [c for c in r["carries"] if c[2] is not None and c[2] <= r["first_end"]]
                 if left: first = [c for c in first if c[2] > HANDOFF_GAP_S]      # what was put down as the gates opened was not carried in the match
-                if (went or left) and M.travelled(f["tm"], first) and not brought:
-                    out.append(dict(f, runner=runner, s0=min(int(r["moment"]) if went else s0, s0, int(r["first_end"])), pick=pick, e=int(r["first_end"]), how="put down", form=None, ids=[a for a in ids if a in r["first_ids"]] or r["first_ids"], held_s=0, other_stand=False, double=dbl, soh=soh))
+                home2 = dbl and not went and M.home_second_runner(r) is not None      # R-1210: a second runner resed at his base or home from a split did not walk back for the flag; what he carried before it lay is his run all the same (R-505: "a player who dies, is resurrected at the base and runs a flag")
+                if (went or left or home2) and M.travelled(f["tm"], first) and not brought:
+                    out.append(dict(f, runner=runner, s0=min(int(r["moment"]) if went else s0, s0, int(r["first_end"])), pick=pick, e=int(r["first_end"]), how="put down", form=None, ids=[a for a in ids if a in r["first_ids"]] or r["first_ids"], held_s=0, other_stand=False, double=dbl, soh=soh, first_leg=lead_ if dbl else None))
                 if left: left_at, pre_row = int(r["first_end"]), False
                 if brought: pre_row = False
                 s0, runner, pick, ids, dbl = int(r["under_way"]), m.roles[r["out_by"]], int(r["chain"]), r["chain_ids"], False
