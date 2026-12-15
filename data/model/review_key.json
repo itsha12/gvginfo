@@ -7916,7 +7916,30 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hook",
+      "start": [
+       900,
+       912
+      ]
+     },
+     "want": {
+      "scenario~": "hold double run"
+     },
+     "was": "hook v hold 15:06 (R-1211): 'Hook v hold is a double run.': hold's double run, first runner the Prot (caps 15:01), second runner the Ritualist (home all along, picks up at 15:16)"
+    }
+   ],
+   "answered": {
+    "on": "2026-12-15",
+    "asked": "hook v hold 14:55 to 15:40 (https://tolkano.com/match/1793562839928070), a double run or a single run? hold's Prot caps at 15:01; hold's Ritualist, already home, picks up the next flag at 15:16, about 11 s sooner than the Prot could have, and puts it down at 15:36; nobody caps it. a) double (recommended: R-472's test, sooner than the first runner could have), or b) single.",
+    "said": "Hook v hold is a double run.",
+    "ruling": "R-1211",
+    "reading": "A hold double run: first runner the Prot, second runner the Ritualist, home all along, who picks up the next flag sooner than the Prot could have."
+   },
+   "note": "His mark 'right' was on this row told as a single run ('They single run (hold's Ritualist)'); as to the name of the run it no longer holds: it is a double run (his answer of 2026-12-15, R-1211). The mark is kept as he gave it; his mark on hook's stay, under calls, stands."
   },
   {
    "id": "w2-4629-38",
