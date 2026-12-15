@@ -173,6 +173,7 @@ class Moments:
         self._ep = None
         self._bu = {}                                         # run record -> (brought up with the team, when it first stands at the stand) (R-505)
         self._hd = None                                       # (player, second): a flag held at home inside his team: a flag in hand, no run (R-576); built by run_starts
+        self._cto = {}                                      # (player, pickup, None): when a carry with no put-down recorded ended (`carry_to`)
         self._pr = None                                       # (player, second): a defender carries his flag about on his own ground: a part-run, not a run (R-535); built by run_starts
         self._heldout = {}                                    # (team, second) -> the players out of their own base while it is held in (R-506)
         self._fi, self._mv, self._sf, self._gr, self._und = None, None, None, None, None
@@ -3961,7 +3962,9 @@ class Moments:
         """The second the carry c (player, pickup, put-down or None) ended: its put-down or capture, else `carry_end` in the flag life that holds it,
         one of `lives` (all of the match's, `flag_lives`, where none is given)."""
         if c[2] is not None: return c[2]
-        return next(self.carry_end(L, j)[0] for L in (lives or self.flag_lives()) for j, x in enumerate(L["carries"]) if tuple(x[:3]) == tuple(c[:3]))
+        k = tuple(c[:3])
+        if k not in self._cto: self._cto[k] = next(self.carry_end(L, j)[0] for L in (lives or self.flag_lives()) for j, x in enumerate(L["carries"]) if tuple(x[:3]) == k)
+        return self._cto[k]
 
     def _held_carries(self, L):
         """The seconds of this flag's carries in which it is held at home (R-576: "definitely not a flag run; he just holds the flag for a bit whilst he
@@ -4588,7 +4591,7 @@ class Moments:
             if self.not_run(r): continue                      # only brought up with the team (R-505)
             if self.not_run_first(r) and t + READ_TO < r["chain"]: continue      # ... or not yet taken up again by the player who runs it
             if t - 10 <= self._went_to_run(r) <= t + READ_TO and not self._held_first(r): out.add(r["runner"])      # (a pickup held at home sends nobody, R-576)
-            out |= {a for a, s0, e0 in r["carries"] if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and (e0 is None or e0 >= t - 10) and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 is not None and e0 >= t))}
+            out |= {a for a, s0, e0 in ((c[0], c[1], self.carry_to(c)) for c in r["carries"]) if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and e0 >= t - 10 and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 >= t))}
         return out
 
     def brought_up(self, r, upto=None):
@@ -4617,11 +4620,11 @@ class Moments:
                 main = [b for b in self.main_team(tm, u) if b != a and self.AL[b][u]]
                 return len(main) >= 2 and sum(hg(b, u) for b in main) >= len(main) - 1
             mates = lambda a: [b for b in self.st.players[tm] if b != a]
-            cs = sorted((c for c in r["carries"] if c[0] in r["serious"] and (upto is None or (c[2] is not None and c[2] <= upto))), key=lambda c: c[1])
+            cs = sorted((c for c in ((c[0], c[1], self.carry_to(c)) for c in r["carries"]) if c[0] in r["serious"] and (upto is None or c[2] <= upto)), key=lambda c: c[1])
             ok, lost, held, worst, reach, first = True, 0, 0, 0, None, True
             for a, s0, e0 in cs:
                 if reach is not None: break
-                for u in range(max(int(s0), 0) // SPLIT_STEP * SPLIT_STEP, min(int(e0 if e0 is not None else T), T) + 1, SPLIT_STEP):
+                for u in range(max(int(s0), 0) // SPLIT_STEP * SPLIT_STEP, min(int(e0), T) + 1, SPLIT_STEP):
                     if not self.AL[a][u] or not self.P[a][u]: continue
                     if self.hall is not None and self.place_at(a, u)[0] in ("stand", "greater stand"): reach = u; break
                     home = hg(a, u) and team_home(a, u)
@@ -4740,7 +4743,7 @@ class Moments:
             if self.not_run(r): continue                      # only brought up with the team: nobody is running it (R-505)
             if self.not_run_first(r) and t + READ_TO < r["chain"]: continue
             went = t - 10 <= self._went_to_run(r) <= t + READ_TO and not self._held_first(r)
-            who = [a for a, s0, e0 in sorted(r["carries"], key=lambda c: c[1]) if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and (e0 is None or e0 >= t - 10) and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 is not None and e0 >= t))]
+            who = [a for a, s0, e0 in sorted(((c[0], c[1], self.carry_to(c)) for c in r["carries"]), key=lambda c: c[1]) if a in r["serious"] and not self.held_at(a, max(s0, 0)) and s0 <= t + READ_TO and e0 >= t - 10 and (s0 >= t - 10 or self.carrying(a, min(t + READ_FROM, self.T)) or (r.get("how") == "captured" and a == r["runner"] and e0 >= t))]
             if went:                                          # the player who went back for it comes first, then whoever carried it after him, in order
                 first = r["a"] if r["a"] in [c[0] for c in r["carries"]] else r["runner"]
                 who = [first] + [a for a in who if a != first] + ([r["runner"]] if r["runner"] not in who and r["runner"] != first else [])
