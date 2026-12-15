@@ -149,8 +149,8 @@ class Match:
           how "unseen hand-on"    else the next event of his team's flag by a team mate (a pickup, put-down or capture: it had left his hands);
           how "unseen capture"    and never past his team's next capture (`objectives.flagstand_captures`, which holds every capture by team, also those the
                                   observer named no player for): a team has one flag (R-339), and once it is capped he no longer holds it. "unseen capture"
-                                  where he stands at the stand that second, else "unseen hand-on". A later pickup of his that had been joined to that carry
-                                  is the next flag, and a carry of its own;
+                                  where he stands at the stand that second, else "unseen hand-on";
+        a later pickup of his that had been joined to a carry so closed is a carry of its own: he took the flag up again, or it is the next flag;
           how "in hand at the end" else the match's last second.
         A put-down or capture with no open pickup of his is a pickup the observer missed: that carry stays missing (nothing is guessed,
         R-460) and the event is counted in `flag_holes`. Flag objects are read for a match read from a stored replay (`load`,
@@ -177,15 +177,16 @@ class Match:
                 if s < t < bound and (q := self.snap(a, t)) is not None and math.dist((q["x"], q["y"]), pos) < RETURN_R:
                     return dict(s=s, e=t, a=a, how="unseen put-down")
             if (u := died(a, s, bound)) is not None: return dict(s=s, e=u, a=a, how="unseen death")
-            if cap is not None: return dict(s=s, e=cap, a=a, how="unseen capture" if (q := self.snap(a, cap)) is not None and math.dist((q["x"], q["y"]), self.stand) < STAND_R else "unseen hand-on", capped=True)
+            if cap is not None: return dict(s=s, e=cap, a=a, how="unseen capture" if (q := self.snap(a, cap)) is not None and math.dist((q["x"], q["y"]), self.stand) < STAND_R else "unseen hand-on")
             if nxt is not None: return dict(s=s, e=nxt, a=a, how="unseen hand-on")
             return dict(s=s, e=upto, a=a, how="in hand at the end")
 
         def close(a, picks, upto):
-            """An open carry of a that none of his events closes, with every pickup joined to it: one carry, and after his team's capture the next flag's."""
+            """An open carry of a that none of his events closes, with every pickup joined to it: closed by what the replay shows, and his next pickup after
+            that close begins the next carry (BcS v MBP: the 8 Monk puts it down at 14:28, takes it again at 15:29 and puts it down at 15:51)."""
             while picks:
-                c = unseen(a, picks[0], upto); capped = c.pop("capped", False); out.append(c)
-                picks = [p for p in picks if p > c["e"]] if capped else []
+                out.append(c := unseen(a, picks[0], upto))
+                picks = [p for p in picks if p > c["e"]]
 
         for t, typ, a in ev:
             if typ == "flag_picked_up":

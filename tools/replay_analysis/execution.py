@@ -4275,8 +4275,8 @@ def _split_defended(E, a, t0, t1, rs):
     not a push on him; players who come for a flagger already on his run are the push. A pusher crossed for him unless he crossed before the run began.
     Returns the reading of the span: {run, run_from, pickup, gone, pushers: [{who, id, crossed, stays_s, died, before, stays}], split}, `split` true where
     one pusher both crossed before the run began and stayed SPLIT_GAP_S after the flag had gone, or died there; None where the span has no carry of his
-    to read it on (the span stays a push, and its rows say so: `r530` None). `end_not_known`, only where the record has no put-down for the carry: what
-    bounds it (`Moments.carry_end`), the end in `run` being then the latest second it can have run to (R-460).
+    to read it on (the span stays a push, and its rows say so: `r530` None). Only where the record has no put-down for the carry (`Moments.carry_end`,
+    R-460): `end_read`, what the replay shows ended it, or `end_not_known`, what bounds it, the end in `run` being then the latest second it can have run to.
       the run          the runner's carry under the span's first push record when he was carrying, else his next pickup (going back, at his spawn);
                        a carrier who took the flag over from a team mate (`Moments.handed_on`) is on the run begun by the first of those hands; it
                        began at that first runner's set-off (`Moments.run_starts`, the flag life's first run) where one is read, else at his pickup;
@@ -4295,7 +4295,7 @@ def _split_defended(E, a, t0, t1, rs):
     if r0["doing"] == "carrying": c = next((c for c in cs if c[0] - 1 <= r0["t"] <= M.carry_end(c[1], c[2])[0] + 1), None)
     else: c = next((c for c in cs if c[0] >= r0["t"] - 1), None)
     if c is None: return None
-    pk, (ce, no_end) = c[0], M.carry_end(c[1], c[2])
+    pk, (ce, how_end) = c[0], M.carry_end(c[1], c[2])
     # the run he is on: a carrier who took the flag over from a team mate (`Moments.handed_on`, the one reading of it) is on the run that began with the
     # first of those hands (HC v Men 21:34: the Stand Mes takes up the Mes/A's flag); a flag taken up again after it was left is a run from there
     cl = [tuple(x[:3]) for x in c[1]["carries"]]
@@ -4323,7 +4323,7 @@ def _split_defended(E, a, t0, t1, rs):
         before = x < began
         P.append({"who": m.roles[b], "id": b, "crossed": x, "stays_s": st_s, "died": died, "before": before, "stays": (st_s or 0) >= SPLIT_GAP_S or died})
     return {"run": [round(pk, 1), round(ce, 1)], "run_from": round(began, 1), "set_off": so is not None, "pickup": round(pk, 1), "gone": gone, "pushers": P,
-            "split": any(p["before"] and p["stays"] for p in P), **({"end_not_known": no_end} if no_end else {})}
+            "split": any(p["before"] and p["stays"] for p in P), **how_end}
 
 
 SNARE_KINDS = ("snare unused", "snare used")
