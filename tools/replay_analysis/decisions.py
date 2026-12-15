@@ -540,7 +540,7 @@ def record(M, rid, S, job_stretch=None):
         read = []
         for c, j in ser:
             b = c[0]
-            e0, no_put = M.carry_end(L, j)                              # a carry with no put-down recorded is read to the latest second he can have had it, and says so
+            e0, how_end = M.carry_end(L, j)                             # a carry with no put-down recorded says how its end is read, or that it is not known
             us = [u for u in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S) if M.AL[b][u] and M.P[b][u]]
             pr = sum(1 for u in us if M.part_run_at(b, u)); hd = sum(1 for u in us if M.held_at(b, u))
             either = sum(1 for u in us if M.part_run_at(b, u) or M.held_at(b, u))
@@ -548,7 +548,7 @@ def record(M, rid, S, job_stretch=None):
             if us and pr == len(us): why = "part-run (R-535)"
             elif us and hd == len(us): why = "held at home (R-576)"
             elif us and either == len(us): why = "part-run and held at home (R-535, R-576)"
-            read.append({"carrier": b, "from": round(c[1], 1), "to": round(e0, 1), "why": why, "part_run": pr, "held": hd, "of": len(us), **({"end_not_known": no_put} if no_put else {})})
+            read.append({"carrier": b, "from": round(c[1], 1), "to": round(e0, 1), "why": why, "part_run": pr, "held": hd, "of": len(us), **how_end})
         if read and all(x["why"] for x in read):
             whys = list(dict.fromkeys(x["why"] for x in read))
             return (whys[0] if len(whys) == 1 else "part-run and held at home (R-535, R-576)"), None, read
