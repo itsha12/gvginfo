@@ -2941,15 +2941,24 @@ def _split_answer(s, read):
     return size, "mirror" if n == k else "add one" if n == k + 1 else "two or more extra"
 
 
+def _two_groups_split(p):
+    """A part of the team told as a split from the two-groups record (round 11, `Moments.two_group_plays`): it has no split record and no judged job yet, so no
+    report of the split family reads it. It is set aside by this mark alone, and counted where the family says what it set aside; a split play without a record and without it still stops the run (R-460)."""
+    return bool(p.get("two_groups"))
+
+
 def split_cases(D, M, B):
     """One case a split, from the side of the team it is sent against: the answer it had met at each read, the split's own account (NPCs it took, deaths on it
     and among its defenders) and the hard results over the whole map on the fixed record with their price, from prices that never saw its match."""
     by, out, skipped = {}, [], collections.Counter()
     for p in D["plays"]:
         if p["play"] != "split" or p.get("change"): continue
+        if _two_groups_split(p):
+            if p["side"] == "attacker": skipped["a split told from the two-groups record, its answer not read yet"] += 1      # once a split: its attacker's row
+            continue
         if "split" not in p: raise ValueError(f"split play {p['id']} carries no split record: run moments.py all again on this engine (R-460)")
         if "at_told" in p and p["side"].startswith("defender"): by.setdefault((p["rid"], p["split"]["id"]), p)
-    seen = {(p["rid"], p["split"]["id"]) for p in D["plays"] if p["play"] == "split" and not p.get("change")}
+    seen = {(p["rid"], p["split"]["id"]) for p in D["plays"] if p["play"] == "split" and not p.get("change") and not _two_groups_split(p)}
     skipped["no row of the defending team in its first told stretch"] = len(seen) - len(by)
     for (rid, sid), p in sorted(by.items()):
         m, s, st, af = M[rid], p["split"], p["at_told"]["state"], p["at_told"]["after"]
@@ -6122,7 +6131,7 @@ def split_accounts(D, M, B, test=True):
     play = {p["id"]: p for p in D["plays"] if p["play"] == "split"}
     first = {}
     for p in D["plays"]:                                       # the splitting team's own play of its first stretch: who is on it and by which door
-        if p["play"] != "split" or p.get("change") or p["side"] != "attacker": continue
+        if p["play"] != "split" or p.get("change") or p["side"] != "attacker" or _two_groups_split(p): continue
         k = (p["rid"], p["split"]["id"])
         if k not in first or (p["t0"], "at_told" not in p) < (first[k]["t0"], "at_told" not in first[k]): first[k] = p
     by_s = collections.defaultdict(list)
@@ -6147,7 +6156,7 @@ def split_accounts(D, M, B, test=True):
     runs = {k: sorted(v, key=lambda x: (x[0], x[1], x[2] or "")) for k, v in runs.items()}
     defs = collections.defaultdict(list)                       # {(match, split): (from, to, who)} of the defending team's plays of each split, to name its defenders
     for p in D["plays"]:
-        if p["play"] == "split" and p["side"] == "defender" and p.get("who"): defs[(p["rid"], p["split"]["id"])].append((p["t0"], p["t1"], list(p["who"])))
+        if p["play"] == "split" and p["side"] == "defender" and p.get("who") and not _two_groups_split(p): defs[(p["rid"], p["split"]["id"])].append((p["t0"], p["t1"], list(p["who"])))
     out = collections.defaultdict(list)
     Xu = {"M": M, "split": [c for c in C if c["scenario"]]}      # the split family as `usual_lines` reads it: the usual result of an answer at his time
     for c in sorted(C, key=lambda c: (c["rid"], c["t"], c["sid"])):
