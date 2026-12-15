@@ -18,7 +18,9 @@ How a walk is read (Claude, batch read 18 section 8; no cut is set, R-465):
                         door" distance, is "along it"). Not the length walked: a player pacing between his front door and the stand walks most of a
                         route's length and goes nowhere by it. One who turns round on it has not passed it (Men v hold 6:11, the Dervish: on the route to
                         0.6 of it, back, and in by the front door; 5:18, the Hammer: end to end). The share of the route he came along is stored for every walk
-  a teleporter          one second's step of more than GROUND_JUMP from a drawn teleporter's way in to its way out (HOP_END from each)
+  a teleporter          one second's step of more than GROUND_JUMP from a drawn teleporter's way in to its way out (HOP_END from each);
+                        a step the other way through a one-way one is not a teleporter, and stays in `jumps_not_read`. On Isle of Solitude it only takes a player
+                        out of a base (R-309): his own as he splits, or theirs as he goes back
   the stand areas       he stood at the flag stand or in the greater stand area on the walk
 
 Each player's way is his own, never what most of them did; the split has one way only where the players who set out on it agree.
@@ -31,6 +33,7 @@ d = math.dist
 ROUTE_HALLS = {"358", "542", "533", "355", "174", "357", "534", "170"}      # R-1196: Meditation, Solitude, Uncharted, Weeping Stone, Nomad's, Imperial, Wurms, Frozen
 MID_WORD = {"357": "over the bridge"}                                          # R-388
 GATE_HALLS = {"355"}                                                           # R-315; Meditation's drawn gates lie on none of its routes or doors, and no ruling names a way through them
+OUT_ONLY = {"542"}                                                              # R-309: Solitude's teleporters go one way, from beside a Guild Lord out to the field, never into a base
 DOORS_DO_NOT_MATTER = {"175"}                                                  # R-1198
 DOOR_OF = {"front door": "front door", "front footies": "front door", "back door": "back door", "back footies": "back door"}      # as `Moments.attempts` reads a split's door
 INSIDE = ("pit", "base")
@@ -89,7 +92,8 @@ def walk(M, a, t0, t1):
     for v, h in tele:
         if net and d(mid(net[-1][1][1]), mid(h[0])) <= HOP_END and d(mid(net[-1][1][0]), mid(h[1])) <= HOP_END: net.pop()
         else: net.append((v, h))
-    tele = [{"t": v, "whose": whose(H.side(mid(h[0]))), "way": (v, h) in net} for v, h in tele]
+    at = {u: p for u, p in S}
+    tele = [{"t": v, "whose": whose(H.side(mid(h[0]))), "way": (v, h) in net, "start": [round(c) for c in at[v - 1]], "end": [round(c) for c in at[v]]} for v, h in tele]
     return {"routes": routes, "teleporters": tele, "stand_areas": stand, "jumps_not_read": lost}
 
 
@@ -103,7 +107,8 @@ def _by(M, w):
             t = min(r["passes"][-1][0] for r in P)
             out.append((t, MID_WORD.get(hid, "through mid") + (" and the gate" if hid in GATE_HALLS else "")))
     elif w["stand_areas"] is not None: out.append((w["stand_areas"], "through mid"))      # R-385's fallback (R-1195)
-    for x in [x for x in w["teleporters"] if x["way"]][:1]: out.append((x["t"], "by a teleporter"))
+    for x in [x for x in w["teleporters"] if x["way"]][:1]:
+        out.append((x["t"], f"out of {'his own' if x['whose'] == 'own' else 'their'} base by the teleporter" if hid in OUT_ONLY else "by a teleporter"))
     return [s for _, s in sorted(out)]
 
 
