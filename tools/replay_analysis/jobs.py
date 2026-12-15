@@ -2317,6 +2317,13 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         kill_on = can_kill(dmg_own, monks_their)                          # R-457 in the main fight too (his marks, hdm v hook 4:12, 6:52: "2 damage v 2 monks again")
         kw = dict(source=src, numbers_side=side, call=c, numbers=x["scenario"]["parts"]["numbers"], numbers_end=int(e["last"]))
         kw.update(_numbers_at(M, tm, int(t), e))
+        tr_, was_ = [], e["was"]
+        for i_, c_ in enumerate(e["ns"]):
+            u_ = int(e["start"]) + i_ * SPLIT_STEP; now_ = e["at"].get(u_)
+            if c_ is None or now_ is None: tr_.append([u_, None]); continue
+            sh_ = 3 - e["adv"]; w_ = M._short_why(sh_, frozenset(a for a in now_ if M.m.team(a) == sh_), u_)
+            tr_.append([u_, list(c_), w_[1], dict(w_[0]), [M.m.team(a) for a in was_ - now_ if not M.AL[a][u_]], [M.m.team(a) for a in was_ - now_ if M.AL[a][u_]], [M.m.team(a) for a in now_ - was_]]); was_ = now_
+        kw["count_trace"] = tr_
         if _by_second():                                                  # step 7a: two fights may be read at once (`Moments._numbers`). Keys only, no word changed: a play of the second
             # fight says so, and a play whose seconds overlap a numbers stretch of the other fight by more than one reading carries that stretch beside it: its counts
             # at the play's first second (this play's team first), its place, its first and last second (the longest overlap, where there are several)
