@@ -357,6 +357,7 @@ def _run_out(M, tm, legs, taken_by, taken_at, end):
     if not S: return stop("no second of the carry was read")
     n = next((j for j, x in enumerate(S) if x[3] == "stand"), None)
     out["reached_stand"] = S[n][0] if n is not None else None
+    full = S
     if n is not None: S = S[:n + 1]
     J = _jumps(M, S)
     at_home = lambda x: x[4] == own and x[3] in INSIDE or _at_spawn(M, tm, x[2])
@@ -381,7 +382,7 @@ def _run_out(M, tm, legs, taken_by, taken_at, end):
     else: out["door_why"] = f"he took the flag up outside his base, {dict(stand='at the flag stand', **{'greater stand': 'in the greater stand area'}).get(first[3], 'on the field')}"
     if len(exits) > 1: out["times_out"] = len(exits)      # taken out, back in and out again: the last is told, the one that went on
     if hid in CHOICE:
-        out["way"], why = _choice(M, tm, S, J, 1, out["door"], n is not None)
+        out["way"], why = _choice(M, tm, full if hid == "357" else S, J, 1, out["door"], n is not None)
         if why: out["way_why"] = why
     if hid in NO_DOOR: out.update(door=None, door_why=NO_DOOR[hid]); out.pop("stopped_at_door", None)
     return out
