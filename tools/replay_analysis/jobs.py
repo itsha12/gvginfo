@@ -944,6 +944,20 @@ def split_acts(M, foe, times, Ss, mates, who):
     return out
 
 
+def act_stretches(acts, times):
+    """One player's acts (`split_acts`) as stretches [act, from, to] over `times`, a flag act by its kind."""
+    L = []
+    for k in SPLIT_ACTS:
+        run = None
+        for u in times:
+            v = acts[k].get(u)
+            v = v if isinstance(v, str) else k if v else None
+            if run and v == run[0] and run[2] == u - SPLIT_STEP: run[2] = int(u)
+            elif v: run = [v, int(u), int(u)]; L.append(run)
+            else: run = None
+    return L
+
+
 FLAG_HOME = ("going back", "at the spawn", "carrying")      # the kinds of "flag" in which he is home for his flag
 
 
@@ -994,18 +1008,7 @@ def split_defenders(M):
             cd = [b for b in c["came_d"] if not any(f0 <= c["a1"] <= f9 and b in nm for f0, f9, nm in F["fc_names"])]
             if cd: chg.append({"at": int(c["a1"]), "came": [role[b] for b in cd], "turned": [None if c["pt"].get(b) is None else int(c["pt"][b]) for b in cd], "judged": [c["k_judge"], c["n_judge"]],
                                "call": "collapse" if c["n_judge"] >= c["k_judge"] + 1 else "join"})
-        stretch = {}
-        for b in who:
-            L = []
-            for k in SPLIT_ACTS:
-                run = None
-                for u in times:
-                    v = A[b][k].get(u)
-                    v = v if isinstance(v, str) else k if v else None
-                    if run and v == run[0] and run[2] == u - S_: run[2] = int(u)
-                    elif v: run = [v, int(u), int(u)]; L.append(run)
-                    else: run = None
-            stretch[role[b]] = L
+        stretch = {role[b]: act_stretches(A[b], times) for b in who}
         rows.append({"tm": tm, "split": F["id"], "from": F["p0"], "to": F["p1"], "name": F["name"], "call": F["call"], "collapsed_from_main": [role[b] for b in F["came"]],
                      "changes": chg, "entries": ents, "stretches": stretch})
     return rows

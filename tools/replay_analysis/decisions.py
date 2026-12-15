@@ -724,14 +724,19 @@ def record(M, rid, S, job_stretch=None):
                 dropped_at=cur["dropped_at"], dropped_how=cur["how"], where=cur["where"], pos=cur["pos"], ended="match over")
 
     # ---- C. splits and their answers (on the old groups and round 4's `left`)
-    def split_stretches(tm, t0, t1, ids):
+    def split_stretches(tm, t0, t1, ids, told=None):
         """Mend 5 (fa47 read 1, step L): who was on the split when, from the groups: [{t0, t1 exclusive, players, parts_players}] over its window, a
         stretch for each change of who or of how they stand: each second, the team's players whose stored why is "split" and of this split's members,
         with every team mate away and on no errand of his own (not running, defending or dead) who stands in a group with one of them; `parts_players`
         the same players by the stored group each stands in. Seconds with nobody on it are a stretch with no players. Before, a split's players were
         everyone ever on it (HC v Men: Men's split from 10:47 held four where the groups have the Ranger alone to 11:31; HC's from 13:37 left out the
-        Stand Mes, in a group with the Hammer from 15:06; Men's from 5:53 had the Ranger alone on the pit NPCs from 7:18 inside a split of five)."""
-        I = set(ids)
+        Stand Mes, in a group with the Hammer from 15:06; Men's from 5:53 had the Ranger alone on the pit NPCs from 7:18 inside a split of five).
+        `told` (round 11, item 2): the split play's own reading of who is on it, each change from its told second (`M._split_end`). The stored why cannot
+        name a player on the split once his spell in the attempt has run out, or while the main team's name, his run, his defence or his way back stands
+        before it (`situation.away_at` gives one why, in that order), so whole stretches of a told split read as nobody (ohno v xxx 9:53 to 11:33). At such
+        a second the play's players stand, `read_from` "the split play". A stretch that still has nobody says why under `nobody` (R-460)."""
+        I, by_role = set(ids), {m.roles[a]: a for a in st.players[tm]}
+        told_at = lambda t: next((r for u, r in reversed(told or ()) if u <= t), None)
         out = []                                                    # [t0, t1 exclusive, (sorted players, parts)] while building
         for t in range(max(int(t0), 0), min(int(t1), over) + 1):
             x = X[t]
@@ -744,10 +749,15 @@ def record(M, rid, S, job_stretch=None):
                 on = core | with_
                 parts = sorted(sorted(on & set(g["ids"][tm])) for g in x["groups"] if on & set(g["ids"][tm]))
                 loose = sorted(on - {b for p in parts for b in p})                 # on it, in no stored group this second
-                who = (sorted(on), tuple(map(tuple, parts + [[b] for b in loose])))
+                src = None
+                if not on:
+                    r = told_at(t)
+                    if r: on = {by_role[z] for z in r}; src = "the split play"; parts = sorted(sorted(on & set(g["ids"][tm])) for g in x["groups"] if on & set(g["ids"][tm])); loose = sorted(on - {b for p in parts for b in p})
+                    else: src = "no split play told for it" if not told else "before the split play's told second" if r is None else "the split play has nobody on it either"
+                who = (sorted(on), tuple(map(tuple, parts + [[b] for b in loose])), src)
             if out and out[-1][2] == who: out[-1][1] = t + 1
             else: out.append([t, t + 1, who])
-        return [{"t0": a, "t1": b, "players": w[0], "parts_players": [list(p) for p in w[1]]} if w is not None else
+        return [dict({"t0": a, "t1": b, "players": w[0], "parts_players": [list(p) for p in w[1]]}, **({} if w[2] is None else {"read_from" if w[0] else "nobody": w[2]})) if w is not None else
                 {"t0": a, "t1": b, "players": [], "parts_players": [], "not_read": "no stored state"} for a, b, w in out]
 
     sp = []
@@ -786,7 +796,7 @@ def record(M, rid, S, job_stretch=None):
                   "already_out_as_an_answer": {"this": any((away(s["t0"]) or {}).get(a, {}).get("why") == "defending" for a in s["ids"]),
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
         if not lone: add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
-            groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
+            groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"], s["end"].get("told_stretches")),
             players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"], end=s["end"])
         foe = 3 - tm
         dfn = list(x["answer"].get("ids") or [])
@@ -808,7 +818,7 @@ def record(M, rid, S, job_stretch=None):
             # damage with a defender, so he is not splitting) is off the split list; stored under its reason (R-460), with who went to meet him as
             # fields, never an "answer to a split" decision
             add("lone player out", tm, s["t0"], s["t1"], s["ids"], why="not splitting (R-381): a lone player who hits no NPC and trades no damage with a defender",
-                solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"], stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
+                solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"], stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"], s["end"].get("told_stretches")),
                 arrival=x["arrival"], met_by=dfn, met_by_from=round(a0, 1) if a0 is not None else None, sent=cls, halves_sent=kw["halves_sent"])
             continue
         if a0 is None:
