@@ -8,7 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13-15 Dec: R-1151 to R-1209 (round 11's grid questions: R-1203 to R-1207; Crew v cope 3:41 is not a stay: R-1208; Men v NwAy 11:00, the four defend the back, not firm: R-1209; the older answers in the archive). Round 10 is on main; the plan after it is PLAN 8. Owed: the final Lord play is put to him before it is built (R-1194).
+Answered 13-15 Dec: R-1151 to R-1210 (round 11's grid questions: R-1203 to R-1207; Crew v cope 3:41 is not a stay: R-1208; Men v NwAy 11:00, the four defend the back, not firm: R-1209; a player home from a split or a base res can be a second runner: R-1210; the older answers in the archive). Round 10 is on main; the plan after it is PLAN 8. Owed: the final Lord play is put to him before it is built (R-1194).
 **Later, his own review (put off by him, 13 Dec; R-1162's note):** the tested results list (held, did not hold, wrong,
 not tested, too few to tell): "I'll have to review the wrong, not tested, and too few to tell again later." Remind him.
 
@@ -17,7 +17,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1209, SO THE NEXT RULING IS R-1210)
+## State (2026-12-15; rulings to R-1210, SO THE NEXT RULING IS R-1211)
 - **Round 10 is on main** (25a056c8: `round-10` f778032f in one piece, R-898, on his word, 15 Dec: "Yes, land it"; the page,
   the plays digest and the documents after it). Joined: a split's start, arrival and end; who comes to a split and who turned
   first; an answer read from its own split; giving ground; each fight's own state; a flag carried at home and a lone player
@@ -63,7 +63,7 @@ Batch reads 6 to 18 (FA68 to FA80), the 14 Dec marks, builders B7 and B9: word f
 Batch read 18: item 10's play half (`r10-b12` c8a7d7c4) lands alone after B13's step, not in round 10; R-530's run "began"
 when he goes for the flag (R-577). One fault under three stops, the player who takes the flag out is not the named runner
 (R-535): round 11's set-off stores the run's legs, count first. R-1078 read by the pickup (R-472): the 35 "late" are no plays
-fault. R-472's "home anyway" told by the act, round 11; hdm v hook 6:38 and R-441's NwAy v Men 11:48 owed on the key (the latter answered, R-1202). A12's
+fault. R-472's "home anyway" is taken back (R-1210); hdm v hook 6:38 and R-441's NwAy v Men 11:48 owed on the key (the latter answered, R-1202). A12's
 "ran again" undone ("left for a flag carried at home"). Defenders' record gains "home for his flag". Doors count (s8): the
 shape holds, each way stored by player, no vote; the 187 at home are 181 full collapses (R-1102); "through mid" by share and
 end to end, no cut before Men v hold 5:18 and 6:11 print; build 1 after step 1b, build 3 after B13. Three print branches gone.

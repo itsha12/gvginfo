@@ -158,7 +158,10 @@ passes. Round 10 is on main with eleven rows owed, all to round 11 (R-1190; HAND
    is read as already gone, so a single run is told as an early double (R-1199: HC v Team 10:24, Book v Crew 12:18,
    ohno v Fun 2:41, all single runs; Dz v Team 6:08 a double). Built by reading the act as leaving his team for home
    (R-1199), not the pace of a walk; no "main group" asked. Counted on all 82 first; the print's 35 early set-offs are
-   candidates, each traced, not cases. Test: his 63 flag rows keep their seconds; the three open checks of R-1199 pass. With it (R-1193): the last second anybody could still set off for a run (R-1018's
+   candidates, each traced, not cases. Test: his 63 flag rows keep their seconds; the three open checks of R-1199 pass, and
+   Men v Crew 11:32 stays as it is. Who can be a second runner (R-1210): a player home from a split, or resed at his base, is one when he
+   picks up the next flag sooner than the first runner could have; tests: hdm v 옷옷옷옷 6:38 and 18:21 are double runs
+   (https://tolkano.com/match/1790539516660729 at 6:38 and 18:21). With it (R-1193): the last second anybody could still set off for a run (R-1018's
    replacement for the 30 s question).
 2. **Two groups:** a team on the enemy's side in two groups, the bigger fight told and the other group missed (Men v
    hold 14:13, https://tolkano.com/match/1793564937212998); with it, who counts as on a split or defending it when he

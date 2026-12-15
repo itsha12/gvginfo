@@ -191,7 +191,10 @@ energy, degen, execution; the last section says where every ruling no other page
   R-407).
 - A double run is never two players sent to the spawn together; its three forms are in R-305. It takes a second player
   who goes back to run the next flag while the first is still capping; a runner who caps and goes back himself is a
-  single run, and a player home from a split who picks up the next flag is no second runner (R-472). The second runner sets off
+  single run (R-472). Where the second player came from does not matter: one home from a split, whether or not the split goes
+  on without him, or resed at his base, is a second runner when he picks up the next flag sooner than the first runner
+  could have (R-1210; hdm v 옷옷옷옷 6:38 and 18:21). *Not built:* the engine still leaves out a player home from a split;
+  round 11's set-off (PLAN 8 item 1). The second runner sets off
   before the capper could have got back; he is late when he sets off after the cap (R-1078, amending R-472). It is told from
   when the second player goes back: until then the first run of the pair is a single run (R-485). He has gone back when
   he leaves his team for home, not when he first shifts homeward among them: a team that caps and afterwards sends a

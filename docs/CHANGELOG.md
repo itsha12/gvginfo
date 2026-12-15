@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1210 filed)
+- R-1210 (a player home from a split or resed at his base is a second runner when he picks up the next flag sooner than the first runner could have; the exclusion was Claude's reading): R-472, R-1078 and R-1021 marked, DEFINITIONS, PLAN 8 item 1, HANDOFF (next ruling R-1211) (documents only).
+
 ## 2026-12-15 (Opus, R-1209 filed)
 - R-1209 (Men v NwAy 11:00: NwAy's four are read as defending the back, not firm; the wording waits, R-1046): R-1159 and R-1190 marked, DEFINITIONS, PLAN 8 item 2, HANDOFF (next ruling R-1210); owed row g2-5061-missed-1 says it is met by the two-groups record (the owed list's text and documents only; the review key unchanged).
 
