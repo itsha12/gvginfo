@@ -121,7 +121,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
      little in a short fight is told as events, not a rate. Where a fight is cut is the report's setting.
    - *Damage prevented by the second* (he needs it over each fight): first whether gvg.report gives it by event or time; if not, our
      estimate from the replay (the prot on the target, the hit that landed), checked against gvg.report's match totals and its
-     recaps (R-707).
+     recaps (R-707). A blocked attack counts as what that player's attack usually hits for, its 36 kept beside it (R-1215).
    - *The usual of the top third of players* by bar, by category of build faced where that matters, after every part is stored.
    Out: the runner's half of positioning. Left for now: R-1197's list.
 7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181). It replaces the last minutes' view and the 50 Lord lines in 31 games.

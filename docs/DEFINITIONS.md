@@ -1059,7 +1059,7 @@ energy, degen, execution; the last section says where every ruling no other page
   defender. A new one starts when that changes: a split of several leaves, a collapse, a wipe and base res, the Lord push. A death
   answered by a res does not end it (R-1204, 옷옷옷옷 v cope 0:20). No tiny fights, and missed ones are fine; small split fights
   are stored and shown only where something happened. The engine stores each part as events with the second and the player,
-  damage prevented among them; where a fight is cut is the report's setting. Who can cast on whom (R-1110) is a fight of the second, not its edge.
+  damage prevented among them (a blocked attack as what that player's attack usually hits for, R-1215); where a fight is cut is the report's setting. Who can cast on whom (R-1110) is a fight of the second, not its edge.
   It stores each side's deaths and its terms, no word for the winner (round 15). A shortfall is a reading, not
   advice, until its test shows it. *Not built:* round 12, PLAN 8 item 6; R-1213's fights counted on the 82 and his four tests first.
 - The faults read from the records with the skill tags (stage 3 of the catalogue), as read: a knockdown by Bull's

@@ -19,7 +19,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1214, SO THE NEXT RULING IS R-1215)
+## State (2026-12-15; rulings to R-1215, SO THE NEXT RULING IS R-1216)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -29,8 +29,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   flag 34.3%, numbers 34.1%.
 - **No Classic row is owed**: 332 pass. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   The key's new check form needs this `review.py`: a branch cut before it merges main before its next Development check.
-- **Round 12 goes ahead** (R-1214), round 11's leftovers (PLAN 8, a to o) included; nothing built yet. Fights and the Lord push are as
-  his talk of 15 December settled them (R-1212, R-1213). Before any fights build: the count of R-1213's fights on the 82 and his four tests.
+- **Round 12 goes ahead** (R-1214), round 11's leftovers (PLAN 8, a to o) included; its first pieces are on their branches (`r12-*`), none on main. Fights and the Lord push are as
+  his talk of 15 December settled them (R-1212, R-1213). The count of R-1213's fights is done and failed (one of his four tests fully holds; notes, `r12-fights-count-3.md`): Fable reads it before any fights build.
   One piece at a time moves plays (R-1070); landing needs his yes.
 - **R-1174 against R-1209** (when Men v NwAy's split starts, 10:43 or after 12:10): set out in DEFINITIONS, not settled.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
