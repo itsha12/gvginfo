@@ -1373,6 +1373,23 @@ def split_plays(M, K, runs=None):
             heads.append((near, closing))
         alive_at = lambda u: sum(1 for b in st.players[foe] if M.AL[b][u])
         turned = [len(c_) >= 5 or (bool(c_) and len(n_) + len(c_) >= max(6, alive_at(u) - 1)) for u, (n_, c_) in zip(times, heads)]
+        # Round 11, brief B3: players up from the base res do not make a full collapse (his words on Team v BcS 18:11: "not a collapse, the split just had a bunch of
+        # people base res on him and he died"): where the whole team is on the split with no turn read, its figure (six or more, and all the team but one) is met by
+        # those who came otherwise (Dz v Crew 20:32, NwAy v Men 22:18). Up from the base res: resurrected there while the split was out, and not off his own ground
+        # since (as `comes_as` reads it). A team that turned is told by its turn (R-508), whoever is in it (his mark w1p1-149f-33, right: Men v Apes 7:52), and its
+        # arriving is that same collapse (`absorb`; push v True 22:00)
+        def risen(b, u):
+            up = base_res_up(M, b, u)
+            return up is not None and up >= times[0] and all(not M.P[b][v] or (M.place_at(b, v)[1] == own_d and M.place_at(b, v)[0] in HOMEG) for v in range(up, u + 1))
+        def whole_team(v_, a_, b_):
+            (k_, n_), need = v_, max(6, alive_at((a_ + b_) // 2 // S_ * S_) - 1)
+            if n_ < need or k_ >= n_: return False
+            if any(tn_["told"] - JOIN_S <= a_ <= min(tn_["t1"] + JOIN_S, times[-1]) + S_ for tn_ in turns): return True
+            c_, first = collections.Counter(), {}
+            for u, dn in zip(times, Ds):
+                if a_ <= u <= b_:
+                    for b in dn: c_[b] += 1; first.setdefault(b, u)
+            return sum(1 for b, _ in c_.most_common(n_) if not risen(b, first[b])) >= need
         turns, i_ = [], 0
         while i_ < len(times):
             if not turned[i_]: i_ += 1; continue
@@ -1393,7 +1410,7 @@ def split_plays(M, K, runs=None):
         def kind_of(i_, ph):
             (k_, n_), a_, b_ = ph
             if n_ == 0: return "nobody"
-            if (n_ >= max(6, sum(M.AL[b][(a_ + b_) // 2 // S_ * S_] for b in st.players[foe]) - 1) and k_ < n_) or went_home(a_, b_): return "whole team"
+            if whole_team((k_, n_), a_, b_) or went_home(a_, b_): return "whole team"
             if i_ > 0 and n_ >= k_ + 1 and b_ - a_ <= COLLAPSE_VISIT_S: return "collapse"
             return "defended"
         told, parts_of = [], {}
@@ -1460,7 +1477,7 @@ def split_plays(M, K, runs=None):
             return ("; numbers along the way: " + ", ".join(f"{k_} v {n_} from {int(a_) // 60}:{int(a_) % 60:02d}" for k_, n_, a_ in L)) if len(L) > 1 else ""
         along_m = {}                                      # step 2 D (batch read 11b): a fight whose changes are read tells the membership's numbers, one count with its change rows
         along = lambda p0: along_m[p0] if p0 in along_m else along_txt([(k_, n_, a_) for (k_, n_), a_, b_ in parts_of[p0]])
-        prevD, way = set(), x["way"]
+        prevD, untold, way = set(), set(), x["way"]
         DOOR_OF = {"front door": "front door", "front footies": "front door", "back door": "back door", "back footies": "back door"}
         # The split family, stage 1 (R-558): what the answer to a split is read from and judged by, kept on every play of the split (`split`) and changing none of
         # them (as `_numbers_at` for a numbers play). The clock is the second the split is told (R-562: when its players are committed and the other team has to
@@ -1547,6 +1564,16 @@ def split_plays(M, K, runs=None):
                 run.append(v); u = v
             far = max(dist(v) for v in run)
             return max(v for v in run if dist(v) >= far - TURN_CLOSE)
+        def already(b, idx):                              # his counted stay began before the stretch (JOIN_S before, the length under which a change is told with its neighbour)
+            i = next((i for i in idx if b in Ds[i]), None)
+            while i:                                      # back over his stay; out of the count for under JOIN_S is the same stay (R-488), and so is the time he follows the split out, one of its players in reach of him throughout (R-1092; `back_from`'s measure)
+                j = next((j for j in range(i - 1, -1, -1) if b in Ds[j]), None)
+                if j is None: break
+                gap = range(times[j], times[i] + 1, S_)
+                if not all(M.AL[b][u] and M.P[b][u] for u in gap): break
+                if times[i] - times[j] - S_ >= JOIN_S and not all(any(M.AL[a][u] and M.P[a][u] and d(M.P[b][u], M.P[a][u]) < FIGHT_LINK for a in x["ids"]) for u in gap): break
+                i = j
+            return i is not None and times[i] <= times[idx[0]] - JOIN_S
         first_pi = None
         for pi, ((k, n), p0, p1) in enumerate(phases):
             last = pi == len(phases) - 1
@@ -1597,7 +1624,9 @@ def split_plays(M, K, runs=None):
             main_kills = main_can[0] and (not main_can[1] or no_monk[0])    # the job to kill goes to a side that meets its ratio while the other does not (R-457), and always to a side facing no monk (R-462: ohno v Fun 11:10)
             main_killed = main_can[1] and (not main_can[0] or no_monk[1])
             # a collapse (R-429, R-441): players come to it, the defence becomes at least one more than the split, and they go back
-            new = [b for b in Dp if b not in prevD]
+            # ... a comer is one whose counted stay begins at this stretch: not one already counted, nor one who followed the split out and came back with it, who is its
+            # answer still (`already`, R-1092)
+            new = [b for b in Dp if b not in prevD and (b in untold or not already(b, idx))]
             # ... but one home for the flag (R-1202), up from the base res or home already when he turned joins the defence (`comes_as`), and the name stands only
             # while those who collapse still make it one more than the split
             s0_ = next((Ss[i] for i in idx if Ss[i]), Sp)
@@ -1605,9 +1634,7 @@ def split_plays(M, K, runs=None):
             came, joined_d = [b for b in as_ if as_[b] in COMES_TO_COLLAPSE], [b for b in as_ if as_[b] not in COMES_TO_COLLAPSE]
             if n - len(joined_d) < k + 1: came, joined_d = [], list(as_)
             short = p1 - p0 <= COLLAPSE_VISIT_S
-            alive_d = sum(M.AL[b][mid] for b in st.players[foe])
-            full = (n >= max(6, alive_d - 1) and k < n) or went_home(p0, p1)
-            full = full or tn is not None
+            full = tn is not None or whole_team((k, n), p0, p1) or went_home(p0, p1)
             plus_one = n >= k + 1 and short and pi > 0 and not full
             collapse = bool(came) and plus_one
             from_ = " from the main fight" if all(as_[b] == "main" for b in came) else ""      # said only of those who were in it
@@ -1921,7 +1948,9 @@ def split_plays(M, K, runs=None):
             M._split_fights.append(dict(tm=tm, id=srec["id"], t_in=int(x["t_in"]), p0=int(p0), p1=int(p1), name=base, times=times, Ss=Ss, mates=mates, S=Sn, D=Dn, parts=rec_parts, fc_names=fc_names, waits=waits, Ds=Ds,
                                         call="full collapse" if full else "collapse" if collapse else "defended" if n else "nobody", came=came if collapse else [],
                                         **{"as": as_ if plus_one else {}}))
-            if tn is None: prevD = set(Dp)
+            if tn is None:                                 # those told as defending in it or at its end; not one up from the base res whose coming its changes passed over as a res where he fell (`untold`; RJT v RACK 12:12 and 12:28, the AoB Derv): the next stretch tells it
+                untold = {z for c in rec_parts[2] for (sd, z), r_ in c["why"].items() if sd == 1 and r_ == "res" and base_res_up(M, z, int(c["a1"])) is not None} - set(Dp) if rec_parts else set()
+                prevD = set(Dp) | (set(rec_parts[1][-1][1]) - untold if rec_parts else set())
             if len(out) > mark and first_pi is None: first_pi = pi
             for q_ in out[mark:]:
                 q_["split"] = srec
