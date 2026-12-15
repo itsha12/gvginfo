@@ -1924,8 +1924,8 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   The call is read 20 s in and told again at 60 s (R-556; `cases._num_call`), in his options (R-551: up, stay and kill, push into their base
   for NPCs, push their flagger, run a flag for a backup, fall back and reset; down, stay and fight, fall to footmen,
   retreat to the pit, trade with a split), never from the whole situation, which marks a team already winning. Never
-  set cases with a res against cases without: a res comes where players are dying. The cards for a flag in hand
-  (with R-553) and for a double run from the sender's side are held (R-554): remind him when more matches are in.
+  set cases with a res against cases without: a res comes where players are dying. A flag in hand (with
+  R-553) and a double run from the sender's side get no card: identified only, judged by hypotheses (R-1207).
 
 ### 30. No new rule to answer a wrong row
 - No new rule or threshold to answer a wrong row (R-465): rebuild the reading under it at the root, with his marked

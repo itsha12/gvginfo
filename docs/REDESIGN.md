@@ -114,12 +114,9 @@ is `docs/PLAN.md` since 30 November. "What waits" and "Family 4" stand, below.
 ## What waits, and when each is taken up (R-867; checked at every batch's report)
 Nothing here is built before its line is crossed. After the rebuild, at every Train batch's report, Claude reads the count or the check named beside each item and brings him the
 ones that have crossed it, with what the data says; he does not have to remember them.
-1. **The held flag cards** (R-554, R-867): a flag in hand (R-553 is built first: no runner sent while the next flag is
-   already up is a flag-in-hand decision) and a double run from the side of the team that sends its second runner.
-   About 220 cases on 2026-11-20, fewer with the line at 6 September (R-864). The line: the first new training
-   batches are in, and the scenario's held-out test has 30 cases on each side (`cases.MIN_PLAYS`), so that it no longer
-   reads "too few to call". Then the card is written and put to him as the other flag cards were. (R-957: the
-   line becomes R-945's limit on how far a like spot may be; the cards are written once, in round 3.)
+1. **The held flag cards: closed (R-1207, 15 December).** A flag in hand (R-553) and a double run from the side of the
+   team that sends its second runner are identified in round 11 (PLAN 8 item 5) and no card is written: hypotheses
+   test whether they were the right decision.
 2. **The kinds of missed chance and good play that fail their check** (R-848): an interrupt ready on their monks and
    none landed; a strip before a burst; spell immunity on the target; too deep and a monk following (R-834); Aegis
    already on him as the first skill lands (the second trial, at R-861's 300). Each is read again on every full run

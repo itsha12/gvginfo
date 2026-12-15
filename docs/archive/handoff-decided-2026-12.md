@@ -191,3 +191,21 @@ HANDOFF State, "Round 10 building", as it stood until 15 Dec (moved word for wor
   `r10-b4-count` and `r10-psetoff` deleted (patches in the notes). 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes,
   checks stand): said to him at the checkpoint with https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
 - **His word 14 Dec:** keep building round 10 as long as we can; a spare Fable may serve as an Opus builder.
+
+HANDOFF "Open for Denning", the answered lines as they stood until 15 Dec (moved word for word):
+Answered 13-15 Dec: R-1151 to R-1202 (R-1202: a player home for his flag is never a collapse, NwAy v Men 11:48 a join) (R-1201: NPCs balled on Dervishes only) (R-1200: NPCs balled, a knight or footman with another NPC) (R-1199: Book v hook answered through three others, HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41, all single runs) (R-1198: Jade's portal is the coral way; on Isle of the Dead the door does not really matter) (the Lord question before 21:00 is R-1185: no Lord play before the final one). Round 10 may land with the six owed (R-1190); the plan after it is PLAN 8 (R-1191 to R-1193, the put-off list with it). Fights are answered (R-1197: each fight one account in his ten parts against the top third's usual; no build now). Owed: the final Lord play is put to him before it is built (R-1194). The doors drawing check is answered (R-1195, R-1196: nothing for him to draw; the halls' ways for round 11's doors build).
+**D-1: answered 14 Dec, R-1189 (c):** Dz v Team 3:24 to 3:46 (tolkano 1788982635129939) and RACK v chic 25:20 to 26:54
+(tolkano 1794025541817445) are both splits joined by the 7 Monk; the main team is the players at home (Prot, 8 Monk,
+Mes/A). His words: "Both are a split but again, we don't need to get too hung up on the wording of what a split is
+called. Are we falling into that error again?" Review key p7-9 turned to it; the name is a label only (R-1134).
+**D-2: answered 14 Dec, R-1188:** NwAy's four at Men's back door are a split from about 3:50 (tolkano 1789851043710915
+at 3:50); review key f1-c19f-10 moved from 4:22. Step 4d builds to it.
+
+HANDOFF State, rounds 10 and 11, as it stood until 15 Dec (moved word for word):
+- **Round 10 is joined** on `round-10` 9c651163. Its trial (run 49445126344) read 1,008 of 1,009 matches and stopped on
+  e796707f (a TypeError), being mended on `r10-trial-mend`; no second trial unless the mend reaches further than that match
+  (he asked why one was needed, 15 Dec). It lands with the six owed, at his word. `r10-b12` (item 10's play half) is not in it.
+  Said to him at the checkpoint (R-452): 옷옷옷옷 v RACK f1-a8ba-34, "2 v 1 from 15:04" goes, checks stand
+  (https://tolkano.com/match/1792262302849712 at 14:59). Round 11 also takes Apes v cope 3:28 "4 v 8", a wrong count.
+- **Round 11 is building** on branches from 9c651163: `r11-setoff`, `r11-npcball`, `r11-doors-split`, `r11-extras-err` (on
+  GitHub) and `r11-defenders` (not on GitHub yet, 15 Dec). Briefs: `round-11-briefs.md`, `round-11-start.md` (notes). A spare Fable may build as an Opus (his word, 14 Dec).

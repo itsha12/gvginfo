@@ -19,7 +19,7 @@ Where the report stands (1,007 counted matches after R-989; round 1's checkpoint
 | Teams, builds, hall, line-up, the chance of winning from the start | yes | yes |
 | Deaths: why, with the missed prot, heal or interrupt | yes | yes |
 | Flags: the answer to their run, running again | yes | yes |
-| Flags: a flag in hand, a double run from the sender's side | yes | no: held, too few cases (R-554) |
+| Flags: a flag in hand, a double run from the sender's side | yes | identified in round 11 (PLAN 8 item 5); no card, hypotheses test whether it was right (R-1207) |
 | The opening | yes | an account (round 1) |
 | Splits and the answer to them | yes | an account and a trade line (round 1) |
 | A push on a flagger | yes | an account (round 1) |
@@ -165,7 +165,9 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    arrives late from home or the base res (the rows that failed the most builds, `stopped-builds-count.md`). Built by
    adding the missed group as its own split record, the rows already told left untouched (R-1134's unit). Test: the
    six owed rows (R-1190); a player home for his flag while a split is in his base is never a collapse, told as joining
-   (R-1202: NwAy v Men 11:48, the owed row s1-21-join; hdm v hook 6:24 and 7:16); no row he marked correct moves; a row it cannot meet goes to him as a GvG question. With
+   (R-1202: NwAy v Men 11:48, the owed row s1-21-join; hdm v hook 6:24 and 7:16); NwAy v SKT, 14:56 to
+   16:21 on Tolkano (14:48 to 16:13 on our clock, https://tolkano.com/match/1789675588805767 at 14:56): SKT's split of
+   three with NwAy's three answering it, beside the five against five (R-1205); no row he marked correct moves; a row it cannot meet goes to him as a GvG question. With
    it (R-1193): when a split left (the seconds from the defenders turning for it until it pulls out; defenders who
    keep chasing a split that has gone).
 3. **Doors and ways:** where a team is going, identified only (comparisons are hypotheses), on the halls of R-1196:
@@ -183,7 +185,8 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    more NPCs in stretches where a knight or footman was being fought, and leaves out archer-only swings and the Lord's
    room (the bodyguard with the Guild Lord), which cannot be balled. A small execution build.
 5. **Flag records:** a flag dropped to answer a split (whose drop, how long it lay, whether it was lost); double runs
-   and a flag held in hand, stored as decisions; the flag brought into a fight (R-1085) and the two unread forms of
+   and a flag held in hand, identified only (R-1207, R-553): whether either was right is for hypotheses (item 13), no
+   card; the flag brought into a fight (R-1085) and the two unread forms of
    keeping eight (the team behind does not run; nobody caps first; R-1095); snares and knockdowns on a runner:
    only where each landed is stored (R-1193). After the set-off mend, which names a double.
 
@@ -195,6 +198,11 @@ explained in GvG terms, and he says what is in (R-1194).
    player's own play and all three kinds of kill attempt; each part set against the usual of the top third of players
    by bar, by category of build faced where that matters. The data is pulled first; what a report shows (the major
    items, the fights that move the win chance) is settled with him after. A count of fights on the 82 games first.
+   Tests (R-1204): a death answered by a res does not end a fight, so 옷옷옷옷 v cope 0:20 until cope falls back is
+   one fight, not two with a twelve-second 8 v 7 between (https://tolkano.com/match/1792002004584965 at 0:20); cope v
+   hold 0:28 (https://tolkano.com/match/1792529820170126; cope falls back about 3:04, hold engages the footmen about
+   3:34), NwAy v Men 20:48 (https://tolkano.com/match/1789804082744405; NwAy falling back, 8 v 8 until Men's Ritualist
+   runs the flag) and Crew v cope 3:41 (https://tolkano.com/match/1792005815733364) are each told as an 8 v 8.
    Out: the runner's half of positioning. Left for now: R-1197's list.
 7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view. With it: L-1 and
    L-2 (HANDOFF) and the three pit figures measured again (R-873).
@@ -216,7 +224,7 @@ explained in GvG terms, and he says what is in (R-1194).
     while their boosts land, a held team's flag) in the blind set. With them, hypotheses for doors and flag paths
     (which door or way a run, a split or a collapse takes, and Druid's, Jade's and Imperial's flag-run choices, R-1196,
     R-1198), tested on the held-out set (his word, 14 Dec: "when it comes to hypotheses, we need some for doors and
-    flag paths").
+    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207).
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
 15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost
     (the runner's usual run time), H57 ("held in base" on a run), the H6 cut (the monks' energy band on a numbers
@@ -283,7 +291,7 @@ price (R-1161); they join the round after the price is fitted (R-1171).
 | The opening: the errands of Warrior's Isle and Burning Isle (R-878, R-879); what killing the Burning Isle sentinels is for (R-1143) | not read | n/a | the same errand | flags, NPCs | round 14, item 14 (R-1191): the matches fetched now (R-901), a print when they are in, the build in round 14; none stored since 6 September until then (What waits 6; R-924) | n/a | no | no | no |
 | The opening: the errands of Frozen Isle and Isle of Wurms (R-878, R-879) | not read | n/a | the same errand | flags, NPCs | put off (R-1192): not played until February or March 2027 (his word, 12 Dec). **Reminder: a Train batch run in February or March 2027 brings this row back** (What waits 6; R-924) | n/a | n/a | n/a | n/a |
 | Flag runs: their run, run again | read; cards | deaths; saving a run (step 1) | the answer is their decision | flag seconds, flags | in the report; read at the end of its exchange (R-986); the set-off mend and the last second anybody could still set off, round 11, item 1 (R-1199, R-1193) | his | yes | waits gate | built; waits R-947 |
-| Flag runs: in hand, double run | read; held (R-554) | as above | as above | flags | round 11, item 5, the flag records (R-1191), after the set-off mend; the cards stay held (R-554, R-1161) | his (overcap 90 s) | no | no | no |
+| Flag runs: in hand, double run | read; identified, not judged (R-1207) | as above | as above | flags | round 11, item 5, the flag records (R-1191), after the set-off mend; whether it was right is a hypothesis, no card (R-1207, amending R-554) | his (overcap 90 s) | no | no | no |
 | Saving a flag run: a snare, a knockdown or a spell at the runner interrupted, by a team mate or by the runner himself (a player's Pin Down among them); snare or Cripple removed, and which condition the removal took; knockdown prevented | n/a | read (step 1) | the snare or knockdown landed: their good play | flag seconds | round 2, built; where each snare or knockdown on a runner landed, stored only, round 11, item 5 (R-1193) | not set | n/a | n/a | n/a |
 | The runner pushed: his own defence on the pusher, each time it is ready over the push; his team's help (a team mate on the pusher, a hex or Energy Surge on the pushers: good play; none: a fault); his speed skills | n/a | read (step 3) | the pusher: a snare ready and unused while the runner got away; his time away from his team | flag seconds, deaths | round 2, built; the pusher's snare round 2, step 13a; his time away round 4 | not set | n/a | n/a | n/a |
 | Positioning to play defensively: a runner or a monk who could have stood in range and did not | n/a | the monk's half: round 9, item 2 (deaths with no monk in reach); the runner's half not read | n/a | flag seconds, deaths | the monk's half round 9, item 2; the runner's half out (R-1197, R-1192; R-1182): it is a player out of his own casting range of the enemy his defensive skills were needed on (Men v RACK 3:37), a stored fact in `execution.py` when taken up; round 10's between-runs print (his seconds in his monks' casting range) is dropped | n/a | n/a | n/a | n/a |

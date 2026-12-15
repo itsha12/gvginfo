@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, round 11's grid answers filed)
+- R-1203 to R-1207: no new kind of play; four stretches are 8 v 8, told with fights, and a death answered by a res does not end a fight (옷옷옷옷 v cope 0:20, round 12's test); NwAy v SKT 14:56 is SKT's split of three with NwAy's three answering (round 11's two groups' test); questions 3 and 4 nothing added, all as placed; a flag in hand and double runs identified only, hypotheses judge them (R-553, R-554, R-867, R-1161 marked).
+- PLAN (the report table, 8 items 2, 5, 6, 13, the grid row), DEFINITIONS, SPEC, ENGINE_NOTES, REDESIGN What waits 1; HANDOFF State (round 10 f778032f, round 11's branches) and Open (Crew v cope: a stay?), older text archived; next ruling R-1208 (documents only).
+
 ## 2026-12-15 (Opus, round 11's start filed)
 - Round 11's start (Fable Analysis 80): HANDOFF State (round 10 joined, its trial stopped on one match; round 11's branches) and Decided, older text archived; PLAN 8 item 5 and PLAN 12 cite R-1193, not the retired R-288 (documents only).
 

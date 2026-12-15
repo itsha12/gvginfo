@@ -677,7 +677,9 @@ energy, degen, execution; the last section says where every ruling no other page
   team's is said so: they capped first.
 - A team's own next flag already up the field, carried or lying where it was put down and later taken up again,
   is said on the card (his words on Men v hold 2:07, 2026-11-20). A team that sends nobody while its next flag is
-  already up is deciding with a flag in hand, not staying (R-553; not yet built: with the held cards, R-554).
+  already up is deciding with a flag in hand, not staying (R-553). A flag in hand and a double run are
+  identified, never judged; whether either was right is tested as a hypothesis (R-1207). *Not yet built:* round 11, PLAN
+  8 item 5.
 - Who ran first is read on the same clock: the runner who turned for home first. A run is the answer to theirs only
   when its runner turned for home no earlier than theirs did (R-546, R-498; his words on hold v RACK 11:00,
   2026-11-19: hold sending an Earth Ele and RACK responding 11 s later, not hold deciding whether to run).
@@ -1026,7 +1028,7 @@ energy, degen, execution; the last section says where every ruling no other page
   players (by the team's strength rating, for each kind of bar), judged by category of build faced only where that
   differs. Its end: the players who can cast on one another (R-1110), from when the sides come into reach until one
   side is dead or they have been out of reach 12 s, one setting; a player resed in it or back from the base res joins
-  it. It stores each side's deaths and its terms, no word for the winner (round 15). A shortfall is a reading, not
+  it, so a death answered by a res does not end it (R-1204, 옷옷옷옷 v cope 0:20). It stores each side's deaths and its terms, no word for the winner (round 15). A shortfall is a reading, not
   advice, until its test shows it. *Not built:* round 12, PLAN 8 item 6; a count of fights on the 82 first.
 - The faults read from the records with the skill tags (stage 3 of the catalogue), as read: a knockdown by Bull's
   Strike (the knockdown names it); a Cripple at a melee hit by an attacker with Harrier's Grasp up, no other Cripple
