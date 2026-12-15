@@ -955,12 +955,12 @@ def split_defenders(M):
     One row a told fight: the split's team, its id (the plays' `split.id`), from, to, the name, the call, who a collapse "from the main fight" names; `changes`,
     each change of its defence with who came, when he turned and how it is told (collapse or join); `entries`, each part's from and to, the split's
     players, whether the plays tell its numbers (`told`: False for a part whose numbers equal the one before, or after the split's players have all left),
-    and `defenders`: who, `new` (not counted in the entry before), `now` (his acts at the entry's first second), `first` (the first second of each act inside
+    and `defenders`: who, `new` (not counted in the same split's entry before), `now` (his acts at the entry's first second), `first` (the first second of each act inside
     the entry, None where never), `flag` (the kind at that second of the flag act), `takes_flag` (his next pickup of a flag at his own spawn, where he is alive
     and on his own ground from the entry's first second to it: the entries the set-off's legs are to be read for). `stretches`: every defender's acts over
     the split's whole life, [act, from, to] (flag acts by their kind)."""
     m, st, T, S_, rows = M.m, M.st, M.T, SPLIT_STEP, []
-    role = m.roles
+    role, before = m.roles, {}                                             # before: who the same split's fight told last counted (a full collapse is told beside it, so it is passed over)
     for F in getattr(M, "_split_fights", None) or []:
         tm, foe, times, Ss, mates = F["tm"], 3 - F["tm"], F["times"], F["Ss"], F["mates"]
         own = st.side.get(foe)
@@ -977,7 +977,7 @@ def split_defenders(M):
             q = min(max(int(p), 0), T)
             if not M.P[b][q] or d(M.P[b][q], M.spawn[foe]) >= SPAWN_R: return None
             return int(p) if all(M.AL[b][v] and M.P[b][v] and M.place_at(b, v)[1] == own and M.place_at(b, v)[0] in HOMEG for v in range(u, q + 1, S_)) else None
-        ents, prev, num = [], set(), None
+        ents, prev, num = [], before.get((tm, F["t_in"]), set()), None
         for i, (a_, b_, Sp, Dp) in enumerate(E):
             us, D = [u for u in times if a_ <= u <= b_], []
             for b in Dp:
@@ -988,6 +988,7 @@ def split_defenders(M):
             told = num != (len(Sp), len(Dp)) and (stop is None or i <= stop)
             ents.append({"from": int(a_), "to": int(b_), "split": [role[a] for a in Sp], "told": told, "defenders": D})
             prev, num = set(Dp), (len(Sp), len(Dp))
+        if F["call"] != "full collapse": before[(tm, F["t_in"])] = prev
         chg = []
         for c in ch:
             cd = [b for b in c["came_d"] if not any(f0 <= c["a1"] <= f9 and b in nm for f0, f9, nm in F["fc_names"])]
