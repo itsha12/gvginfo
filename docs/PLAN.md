@@ -111,17 +111,20 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
    solo split and its defender. A new one when it changes: a split of several leaves, a collapse, a wipe and base res, the Lord
    push. Small split fights are stored and shown only where something happened. With it the terms it was fought on, the dying player's
    own play and all three kinds of kill attempt. In stages:
-   - *A count first, before any build*, no play moved: these fights on the 82 games, read from the plays already told with no new
-     threshold (R-465): how many a game, how long, how many with no death. His tests (R-1204) hold or fail by name and by end:
-     옷옷옷옷 v cope 0:20 until cope falls back, one fight (https://tolkano.com/match/1792002004584965); cope v hold 0:28
-     (https://tolkano.com/match/1792529820170126; cope falls back about 3:04, hold engages the footmen about 3:34); NwAy v Men 20:48
-     (https://tolkano.com/match/1789804082744405; until Men's Ritualist runs the flag); Crew v cope 3:41
-     (https://tolkano.com/match/1792005815733364; not a stay, R-1208); each an 8 v 8. If it fails them, it is said, not tuned.
-   - *The ten parts stored as events* with their second and player, one session a file, so any stretch is a sum. A part with too
+   - *The count is done* (15 December, batch read 25; notes `r12-fights-count-3.md`): his stated test, a death answered by a res does not
+     end a fight (R-1204), holds. It failed on ends he never gave (the four stretches are the engine's own even rows, so they cannot
+     test a fight's edge) and on two cuts not on his list (the flag game starting, a base res with no wipe). So no fight is stored and
+     no fourth reading of its edge is built. Stored instead: the ten parts; who stands with whom each second and why the others are
+     away; and the marks a cut could be made at, his four (a split of several leaves, a collapse, a wipe and base res, the Lord push).
+     Falling back is a mark, not a cut: "keeps falling back, but other than that, it's a straight up 8v8". The default cut is his four
+     only, untested; it is tested when the report opens, on about twenty stretches he has never been asked about, put to him with no cut shown.
+   - *To count, then build:* a wipe as a stored fact (nobody of a team alive; today 4 of 5 are missed); the seconds a runner is truly
+     away, in place of the flag run's window, wherever a reading asks whether somebody is out running.
+   - *The ten parts stored as events* with their second, their player and the linked group he is in that second, one session a file, so any stretch is a sum. A part with too
      little in a short fight is told as events, not a rate. Where a fight is cut is the report's setting.
    - *Damage prevented by the second* (he needs it over each fight): first whether gvg.report gives it by event or time; if not, our
      estimate from the replay (the prot on the target, the hit that landed), checked against gvg.report's match totals and its
-     recaps (R-707).
+     recaps (R-707). A blocked attack counts as what that player's attack usually hits for, its 36 kept beside it (R-1215).
    - *The usual of the top third of players* by bar, by category of build faced where that matters, after every part is stored.
    Out: the runner's half of positioning. Left for now: R-1197's list.
 7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181). It replaces the last minutes' view and the 50 Lord lines in 31 games.

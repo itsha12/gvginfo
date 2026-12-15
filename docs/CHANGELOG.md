@@ -5,6 +5,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, batch read 25 filed)
+- Fights: no fight is stored and no edge reading is built; the ten parts, who stands with whom and the marks a cut could be made at are. PLAN 8 item 6, DEFINITIONS, HANDOFF, WRONG-TURNS row 89 (documents only).
+
+## 2026-12-15 (Opus, R-1215 filed)
+- R-1215 (a blocked attack counts in damage prevented as what that player's attack usually hits for; gvg.report's 36 kept beside it): R-1213 marked, PLAN 8 item 6, DEFINITIONS, HANDOFF (next ruling R-1216) (documents only).
+
 ## 2026-12-15 (Opus, R-1212 to R-1214 filed)
 - His talk with Fable on the final Lord play and fights: R-1212 (the Lord push found loosely, only in a game still open late), R-1213 (one fight for as long as the kind of game stays the same; the ten parts as events; damage prevented over each fight), R-1214 (round 12 and round 11's leftovers go ahead).
 - R-1105, R-1110, R-1111, R-1180, R-1184, R-1194, R-1197 and R-1204 marked; PLAN 8 items 6 and 7 and the grid's Lord row, DEFINITIONS, WRONG-TURNS rows 87 and 88, HANDOFF (next ruling R-1215) (documents only).
