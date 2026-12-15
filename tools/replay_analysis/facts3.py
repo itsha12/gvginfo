@@ -812,6 +812,8 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     import tested
     C = tested._Ctx(M)
     out = {"held": held_runs(M, C), "four_or_fewer": four_or_fewer(M, plays, C), "split_answer": split_answer(M, C)}
+    import prevented
+    out["prevented"] = prevented.stored(M.m, M.over)      # round 12, job D (R-1213): damage prevented hit by hit, with its second; stored, read by nothing (R-496)
     mm = monk_move(M, deaths, C)
     if deaths is not None: out["monk_move_not_on_a_death"] = [x for x in mm if not x["on_death_record"]]
     if attempts is not None:
