@@ -820,6 +820,55 @@
     "choice_text": "a split",
     "question": "What is this: Team's Warrior and Mes/A?",
     "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "8": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: Team's Warrior and 7 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "9": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: cope's Ranger?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "10": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "11": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: RACK's Ranger?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "12": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: HC's Ranger?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "13": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "14": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: NwAy's Dervish?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "15": {
+    "choice": "c",
+    "why": "a split the whole time",
+    "choice_text": "a split",
+    "question": "What is this: hold's Air Ele, Fire Ele and 8 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
    }
   }
  },
