@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1202 filed)
+- R-1202 (a player home for his flag while a split is in his base is never a collapse, told as joining; NwAy v Men 11:48 (a)): DEFINITIONS, PLAN 8 item 2's tests, HANDOFF next ruling R-1203 (documents only).
+
 ## 2026-12-15 (Opus, batch read 18 filed)
 - Batch read 18 (Fable Analysis 80): review key and owed list gain s1-21-join (R-441, round 11's defenders record) and w1p2-8bf4-638-double (R-472, round 11's set-off), firm; HANDOFF round 10's Decided (main and section 8), full text archived (documents and the review key).
 

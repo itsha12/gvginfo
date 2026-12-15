@@ -164,7 +164,8 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    hold 14:13, https://tolkano.com/match/1793564937212998); with it, who counts as on a split or defending it when he
    arrives late from home or the base res (the rows that failed the most builds, `stopped-builds-count.md`). Built by
    adding the missed group as its own split record, the rows already told left untouched (R-1134's unit). Test: the
-   six owed rows (R-1190); no row he marked correct moves; a row it cannot meet goes to him as a GvG question. With
+   six owed rows (R-1190); a player home for his flag while a split is in his base is never a collapse, told as joining
+   (R-1202: NwAy v Men 11:48, the owed row s1-21-join; hdm v hook 6:24 and 7:16); no row he marked correct moves; a row it cannot meet goes to him as a GvG question. With
    it (R-1193): when a split left (the seconds from the defenders turning for it until it pulls out; defenders who
    keep chasing a split that has gone).
 3. **Doors and ways:** where a team is going, identified only (comparisons are hypotheses), on the halls of R-1196:

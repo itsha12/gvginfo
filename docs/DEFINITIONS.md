@@ -67,6 +67,10 @@ energy, degen, execution; the last section says where every ruling no other page
   when the defence becomes one more than the split as it then stands, else a join (R-441), also when the player comes
   from the main fight and only makes it even (R-516, "for now"); a leave when the player goes alive. The jobs of a join
   and a leave are drafts.
+- A player home for his team's flag while a split is in his base (going home for it, at his spawn for it, or carrying
+  it) is never a collapse, whatever the numbers: standing with the defenders he is counted with them and told as
+  joining (R-1202, with R-441, R-1156, R-430: NwAy v Men 11:48, the 4 v 4; hdm v hook 6:24 and 7:16). *Not built:*
+  round 11's defenders record (PLAN 8 item 2), owed test s1-21-join.
 - The main team: in an even split, the group on the stand side, responsible for flags; monks only break a tie (R-335,
   R-355). In an uneven divide, the larger part (R-421, R-487). An even divide with both groups on the main flag
   path is a push team (forward, at the enemy's door) and a defence team (at its own), not a main team and a split
