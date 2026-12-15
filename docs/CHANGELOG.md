@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, an archer read wrong)
+- BcS v hook 17:32 is an outer archer, not a pit archer (his catch; `state._by_labels` takes the nearest free label at any distance): R-1220, R-1221, key p11-8 and p10-12 corrected; the mend is in the push on the flagger job, PLAN 8 (documents and the review key only).
+
 ## 2026-12-15 (Opus, R-1221 filed)
 - R-1221 (a push turns when it goes for the pit NPCs, from inside the pit or at range; it generally hits the flagger); R-1220 marked, DEFINITIONS, PLAN 8, HANDOFF (documents only).
 
