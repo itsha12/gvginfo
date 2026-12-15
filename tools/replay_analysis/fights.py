@@ -8,6 +8,7 @@ import bisect, collections, math, statistics, sys
 from replaylib import Match
 from state import GameState, d
 from scoreboard import Scoreboard
+import common
 from common import (CAST_R, PRE, SPIKE_REACT, SPIKE_BURST, SUPPORT_SHARE, CHAIN_GAP, AFTER_TIME, RES_EVERY, CRITICAL, BLOCKS,
                     GAP_CLOSERS, STRIP_SKILLS, skill_kind, activation)
 
@@ -78,6 +79,9 @@ def forensics(st, a, td, pre=PRE, sb=None):
         rng[R(b)] = {"alive_share": round(len(secs) / len(win), 2), "alive_at_death": st.alive(b, td - 1),
                      "in_range_share": round(len(inr) / len(secs), 2) if secs else None,
                      "states": dict(states), "under_attack_by": dict(att_on.most_common(3))}
+        if common.FIT_BUILD:        # the fifth round, F1: his seconds knocked down by C32's rule (a 'k' with a listed knockdown), beside the track's states
+            from phases import k_read
+            rng[R(b)]["knocked_down_s"] = sum(1 for t in secs if k_read(m, b, t, st.pos(b, t)[1]))
     out["backline"] = rng
     # prots: enchantments on the victim, how they ended; prot casts started on the victim and what happened to them
     ench = []
@@ -142,6 +146,12 @@ def forensics(st, a, td, pre=PRE, sb=None):
     return out
 
 
+def _k_read(m, a, t, s):
+    """The track's 'k' read as knocked down (phases.k_read: with `common.FIT_BUILD` on, only with a listed knockdown, C32's rule)."""
+    from phases import k_read
+    return k_read(m, a, t, s)
+
+
 def assess(st, a, td, fx):
     """Denning's way of judging a death: what kind of death it was (cause) and the smaller mistakes around it, graded
     basic, minor or acceptable. Causes, in order: spike; backline down (a monk already dead: the death follows from an
@@ -162,7 +172,7 @@ def assess(st, a, td, fx):
     in_range = [r for r, v in live.items() if (v["in_range_share"] or 0) >= SUPPORT_SHARE]
     supported = bool(live) and len(in_range) >= need
     # pressure on the backline at the same time: each live monk under attack or knocked down
-    pressured = [r for r, v in live.items() if v["under_attack_by"] or v["states"].get("k")]
+    pressured = [r for r, v in live.items() if v["under_attack_by"] or (v["knocked_down_s"] if common.FIT_BUILD else v["states"].get("k"))]
     stripped = [e for e in fx["enchantments"] if "removed" in e]
     attempts = fx["prot_attempts"]
     hits = sorted((h[0], h[5]) for h in m.o["ev"] if h[1] == "dm" and h[3] == a and T0 <= h[0] <= T1 and (h[5] or 0) > 0)
@@ -234,7 +244,7 @@ def assess(st, a, td, fx):
             if h == b or not st.alive(h, k[0] / 10): continue
             hs = st.pos(h, k[0] / 10)[1]
             last = max((r[0] for r in aos if r[2] == h and r[0] <= k[0]), default=-10 ** 6)
-            if k[0] - last >= 120 and hs and hs["st"] != "k": missed_aos[(b, h)] += 1
+            if k[0] - last >= 120 and hs and not _k_read(m, h, k[0] / 10, hs): missed_aos[(b, h)] += 1     # free: not knocked down (F1's rule with the switch on)
     for (b, h), n in missed_aos.items():
         mistakes.append(f"acceptable: {R(h)} had Aura of Stability recharged but {R(b)} was knocked down without it ({n}x)")
     # no defensive interrupts on the enemy mesmers who stripped prots or burned energy (Denning)

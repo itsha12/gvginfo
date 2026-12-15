@@ -24,6 +24,31 @@ from replaylib import Match
 from state import GameState, d
 from scoreboard import Scoreboard, LATE
 from common import RES_EVERY, PIT_R, line, backline_monk
+import common
+
+KD_LIST_BEFORE, KD_LIST_AFTER = 3.5, 0.5     # the fifth round, F1 (C32's rule): the track's 'k' is read as knocked down only with a knockdown listed on
+                                             # that player from 3.5 s before to 0.5 s after; the track's 'k' alone also marks a player stumbling, casting a
+                                             # skill with a knock-down look or lying after a death (ENGINE_NOTES 48, head 6, amendment 3)
+
+
+def kd_listed(m, a, t):
+    """True where a knockdown on player a is listed from KD_LIST_BEFORE s before second t to KD_LIST_AFTER s after (C32's rule)."""
+    by = m.__dict__.get("_kd_listed_by")
+    if by is None:
+        by = collections.defaultdict(list)
+        for k in m.o.get("knockdowns", []): by[k[2]].append(k[0] / 10)
+        for v in by.values(): v.sort()
+        m.__dict__["_kd_listed_by"] = by
+    import bisect
+    L = by.get(a) or ()
+    i = bisect.bisect_left(L, t - KD_LIST_BEFORE)
+    return i < len(L) and L[i] <= t + KD_LIST_AFTER
+
+
+def k_read(m, a, t, s):
+    """The track's state s of player a at second t read as knocked down: 'k' alone with the switch off (as before), 'k' with a listed knockdown with
+    `common.FIT_BUILD` on."""
+    return bool(s) and s["st"] == "k" and (not common.FIT_BUILD or kd_listed(m, a, t))
 
 THEATRE_R = 2000       # players within this of each other (either team) are in one theatre
 MIN_PHASE = 8          # seconds a new setup must last to start a phase
@@ -159,7 +184,7 @@ def capacities(st, sb, members, foes, t0, t1, ev_idx):
         for t in range(t0, t1):
             s = st.pos(a, t)[1]
             if not s or s["st"] == "d" or not m.alive(s): lost["dead"] += 1; continue
-            if s["st"] == "k": lost["knocked down"] += 1; continue
+            if k_read(m, a, t, s): lost["knocked down"] += 1; continue
             if (a, t) in car: lost["carrying"] += 1; continue
             if cond(a, t, BLIND): lost["blind"] += 1; continue
             if s["st"] in ("a", "c") or (a, t) in hit_s:
@@ -171,7 +196,7 @@ def capacities(st, sb, members, foes, t0, t1, ev_idx):
     out["lost_damage_s"] = dict(lost.most_common())
     # monk uptime: seconds not knocked down, Dazed or dead
     up = sum(1 for a in heals for t in range(t0, t1)
-             if (lambda s: s and m.alive(s) and s["st"] != "k")(st.pos(a, t)[1]) and not cond(a, t, DAZE))
+             if (lambda s: s and m.alive(s) and not k_read(m, a, t, s))(st.pos(a, t)[1]) and not cond(a, t, DAZE))
     out["monk_uptime"] = round(up / (len(heals) * secs), 2) if heals else None
     # control received by the group
     irs = [i for i in m.o.get("interrupts", []) if T0 <= i[0] < T1 and i[3] in mem]

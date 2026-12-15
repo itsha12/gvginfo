@@ -21,6 +21,7 @@ warnings.filterwarnings("ignore")
 if __import__("os").environ.get("GVG_SHOW_WARNINGS"):          # shown for a check run (the 3.14 trial): deprecations and future changes
     warnings.filterwarnings("default", category=DeprecationWarning); warnings.filterwarnings("default", category=FutureWarning)
 from common import REPO, CAST_R, PROT_SKILLS, BLOCKS, IN_AREA
+import common
 import model as M
 from buildfeat import matchup
 
@@ -84,6 +85,12 @@ def _healer(m, a):
     return healer(m, a)
 
 
+def _k_read(m, a, t, s):
+    """The track's 'k' read as knocked down (phases.k_read: with `common.FIT_BUILD` on, only with a listed knockdown, C32's rule)."""
+    from phases import k_read
+    return k_read(m, a, t, s)
+
+
 def _pressure_on(tl, a, t, heal_live):
     import pressure as PR
     if not hasattr(tl, "pr"): tl.pr = PR.record(tl.m.o["meta"]["id"])
@@ -110,7 +117,7 @@ def death_features(tl, a, t, mu, gap):
         "health_pct": s["hp"], "health_ceiling": round(sb.eff_hp(a, t) / base, 2),
         "damage_taken_3s": sum(x[1] for x in din3), "damage_taken_10s": sum(x[1] for x in din10),
         "attackers_5s": len({x[2] for x in tl.window(tl.dmg_in[a], t, 5)}),
-        "knocked_down_now": int(s["st"] == "k"), "knockdowns_10s": sum(1 for x in tl.kd[a] if t - 10 < x <= t),
+        "knocked_down_now": int(_k_read(m, a, t, s)), "knockdowns_10s": sum(1 for x in tl.kd[a] if t - 10 < x <= t),
         "interrupted_10s": sum(1 for x in tl.ir[a] if t - 10 < x <= t),
         "dazed": int(tl.has_cond(a, t, {"dazed"})), "crippled": int(tl.has_cond(a, t, {"crippled"})),
         "deep_wound": int(tl.has_cond(a, t, {"deep_wound"})),
@@ -175,6 +182,12 @@ def _build_rows(node, rid):
     from scoreboard import Scoreboard
     from strength import strength_gap
     st = GameState(Match.from_branch(rid)); sb = Scoreboard(st); m = st.m
+    over = None
+    if node == "deaths" and common.FIT_BUILD:
+        # the fifth round, F1 (R-1053, ENGINE_NOTES 47 head 9 (b)): the labels cut at the match's result (Moments.over), which leaves out the resigning
+        # team's deaths and the losing team's wipe as the Lord dies or the 28 minutes end; Moments cuts st.death_times at that second
+        from moments import Moments
+        over = Moments(st, sb).over
     tl = Timeline(st, sb)
     rnd = random.Random(rid)
     gaps = {}
@@ -191,7 +204,7 @@ def _build_rows(node, rid):
                     rows.append({"match": rid, "team": m.tag[m.team(a)], "role": m.roles[a], "t": t,
                                  **death_features(tl, a, t, mus[m.team(a)], gaps[m.team(a)])})
     elif node == "deaths":
-        last = st.end - 1 - HORIZON
+        last = st.end - 1 - HORIZON if over is None else min(st.end - 1, over) - HORIZON      # with the cut, every row's label window ends by the result
         ends = {t for a in m.PL for t in st.death_times.get(a, []) if t >= st.end - 1}
         for t in range(5, int(last), SAMPLE):
             for a in m.PL:
