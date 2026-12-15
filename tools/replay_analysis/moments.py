@@ -4820,6 +4820,42 @@ class Moments:
         return out
 
 
+def _place_trace(M):
+    """Throwaway: where every player is, every 2 s, for the count of batch read 19 section 6. Read by nothing."""
+    m, T, R, st = M.m, M.T, M.m.roles, M.st
+    us = range(0, T + 1, 2)
+    up = lambda a, u: bool(M.AL[a][u]) and bool(M.P[a][u])
+    out = {"map": str(M.hall.id), "T": int(T), "side": {str(t): s for t, s in st.side.items()}, "team": {str(t): [R[a] for a in st.players[t]] for t in st.teams}, "pos": {}, "place": {}, "deaths": {}, "picks": {}, "runs": [], "fights": []}
+    for t in st.teams:
+        for a in st.players[t]:
+            k = f"{t}:{R[a]}"
+            out["pos"][k] = [[int(M.P[a][u][0]), int(M.P[a][u][1])] if up(a, u) else None for u in us]
+            L = []
+            for u in us:
+                z = list(M.place_at(a, u)) if up(a, u) else None
+                if not L or L[-1][1] != z: L.append([u, z])
+            out["place"][k] = L
+            out["deaths"][k] = [round(float(x), 1) for x in st.death_times.get(a, [])]
+            out["picks"][k] = [round(float(x), 1) for x in M.pick.get(a, ())]
+    for r in M.run_starts():
+        out["runs"].append({k: (R.get(v, v) if k in ("a", "runner") else v) for k, v in r.items() if k in ("a", "runner", "tm", "how", "pickup", "set_off", "walk_from", "left_team", "waited", "waited_back", "moment")})
+    for F in getattr(M, "_split_fights", None) or []:
+        tm, foe = F["tm"], 3 - F["tm"]
+        w = {"tm": tm, "split": F["id"], "from": F["p0"], "times": [int(u) for u in F["times"]], "Ss": [[R[a] for a in s] for s in F["Ss"]], "foe": {}}
+        a0 = max(int(F["times"][0]) // 2 * 2 - 60, 0)
+        for b in st.players[foe]:
+            L = []
+            for u in range(a0, min(int(F["times"][-1]), T) + 1, 2):
+                if not up(b, u): z = "-"
+                else:
+                    mt = M.main_team(foe, u)
+                    z = ("M" if b in mt and len(mt) >= 3 else "") + ("m" if b in mt else "") + ("r" if M.with_rest(b, F["mates"], u) else "") + ("s" if M.fight_side(b, u) == "main" else "") + {"carrying": "c", "going back": "g", "at the spawn": "p"}.get(M._flagger(b, foe, u), "")
+                if not L or L[-1][1] != z: L.append([u, z])
+            w["foe"][R[b]] = L
+        out["fights"].append(w)
+    return out
+
+
 def match_records(rid):
     from replaylib import Match
     from state import GameState
@@ -4864,6 +4900,7 @@ def match_records(rid):
     import jobs; jobs._flag_rows(M); EXTRA[rid]["r472_exclusion"] = M.r472_count      # round 11 item 1, step 3b: every second runner gone by the cap and what R-472's exclusion read of him (a count; nothing reads it)
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
     EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
+    EXTRA[rid]["place_trace"] = _place_trace(M)   # throwaway print (r11-defenders-print): never joined
     return recs
 
 
