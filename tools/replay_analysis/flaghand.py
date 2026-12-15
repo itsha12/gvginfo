@@ -29,8 +29,9 @@ A carrier at one second (`second`), by the readings the engine already has, the 
           may be one of eight who fight on with the flag up (R-600, R-1095): nothing the engine reads parts the two
 
   in_hand(M)         "flag in hand": HAND_S or more in which the flag is in a player's hands and is not being run: at the stand (`at_stand`), or no nearer the stand than
-                     TOWARDS_S before; a way of GAP_S or less towards it does not end it, nor any step while he stays at the stand. It begins at the first second he stops,
-                     so a flag walked straight in is none. `after`: what came of it.
+                     TOWARDS_S before; a way of GAP_S or less towards it does not end it. It begins at the first second he stops, so a flag walked straight in is none.
+                     Once stopped in the stand or greater stand area, where a flag is in hand (DEFINITIONS; R-486), a step in does not end it: it lasts until he caps, loses it or runs it on: RACK's
+                     Mesmer inching in at RJT v RACK 2:32 to 2:56 is one stretch. `after`: what came of it.
   lying_up(M)        "flag up, put down": a flag on the ground off its own base's ground (`flagstate.lying`), HAND_S or more: the next flag already up the field with nobody
                      carrying it, a flag in hand too by R-553 (Men v hold 2:07) and R-1151 ("sometimes its on the ground close to stand"). who: he who put it down.
                      It waits where its team has the stand, and with the stand not its own nothing read says why nobody takes it on: cannot tell.
@@ -176,13 +177,13 @@ def in_hand(M):
     for tm in M.st.teams:
         out_ = lambda u: R[u][tm]["standing"] in OUT
         still = [out_(u) and (R[u][tm]["standing"] == "at the stand in hand" or R[u][tm]["towards"] is False) for u in range(len(R))]
-        there = [out_(u) and at_stand(M, R[u][tm], u) for u in range(len(R))]
+        there = [out_(u) and M.P[R[u][tm]["carrier"]][u] is not None and M.place_at(R[u][tm]["carrier"], u)[0] in ("stand", "greater stand") for u in range(len(R))]
         i = 0
         while i < len(R):
             if not still[i]: i += 1; continue
             j = last = i
             while j < len(R) and out_(j) and (j - last <= GAP_S or all(there[last:j + 1])):
-                if still[j]: last = j
+                if still[j] or (there[j] and there[last]): last = j
                 j += 1
             if last - i + 1 >= HAND_S:
                 who, x = _read(M, tm, range(i, last + 1))
@@ -223,6 +224,7 @@ def cap_unanswered(M):
         if h not in M.st.teams or not 0 <= c < over: continue
         tm, u = 3 - h, int(c) + 1
         if u >= over or R[u][tm]["standing"] != "at home" or over - c < LATER_S: continue
+        if M.st.stand_owner(u)[0] == tm: continue                # overcapped in the same second: answered, its flag home because it has just gone in (cope v Men 7:00)
         pk = next((v for v in range(u, over + 1) if R[v][tm]["standing"] != "at home"), None)
         row = None if pk is None else min((f for f in FR if f["tm"] == tm and abs(f.get("pick", f["s0"]) - pk) <= 3), key=lambda f: abs(f.get("pick", f["s0"]) - pk), default=None)
         went = None if pk is None else min(pk, row.get("off", row["s0"]) if row else pk)
