@@ -715,6 +715,11 @@
     "why": "I'm confused by this. Team defends 3v4 (taking 2 deaths), hammer joins defense around 1:48. Team pushes with their own 4 split around 3:58. Is that what the engine is reading?",
     "question": "When did this split start?",
     "saved": "2026-12-15T16:40:20.509Z"
+   },
+   "2": {
+    "why": "Men was defending and pushes there own split of 4 (your three + prot) around 4:08. They are in a 4v4 with Nway around 5:12. Split ends when mainteam joins. They resplit ranger later joined by warrior and 8 monk. \n\nIs this what the engine sees?",
+    "question": "When did this split start?",
+    "saved": "2026-12-15T16:46:28.322Z"
    }
   }
  },
