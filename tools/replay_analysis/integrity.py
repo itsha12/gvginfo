@@ -21,12 +21,18 @@ Checks (each recorded in m.o["integrity"]):
   seven, so every count of players in such a game is wrong. Denning does not want these games reviewed, accounted for
   or learned from (R-476, R-477): they are left out of every replay pool (`common.replay_index`, from
   data/model/henchman_games.json) and out of training (EXCLUDE_IF). Their results still count for ratings.
+- whole (round 10, item 13; ENGINE_NOTES 38): a match is whole when its replay holds its end: gvg.report's result (the
+  match_results objective), or, where it has none, a Lord's death. Two of the 1,323 stored replays on 13 December hold no result:
+  Fun v Dz 45dce220 is whole (observed 0:00 to 18:01, both Lords die 0.4 s apart at 17:47, then the hall is cleared; who
+  won is not in the record), Men v hook a7d72fe7 is not (observed 0:00 to 4:43, the tracks stop at 5:27, no Lord dies,
+  four stray events at 13:05). A match that is not whole leaves the counted pool as a henchman game does (R-476): its
+  exclude reason below, and `integrity.py henchmen` lists it in data/model/henchman_games.json with `not_whole`.
 - exclude: a match is left out of training when a problem can't be repaired (EXCLUDE_IF).
 
 Usage:  python3 integrity.py            every replay: what was found and repaired; writes data/model/integrity.json
-        python3 integrity.py henchmen   every replay read for henchmen only (a minute); writes data/model/henchman_games.json.
-                                        Run it after replays are fetched: `common.replay_index` says so when a stored replay
-                                        has not been read."""
+        python3 integrity.py henchmen   every replay read for henchmen, and for a match that is not whole (a minute); writes
+                                        data/model/henchman_games.json. Run it after replays are fetched: `common.replay_index`
+                                        says so when a stored replay has not been read."""
 import json, os, subprocess, sys
 from common import REPO
 
@@ -93,6 +99,7 @@ def repair(o):
     out["npc_team"] = npc_team
     out["roster_added"] = {}            # filled by state.MapGeo
     out["henchmen"] = henchmen(agents)
+    out["whole"] = whole(o)
     out["exclude"] = EXCLUDE_IF(out)
     o["integrity"] = out
     return out
@@ -103,11 +110,29 @@ def henchmen(agents):
     return sorted(str(a.get("n")) for a in agents if not a.get("player") and "Henchman]" in str(a.get("n", "")))
 
 
+def whole(o):
+    """Whether the replay holds the match's end (round 10, item 13): {"whole", "end": "result" or "Lord death" or None, "at": second, "why"}.
+    The end is gvg.report's result (the match_results objective) where there is one, else the first Lord death; a replay with neither has
+    no end, and the observer's window and the last second its players are tracked say how far it saw."""
+    ev, agents = o.get("ev", []), o.get("agents", [])
+    res = [r["t"] / 10 for r in (o.get("objectives") or {}).get("match_results") or [] if r.get("t") is not None]
+    if res: return {"whole": True, "end": "result", "at": round(min(res), 1), "why": None}
+    lords = {i for i, a in enumerate(agents) if a.get("npc") == "guild_lord"}
+    ld = min((e[0] / 10 for e in ev if e[1] == "dt" and e[2] in lords), default=None)
+    if ld is not None: return {"whole": True, "end": "Lord death", "at": round(ld, 1), "why": "no result in the record: the end is the first Lord death"}
+    tr = max((t["t"][-1] / 10 for k, t in (o.get("tracks") or {}).items() if t.get("t") and k.isdigit() and int(k) < len(agents) and agents[int(k)].get("player")), default=None)
+    w = (o.get("quality") or {}).get("match_clock_window_observed")
+    def mm(x): return "?" if x is None else f"{int(x) // 60}:{int(x) % 60:02d}"
+    return {"whole": False, "end": None, "at": None,
+            "why": f"the replay holds no end (no result, no Lord death); the observer's window {w or '?'}, its players tracked to {mm(tr)}"}
+
+
 def EXCLUDE_IF(chk):
     """Reasons a match can't be used for training (empty = usable)."""
     why = []
     if chk["window"].get("joined_mid_match"): why.append("observer joined mid match")
     if chk.get("henchmen"): why.append("a team fields a henchman (" + ", ".join(chk["henchmen"]) + ")")      # R-477
+    if chk.get("whole") and not chk["whole"]["whole"]: why.append("not a whole match: " + chk["whole"]["why"])      # round 10, item 13 (as R-476)
     return why
 
 
@@ -115,8 +140,9 @@ HENCH_OUT = os.path.join(REPO, "data", "model", "henchman_games.json")
 
 
 def scan_henchmen():
-    """Every stored replay read for henchmen, straight from the replays branch (no match is built): writes the list
-    `common.replay_index` leaves out, with every id that was read so that a replay fetched later is seen as unread."""
+    """Every stored replay read for henchmen and for a match that is not whole (`whole`; round 10, item 13), straight from the replays branch
+    (no match is built): writes the list `common.replay_index` leaves out, with every id that was read so that a replay fetched later is
+    seen as unread. A game not whole is listed as a henchman game is, with `not_whole` saying why (R-476)."""
     import gzip
     idx = json.loads(subprocess.check_output(["git", "-C", REPO, "show", "origin/replays:index.json"]))["matches"]
     p = subprocess.Popen(["git", "-C", REPO, "cat-file", "--batch"], stdin=subprocess.PIPE, stdout=subprocess.PIPE)
@@ -124,12 +150,16 @@ def scan_henchmen():
     for rid, e in idx.items():
         p.stdin.write(f"origin/replays:{e['file']}\n".encode()); p.stdin.flush()
         n = int(p.stdout.readline().split()[2]); raw = p.stdout.read(n); p.stdout.read(1)
-        h = henchmen(json.loads(gzip.decompress(raw)).get("agents", []))
-        if h: games[rid] = {"teams": e.get("teams"), "map": e.get("map"), "date": str(e.get("date", ""))[:10], "henchmen": h}
+        o = json.loads(gzip.decompress(raw))
+        h, w = henchmen(o.get("agents", [])), whole(o)
+        if h or not w["whole"]:
+            games[rid] = {"teams": e.get("teams"), "map": e.get("map"), "date": str(e.get("date", ""))[:10], "henchmen": h}
+            if not w["whole"]: games[rid]["not_whole"] = w["why"]
     p.stdin.close()
-    json.dump({"about": "Stored replays in which a team fields a henchman (R-476, R-477): left out of every replay pool and of training; their results still count for ratings. Written by tools/replay_analysis/integrity.py henchmen; `read` is every replay id that was looked at.",
+    json.dump({"about": "Stored replays in which a team fields a henchman (R-476, R-477), and those that are not whole matches (`not_whole`: the replay holds no end; round 10, item 13): left out of every replay pool and of training; their results still count for ratings. Written by tools/replay_analysis/integrity.py henchmen; `read` is every replay id that was looked at.",
                "games": dict(sorted(games.items(), key=lambda kv: kv[1]["date"])), "read": sorted(idx)}, open(HENCH_OUT, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-    print(f"{len(games)} of {len(idx)} stored replays have a henchman; wrote {HENCH_OUT}")
+    nw = sum(1 for g in games.values() if g.get("not_whole"))
+    print(f"{len(games) - nw} of {len(idx)} stored replays have a henchman and {nw} are not whole matches; wrote {HENCH_OUT}")
 
 
 _USABLE = {}

@@ -16,6 +16,9 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        (`set_off_to_pickup_s`: R-546's clock is not moved, the pickup is stored beside it, step L mend 2) (the run again after our cap is
                        this one record with both clocks, answer 2); the flag held in hand at the stand by the stand's holder (`held_at_stand`: seconds,
                        the carrier and his kind, R-1086; a field on the run, answer 3)
+                       (`home_carries`: every serious carry the engine reads as a part-run, R-535, or held at home, R-576, with where it lies, round 10 8a)
+  flag carried at home round 10 item 8a: a flag life whose every serious carry is read as a part-run (R-535) or held at home (R-576): no flag run, no
+                       double run, no end to an "after our cap" wait; stored with its reason (`why`), carriers and seconds (R-460)
   double run           R-1078: the second runner's set-off to both back (the capper of the life before and this runner); his pickup beside the set-off
   after our cap        one decision a cap of the team (answer 2, and digest 3's first change: no "stay" class cut by a label): from the cap to our next
                        set-off, else our next cap, else the match's end (R-1099: the wait runs from when a team stops running until its next run; step L
@@ -24,9 +27,16 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        brief-r5-counts (kept as seconds); R-1014 at the cap (`could_not` where it fails, with why). Readings choose their lengths and
                        show the spread
   flag on the ground   our flag lying on the ground after our cap, ahead, nobody of ours going for it (answer 4): where it lies and who dropped it
-  split                its first member's `left` to the split record's end (`Moments.attempts`); `players` everyone ever on it, `stretches` who was on
-                       it when, from the groups (step L mend 5)
-  answer to a split    the first answerer's first "defending" second, or the split's arrival with nobody sent; stored in halves: nobody, a monk, a
+  lone player out      a split record of one player who hits no NPC and trades no damage (`solo` "other", R-381: not splitting): off the split list,
+                       stored with its reason and who went to meet him (`met_by`), no "answer to a split" of its own
+  split                its first member's `left` to the split play's end (round 10 item 3: its players home or with their main team, or the main
+                       team come to them; `jobs.split_plays`' `_split_end`), or the record's end where no split play is told; `end` says which, with
+                       the attempt's own end and the play's told stretches; `players` everyone ever on it, `stretches` who was on it when, from the
+                       groups (step L mend 5)
+  answer to a split    the first answerer's first second defending this split (the record's answer from its told second, `facts3.split_answer`'s
+                       from its arrival; another split's defence is not read, round 10 item 2a), or the split's arrival with nobody sent; one that starts
+                       before the told second keeps it and says so (`stood_on_their_ground_before_told`); answerers never read defending this split
+                       are "not read" with that reason; stored in halves: nobody, a monk, a
                        damage dealer, more. Who is "the split" where both teams have players out is not settled (item 10): the other team's overlapping
                        splits are named with item 10's three tells, and nothing is called
   flag in a fight      R-1085: a carrier whose flag is "carried" in a group that holds enemy players, to the cap, the hand-off, the drop, or his leaving.
@@ -39,6 +49,10 @@ The kinds (Fable Analysis 27's four answers, section 5):
 What teams usually got (round 9, R9-3b), `usual`, stored and read by no play (R-496, R-1046): on every "after our cap", TA's sizes in its cell (their
 flag on its way at our cap, by H29's spot `tested.flag_runs`, or not), with TA's choice and whether the cap is outside TA's pool; on every answer to a
 split of two or three past the opening, TB's size for the answer with its verdict. Both quoted from docs/fable/RESULTS.md, never recomputed.
+
+Five held results (R-1183, round 10, item 12), `held_results`, stored and read by no play (R-496): H9 and H32 on every push on their runner, H30 on
+every flag run, H56 on every answer to a split, T10 on every split (a cost, not a choice). Sizes only, quoted from docs/fable/RESULTS.md as filed and
+as R-1183 words them; no verdict, no win chance; the spot inside the kind is not read on the decision (no new reading).
 
 Every decision: id, team, kind, t0, t1, players, link; `kills_ahead` at its start (digest 3: behind or level, 1 to 3 up, 4 or more up); `numbers`
 (who is away: final; a runner counts away once he has left his team, r5-runs' item 4; with the first death and the deaths each way after it) and `before` (the same over the 30 s before); `fights` (the fight
@@ -88,6 +102,46 @@ TB_ANSWERS = {    # R9-3b: pit NPCs lost in 90 s against sending as many or more
                "quote": "| the 8 Monk alone (93) | +0.32 | numbers held only | **leans** |"},
     "one other player alone": {"size": 0.29, "verdict": "leans", "stands": "numbers held only",
                "quote": "| one other player alone (91) | +0.29 | numbers held only | **leans** |"}}
+HELD_SOURCE = (RESULTS + ", batch 8, the held rows on round 9 (lane 4b, main at 7540495f; 1,007 games); stored by R-1183 (14 December, his "
+               "'Round 10'; batch read 5, section 8)")
+HELD_NOTE = ("what teams usually got in the 1,007 games, as filed (R-1183): stored beside every decision of its kind, sizes only; no wording, no verdict, "
+             "no win chance, read by no play until he says the kind is ready (R-496); a reading, not advice (R-904). The spot inside the kind is not read "
+             "on the decision (no new reading)")
+HELD = {          # R-1183 (round 10, item 12): five held results, sizes as filed (quoted, never recomputed), by the kind of decision they sit beside
+    "push on their runner": [
+        {"test": "H9", "spot": "holding the stand while up, as their runner sets off: going out to meet him against staying",
+         "size": {"their flag in, points": -23.9, "their flag in, 90% range": [-37.8, -10.9], "cost two minutes on": "none seen"},
+         "count": "74 against 93",
+         "quote": "holding the stand while up as their runner sets off, going out to meet him stopped his flag about 24 points more often, with no "
+                  "cost seen two minutes on (74 against 93)",
+         "filed": "H9: their flag in -23.9 points (-37.8 to -10.9), 74 against 93; returned +21.6."},
+        {"test": "H32", "spot": "our runner pushed by theirs: helpers sent to him, one or two (and three or more) against none",
+         "size": {"one or two: the runner dead, points": -7, "one or two: his flag in, points": 8,
+                  "three or more": "a helper lost for no more flags"},
+         "count": "367 against 731",
+         "quote": "our runner pushed by theirs, one or two helpers, 7 points fewer deaths and 8 more flags in, three or more lost a helper for no "
+                  "more flags (367 against 731)",
+         "filed": "H32: one or two helpers against none, 367 against 731 held (raw 383 against 967; 1,552 pushes in 569 matches). Stands."}],
+    "flag run": [
+        {"test": "H30", "spot": "their split on our NPCs as their runner sets off: sending ours anyway against keeping him home",
+         "size": {"our flag in, points": 52, "their flag in, points": 33, "kills (keeping him home)": 0.34, "our NPCs lost (keeping him home)": 0.28,
+                  "NPCs saved by keeping him home": "none"},
+         "count": "814 against 572",
+         "quote": "their split on our NPCs as their runner sets off, sending ours anyway brought our flag in 52 points more often and theirs 33 more, "
+                  "keeping him home gained about a third of a kill and saved no NPCs (814 against 572)",
+         "filed": "H30: sending: our flag in +52, theirs +33, kills -0.34, our NPCs lost -0.28; 814 against 572."}],
+    "answer to a split": [
+        {"test": "H56", "spot": "their split with no monk: met with as many or more and a monk, against the other answers",
+         "size": {"pit NPCs lost in 3 minutes": -0.49, "90% range": [-0.82, -0.20], "without a monk": "19, too few"},
+         "count": "128 against 263",
+         "quote": "their split with no monk, met with as many or more and a monk, lost about half an NPC less in three minutes (128 against 263)",
+         "filed": "H56: NPCs lost in 3 minutes -0.49 (-0.82 to -0.20), 128 against 263; without a monk 19, too few."}],
+    "split": [
+        {"test": "T10", "spot": "a split sent while behind on flags, against one sent while ahead (and level)", "cost_not_choice": True,
+         "size": {"players lost, behind against ahead": 0.32, "players lost, behind against level": 0.22},
+         "count": "3,480 splits (406 held against ahead, 541 against level)",
+         "quote": "a split sent while behind on flags lost about a third of a player more than one sent while ahead (3,480 splits)",
+         "filed": "T10: a split sent behind loses +0.32 players against one sent ahead (406 held), +0.22 against level (541); 3,480 splits."}]}
 USUAL_NOTE = "what teams usually got, as filed: stored beside the decision, read by no play and shown in no line (R-496, R-1046); a reading, not advice"
 NOTE = ("each decision carries its whole window (overlaps named, nothing shared out); `numbers` reads who is away from the stored state (final); "
         "`fights` reads item 11's fight terms on the old groups; the usual kills on those terms need item 11's table and are not stored here")
@@ -433,6 +487,74 @@ def record(M, rid, S, job_stretch=None):
     # ---- A. flag runs, double runs
     rs = M.run_starts()
     runs = []
+
+    def where_for(a, u, tm):
+        """Where a player stands, on his team's side said "own" and on the other's "their" (round 10 item 8c)."""
+        u = min(max(int(u), 0), M.T)
+        v = next((w for w in range(u, max(u - 60, -1), -1) if M.AL[a][w] and M.P[a][w]), None)      # a carrier dead with it: where he fell
+        if v is None: return "not read: its carrier not seen in the last minute"
+        k, s = M.place_at(a, v)
+        if v < u: return f"{'own' if s == st.side.get(tm) else 'their'} {k} (its carrier dead there)" if s is not None else f"{k} (its carrier dead there)"
+        return k if s is None else f"{'own' if s == st.side.get(tm) else 'their'} {k}"
+
+    def no_set_off(L, runner, so):
+        """Round 10 item 8c (R-460: a blank is a reason): why a run has no set-off read. From the spawn's own record (`run_starts`, one a life with a
+        first pickup at the spawn): no record, the flag was taken up where it lay, not at the spawn; a record on another player, or none within 3 s of
+        the life's start on this runner, he took it on from a team mate; a record on him with no walk, he was already near his spawn (the second runner
+        of a double run waiting there, no walk to read); a pickup before the gates opened, nobody set off. Anything else stops the match (R-460)."""
+        own = [r for r in rs if r["tm"] == L["team"] and r["carries"] and tuple(r["carries"][0][:3]) == tuple(L["carries"][0][:3])]
+        if L["start"] < 2: return "picked up before the gates opened"
+        if not own: return "took the flag up where it lay, not at its spawn"
+        if so is None: return "took it on from a team mate"
+        if so.get("set_off") is None: return "already near his spawn: no walk to read"
+        raise ValueError(f"decisions: a run with no set-off read and no reason, {M.m.roles.get(runner)} pickup {L['start']:.1f}")
+
+    def no_end(L):
+        """Round 10 item 8c (R-460): why a flag's life has no end (`how` blank), read after its last carry: a later event of this flag with no pickup
+        before it, a missed pickup (item 9: stays missing and is counted); else the other team still capping after it; else the match ended with it
+        where it was (in hand, or lying where it was put down)."""
+        tm = L["team"]
+        last = max(L["carries"], key=lambda c: c[1])
+        e = last[2] if last[2] is not None else M.T
+        at = where_for(last[0], e if last[2] is not None else M.T, tm)
+        held = last[2] is None
+        e0 = last[1] if held else e                                     # after the last carry's own pickup (in hand) or put-down: what follows it
+        if any(t > e0 + 0.5 and m.team(a) == tm and typ != "flag_picked_up" for t, typ, a in M.flag_ev):
+            why = "a missed pickup: a later event of this flag with no pickup before it"
+        elif any(c > e0 and h == 3 - tm for c, h in caps):
+            why = "the other team still caps"
+        else:
+            why = "the match ended with it"
+        return {"why": why, "at": at, "in_hand": held, "last_carry_end": round(e, 1)}
+
+    def home_reading(L):
+        """Round 10 item 8a, step 1 (batch read 16, section 1; a field, nothing removed): the engine's own reading of each serious carry of this life on
+        the seconds `_part_carries` and `_held_carries` read (every SPLIT_STEP s its carrier is alive and seen): a part-run (R-535, `M.part_run_at`), a
+        flag held at home (R-576, `M.held_at`), or neither. Returns (`not_run`, `home_carries`, every carry read): `not_run` names the reason when every
+        serious carry is so read on all its seconds (R-505's flag brought up stays `brought_up`); step 2 (batch read 17, section 1): `home_carries` lists,
+        for any other life, every serious carry so read wherever it lies in the life (`where`: first, middle or last of its serious carries), with who,
+        from, to, why and its seconds, since R-1100 counts a run's seconds and these are seconds in which nobody was sent (cope v hold 14:09: a middle
+        carry, held). Nothing is cut from the run."""
+        T, S = M.T, SPLIT_STEP
+        ser = sorted((c for c in L["carries"] if c[0] in L["serious"]), key=lambda c: c[1])
+        read = []
+        for c in ser:
+            b = c[0]
+            e0 = c[2] if c[2] is not None else T
+            us = [u for u in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S) if M.AL[b][u] and M.P[b][u]]
+            pr = sum(1 for u in us if M.part_run_at(b, u)); hd = sum(1 for u in us if M.held_at(b, u))
+            either = sum(1 for u in us if M.part_run_at(b, u) or M.held_at(b, u))
+            why = None
+            if us and pr == len(us): why = "part-run (R-535)"
+            elif us and hd == len(us): why = "held at home (R-576)"
+            elif us and either == len(us): why = "part-run and held at home (R-535, R-576)"
+            read.append({"carrier": b, "from": round(c[1], 1), "to": round(e0, 1), "why": why, "part_run": pr, "held": hd, "of": len(us)})
+        if read and all(x["why"] for x in read):
+            whys = list(dict.fromkeys(x["why"] for x in read))
+            return (whys[0] if len(whys) == 1 else "part-run and held at home (R-535, R-576)"), None, read
+        n = len(read)
+        home = [dict(x, where="first" if i == 0 else "last" if i == n - 1 else "middle") for i, x in enumerate(read) if x["why"]]
+        return None, (home or None), read
     for tm in teams:
         Ls = [L for L in lives if L["team"] == tm]
         prev_cap = None
@@ -468,19 +590,34 @@ def record(M, rid, S, job_stretch=None):
                     held[f["carrier"]] += 1
             held_list = [{"carrier": a, "s": s, "kind": "weapon character" if weapon_character(m, a) else monk_kind(m, a) or "other"} for a, s in held.items()]
             runs.append({"tm": tm, "start": start, "end": end, "players": players, "runner": runner, "life": L, "brought_up": bool(fl and fl.get("brought_up")),
-                         "set_off_read": off is not None, "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
+                         "set_off_read": off is not None, "no_set_off": no_set_off(L, runner, so) if off is None else None,
+                         "no_end": no_end(L) if L["how"] is None else None, "home": home_reading(L), "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
                          "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list})
             prev_cap = (L["end"], L.get("capper")) if L["how"] == "captured" else prev_cap
     for r in runs:
-        nxt = [q["start"] for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]]
-        if nxt: r["end"] = min(nxt); r["back_how"] = r["back_how"] + ["ran again"]
+        nxt = [q for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]]
+        if nxt:                                                        # his next set-off ends it, a carry at home included (batch read 18, section 4: the
+            q = min(nxt, key=lambda q: q["start"])                     # second he leaves his team again he is no longer on the run he capped), named for what it is
+            r["end"] = q["start"]; r["back_how"] = r["back_how"] + ["left for a flag carried at home" if q["home"][0] else "ran again"]
     for r in runs:
         if r["brought_up"]: continue                                   # a flag only brought up (R-505) is no run
         L = r["life"]
+        if r["home"][0]:
+            # round 10 item 8a, step 2 (batch read 16 section 1, batch read 17 section 1): a life whose every serious carry the engine reads as a
+            # part-run (R-535) or a flag held at home (R-576) is no flag run and opens no double run; it is stored under its reason, its carriers
+            # and their seconds (R-460: nothing dropped silently), and no "after our cap" wait ends on it. A captured life is not guarded (R-465):
+            # the one known (a second life `flag_lives` makes from one capture, 옷옷옷옷 v hdm 12:07) is owed to round 11's `flag_lives` mend
+            cs = r["home"][2]
+            add("flag carried at home", r["tm"], cs[0]["from"], max(x["to"] for x in cs), list(dict.fromkeys(x["carrier"] for x in cs)),
+                why=r["home"][0], carrier=cs[0]["carrier"], carries=cs, carried_s=round(sum(x["to"] - x["from"] for x in cs), 1),
+                pickup=round(r["pickup"], 1), set_off_read=r["set_off_read"], set_off=round(r["start"], 1) if r["set_off_read"] else None,
+                how=L["how"], life_end=round(L["end"], 1) if L["end"] is not None else None,
+                our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"])
+            continue
         add("flag run", r["tm"], r["start"], r["end"], r["players"], runner=r["runner"],
             runner_kind="weapon character" if weapon_character(m, r["runner"]) else monk_kind(m, r["runner"]) or "other",
-            set_off_read=r["set_off_read"], pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1),
-            how=L["how"], life_end=round(L["end"], 1) if L["end"] is not None else None,
+            set_off_read=r["set_off_read"], no_set_off=r["no_set_off"], pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1),
+            how=L["how"], no_end=r["no_end"], home_carries=r["home"][1], life_end=round(L["end"], 1) if L["end"] is not None else None,
             our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"],
             wait_from_our_cap_s=round(r["start"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             pickup_from_our_cap_s=round(r["pickup"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
@@ -490,7 +627,7 @@ def record(M, rid, S, job_stretch=None):
             e2 = back_at(capper, cap_t)[0] if capper is not None and cap_t is not None else r["end"]
             add("double run", r["tm"], r["start"], max(r["end"], e2), r["players"] + ([capper] if capper is not None and capper not in r["players"] else []),
                 second_runner=r["runner"], capper=capper, by_form=r["double_form"], by_set_off=r["after"] == "set off before our cap",
-                late=bool(r["cap_before"] is not None and r["start"] >= r["cap_before"]), set_off_read=r["set_off_read"],
+                late=bool(r["cap_before"] is not None and r["start"] >= r["cap_before"]), set_off_read=r["set_off_read"], no_set_off=r["no_set_off"],
                 pickup=round(r["pickup"], 1), set_off_to_pickup_s=round(r["pickup"] - r["start"], 1))
 
     # ---- B. after our cap: one decision a cap, the wait in seconds and what ended it (Fable Analysis 27, digest 3, section 4: no "stay" class cut by a
@@ -510,7 +647,7 @@ def record(M, rid, S, job_stretch=None):
     CL = {(x["t"], x["tm"]): x for x in flagstate.cap_links(M)}
     for i, (ct, tm) in enumerate(caps):
         nxt_cap = next((c for c, h in caps[i + 1:] if h == tm), over)
-        setoffs = [r for r in runs if r["tm"] == tm and not r["brought_up"] and r["cap_before"] is not None and abs(r["cap_before"] - ct) < 0.5]
+        setoffs = [r for r in runs if r["tm"] == tm and not r["brought_up"] and not r["home"][0] and r["cap_before"] is not None and abs(r["cap_before"] - ct) < 0.5]
         so = min(setoffs, key=lambda r: r["start"]) if setoffs else None
         t_cap = min(int(ct) + 1, over)
         f = flag(t_cap, tm)
@@ -620,31 +757,64 @@ def record(M, rid, S, job_stretch=None):
         tm = x["tm"]
         mem = [(y, next((a for a in st.players[tm] if m.roles[a] == y["role"]), None)) for y in x["members"]]
         ids = [a for _, a in mem if a is not None]
-        st0 = min([y["left"] for y, _ in mem if y.get("left") is not None] or [x["t0"]])
-        t1 = min(x["t1"], over)
+        st0 = x["start"]                                    # round 10, item 2b: the split's start (R-1174), the start of the players on it at its told second; a later joiner never moves it
+        # round 10, item 3, the record half (R-363, R-560): the record closes when the split play ends, its players gone home or back with their main team or
+        # their main team come to them (`jobs.split_plays`' `M._split_end`, one reading for the play and the record), not when the attempt's window runs out.
+        # An attempt the plays tell no split for (a lone player on no errand, R-381; a chase; a push on the flagger) keeps its window and says why
+        se = (getattr(M, "_split_end", None) or {}).get((x["tm"], int(x["t_in"])))
+        t1 = min(se["end"], over) if se is not None else min(x["t1"], over)
         halves = {"damage": float(sum(1 for a in ids if a not in backline)), "monks": float(sum(1 for a in ids if a in backline))}
         inz = {a: y.get("spans") for y, a in mem if a is not None}      # his own spells where the record keeps them (step 6a): the first read from the leaving
         theirs = any(M.zone(a, t) in THEIRS for a in ids for t in range(int(st0), int(t1) + 1, 2) if M.AL[a][min(t, M.T)] and (not inz[a] or t < inz[a][0][0] or any(s_ <= t <= e_ for s_, e_ in inz[a])))
-        sp.append({"tm": tm, "t0": st0, "t1": t1, "ids": ids, "x": x, "halves": halves, "theirs": theirs, "not_read": [y["role"] for y, a in mem if a is None]})
+        end = ({"by": se["by"], "attempt_t1": round(float(min(x["t1"], over)), 1), "told_stretches": se["stretches"]} if se is not None else
+               {"by": None, "attempt_t1": round(float(min(x["t1"], over)), 1),
+                "not_read": "no split play told for this attempt (a lone player on no errand, a chase or a push on the flagger): the attempt's window kept"})
+        sp.append({"tm": tm, "t0": st0, "t1": t1, "ids": ids, "x": x, "halves": halves, "theirs": theirs, "not_read": [y["role"] for y, a in mem if a is None], "end": end})
+    # round 10, item 2a (step 0's trace, r10-item2-rule.md): an answer is read from the defence of its own split only. `situation`'s "defending" pools
+    # every split of the other team, so 55 of the 72 answers that started before their told second started on the defence of an earlier split that had
+    # ended before this one was told (Men v hold: Men's Ranger from 18:51 on hold's split of 17:38 to 19:14, for hold's split told 20:20). His own
+    # defence of this split is this record's answer from its told second and `facts3.split_answer`'s answerers from its arrival for this split
+    import facts3
+    FA = {(r["tm"], r["split"]["t_in"], r["split"]["t_end"], tuple(r["split"]["members"])): (r["arrived"], {a for a in st.players[r["tm"]] if m.roles[a] in r["answerers"]})
+          for r in facts3.split_answer(M)}
     for s in sp:
         tm, x = s["tm"], s["x"]
-        both = [o for o in sp if o["tm"] != tm and o["t0"] <= s["t1"] and o["t1"] >= s["t0"]]
+        lone = x.get("solo") == "other"                     # R-381: a lone player who hits no NPC and trades no damage is not splitting (the plays skip him)
+        both =[o for o in sp if o["tm"] != tm and o["t0"] <= s["t1"] and o["t1"] >= s["t0"] and o["x"].get("solo") != "other"]
         tells = [{"other_split_t0": round(o["t0"], 1), "other_players": o["ids"], "left_first": "this" if s["t0"] < o["t0"] else "other" if o["t0"] < s["t0"] else "same second",
                   "headed_for_their_base": {"this": s["theirs"], "other": o["theirs"]},
                   "already_out_as_an_answer": {"this": any((away(s["t0"]) or {}).get(a, {}).get("why") == "defending" for a in s["ids"]),
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
-        add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
+        if not lone: add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
             groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
-            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`")
+            players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"], end=s["end"])
         foe = 3 - tm
         dfn = list(x["answer"].get("ids") or [])
-        first = next((t for t in range(int(s["t0"]), int(s["t1"]) + 1) if any((away(t) or {}).get(a, {}).get("why") == "defending" for a in dfn)), None)
+        arr, fa_ids = FA.get((foe, x["t_in"], x["t1"], tuple(m.roles[a] for a in x["ids"])), (None, set()))
+        def own(a, t):                                      # his defence of this split at t: the record's answer from the told second, facts3's from its arrival
+            return (x["t_in"] <= t <= s["t1"]) or (a in fa_ids and arr is not None and arr <= t <= s["t1"])     # to the split's end (item 3)
+        defending = lambda t, a: (away(t) or {}).get(a, {}).get("why") == "defending"
+        first = next((t for t in range(int(s["t0"]), int(s["t1"]) + 1) if any(defending(t, a) and own(a, t) for a in dfn)), None)
         nm = sum(1 for a in dfn if a in backline); nd = len(dfn) - nm
         cls = "nobody sent" if not dfn else "a monk sent" if (nm, nd) == (1, 0) else "a damage dealer sent" if (nm, nd) == (0, 1) else "more"
         a0 = first if first is not None else (x["t_in"] if not dfn else None)
-        kw = dict(sent=cls, halves_sent={"damage": float(nd), "monks": float(nm)}, split_t0=round(s["t0"], 1), split_players=s["ids"], groups=OLD_GROUPS)
+        kw = dict(sent=cls, halves_sent={"damage": float(nd), "monks": float(nm)}, split_t0=round(s["t0"], 1), split_players=s["ids"], groups=OLD_GROUPS,
+                  split_arrival=x["arrival"])                # round 10, item 1: when the split truly arrived on their ground and how big, beside its told second (`arrived`)
+        if a0 is not None and a0 < x["t_in"]:               # the split stood on their ground before it was told (facts3's arrival up to 10 s before): no clamp
+            kw["stood_on_their_ground_before_told"] = {"s": round(x["t_in"] - a0, 1), "arrived": round(arr, 1) if arr is not None else None,
+                                                       "note": "the split stood on their ground before it was told"}
+        if lone:
+            # round 10 (batch read 16 section 6 point 4): a lone player the split record calls `solo` "other" (R-381: he hits no NPC and trades no
+            # damage with a defender, so he is not splitting) is off the split list; stored under its reason (R-460), with who went to meet him as
+            # fields, never an "answer to a split" decision
+            add("lone player out", tm, s["t0"], s["t1"], s["ids"], why="not splitting (R-381): a lone player who hits no NPC and trades no damage with a defender",
+                solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"], stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
+                arrival=x["arrival"], met_by=dfn, met_by_from=round(a0, 1) if a0 is not None else None, sent=cls, halves_sent=kw["halves_sent"])
+            continue
         if a0 is None:
-            kw["not_read"] = "answerers named, but no 'defending' second of theirs in the state: no start"
+            other = any(defending(t, a) for t in range(int(s["t0"]), int(s["t1"]) + 1) for a in dfn)
+            kw["not_read"] = ("answerers named, none read defending this split" if other else
+                              "answerers named, but no 'defending' second of theirs in the state: no start")
             add("answer to a split", foe, s["t0"], s["t1"], dfn, window=False, **kw)
         else: add("answer to a split", foe, a0, s["t1"], dfn, **kw)
 
@@ -705,7 +875,7 @@ def record(M, rid, S, job_stretch=None):
     TBA = {(p["split"]["tm"], p["split"]["left"]): p["tested_call"] for p in I_["plays"]       # the tested reading's answer on each split (tested.split_answers), by the split attempt it reads
            if p["play"] == "split" and p["side"] == "defender" and isinstance(p.get("split"), dict) and isinstance(p.get("tested_call"), dict)
            and p["tested_call"].get("reading") == "the answer to a split"}
-    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["t0"]) for s in sp}   # the record's split, to the attempt it was read from
+    SPL = {(3 - s["tm"], round(s["t0"], 1), tuple(s["ids"])): int(s["x"]["start"]) for s in sp}   # the record's split, to the attempt it was read from (by `split.left`, the start, R-1174)
     TR = tested.flag_runs(M)                                 # H29's spot, the reading TA's two cells were cut on: a run of theirs whose carrier has left his base
     for d in D:
         if d["kind"] == "after our cap":
@@ -749,6 +919,10 @@ def record(M, rid, S, job_stretch=None):
     N.sort(key=lambda d: (d["t0"], d["tm"], d["kind"]))
     for i, d in enumerate(N): d["id"] = f"d{len(D) + i}"
     D += N
+
+    # ---- R-1183 (round 10, item 12): five held results, stored beside every decision of their kind as facts only (sizes as filed; read by nothing, R-496)
+    for d in D:
+        if d["kind"] in HELD: d["held_results"] = [dict(h, source=HELD_SOURCE, note=HELD_NOTE) for h in HELD[d["kind"]]]
 
     # ---- the common fields of every decision
     for d in D:
@@ -1156,7 +1330,7 @@ def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
 
 
 AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who",
-              "monks_went", "helped", "resed_by"}
+              "monks_went", "helped", "resed_by", "met_by"}
 
 
 def named(D, nm):
