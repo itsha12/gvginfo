@@ -5,6 +5,7 @@ it (R-496). It identifies ways; whether one way is better than another is round 
     walk(M, a, t0, t1) -> what one player's walk between two seconds went by: used for both directions and testable on any walk
     run_ways(M, tm, legs, taken_by, taken_at, capper, end, back_at) -> the `ways` field of a "flag run" decision (item 3, build 1): the door out and back, and the
                              way on the three halls with a choice
+    collapse_way(M, b, at, t0, t9, on, mates) -> one collapser's way from his turn to the split (item 3, build 3), kept in `jobs.split_defenders`
 
 His rulings:
   R-1195, R-385, R-388  a collapse route is a way between the middle and a base; "through mid" is along it where one is drawn ("over the bridge" on
@@ -33,7 +34,7 @@ How a walk is read (Claude, batch read 18 section 8; no cut is set, R-465):
 Each player's way is his own, never what most of them did; the split has one way only where the players who set out on it agree.
 The replay holds no event for a gate or a teleporter: what is read is where a player walked. A locked gate nobody walks through is not read."""
 import math
-from common import DOOR_R, GROUND_JUMP, JOIN_S, ROUTE_ENDS, SPAWN_R, SPLIT_STEP
+from common import DOOR_R, FIGHT_CLOSE, GROUND_JUMP, JOIN_S, ROUTE_ENDS, SPAWN_R, SPLIT_STEP
 from hallmap import HOP_END, _seg_dist, in_poly, mid
 
 d = math.dist
@@ -235,6 +236,59 @@ def split_ways(M, x):
         out["way_back_why"] = ("those who walked back to their main team went by different ways (each in `back`)" if any(r["how"] == "with his main team" for r in back)
                                else "nobody walked back to the main team")
     return out
+
+
+# ---- a collapse's way (round 11, item 3, build 3)
+HOME = INSIDE + tuple(DOOR_OF)      # his own home ground, as a collapser is told from a defender (`jobs.HOMEG`)
+AT_SPLIT, AT_HOME, MAIN_AT_DOOR = "already at the split", "already at home", "from the main fight at his own door"
+
+
+def collapse_way(M, b, at, t0, t9, on, mates):
+    """One collapser's way to the split: from his own turn (`t0`, `turn_of_add`; R-508) until he has come to it, is dead, or the collapse as told is over (`t9`).
+    `at`: the second the collapse is told from; `on`: {second: the players on the split then}; `mates`: the rest of the splitting team.
+      reached   the first second he stands with a player then on the split (FIGHT_CLOSE, the distance at which a player has joined a fight, R-464). Casting range
+                (CAST_R) cuts the walk short of its way: Men v hold 5:18, the Hammer, "through mid/collapse path", is in casting range 1,100 short of the route's end
+      way       in his words: the door of theirs he left by when he turned on their ground, or his own when he turned at home and went out; the collapse route, the
+                gate, the teleporter (`walk`); `door`, the door of his own he came home by: the first he stands at after the last time he was off his home ground
+      met_on    the collapse route he was on as he came to the split, short of its far end: the split was met on it
+      way None  no way was walked, `way_why` saying which of three (batch read 18 section 8): already at the split when he turned; already at home, on his home
+                ground at every reading from his turn until the collapse is told (a turtle is a full collapse in the base, R-1102); or so, with three or more of the
+                attackers' other players about him as he turned: the main fight was at his own door"""
+    if t0 is None: return {"who": b, "t0": None, "way": None, "way_why": "no turn read: dead or not seen as the collapse is told"}
+    own, t0 = M.st.side.get(M.m.team(b)), int(t0)
+    foe = "B" if own == "A" else "A"
+    near = lambda u: any(M.AL[a][u] and M.P[a][u] and M._reach(M.P[b][u], M.P[a][u]) < FIGHT_CLOSE for a in on.get(u, ()))
+    reached, end, how = None, min(max(int(t9), t0), M.T), "did not come to it"
+    for u in range(t0, end + 1):
+        if not (M.AL[b][u] and M.P[b][u]): end, how = u, "died on the way"; break
+        if near(u): reached, end, how = u, u, "came to it"; break
+    S = [(u, *M.place_at(b, u)) for u in range(t0, end + 1, SPLIT_STEP) if M.AL[b][u] and M.P[b][u]]
+    home = [s == own and k in HOME for _, k, s in S]
+    k0, s0 = S[0][1:]
+    last = max((i for i, h in enumerate(home) if not h), default=None)      # the last reading off his home ground
+    door = next((DOOR_OF[k] for _, k, s in S[last + 1:] if k in DOOR_OF), None) if last is not None else None
+    w = walk(M, b, t0, end)
+    g = own if home[0] else foe if s0 == foe and k0 in HOME else None      # whose base he turned in, if any
+    out = None
+    if g is not None:
+        i = next((i for i, (_, k, s) in enumerate(S) if not (s == g and k in HOME)), None)
+        j = next((j for j in range((i or 0) - 1, -1, -1) if S[j][1] in DOOR_OF), None)
+        if j is not None and not any(S[j][0] < u <= S[i][0] for u in [x["t"] for x in w["teleporters"]] + w["jumps_not_read"]): out = DOOR_OF[S[j][1]]      # the last door he stood at before he was out, and he walked from it: one who left by a teleporter, or in a step not read, went by no door
+    met = []                                              # the drawn route he is still on as he comes to the split, having come onto it by one end and not left it: not passed, so not his way; kept for what it shows
+    if reached is not None:
+        for x in w["routes"]:
+            L = _line(next(q for q in collapse_routes(M.hall) if q["id"] == x["route"]))
+            u, onto = end, None
+            while u >= t0 and M.P[b][u] and min(_seg_dist(M.P[b][u], v, z) for v, z in zip(L, L[1:])) <= DOOR_R:
+                if min(d(M.P[b][u], L[0]), d(M.P[b][u], L[-1])) <= DOOR_R: onto = u; break
+                u -= 1
+            if onto is not None and onto < end and not x["passed"]: met.append({"route": x["route"], "whose": x["whose"], "onto": onto, "share": x["share"]})
+    r = {"who": b, "t0": t0, "t1": int(end), "from": k0 + ("" if s0 is None or k0 in ("stand", "greater stand") else " (own)" if s0 == own else " (theirs)"), "reached": reached, "how": how,
+         "out_by": out and ("own " if g == own else "their ") + out, "door": door, "met_on": met, **w}
+    why = AT_SPLIT if reached == t0 else None
+    if why is None and all(h for (u, _, _), h in zip(S, home) if u <= max(at, t0)): why = MAIN_AT_DOOR if M.with_rest(b, mates, t0) else AT_HOME
+    if why: return dict(r, way=None, way_why=why)
+    return dict(r, way=_words(([f"out by {'his own' if g == own else 'their'} {out}"] if out else []) + _by(M, w), "own " + door if door else None))
 
 
 # ---- a flag run's door and way (round 11, item 3, build 1)
