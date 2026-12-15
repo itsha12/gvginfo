@@ -5228,6 +5228,7 @@ def match_records(rid):
     EXTRA[rid].update(round4(M, rid, P, EX_, ATT_, PRS_))  # engine round 4 (R-1067, R-1070): the state as he reads it, its moments and job stretches; no play reads them
     import jobs; jobs._flag_rows(M); EXTRA[rid]["r472_exclusion"] = M.r472_count      # round 11 item 1, step 3b: every second runner gone by the cap and what R-472's exclusion read of him (a count; nothing reads it)
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
+    EXTRA[rid]["npc_balls"] = execution.npc_balls(EX_)       # round 11, item 4 (R-1200): every stretch of a Dervish's swings on knights and footmen in the match, once each, those on no play among them (a play's record holds its own, clipped to it); nothing reads it
     EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
     EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
     EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
