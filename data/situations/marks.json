@@ -785,9 +785,41 @@
     "saved": "2026-12-15T19:36:00.549Z"
    },
    "2": {
-    "why": "no, this is mainteam pushing around 1:27 (after they kill flagger). They are still on the flag path, came in through front door, pushed the flagger, killed the flagger, and are taking advantage of the death to take NPCs. They are still in a position to push the flagger again if he reses and tried to run.",
+    "why": "I would say this is mainteam pushing around 1:27 (after they kill flagger). They are still on the flag path, came in through front door, pushed the flagger, killed the flagger, and are taking advantage of the death to take NPCs. They are still in a position to push the flagger again if he reses and tried to run. But honestly, if this is called a split that's fine.",
     "question": "You have called this a push. From 1:30 the four are in hook's pit, and the AoB Derv hits both knights for about ten seconds. Does that change it?",
-    "saved": "2026-12-15T19:36:00.549Z"
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "3": {
+    "choice": "c",
+    "why": "HC's mainteam of 5 is on backside.",
+    "choice_text": "a split",
+    "question": "What is this: HC's Hammer, Ranger and Prot?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "4": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: RACK's Ranger?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "5": {
+    "choice": "c",
+    "why": "definitely a split, this is one of the situations it goes through frontdoor.",
+    "choice_text": "a split",
+    "question": "What is this: RACK's Dervish?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "6": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: Team's Hammer and Ritualist?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "7": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: Team's Warrior and Mes/A?",
+    "saved": "2026-12-15T19:42:56.220Z"
    }
   }
  },
