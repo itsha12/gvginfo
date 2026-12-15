@@ -1,6 +1,4 @@
 {
  "about": "The owed list (Fable Analysis 47, read 1, section 2; step J): Classic rows of the review key known to fail, each with the step that owes it and the date it was put on the list. Read by `tools/golden/review.py score`: a failing Classic row on this list does not fail the gate; one not on it does. The list is printed in every run. A row on it that starts passing is said ('OWED ROW NOW PASSES') and is struck from this file in the same step. The review key itself is not changed: his words stay firm checks, and the score still counts these rows as failing.",
- "rows": [
-  {"id": "g2-5061-missed-1", "owed_by": "round 11's two groups (PLAN 8 item 2; R-1190): met by the two-groups record holding the two groups, three and four, not by a split play (R-1209)", "since": "2026-12-13", "what": "Men v NwAy, Weeping Stone 11:00 (R-1159): 'At 11:00, NwAy has a mainteam of 3 and a split of 4.'"}
- ]
+ "rows": []
 }

@@ -41441,12 +41441,46 @@
    "mark": "missed",
    "at": "11:00",
    "said": "Men v NwAy messy until around 11:00. At 11:00, NwAy has a mainteam of 3 and a split of 4.",
-   "ruling": "R-1159",
+   "ruling": "R-1159, R-1209",
    "asked": "Fable Analysis 57's read 1, section 3, grid question 2: \"The largest stretches no part of a report speaks of: what happened there? ... is it a split the engine has missed, a main team with a rear part, a team held at home, or nothing a team would act on?\"",
    "link": "https://tolkano.com/match/1788820552239359 at 11:00",
    "checks": [
     {
-     "has": {
+     "two_groups": {
+      "team": "NwAy",
+      "at": [
+       660,
+       670
+      ],
+      "parts": [
+       {
+        "who": [
+         "7 Monk",
+         "Dervish",
+         "Prot"
+        ],
+        "ground": "own",
+        "place": "front door"
+       },
+       {
+        "who": [
+         "8 Monk",
+         "Air Ele",
+         "Fire Ele",
+         "Ritualist"
+        ],
+        "ground": "own",
+        "place": [
+         "inside",
+         "back door"
+        ]
+       }
+      ]
+     },
+     "why": "Men v NwAy, Weeping Stone 11:00: 'At 11:00, NwAy has a mainteam of 3 and a split of 4.' (R-1159): two groups, the three fighting at their front door, the four standing between their pit and their back door, defending the back (R-1209)"
+    },
+    {
+     "none": {
       "play": "split",
       "side": "attacker",
       "team": "NwAy",
@@ -41455,16 +41489,7 @@
        670
       ]
      },
-     "want": {
-      "who~": [
-       "8 Monk",
-       "Air Ele",
-       "Fire Ele",
-       "Ritualist"
-      ],
-      "size": 4
-     },
-     "was": "Men v NwAy, Weeping Stone 11:00 (R-1159, Classic, missed): 'Men v NwAy messy until around 11:00. At 11:00, NwAy has a mainteam of 3 and a split of 4.': NwAy's split of 4 (8 Monk, Air Ele, Fire Ele, Ritualist) by its own back door (its Mesmer dead)"
+     "why": "Men v NwAy, Weeping Stone 11:00 (R-1209, 'I think a)', not firm): the four are defending the back, so no split of NwAy's is told there"
     }
    ],
    "name_checks": [
@@ -41490,7 +41515,31 @@
      "why": "Men v NwAy, Weeping Stone 11:00 (R-1159, Classic, missed): 'Men v NwAy messy until around 11:00. At 11:00, NwAy has a mainteam of 3 and a split of 4.': NwAy's main team is 7 Monk, Dervish, Prot; the split is not part of it."
     }
    ],
-   "named_from_replay": true
+   "named_from_replay": true,
+   "retired_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "NwAy",
+      "at": [
+       660,
+       670
+      ]
+     },
+     "want": {
+      "who~": [
+       "8 Monk",
+       "Air Ele",
+       "Fire Ele",
+       "Ritualist"
+      ],
+      "size": 4
+     },
+     "was": "Men v NwAy, Weeping Stone 11:00 (R-1159, Classic, missed): 'Men v NwAy messy until around 11:00. At 11:00, NwAy has a mainteam of 3 and a split of 4.': NwAy's split of 4 (8 Monk, Air Ele, Fire Ele, Ritualist) by its own back door (its Mesmer dead)",
+     "why": "retired 15 Dec 2026 by R-1209: the four are read as defending the back, not told as a split of NwAy's"
+    }
+   ]
   },
   {
    "id": "g2-457b-missed-1",

@@ -66,7 +66,11 @@ fault known and not yet fixed: it is reported apart and does not fail the row. A
 `fights_now` is read against the stored fights of that second (`flag_cost[rid]["fights_now"]`, written with the fights switch on): `{"at": second, "own_fight":
 {team: [roles]}, "apart_from": "the rest"}` passes when a fight of that second holds exactly those players and another fight stands beside it; `{"at": second,
 "one_fight_with": {team: [roles] or "six players"}}` when that second has one fight only, holding exactly those players (or that many of the team). It fails the row
-as a check does, unless marked `open`; in a run with no `fights_now` (the switch off) it is not read, and said so. The other `fight_checks` are notes. Engine faults go here as checks, never
+as a check does, unless marked `open`; in a run with no `fights_now` (the switch off) it is not read, and said so. The other `fight_checks` are notes. A check with
+`two_groups` is read against the stored record of a team in two groups (`flag_cost[rid]["two_groups"]`, round 11): `{"team": ..., "at": [from, to], "parts": [{"who": [roles],
+"ground": "own" / "field" / "enemy", "place": a place or a list of them}, {...}]}` passes when at every second from `from` to `to` the team stands in exactly two groups of two
+living players or more, the one holding exactly the first part's players and the other the second's, each on its ground and place where they are given. A run whose match did not
+read, or that holds no such record, is said as NOT READ and fails the gate (R-460). Engine faults go here as checks, never
 into RULINGS.md (R-452). An accuracy figure by kind of play comes from the rows of a whole-game review (R-454), where
 every call of a game is marked, not from rows picked to cover rare plays."""
 import collections, json, os, sys
@@ -110,7 +114,31 @@ def _get(p, k):
     return p
 
 
+class RecordNotRead(Exception):
+    """A check asked of a record this run does not hold (R-460): never read as a pass, nor as a plain fail of the reading."""
+
+
+def two_groups_check(c, extra):
+    """One `two_groups` check against the match's stored record of its teams in two groups (`flag_cost[rid]["two_groups"]`, the docstring above)."""
+    q = c["two_groups"]; role = lambda x: x.replace(" (WoC)", "")
+    rec = (extra or {}).get("two_groups")
+    if rec is None: raise RecordNotRead("this run holds no two_groups record for the match")
+    (a, b), parts = q["at"], q["parts"]
+    if not a <= b or len(parts) != 2 or not all(p["who"] for p in parts): raise ValueError(f"a two_groups check needs its seconds in order and two parts with players: {q}")
+    last = lambda rows, u: next((x for x in reversed(rows) if x[0] <= u), None)      # the entry that stands at second u
+    def stands(g, p, u):
+        if {role(x) for x in last(g["who"], u)[1]} != {role(x) for x in p["who"]}: return False
+        if not ("ground" in p or "place" in p): return True
+        x = last(g["ground"], u)
+        return x is not None and all(k not in p or x[i] in ([p[k]] if isinstance(p[k], str) else p[k]) for k, i in (("ground", 2), ("place", 3)))
+    for u in range(int(a), int(b) + 1):                      # every second: exactly these two groups, each in its own place
+        G = [g for r in rec if r["team"] == q["team"] and r["t0"] <= u <= r["t1"] for g in r["groups"] if g["t0"] <= u <= g["t1"]]
+        if len(G) != 2 or not any(stands(G[i], parts[0], u) and stands(G[1 - i], parts[1], u) for i in (0, 1)): return False
+    return True
+
+
 def check(plays, c, extra=None):
+    if "two_groups" in c: return two_groups_check(c, extra)
     if "record" in c:                                        # a record kept beside the plays (`flag_cost[rid]`: the end record, R-648), its fields by dotted name
         rec = (extra or {}).get(c["record"])
         return rec is not None and all((_get(rec, k) in v) if isinstance(v, list) else _get(rec, k) == v for k, v in c["want"].items())
@@ -152,6 +180,7 @@ def score(path, key=KEY, owed=OWED):
     by = collections.defaultdict(list)
     for p in D["plays"]: by[p["rid"]].append(p)
     res, missing, by_type = collections.Counter(), [], collections.defaultdict(lambda: [0, 0])
+    unread = []                                               # (row, why): a check whose record or match this run did not read (R-460): the gate fails on it, owed or not
     opened = collections.defaultdict(lambda: [0, 0])          # set -> [open checks that now hold, open checks]
     for r in K["rows"]:
         if not r.get("checks"):
@@ -160,12 +189,16 @@ def score(path, key=KEY, owed=OWED):
             continue
         if r["rid"] not in by:
             missing.append(r["id"])
+            if r["rid"] in D.get("errors", {}) and any("two_groups" in c for c in r["checks"]): unread.append((r["id"], f"its match did not read: {str(D['errors'][r['rid']])[:200]}"))
             if r["id"] in O: owed_state[r["id"]] = "its match is not in the run"
             continue
         firm = [c for c in r["checks"] if not c.get("open")]; opn = [c for c in r["checks"] if c.get("open")]
         X = D.get("flag_cost", {}).get(r["rid"])
-        bad = [c for c in firm if not check(by[r["rid"]], c, X)]
-        still = [c for c in opn if not check(by[r["rid"]], c, X)]
+        def held(c):
+            try: return check(by[r["rid"]], c, X)
+            except RecordNotRead as e: unread.append((r["id"], str(e))); return False
+        bad = [c for c in firm if not held(c)]
+        still = [c for c in opn if not held(c)]
         fnc = [c for c in r.get("fight_checks") or [] if "fights_now" in c]      # his calls of a second (R-1110, R-1111), read against the stored fights of the second
         if fnc and (X is None or "fights_now" not in X): res["fights_now checks not read (no fights_now in this run: the fights switch is off)"] += len(fnc)
         elif fnc:
@@ -207,8 +240,9 @@ def score(path, key=KEY, owed=OWED):
         if st == "passes": print(f"OWED ROW NOW PASSES: {i} (owed by {o['owed_by']}): strike it from the owed list in this step")
         elif st != "fails": print(f"OWED ROW NOT READ: {i} {st}: the list names a row this run cannot score")
     unowed = res["FAIL"] - sum(1 for s in owed_state.values() if s == "fails")
-    print(f"The gate: {res['FAIL']} Classic rows fail, {res['FAIL'] - unowed} of them owed, {unowed} not owed" + (" -> the gate FAILS" if unowed else " -> the gate passes"))
-    return unowed
+    for i, why in unread: print(f"NOT READ: {i}: {why}")
+    print(f"The gate: {res['FAIL']} Classic rows fail, {res['FAIL'] - unowed} of them owed, {unowed} not owed" + (f"; {len(unread)} checks NOT READ" if unread else "") + (" -> the gate FAILS" if unowed or unread else " -> the gate passes"))
+    return unowed + len(unread)
 
 
 def situations(plays):
