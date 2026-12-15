@@ -1,0 +1,380 @@
+{
+ "matches": 1006,
+ "truths": [
+  {
+   "id": "T1",
+   "by": "Denning",
+   "approved": true,
+   "truth": "An undefended split takes more NPCs than a defended one.",
+   "measure": "NPCs taken a minute",
+   "higher": "undefended",
+   "lower": "defended",
+   "hi": 0.9914974678251164,
+   "lo": 0.40764151996002634,
+   "n": [
+    1924,
+    7209
+   ],
+   "matches": [
+    649,
+    801
+   ],
+   "diff": 0.58385594786509,
+   "range": [
+    0.5132261189858427,
+    0.6508012489281593
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T2",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "The side up on numbers at the main fight kills more than it loses.",
+   "measure": "deaths a minute while the numbers last",
+   "higher": "kills",
+   "lower": "losses",
+   "hi": 1.7495293260999347,
+   "lo": 0.10745140742975977,
+   "n": [
+    6407,
+    6407
+   ],
+   "matches": [
+    1003,
+    1003
+   ],
+   "diff": 1.642077918670175,
+   "range": [
+    1.5709933277784487,
+    1.7139306142085844
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T3",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "A main team pushing a flagger stops the flag more often than one player does.",
+   "measure": "share of pushes that stop the flag",
+   "higher": "the main team",
+   "lower": "one player",
+   "hi": 0.4114114114114114,
+   "lo": 0.20305343511450383,
+   "n": [
+    333,
+    655
+   ],
+   "matches": [
+    237,
+    355
+   ],
+   "diff": 0.20835797629690758,
+   "range": [
+    0.15198161206819602,
+    0.26602125644533303
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T4",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "The longer a team is held in its base, the more often it loses a pit NPC.",
+   "measure": "share that lose a pit NPC",
+   "higher": "held 60 s or longer",
+   "lower": "held under 30 s",
+   "hi": 0.6488388458831809,
+   "lo": 0.372960372960373,
+   "n": [
+    1421,
+    429
+   ],
+   "matches": [
+    666,
+    294
+   ],
+   "diff": 0.27587847292280787,
+   "range": [
+    0.23292114773370493,
+    0.32227911740061443
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T7",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "Answering their run with a run leaves a team better off in flags than staying (same start: behind, level or ahead).",
+   "measure": "change in flag lead 90 s on, in flags",
+   "higher": "a single run in answer",
+   "lower": "a stay",
+   "hi": -0.10929495440604965,
+   "lo": -0.5307067555921708,
+   "n": [
+    1746,
+    1974
+   ],
+   "matches": [
+    483,
+    728
+   ],
+   "diff": 0.4214118011861212,
+   "range": [
+    0.3706491417044484,
+    0.4709673083333858
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T12",
+   "by": "Denning",
+   "approved": true,
+   "truth": "With their runner 30 s into his run, a team that has sent a runner of its own is better off in flags than one that has not (same holder of the stand).",
+   "measure": "change in flag lead 90 s on, in flags",
+   "higher": "a runner sent by then",
+   "lower": "no runner sent by then",
+   "hi": -0.10206212432413717,
+   "lo": -0.5704527757750533,
+   "n": [
+    1128,
+    1862
+   ],
+   "matches": [
+    423,
+    673
+   ],
+   "diff": 0.4683906514509161,
+   "range": [
+    0.40870891582280977,
+    0.5229362259365433
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T8",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "A team that wipes loses NPCs.",
+   "measure": "share that lose an NPC within 3 minutes",
+   "higher": "six or more of its players die within 90 s",
+   "lower": "two or fewer die",
+   "hi": 0.9477947794779478,
+   "lo": 0.41106639839034204,
+   "n": [
+    1111,
+    39760
+   ],
+   "matches": [
+    520,
+    1006
+   ],
+   "diff": 0.5367283810876058,
+   "range": [
+    0.5184893592903153,
+    0.5552213293942949
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T9",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "A flag whose carrier dies under a push gets in less often than one whose carrier lives.",
+   "measure": "share of pushed flags that are capped",
+   "higher": "the carrier lives",
+   "lower": "the carrier dies",
+   "hi": 0.8071146245059289,
+   "lo": 0.11805555555555555,
+   "n": [
+    1265,
+    144
+   ],
+   "matches": [
+    488,
+    129
+   ],
+   "diff": 0.6890590689503733,
+   "range": [
+    0.6329360557859716,
+    0.7341100545418202
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T10",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "A split that is collapsed on loses a player more often than one that is mirrored.",
+   "measure": "share of split phases that lose a split player",
+   "higher": "collapsed on",
+   "lower": "mirrored",
+   "hi": 0.3085250338294993,
+   "lo": 0.1540041067761807,
+   "n": [
+    1478,
+    974
+   ],
+   "matches": [
+    497,
+    400
+   ],
+   "diff": 0.1545209270533186,
+   "range": [
+    0.1237771698118385,
+    0.1844836811128946
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "T13",
+   "by": "Denning",
+   "approved": true,
+   "truth": "A hand-off with at least one enemy player in aggro bubble gets returned more often in the next 15s than a hand-off that is at least 1.5-2 aggro bubbles away from enemy.",
+   "measure": "share of hand-offs returned within 15 s",
+   "higher": "an enemy player within an aggro bubble",
+   "lower": "1.5 aggro bubbles or more from the enemy",
+   "hi": 0.25976138828633405,
+   "lo": 0.031401869158878506,
+   "n": [
+    1844,
+    2675
+   ],
+   "matches": [
+    661,
+    791
+   ],
+   "diff": 0.22835951912745556,
+   "range": [
+    0.21072003175996154,
+    0.24726331740894847
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "P1",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "A split with more players than defenders kills a defender more often than one with fewer.",
+   "measure": "share of split phases that kill a defender",
+   "higher": "more split players than defenders",
+   "lower": "more defenders than split players",
+   "hi": 0.20685111989459815,
+   "lo": 0.03261578604044357,
+   "n": [
+    1518,
+    3066
+   ],
+   "matches": [
+    555,
+    622
+   ],
+   "diff": 0.17423533385415457,
+   "range": [
+    0.15688123538386423,
+    0.19336984725345058
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "P2",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "An undefended split of two or more damage players takes NPCs faster than a solo one.",
+   "measure": "NPCs taken a minute",
+   "higher": "two or more damage players",
+   "lower": "one damage player",
+   "hi": 1.3406877919738842,
+   "lo": 0.8827048344928425,
+   "n": [
+    620,
+    1218
+   ],
+   "matches": [
+    326,
+    538
+   ],
+   "diff": 0.4579829574810417,
+   "range": [
+    0.29590346413920177,
+    0.5883213806755041
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "P3",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "Up by two or more at the main fight kills faster than up by one.",
+   "measure": "kills a minute while the numbers last",
+   "higher": "up by two or more",
+   "lower": "up by one",
+   "hi": 2.2911930414154402,
+   "lo": 1.3911204613087123,
+   "n": [
+    2344,
+    4063
+   ],
+   "matches": [
+    885,
+    928
+   ],
+   "diff": 0.900072580106728,
+   "range": [
+    0.7980707260912041,
+    1.0180909777700091
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "P4",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "The longer a numbers advantage lasts, the more often it gets a kill.",
+   "measure": "share with a kill",
+   "higher": "30 s or longer",
+   "lower": "under 15 s",
+   "hi": 0.5712804561949196,
+   "lo": 0.1784037558685446,
+   "n": [
+    3858,
+    639
+   ],
+   "matches": [
+    990,
+    429
+   ],
+   "diff": 0.392876700326375,
+   "range": [
+    0.3632299398066672,
+    0.42685991294425824
+   ],
+   "verdict": "HOLDS"
+  },
+  {
+   "id": "P5",
+   "by": "Claude, approved",
+   "approved": true,
+   "truth": "A flag that is pushed and still caps arrives later than the usual run for that hall and side.",
+   "measure": "arrival against the usual run (1 = on time)",
+   "higher": "a pushed flag that still caps",
+   "lower": "the usual run",
+   "hi": 1.8449159248269038,
+   "lo": 1.0,
+   "n": [
+    1011,
+    1011
+   ],
+   "matches": [
+    410,
+    410
+   ],
+   "diff": 0.8449159248269038,
+   "range": [
+    0.7455217831813581,
+    0.9527517447657032
+   ],
+   "verdict": "HOLDS"
+  }
+ ]
+}

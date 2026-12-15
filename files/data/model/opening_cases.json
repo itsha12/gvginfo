@@ -1,0 +1,2745 @@
+{
+ "cases": 2006,
+ "skipped": {
+  "no winner recorded, or the flag lead not read": 6
+ },
+ "decisions": {
+  "1 from the gates": {
+   "all eight to the stand": 954,
+   "a split from the gates": 538,
+   "a player back at the flag spawn for the next flag": 183,
+   "other (players kept at home, mostly against a split)": 331
+  },
+  "2 the first flag": {
+   "brings one": 85.64307078763709,
+   "frontline": 754,
+   "midline": 904,
+   "backline": 60,
+   "none": 288
+  },
+  "3 cap or hold": {
+   "all": {
+    "openings": 856,
+    "holds": 25.70093457943925
+   },
+   "8 v 8": {
+    "openings": 487,
+    "holds": 27.92607802874743
+   },
+   "eight against seven (they have a player back)": {
+    "openings": 118,
+    "holds": 39.83050847457627
+   },
+   "seven against eight (we have a player back)": {
+    "openings": 125,
+    "holds": 12.8
+   },
+   "7 v 7 (each has a player back)": {
+    "openings": 68,
+    "holds": 23.52941176470588
+   },
+   "eight at the stand, flag on a frontline player": {
+    "openings": 147,
+    "holds": 23.12925170068027
+   },
+   "eight at the stand, flag on a midline player": {
+    "openings": 442,
+    "holds": 33.257918552036195
+   },
+   "eight at the stand, flag on a backline player": {
+    "openings": 35,
+    "holds": 14.285714285714285
+   }
+  },
+  "4 hand it on": {
+   "all": 26.51869158878505,
+   "eight at the stand, flag on a frontline player": 51.02040816326531,
+   "eight at the stand, flag on a midline player": 18.552036199095024,
+   "eight at the stand, flag on a backline player": 37.142857142857146
+  },
+  "5 send a player back": {
+   "all": 10.968379446640316,
+   "8 v 8": 12.903225806451612,
+   "eight against seven (they have a player back)": 6.25,
+   "seven against eight (we have a player back)": 8.59375,
+   "7 v 7 (each has a player back)": 8.823529411764707
+  },
+  "6 a split": {
+   "splits": 41.62512462612163,
+   "is split on": 41.62512462612163
+  },
+  "7 no flag against us": {
+   "caps inside 15 s": 72,
+   "holds 15 s or more, then caps": 16,
+   "never caps it": 30
+  }
+ },
+ "checks": {
+  "N1 the team that caps second is better off in flags at 3:00 than the team that caps first (F25)": {
+   "first": 0.005485893416927908,
+   "second": -0.005591054313099043,
+   "difference": 0.011076947730026952,
+   "range": [
+    -0.13789378598968505,
+    0.16219313190206644
+   ],
+   "n": [
+    319,
+    313
+   ],
+   "reads": "not clear"
+  },
+  "N2 the same at 5:00": {
+   "first": -0.013116438356164384,
+   "second": 0.013391608391608394,
+   "difference": -0.026508046747772778,
+   "range": [
+    -0.19705524582910172,
+    0.12397876773845863
+   ],
+   "n": [
+    292,
+    286
+   ],
+   "reads": "not clear"
+  },
+  "N3 the team that caps second is ahead in kills at 5:00": {
+   "first": 0.8847457627118644,
+   "second": -0.903114186851211,
+   "difference": 1.7878599495630754,
+   "range": [
+    0.5888067310830272,
+    2.904491240799888
+   ],
+   "n": [
+    295,
+    289
+   ],
+   "reads": "HOLDS"
+  },
+  "N3b ... counted as ahead or behind, so that a wipe is one game and not eight kills (ahead +1, level 0, behind -1)": {
+   "first": 0.11186440677966102,
+   "second": -0.11418685121107267,
+   "difference": 0.22605125799073367,
+   "range": [
+    0.05479709125029322,
+    0.38397341570986865
+   ],
+   "n": [
+    295,
+    289
+   ],
+   "reads": "HOLDS"
+  },
+  "N4 the team that caps second takes more of the boosts of 2:00 and 4:00": {
+   "first": -0.02711864406779661,
+   "second": 0.02768166089965398,
+   "difference": -0.054800304967450586,
+   "range": [
+    -0.21233872859488623,
+    0.07537429013939081
+   ],
+   "n": [
+    295,
+    289
+   ],
+   "reads": "not clear"
+  },
+  "N5 a team with all eight at the stand caps second more often against seven than against eight": {
+   "first": 0.859375,
+   "second": 0.5306451612903226,
+   "difference": 0.3287298387096774,
+   "range": [
+    0.2768126471342821,
+    0.3798280827603373
+   ],
+   "n": [
+    128,
+    620
+   ],
+   "reads": "HOLDS"
+  },
+  "N5b ... and holds its flag more often": {
+   "first": 0.3983050847457627,
+   "second": 0.2792607802874743,
+   "difference": 0.1190443044582884,
+   "range": [
+    0.03241640790870484,
+    0.19702203960396816
+   ],
+   "n": [
+    118,
+    487
+   ],
+   "reads": "HOLDS"
+  },
+  "N12 a team that leaves a player back against eight takes the boost of 2:00 more often than a team in an 8 v 8 (ours less theirs)": {
+   "first": 0.046875,
+   "second": 0.0,
+   "difference": 0.046875,
+   "range": [
+    -0.007896981627296587,
+    0.10532786885245896
+   ],
+   "n": [
+    128,
+    620
+   ],
+   "reads": "not clear"
+  },
+  "N13 the same over the boosts of 2:00 and 4:00": {
+   "first": 0.12389380530973451,
+   "second": 0.0,
+   "difference": 0.12389380530973451,
+   "range": [
+    0.008841862254713352,
+    0.25669190767265754
+   ],
+   "n": [
+    113,
+    556
+   ],
+   "reads": "HOLDS"
+  },
+  "N14 a team that leaves a player back against eight loses a player in the first five minutes more often than a team in an 8 v 8": {
+   "first": 0.6548672566371682,
+   "second": 0.6348920863309353,
+   "difference": 0.01997517030623286,
+   "range": [
+    -0.05330679946125244,
+    0.10809725526931575
+   ],
+   "n": [
+    113,
+    556
+   ],
+   "reads": "not clear"
+  },
+  "N6 a first flag on a frontliner with a player left back is capped first more often than other first flags": {
+   "first": 0.8014184397163121,
+   "second": 0.43916083916083914,
+   "difference": 0.36225760055547296,
+   "range": [
+    0.3083211096070558,
+    0.41873359267604404
+   ],
+   "n": [
+    141,
+    715
+   ],
+   "reads": "HOLDS"
+  },
+  "N7 all eight at the stand: a first flag on a midline player is held more often than one on a frontliner": {
+   "first": 0.332579185520362,
+   "second": 0.23129251700680273,
+   "difference": 0.10128666851355925,
+   "range": [
+    0.017035326311904447,
+    0.18332546464572316
+   ],
+   "n": [
+    442,
+    147
+   ],
+   "reads": "HOLDS"
+  },
+  "N8 all eight at the stand: a first flag on a frontliner is handed to another player more often than one on a midline": {
+   "first": 0.5102040816326531,
+   "second": 0.18552036199095023,
+   "difference": 0.32468371964170284,
+   "range": [
+    0.25526551590845536,
+    0.40762856073601794
+   ],
+   "n": [
+    147,
+    442
+   ],
+   "reads": "HOLDS"
+  },
+  "N9 a first flag that came up on a frontliner is lost before it is capped more often than one on a midline": {
+   "first": 0.1396103896103896,
+   "second": 0.25196850393700787,
+   "difference": -0.11235811432661827,
+   "range": [
+    -0.1530259240873686,
+    -0.06955071289995003
+   ],
+   "n": [
+    308,
+    508
+   ],
+   "reads": "AGAINST"
+  },
+  "N15 a team splits in the first 3:00 more often where their first flag came up on their usual split response": {
+   "n": [
+    14,
+    116
+   ],
+   "reads": "too few"
+  },
+  "N16 a team whose first flag came up on its own usual split response hands it to another player more often": {
+   "n": [
+    14,
+    116
+   ],
+   "reads": "too few"
+  }
+ },
+ "as_it_fell": {
+  "1 from the gates": {
+   "all eight to the stand": {
+    "cases": 954,
+    "matches": 644,
+    "started at": 49.608930817610066,
+    "holds": 23.270440251572328,
+    "flags 3:00": 0.01619097586568731,
+    "flags 5:00": 0.030351699882766706,
+    "net kills 3:00": 0.2675760755508919,
+    "net kills 5:00": 0.38927738927738925,
+    "net NPCs 5:00": -0.31934731934731936,
+    "boosts 2:00, 4:00": 0.006993006993006993,
+    "win pts 5:00": 0.5261538461538465,
+    "win pts 8:00": 0.2573157894736841,
+    "first kill": 54.23728813559322,
+    "wins": 49.266247379454924
+   },
+   "a split from the gates": {
+    "cases": 538,
+    "matches": 497,
+    "started at": 50.572583643122684,
+    "holds": 18.95910780669145,
+    "flags 3:00": -0.05821229050279331,
+    "flags 5:00": -0.05095427435387674,
+    "net kills 3:00": -0.4823091247672253,
+    "net kills 5:00": -0.6534653465346535,
+    "net NPCs 5:00": 1.3445544554455446,
+    "boosts 2:00, 4:00": -0.07524752475247524,
+    "win pts 5:00": -0.9613059701492531,
+    "win pts 8:00": -0.6063602251407129,
+    "first kill": 42.65010351966873,
+    "wins": 51.301115241635685
+   },
+   "a player back at the flag spawn for the next flag": {
+    "cases": 183,
+    "matches": 166,
+    "started at": 54.54300546448088,
+    "holds": 12.568306010928962,
+    "flags 3:00": 0.023060109289617464,
+    "flags 5:00": -0.07259259259259257,
+    "net kills 3:00": 0.09289617486338798,
+    "net kills 5:00": -0.042682926829268296,
+    "net NPCs 5:00": 0.08536585365853659,
+    "boosts 2:00, 4:00": 0.1524390243902439,
+    "win pts 5:00": 1.2797790055248621,
+    "win pts 8:00": 0.7691712707182312,
+    "first kill": 49.70414201183432,
+    "wins": 55.19125683060109
+   },
+   "other (players kept at home, mostly against a split)": {
+    "cases": 331,
+    "matches": 322,
+    "started at": 47.68477341389728,
+    "holds": 22.658610271903324,
+    "flags 3:00": 0.035075528700906335,
+    "flags 5:00": 0.03733766233766234,
+    "net kills 3:00": -0.03927492447129909,
+    "net kills 5:00": 0.009708737864077669,
+    "net NPCs 5:00": -1.3559870550161812,
+    "boosts 2:00, 4:00": 0.022653721682847898,
+    "win pts 5:00": -0.6536363636363635,
+    "win pts 8:00": -0.1843902439024389,
+    "first kill": 49.48453608247423,
+    "wins": 47.129909365558916
+   },
+   "  8 v 8": {
+    "cases": 620,
+    "matches": 310,
+    "started at": 50.0,
+    "holds": 21.935483870967744,
+    "flags 3:00": 0.0,
+    "flags 5:00": 0.0,
+    "net kills 3:00": 0.0,
+    "net kills 5:00": 0.0,
+    "net NPCs 5:00": 0.0,
+    "boosts 2:00, 4:00": 0.0,
+    "win pts 5:00": 2.198888320616815e-16,
+    "win pts 8:00": -2.6674189552682332e-17,
+    "first kill": 50.0,
+    "wins": 50.0
+   },
+   "  eight against seven (they have a player back)": {
+    "cases": 128,
+    "matches": 128,
+    "started at": 46.43453125,
+    "holds": 36.71875,
+    "flags 3:00": -0.017187499999999988,
+    "flags 5:00": 0.17459459459459464,
+    "net kills 3:00": 0.1328125,
+    "net kills 5:00": 0.6017699115044248,
+    "net NPCs 5:00": -0.22123893805309736,
+    "boosts 2:00, 4:00": -0.12389380530973451,
+    "win pts 5:00": 0.12015873015873027,
+    "win pts 8:00": 0.3731250000000002,
+    "first kill": 59.130434782608695,
+    "wins": 47.65625
+   },
+   "  seven against eight (we have a player back)": {
+    "cases": 128,
+    "matches": 128,
+    "started at": 53.56546875,
+    "holds": 12.5,
+    "flags 3:00": 0.017187499999999988,
+    "flags 5:00": -0.17459459459459464,
+    "net kills 3:00": -0.1328125,
+    "net kills 5:00": -0.6017699115044248,
+    "net NPCs 5:00": 0.22123893805309736,
+    "boosts 2:00, 4:00": 0.12389380530973451,
+    "win pts 5:00": -0.12015873015872987,
+    "win pts 8:00": -0.37312500000000015,
+    "first kill": 40.869565217391305,
+    "wins": 52.34375
+   },
+   "  7 v 7 (each has a player back)": {
+    "cases": 68,
+    "matches": 34,
+    "started at": 50.0,
+    "holds": 23.52941176470588,
+    "flags 3:00": 0.0,
+    "flags 5:00": 0.0,
+    "net kills 3:00": 0.0,
+    "net kills 5:00": 0.0,
+    "net NPCs 5:00": 0.0,
+    "boosts 2:00, 4:00": 0.0,
+    "win pts 5:00": 8.098097356089377e-16,
+    "win pts 8:00": -4.440892098500626e-16,
+    "first kill": 50.0,
+    "wins": 50.0
+   }
+  },
+  "2 the first flag": {
+   "brought up on a frontline player": {
+    "cases": 308,
+    "matches": 260,
+    "started at": 55.02146103896103,
+    "holds": 19.155844155844157,
+    "flags 3:00": 0.056785714285714294,
+    "flags 5:00": -0.015818181818181825,
+    "net kills 3:00": -0.23376623376623376,
+    "net kills 5:00": -0.11191335740072202,
+    "net NPCs 5:00": 0.148014440433213,
+    "boosts 2:00, 4:00": 0.11191335740072202,
+    "win pts 5:00": -0.2683333333333327,
+    "win pts 8:00": 0.6253094462540714,
+    "first kill": 44.60431654676259,
+    "wins": 54.87012987012987
+   },
+   "brought up on a midline player": {
+    "cases": 508,
+    "matches": 376,
+    "started at": 45.361456692913386,
+    "holds": 30.708661417322837,
+    "flags 3:00": -0.021003937007874004,
+    "flags 5:00": 0.03605442176870748,
+    "net kills 3:00": -0.051181102362204724,
+    "net kills 5:00": -0.24943820224719102,
+    "net NPCs 5:00": -0.24269662921348314,
+    "boosts 2:00, 4:00": -0.04269662921348315,
+    "win pts 5:00": 0.5610714285714287,
+    "win pts 8:00": 0.7451881188118811,
+    "first kill": 50.836820083682014,
+    "wins": 46.8503937007874
+   },
+   "brought up on a backline player": {
+    "cases": 40,
+    "matches": 40,
+    "started at": 58.018499999999996,
+    "holds": 12.5,
+    "flags 3:00": -0.12474999999999999,
+    "flags 5:00": -0.275,
+    "net kills 3:00": 1.225,
+    "net kills 5:00": 1.6176470588235294,
+    "net NPCs 5:00": 0.8823529411764706,
+    "boosts 2:00, 4:00": -0.11764705882352941,
+    "win pts 5:00": -1.9787499999999987,
+    "win pts 8:00": -6.7929999999999975,
+    "first kill": 65.78947368421053,
+    "wins": 50.0
+   },
+   "no flag brought up": {
+    "cases": 156,
+    "matches": 109,
+    "started at": 53.134807692307696,
+    "holds": 0.0,
+    "flags 3:00": -0.011730769230769243,
+    "flags 5:00": -0.014864864864864873,
+    "net kills 3:00": 0.3141025641025641,
+    "net kills 5:00": 0.5878378378378378,
+    "net NPCs 5:00": 0.25,
+    "boosts 2:00, 4:00": -0.05405405405405406,
+    "win pts 5:00": -0.7789743589743582,
+    "win pts 8:00": -1.9010897435897436,
+    "first kill": 53.52112676056338,
+    "wins": 50.641025641025635
+   }
+  },
+  "3 cap or hold": {
+   "holds 15 s or more": {
+    "cases": 220,
+    "matches": 187,
+    "started at": 52.40013636363635,
+    "holds": 100.0,
+    "flags 3:00": 0.08136363636363636,
+    "flags 5:00": 0.15777777777777777,
+    "net kills 3:00": 0.8681818181818182,
+    "net kills 5:00": 1.2139303482587065,
+    "net NPCs 5:00": 0.25870646766169153,
+    "boosts 2:00, 4:00": 0.12935323383084577,
+    "win pts 5:00": 4.012165898617512,
+    "win pts 8:00": 1.714109589041096,
+    "first kill": 62.5615763546798,
+    "wins": 54.54545454545454
+   },
+   "caps without holding": {
+    "cases": 636,
+    "matches": 418,
+    "started at": 48.400849056603775,
+    "holds": 0.0,
+    "flags 3:00": -0.025267295597484273,
+    "flags 5:00": -0.05260869565217391,
+    "net kills 3:00": -0.37735849056603776,
+    "net kills 5:00": -0.5963963963963964,
+    "net NPCs 5:00": -0.16036036036036036,
+    "boosts 2:00, 4:00": -0.032432432432432434,
+    "win pts 5:00": -1.1834439178515004,
+    "win pts 8:00": -0.12451816745655603,
+    "first kill": 44.83925549915397,
+    "wins": 48.270440251572325
+   },
+   "  8 v 8: holds": {
+    "cases": 136,
+    "matches": 116,
+    "started at": 55.03558823529412,
+    "holds": 100.0,
+    "flags 3:00": 0.10750000000000001,
+    "flags 5:00": 0.1984297520661157,
+    "net kills 3:00": 1.1029411764705883,
+    "net kills 5:00": 1.7868852459016393,
+    "net NPCs 5:00": 0.5491803278688525,
+    "boosts 2:00, 4:00": 0.22131147540983606,
+    "win pts 5:00": 4.723185185185186,
+    "win pts 8:00": 2.4836296296296294,
+    "first kill": 65.35433070866141,
+    "wins": 59.55882352941176
+   },
+   "  8 v 8: does not": {
+    "cases": 351,
+    "matches": 238,
+    "started at": 46.79672364672364,
+    "holds": 0.0,
+    "flags 3:00": -0.03404558404558405,
+    "flags 5:00": -0.06583061889250814,
+    "net kills 3:00": -0.48717948717948717,
+    "net kills 5:00": -0.8571428571428571,
+    "net NPCs 5:00": -0.2662337662337662,
+    "boosts 2:00, 4:00": -0.06168831168831169,
+    "win pts 5:00": -1.2011999999999998,
+    "win pts 8:00": -0.08364942528735653,
+    "first kill": 43.59756097560975,
+    "wins": 46.438746438746435
+   },
+   "  eight against seven (they have a player back): holds": {
+    "cases": 47,
+    "matches": 47,
+    "started at": 39.75212765957446,
+    "holds": 100.0,
+    "flags 3:00": 0.014680851063829787,
+    "flags 5:00": 0.28441860465116275,
+    "net kills 3:00": 0.5957446808510638,
+    "net kills 5:00": 1.1363636363636365,
+    "net NPCs 5:00": -0.6136363636363636,
+    "boosts 2:00, 4:00": -0.045454545454545456,
+    "win pts 5:00": 5.136521739130435,
+    "win pts 8:00": 3.1148936170212775,
+    "first kill": 62.5,
+    "wins": 36.17021276595745
+   },
+   "  eight against seven (they have a player back): does not": {
+    "cases": 71,
+    "matches": 71,
+    "started at": 48.381408450704214,
+    "holds": 0.0,
+    "flags 3:00": -0.09112676056338027,
+    "flags 5:00": 0.030677966101694903,
+    "net kills 3:00": -0.39436619718309857,
+    "net kills 5:00": -0.11666666666666667,
+    "net NPCs 5:00": -0.016666666666666666,
+    "boosts 2:00, 4:00": -0.21666666666666667,
+    "win pts 5:00": -3.017,
+    "win pts 8:00": -0.4239436619718309,
+    "first kill": 53.84615384615385,
+    "wins": 53.52112676056338
+   },
+   "  seven against eight (we have a player back): holds": {
+    "cases": 16,
+    "matches": 16,
+    "started at": 62.099375,
+    "holds": 100.0,
+    "flags 3:00": 0.027500000000000024,
+    "flags 5:00": -0.4978571428571427,
+    "net kills 3:00": -0.5,
+    "net kills 5:00": -1.8,
+    "net NPCs 5:00": 0.0,
+    "boosts 2:00, 4:00": 0.06666666666666667,
+    "win pts 5:00": -1.5719999999999994,
+    "win pts 8:00": -6.550000000000002,
+    "first kill": 50.0,
+    "wins": 62.5
+   },
+   "  seven against eight (we have a player back): does not": {
+    "cases": 109,
+    "matches": 109,
+    "started at": 52.78449541284404,
+    "holds": 0.0,
+    "flags 3:00": 0.01788990825688074,
+    "flags 5:00": -0.1173404255319149,
+    "net kills 3:00": -0.11009174311926606,
+    "net kills 5:00": -0.4631578947368421,
+    "net NPCs 5:00": 0.2,
+    "boosts 2:00, 4:00": 0.1368421052631579,
+    "win pts 5:00": 0.12935185185185188,
+    "win pts 8:00": 0.5639449541284399,
+    "first kill": 39.58333333333333,
+    "wins": 51.37614678899083
+   },
+   "  7 v 7 (each has a player back): holds": {
+    "cases": 16,
+    "matches": 12,
+    "started at": 51.29125,
+    "holds": 100.0,
+    "flags 3:00": 0.04374999999999999,
+    "flags 5:00": 0.05500000000000001,
+    "net kills 3:00": -0.125,
+    "net kills 5:00": -1.0625,
+    "net NPCs 5:00": 0.125,
+    "boosts 2:00, 4:00": -0.0625,
+    "win pts 5:00": -1.0624999999999993,
+    "win pts 8:00": -2.5024999999999986,
+    "first kill": 53.333333333333336,
+    "wins": 50.0
+   },
+   "  7 v 7 (each has a player back): does not": {
+    "cases": 52,
+    "matches": 30,
+    "started at": 49.6026923076923,
+    "holds": 0.0,
+    "flags 3:00": -0.013461538461538466,
+    "flags 5:00": -0.018333333333333326,
+    "net kills 3:00": 0.038461538461538464,
+    "net kills 5:00": 0.3541666666666667,
+    "net NPCs 5:00": -0.041666666666666664,
+    "boosts 2:00, 4:00": 0.020833333333333332,
+    "win pts 5:00": 0.32692307692307787,
+    "win pts 8:00": 0.769999999999999,
+    "first kill": 49.01960784313725,
+    "wins": 50.0
+   }
+  },
+  "4 hand it on": {
+   "hands it on": {
+    "cases": 227,
+    "matches": 192,
+    "started at": 56.60744493392072,
+    "holds": 31.718061674008812,
+    "flags 3:00": 0.1098237885462555,
+    "flags 5:00": 0.031674876847290645,
+    "net kills 3:00": 0.2907488986784141,
+    "net kills 5:00": 0.5911330049261084,
+    "net NPCs 5:00": 0.3103448275862069,
+    "boosts 2:00, 4:00": 0.09852216748768473,
+    "win pts 5:00": -0.4930396475770917,
+    "win pts 8:00": -1.0842920353982297,
+    "first kill": 56.666666666666664,
+    "wins": 55.50660792951542
+   },
+   "keeps it on the player who brought it": {
+    "cases": 629,
+    "matches": 409,
+    "started at": 46.83796502384738,
+    "holds": 23.52941176470588,
+    "flags 3:00": -0.036724960254372024,
+    "flags 5:00": -0.007733089579524689,
+    "net kills 3:00": -0.18282988871224165,
+    "net kills 5:00": -0.3743218806509946,
+    "net NPCs 5:00": -0.18083182640144665,
+    "boosts 2:00, 4:00": -0.0216998191681736,
+    "win pts 5:00": 0.37470304975922974,
+    "win pts 8:00": 0.8652076677316293,
+    "first kill": 46.74657534246575,
+    "wins": 47.85373608903021
+   }
+  },
+  "5 send a player back": {
+   "sends one back": {
+    "cases": 111,
+    "matches": 94,
+    "started at": 49.17621621621621,
+    "holds": 14.414414414414415,
+    "flags 3:00": 0.027747747747747745,
+    "flags 5:00": 0.04528846153846154,
+    "net kills 3:00": -0.15315315315315314,
+    "net kills 5:00": -0.009615384615384616,
+    "net NPCs 5:00": 0.25961538461538464,
+    "boosts 2:00, 4:00": 0.057692307692307696,
+    "win pts 5:00": 0.2732432432432437,
+    "win pts 8:00": -0.15109090909090797,
+    "first kill": 39.361702127659576,
+    "wins": 50.45045045045045
+   },
+   "does not": {
+    "cases": 901,
+    "matches": 489,
+    "started at": 50.101487236404,
+    "holds": 22.641509433962266,
+    "flags 3:00": -0.0034184239733629305,
+    "flags 5:00": -0.005931989924433252,
+    "net kills 3:00": 0.018867924528301886,
+    "net kills 5:00": 0.00125,
+    "net NPCs 5:00": -0.03375,
+    "boosts 2:00, 4:00": -0.0075,
+    "win pts 5:00": -0.033888268156424324,
+    "win pts 8:00": 0.018507795100222674,
+    "first kill": 51.18764845605701,
+    "wins": 49.944506104328525
+   }
+  },
+  "6 a split": {
+   "we split in the first 3:00": {
+    "cases": 835,
+    "matches": 668,
+    "started at": 50.666107784431134,
+    "holds": 18.323353293413174,
+    "flags 3:00": -0.0488968824940048,
+    "flags 5:00": -0.037122580645161295,
+    "net kills 3:00": -0.5011990407673861,
+    "net kills 5:00": -0.602827763496144,
+    "net NPCs 5:00": 0.9601542416452442,
+    "boosts 2:00, 4:00": -0.037275064267352186,
+    "win pts 5:00": -0.88842548076923,
+    "win pts 8:00": -0.06227053140096612,
+    "first kill": 43.297587131367294,
+    "wins": 51.37724550898204
+   },
+   "they split on us": {
+    "cases": 835,
+    "matches": 668,
+    "started at": 49.33389221556886,
+    "holds": 22.75449101796407,
+    "flags 3:00": 0.0488968824940048,
+    "flags 5:00": 0.03712258064516129,
+    "net kills 3:00": 0.5011990407673861,
+    "net kills 5:00": 0.602827763496144,
+    "net NPCs 5:00": -0.9601542416452442,
+    "boosts 2:00, 4:00": 0.037275064267352186,
+    "win pts 5:00": 0.8884254807692314,
+    "win pts 8:00": 0.06227053140096615,
+    "first kill": 56.70241286863271,
+    "wins": 48.622754491017965
+   },
+   "nobody splits": {
+    "cases": 670,
+    "matches": 335,
+    "started at": 50.0,
+    "holds": 23.432835820895523,
+    "flags 3:00": 0.0,
+    "flags 5:00": 0.0,
+    "net kills 3:00": 0.0,
+    "net kills 5:00": 0.0,
+    "net NPCs 5:00": 0.0,
+    "boosts 2:00, 4:00": 0.0,
+    "win pts 5:00": 3.387347126183661e-16,
+    "win pts 8:00": -1.8082674413056441e-16,
+    "first kill": 50.0,
+    "wins": 50.0
+   },
+   "their flag on their usual split response": {
+    "cases": 14,
+    "matches": 14,
+    "started at": 43.09071428571429,
+    "holds": 35.714285714285715,
+    "flags 3:00": -0.03428571428571431,
+    "flags 5:00": -0.03250000000000003,
+    "net kills 3:00": 0.14285714285714285,
+    "net kills 5:00": 1.25,
+    "net NPCs 5:00": -0.16666666666666666,
+    "boosts 2:00, 4:00": 0.25,
+    "win pts 5:00": 0.3685714285714277,
+    "win pts 8:00": 0.7235714285714272,
+    "first kill": 71.42857142857143,
+    "wins": 42.857142857142854
+   },
+   "  and we split": {
+    "cases": 1,
+    "matches": 1,
+    "started at": 37.59,
+    "holds": 100.0,
+    "flags 3:00": 0.98,
+    "flags 5:00": -0.11,
+    "net kills 3:00": -7.0,
+    "net kills 5:00": -8.0,
+    "net NPCs 5:00": -2.0,
+    "boosts 2:00, 4:00": 0.0,
+    "win pts 5:00": -26.780000000000005,
+    "win pts 8:00": -25.919999999999998,
+    "first kill": 0.0,
+    "wins": 0.0
+   }
+  },
+  "7 no flag against us": {
+   "we cap ours inside 15 s of reaching the stand": {
+    "cases": 72,
+    "matches": 72,
+    "started at": 47.5086111111111,
+    "holds": 0.0,
+    "flags 3:00": -0.01638888888888891,
+    "flags 5:00": -0.07384615384615387,
+    "net kills 3:00": 0.3194444444444444,
+    "net kills 5:00": 0.6923076923076923,
+    "net NPCs 5:00": 0.07692307692307693,
+    "boosts 2:00, 4:00": 0.35384615384615387,
+    "win pts 5:00": 5.509305555555558,
+    "win pts 8:00": 6.890277777777778,
+    "first kill": 55.072463768115945,
+    "wins": 54.166666666666664
+   },
+   "we hold ours 15 s or more, then cap": {
+    "cases": 16,
+    "matches": 16,
+    "started at": 30.429374999999997,
+    "holds": 100.0,
+    "flags 3:00": -0.03500000000000002,
+    "flags 5:00": -0.3866666666666667,
+    "net kills 3:00": -1.6875,
+    "net kills 5:00": -1.6666666666666667,
+    "net NPCs 5:00": 0.4166666666666667,
+    "boosts 2:00, 4:00": 0.3333333333333333,
+    "win pts 5:00": 3.4606250000000003,
+    "win pts 8:00": -0.6393749999999987,
+    "first kill": 50.0,
+    "wins": 37.5
+   },
+   "we never cap it": {
+    "cases": 30,
+    "matches": 30,
+    "started at": 39.44866666666666,
+    "holds": 0.0,
+    "flags 3:00": -0.2116666666666667,
+    "flags 5:00": 0.0696551724137931,
+    "net kills 3:00": -1.9,
+    "net kills 5:00": -3.5517241379310347,
+    "net NPCs 5:00": -0.7586206896551724,
+    "boosts 2:00, 4:00": -0.3103448275862069,
+    "win pts 5:00": -5.488000000000001,
+    "win pts 8:00": -4.4373333333333305,
+    "first kill": 23.333333333333332,
+    "wins": 36.666666666666664
+   }
+  }
+ },
+ "calls": {
+  "from the gates: a split": {
+   "first": "a split from the gates",
+   "second": "all eight to the stand",
+   "n": [
+    538,
+    954
+   ],
+   "matches": [
+    497,
+    644
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.10779276615504454,
+     "range": [
+      -0.18491839126525245,
+      -0.029802574757893243
+     ],
+     "n": [
+      503,
+      853
+     ],
+     "reads": "worse"
+    },
+    "net kills by 5:00": {
+     "difference": -1.2964897498659163,
+     "range": [
+      -1.6450364029519629,
+      -0.9328562199233618
+     ],
+     "n": [
+      505,
+      858
+     ],
+     "reads": "worse"
+    },
+    "NPCs by 5:00": {
+     "difference": 1.4889390958814268,
+     "range": [
+      1.239870535824252,
+      1.775038513143265
+     ],
+     "n": [
+      505,
+      858
+     ],
+     "reads": "better"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": -0.1083337415497827,
+     "range": [
+      -0.1746009951566948,
+      -0.0423328453698718
+     ],
+     "n": [
+      505,
+      858
+     ],
+     "reads": "worse"
+    },
+    "chance of winning at 5:00": {
+     "difference": -1.4874598163030996,
+     "range": [
+      -3.1375895394702673,
+      -0.18375483136990126
+     ],
+     "n": [
+      536,
+      949
+     ],
+     "reads": "worse"
+    },
+    "chance of winning at 8:00": {
+     "difference": -0.8636760146143969,
+     "range": [
+      -2.8361069850771865,
+      0.9713833029603909
+     ],
+     "n": [
+      533,
+      950
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "from the gates: a player back against eight": {
+   "first": "leaves a player back",
+   "second": "brings eight (8 v 8)",
+   "n": [
+    128,
+    620
+   ],
+   "matches": [
+    128,
+    310
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.1927643452171672,
+     "range": [
+      -0.3382759578133108,
+      -0.06649781038666293
+     ],
+     "n": [
+      111,
+      554
+     ],
+     "reads": "worse"
+    },
+    "net kills by 5:00": {
+     "difference": -0.8188749704943578,
+     "range": [
+      -1.4626792230018726,
+      -0.06196108696909338
+     ],
+     "n": [
+      113,
+      556
+     ],
+     "reads": "worse"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.0715414810495658,
+     "range": [
+      -0.28185960452621783,
+      0.4921575426631344
+     ],
+     "n": [
+      113,
+      556
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.10156854613408718,
+     "range": [
+      -0.0032222362319604403,
+      0.2337100374479505
+     ],
+     "n": [
+      113,
+      556
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 5:00": {
+     "difference": -0.12015873015873009,
+     "range": [
+      -2.820024404761905,
+      2.490239583333333
+     ],
+     "n": [
+      126,
+      618
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": -0.37312500000000015,
+     "range": [
+      -3.8499753333333335,
+      2.9211385073260003
+     ],
+     "n": [
+      128,
+      616
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "the first flag: on a frontliner": {
+   "first": "on a frontliner",
+   "second": "on a midline player",
+   "n": [
+    308,
+    508
+   ],
+   "matches": [
+    260,
+    376
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.1495624838529772,
+     "range": [
+      -0.25437658283112735,
+      -0.05831021010339565
+     ],
+     "n": [
+      275,
+      441
+     ],
+     "reads": "worse"
+    },
+    "net kills by 5:00": {
+     "difference": -0.8164867346825282,
+     "range": [
+      -1.3922485314997424,
+      -0.2565844055964225
+     ],
+     "n": [
+      277,
+      445
+     ],
+     "reads": "worse"
+    },
+    "NPCs by 5:00": {
+     "difference": -0.2670953770194562,
+     "range": [
+      -0.6140593941379423,
+      0.08439296302268484
+     ],
+     "n": [
+      277,
+      445
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.05650745566147818,
+     "range": [
+      -0.03509935377416011,
+      0.14687385682023696
+     ],
+     "n": [
+      277,
+      445
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 5:00": {
+     "difference": -0.8294047619047613,
+     "range": [
+      -3.8832694561933168,
+      2.022926957260102
+     ],
+     "n": [
+      306,
+      504
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": -0.1198786725578097,
+     "range": [
+      -3.6773369290104134,
+      2.87052403730398
+     ],
+     "n": [
+      307,
+      505
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "the first flag: bring none": {
+   "first": "brings no flag",
+   "second": "brings one",
+   "n": [
+    156,
+    856
+   ],
+   "matches": [
+    109,
+    459
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.045988069562124166,
+     "range": [
+      -0.14840268917720914,
+      0.05525274976009289
+     ],
+     "n": [
+      148,
+      750
+     ],
+     "reads": "no clear difference"
+    },
+    "net kills by 5:00": {
+     "difference": 0.43481818635108316,
+     "range": [
+      -0.09233248921861802,
+      1.021540437198802
+     ],
+     "n": [
+      148,
+      756
+     ],
+     "reads": "no clear difference"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.1140831816814947,
+     "range": [
+      -0.21994317217686654,
+      0.43207507050932525
+     ],
+     "n": [
+      148,
+      756
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": -0.09220511372880051,
+     "range": [
+      -0.17642578553570842,
+      -0.011336057690436758
+     ],
+     "n": [
+      148,
+      756
+     ],
+     "reads": "worse"
+    },
+    "chance of winning at 5:00": {
+     "difference": -0.9219390648567117,
+     "range": [
+      -2.979041122425776,
+      1.2703931651003857
+     ],
+     "n": [
+      156,
+      850
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": -2.2491765980498375,
+     "range": [
+      -4.374829873877212,
+      0.3491400644076596
+     ],
+     "n": [
+      156,
+      852
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "at the stand: hold": {
+   "first": "holds 15 s or more",
+   "second": "caps without holding",
+   "n": [
+    220,
+    636
+   ],
+   "matches": [
+    187,
+    418
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": 0.1757572128143342,
+     "range": [
+      0.060921672714878174,
+      0.2799780792392204
+     ],
+     "n": [
+      198,
+      552
+     ],
+     "reads": "better"
+    },
+    "net kills by 5:00": {
+     "difference": 1.4936843271703892,
+     "range": [
+      0.8211754226444111,
+      2.1451481576901945
+     ],
+     "n": [
+      201,
+      555
+     ],
+     "reads": "better"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.20073674903890815,
+     "range": [
+      -0.12050607793775073,
+      0.49202462843201844
+     ],
+     "n": [
+      201,
+      555
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.12922482189954768,
+     "range": [
+      0.047685426526065465,
+      0.20854264784311383
+     ],
+     "n": [
+      201,
+      555
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 5:00": {
+     "difference": 5.1956098164690125,
+     "range": [
+      2.5737381523294447,
+      7.930353852759114
+     ],
+     "n": [
+      217,
+      633
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 8:00": {
+     "difference": 1.838627756497652,
+     "range": [
+      -1.248335277682655,
+      5.122448804365951
+     ],
+     "n": [
+      219,
+      633
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "8 v 8: hold": {
+   "first": "holds 15 s or more",
+   "second": "caps without holding",
+   "n": [
+    136,
+    351
+   ],
+   "matches": [
+    116,
+    238
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": 0.18329266107074357,
+     "range": [
+      0.047022935964554397,
+      0.3172591860642761
+     ],
+     "n": [
+      121,
+      307
+     ],
+     "reads": "better"
+    },
+    "net kills by 5:00": {
+     "difference": 1.8938518764930887,
+     "range": [
+      0.8353626226925678,
+      2.9040003588880507
+     ],
+     "n": [
+      122,
+      308
+     ],
+     "reads": "better"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.29815542706963116,
+     "range": [
+      -0.13591465486359136,
+      0.6928659738258722
+     ],
+     "n": [
+      122,
+      308
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.20585797030637104,
+     "range": [
+      0.09762583885407373,
+      0.30416206152000114
+     ],
+     "n": [
+      122,
+      308
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 5:00": {
+     "difference": 5.924385185185186,
+     "range": [
+      2.531428076364021,
+      9.192141146153006
+     ],
+     "n": [
+      135,
+      350
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 8:00": {
+     "difference": 2.5672790549169857,
+     "range": [
+      -1.6855519816502402,
+      6.437751306962514
+     ],
+     "n": [
+      135,
+      348
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "eight against seven (they have a player back): hold": {
+   "first": "holds 15 s or more",
+   "second": "caps without holding",
+   "n": [
+    47,
+    71
+   ],
+   "matches": [
+    47,
+    71
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": 0.36844785556788223,
+     "range": [
+      0.09784106048973194,
+      0.6600013202550997
+     ],
+     "n": [
+      43,
+      59
+     ],
+     "reads": "better"
+    },
+    "net kills by 5:00": {
+     "difference": 2.3471625056546617,
+     "range": [
+      0.9311533943126761,
+      3.721949257836603
+     ],
+     "n": [
+      44,
+      60
+     ],
+     "reads": "better"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.1574521903900718,
+     "range": [
+      -0.6868831379912603,
+      0.9644723588332846
+     ],
+     "n": [
+      44,
+      60
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.28372347912176493,
+     "range": [
+      0.052929196091191844,
+      0.5164454872024684
+     ],
+     "n": [
+      44,
+      60
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 5:00": {
+     "difference": 8.153521739130435,
+     "range": [
+      1.7704562537136068,
+      13.903657021161568
+     ],
+     "n": [
+      46,
+      70
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 8:00": {
+     "difference": 3.5388372789931086,
+     "range": [
+      -4.361794516017107,
+      10.673210504549209
+     ],
+     "n": [
+      47,
+      71
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "seven against eight (we have a player back): hold": {
+   "first": "holds 15 s or more",
+   "second": "caps without holding",
+   "n": [
+    16,
+    109
+   ],
+   "matches": [
+    16,
+    109
+   ],
+   "under_the_floor": true,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.4572006954451636,
+     "range": [
+      -0.7589279709096673,
+      -0.10140639840118292
+     ],
+     "n": [
+      14,
+      94
+     ],
+     "reads": "no reading"
+    },
+    "net kills by 5:00": {
+     "difference": -2.180481900048264,
+     "range": [
+      -4.7144197632425975,
+      -0.11210398597412809
+     ],
+     "n": [
+      15,
+      95
+     ],
+     "reads": "no reading"
+    },
+    "NPCs by 5:00": {
+     "difference": -0.7817033121838376,
+     "range": [
+      -1.8548041921466643,
+      0.14078470816585198
+     ],
+     "n": [
+      15,
+      95
+     ],
+     "reads": "no reading"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": -0.15692826304514093,
+     "range": [
+      -0.3616569283247446,
+      0.0563704480676221
+     ],
+     "n": [
+      15,
+      95
+     ],
+     "reads": "no reading"
+    },
+    "chance of winning at 5:00": {
+     "difference": -1.7013518518518513,
+     "range": [
+      -8.849418086500656,
+      4.088761040287148
+     ],
+     "n": [
+      15,
+      108
+     ],
+     "reads": "no reading"
+    },
+    "chance of winning at 8:00": {
+     "difference": -7.113944954128441,
+     "range": [
+      -19.374789448609544,
+      2.6011242424242385
+     ],
+     "n": [
+      16,
+      109
+     ],
+     "reads": "no reading"
+    }
+   }
+  },
+  "eight at the stand, the flag on a midline player: hold": {
+   "first": "holds 15 s or more",
+   "second": "caps without holding",
+   "n": [
+    147,
+    295
+   ],
+   "matches": [
+    134,
+    242
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": 0.31629101595289605,
+     "range": [
+      0.15950071770165078,
+      0.44338140500231155
+     ],
+     "n": [
+      132,
+      255
+     ],
+     "reads": "better"
+    },
+    "net kills by 5:00": {
+     "difference": 2.0489253782072723,
+     "range": [
+      1.1547879094675322,
+      3.0129644825728485
+     ],
+     "n": [
+      134,
+      257
+     ],
+     "reads": "better"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.16354824607628426,
+     "range": [
+      -0.26224755584888565,
+      0.5772632955331136
+     ],
+     "n": [
+      134,
+      257
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.23689946090109115,
+     "range": [
+      0.11737842876475689,
+      0.35419464353032026
+     ],
+     "n": [
+      134,
+      257
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 5:00": {
+     "difference": 6.4327456749440985,
+     "range": [
+      3.1547340558798562,
+      9.800285256996524
+     ],
+     "n": [
+      145,
+      293
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 8:00": {
+     "difference": 2.517312226260367,
+     "range": [
+      -0.826381511493701,
+      6.42274573221906
+     ],
+     "n": [
+      147,
+      292
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "eight at the stand, the flag on a frontliner: hold": {
+   "first": "holds 15 s or more",
+   "second": "caps without holding",
+   "n": [
+    34,
+    113
+   ],
+   "matches": [
+    30,
+    110
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.15039364003700212,
+     "range": [
+      -0.41633663363179196,
+      0.14904432103634657
+     ],
+     "n": [
+      30,
+      101
+     ],
+     "reads": "no clear difference"
+    },
+    "net kills by 5:00": {
+     "difference": 2.6268754594899835,
+     "range": [
+      1.436513965474862,
+      4.24274396851183
+     ],
+     "n": [
+      30,
+      101
+     ],
+     "reads": "better"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.6915868275766492,
+     "range": [
+      -0.1148059672867417,
+      1.5895562831450258
+     ],
+     "n": [
+      30,
+      101
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.03514819583439162,
+     "range": [
+      -0.12513720335335443,
+      0.21942754330308026
+     ],
+     "n": [
+      30,
+      101
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 5:00": {
+     "difference": 2.942712129099429,
+     "range": [
+      -3.226601189795515,
+      8.983583508770653
+     ],
+     "n": [
+      34,
+      113
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": 0.276626441405204,
+     "range": [
+      -8.168364717933086,
+      7.800655541905532
+     ],
+     "n": [
+      33,
+      113
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "hand the flag on": {
+   "first": "hands it to another player",
+   "second": "keeps it",
+   "n": [
+    227,
+    629
+   ],
+   "matches": [
+    192,
+    409
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.049230022834608596,
+     "range": [
+      -0.13913400942931692,
+      0.04428505461361203
+     ],
+     "n": [
+      203,
+      547
+     ],
+     "reads": "no clear difference"
+    },
+    "net kills by 5:00": {
+     "difference": 0.12432046452412741,
+     "range": [
+      -0.5053153070883314,
+      0.8151894521757067
+     ],
+     "n": [
+      203,
+      553
+     ],
+     "reads": "no clear difference"
+    },
+    "NPCs by 5:00": {
+     "difference": -0.08879916240088472,
+     "range": [
+      -0.38075044480388087,
+      0.24568720245684791
+     ],
+     "n": [
+      203,
+      553
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.033726793780429,
+     "range": [
+      -0.05817032488711533,
+      0.12113193151916915
+     ],
+     "n": [
+      203,
+      553
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 5:00": {
+     "difference": -0.8677426973363214,
+     "range": [
+      -3.7041985516068316,
+      2.508528641044949
+     ],
+     "n": [
+      227,
+      623
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": -1.949499703129859,
+     "range": [
+      -5.263786046995944,
+      1.4311451990486834
+     ],
+     "n": [
+      226,
+      626
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "eight at the stand, the flag on a frontliner: hand it on": {
+   "first": "hands it to another player",
+   "second": "keeps it on him",
+   "n": [
+    75,
+    72
+   ],
+   "matches": [
+    70,
+    69
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.24797027947201017,
+     "range": [
+      -0.4799923522394012,
+      -0.046451841524215554
+     ],
+     "n": [
+      67,
+      64
+     ],
+     "reads": "worse"
+    },
+    "net kills by 5:00": {
+     "difference": 1.0929225356409127,
+     "range": [
+      -0.18591386151763165,
+      2.3630295892342392
+     ],
+     "n": [
+      67,
+      64
+     ],
+     "reads": "no clear difference"
+    },
+    "NPCs by 5:00": {
+     "difference": -0.31330843990757723,
+     "range": [
+      -1.196860562445521,
+      0.45336534029065373
+     ],
+     "n": [
+      67,
+      64
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.13235882885724026,
+     "range": [
+      -0.08356971093540132,
+      0.3384715791003378
+     ],
+     "n": [
+      67,
+      64
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 5:00": {
+     "difference": -4.466016666666666,
+     "range": [
+      -9.99348457487738,
+      1.003785947929579
+     ],
+     "n": [
+      75,
+      72
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": -4.7429279279279255,
+     "range": [
+      -11.665216828877366,
+      1.0496184032541704
+     ],
+     "n": [
+      74,
+      72
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "send a player back before a cap": {
+   "first": "sends a player back",
+   "second": "does not",
+   "n": [
+    111,
+    901
+   ],
+   "matches": [
+    94,
+    489
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": 0.04314160041180221,
+     "range": [
+      -0.07392381125769304,
+      0.1582187319996811
+     ],
+     "n": [
+      104,
+      794
+     ],
+     "reads": "no clear difference"
+    },
+    "net kills by 5:00": {
+     "difference": -0.08773288797847492,
+     "range": [
+      -0.7756620767801232,
+      0.6524734365865855
+     ],
+     "n": [
+      104,
+      800
+     ],
+     "reads": "no clear difference"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.24036399518116325,
+     "range": [
+      -0.14320328987263295,
+      0.6295660658575751
+     ],
+     "n": [
+      104,
+      800
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.05728789983212278,
+     "range": [
+      -0.03330641777672789,
+      0.13922672634571717
+     ],
+     "n": [
+      104,
+      800
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 5:00": {
+     "difference": 0.30713151139966804,
+     "range": [
+      -3.3804099979526194,
+      4.575043803342398
+     ],
+     "n": [
+      111,
+      895
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": -0.16959870419113066,
+     "range": [
+      -5.128415764475125,
+      4.360501102672298
+     ],
+     "n": [
+      110,
+      898
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "eight against seven: send a player back too": {
+   "first": "sends a player back",
+   "second": "does not",
+   "n": [
+    8,
+    120
+   ],
+   "matches": [
+    8,
+    120
+   ],
+   "under_the_floor": true,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.3029410629270682,
+     "range": [
+      -0.9285184570486902,
+      0.2562506659423353
+     ],
+     "n": [
+      7,
+      104
+     ],
+     "reads": "no reading"
+    },
+    "net kills by 5:00": {
+     "difference": -0.4631785646564304,
+     "range": [
+      -2.0496628978925844,
+      1.5695680580345235
+     ],
+     "n": [
+      7,
+      106
+     ],
+     "reads": "no reading"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.794805705363637,
+     "range": [
+      -0.2569869568469259,
+      1.9916540889192498
+     ],
+     "n": [
+      7,
+      106
+     ],
+     "reads": "no reading"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.056451497056592415,
+     "range": [
+      -0.07399824254026897,
+      0.20257480326168456
+     ],
+     "n": [
+      7,
+      106
+     ],
+     "reads": "no reading"
+    },
+    "chance of winning at 5:00": {
+     "difference": -3.6987499999999973,
+     "range": [
+      -11.86154365286543,
+      6.031773831516081
+     ],
+     "n": [
+      8,
+      118
+     ],
+     "reads": "no reading"
+    },
+    "chance of winning at 8:00": {
+     "difference": 10.998000000000005,
+     "range": [
+      -1.5964666666666607,
+      23.63107035676189
+     ],
+     "n": [
+      8,
+      120
+     ],
+     "reads": "no reading"
+    }
+   }
+  },
+  "split in the first 3:00": {
+   "first": "splits",
+   "second": "does not",
+   "n": [
+    835,
+    1171
+   ],
+   "matches": [
+    668,
+    836
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.09775446813277959,
+     "range": [
+      -0.16140548793237944,
+      -0.0313894192221492
+     ],
+     "n": [
+      775,
+      1051
+     ],
+     "reads": "worse"
+    },
+    "net kills by 5:00": {
+     "difference": -1.3675251998539464,
+     "range": [
+      -1.6956083529249277,
+      -1.0293633435720724
+     ],
+     "n": [
+      778,
+      1058
+     ],
+     "reads": "worse"
+    },
+    "NPCs by 5:00": {
+     "difference": 1.4445872198486005,
+     "range": [
+      1.1939430993588338,
+      1.6897215974898439
+     ],
+     "n": [
+      778,
+      1058
+     ],
+     "reads": "better"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": -0.09773619075377471,
+     "range": [
+      -0.151918736269245,
+      -0.03639104400570291
+     ],
+     "n": [
+      778,
+      1058
+     ],
+     "reads": "worse"
+    },
+    "chance of winning at 5:00": {
+     "difference": -1.5234512539651068,
+     "range": [
+      -2.937590307696162,
+      0.003457591655670486
+     ],
+     "n": [
+      832,
+      1164
+     ],
+     "reads": "no clear difference"
+    },
+    "chance of winning at 8:00": {
+     "difference": -0.1065660640470141,
+     "range": [
+      -1.8232996688332603,
+      1.7334456204126387
+     ],
+     "n": [
+      828,
+      1164
+     ],
+     "reads": "no clear difference"
+    }
+   }
+  },
+  "their flag on their usual split response: split": {
+   "first": "splits in the first 3:00",
+   "second": "does not",
+   "n": [
+    1,
+    13
+   ],
+   "matches": [
+    1,
+    13
+   ],
+   "under_the_floor": true,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.04405032099637629,
+     "range": [
+      -0.5346387022580529,
+      0.43378487564489177
+     ],
+     "n": [
+      1,
+      11
+     ],
+     "reads": "no reading"
+    },
+    "net kills by 5:00": {
+     "difference": -9.705276792636145,
+     "range": [
+      -11.2263379873486,
+      -7.874245380492813
+     ],
+     "n": [
+      1,
+      11
+     ],
+     "reads": "no reading"
+    },
+    "NPCs by 5:00": {
+     "difference": -1.7341002800281862,
+     "range": [
+      -2.556374455582346,
+      -0.9939271432603529
+     ],
+     "n": [
+      1,
+      11
+     ],
+     "reads": "no reading"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": -0.2330720889858232,
+     "range": [
+      -0.5663611094630845,
+      0.050190866898670264
+     ],
+     "n": [
+      1,
+      11
+     ],
+     "reads": "no reading"
+    },
+    "chance of winning at 5:00": {
+     "difference": -29.23692307692308,
+     "range": [
+      -36.94711888111888,
+      -20.766629370629378
+     ],
+     "n": [
+      1,
+      13
+     ],
+     "reads": "no reading"
+    },
+    "chance of winning at 8:00": {
+     "difference": -28.69307692307692,
+     "range": [
+      -39.56965384615384,
+      -17.567230769230765
+     ],
+     "n": [
+      1,
+      13
+     ],
+     "reads": "no reading"
+    }
+   }
+  },
+  "they bring no flag: cap ours at once": {
+   "first": "caps inside 15 s",
+   "second": "holds, or never caps",
+   "n": [
+    72,
+    46
+   ],
+   "matches": [
+    72,
+    46
+   ],
+   "under_the_floor": false,
+   "results": {
+    "flags at 5:00": {
+     "difference": -0.07092891920246518,
+     "range": [
+      -0.33811057350036794,
+      0.19490885745854117
+     ],
+     "n": [
+      65,
+      41
+     ],
+     "reads": "no clear difference"
+    },
+    "net kills by 5:00": {
+     "difference": 3.1115498958808034,
+     "range": [
+      1.493258822814216,
+      4.797904130519681
+     ],
+     "n": [
+      65,
+      41
+     ],
+     "reads": "better"
+    },
+    "NPCs by 5:00": {
+     "difference": 0.09111530972943871,
+     "range": [
+      -0.7368491069351457,
+      1.1405403585288012
+     ],
+     "n": [
+      65,
+      41
+     ],
+     "reads": "no clear difference"
+    },
+    "the boosts of 2:00 and 4:00": {
+     "difference": 0.41607712370673067,
+     "range": [
+      0.13396307430810406,
+      0.6707981617922849
+     ],
+     "n": [
+      65,
+      41
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 5:00": {
+     "difference": 7.884740338164255,
+     "range": [
+      1.9622649875167486,
+      14.064692229629655
+     ],
+     "n": [
+      72,
+      46
+     ],
+     "reads": "better"
+    },
+    "chance of winning at 8:00": {
+     "difference": 10.006582125603863,
+     "range": [
+      3.0148159165282444,
+      17.134971265897665
+     ],
+     "n": [
+      72,
+      46
+     ],
+     "reads": "better"
+    }
+   }
+  }
+ },
+ "responders": [
+  [
+   "Ritualist",
+   4
+  ],
+  [
+   "Mes/A",
+   2
+  ],
+  [
+   "Ranger",
+   2
+  ],
+  [
+   "Air Ele",
+   2
+  ],
+  [
+   "Stand Mes",
+   1
+  ],
+  [
+   "Water Ele",
+   1
+  ]
+ ],
+ "both_hold": {
+  "openings": 66,
+  "matches": 33
+ },
+ "like_spots": {
+  "3. at the stand with a flag, no split: hold it 15 s or more, or cap without holding": {
+   "K": 90,
+   "calls": {
+    "does not hold": 630,
+    "holds": 216
+   },
+   "worth 5:00": {
+    "call": "holds",
+    "against": "does not hold",
+    "worth": 5.332992148518223,
+    "range": [
+     0.26863101174500414,
+     10.397353285291441
+    ],
+    "reads": "better"
+   },
+   "test 5:00": {
+    "tally": {
+     "cases": 846,
+     "clear advice": 384,
+     "no clear advice": 462
+    },
+    "rows": 384,
+    "matched": 106,
+    "advice": {
+     "holds": 381,
+     "does not hold": 3
+    },
+    "v": {
+     "effect": 5.385004219527765,
+     "range": [
+      1.0989812761382822,
+      9.192709838908456
+     ],
+     "matched_mean": 4.0902830188679244,
+     "unmatched_mean": -1.4029136690647475,
+     "verdict": "better"
+    },
+    "end": {
+     "effect": 6.575023305032455,
+     "range": [
+      -0.2408943096400924,
+      11.787207507354795
+     ],
+     "matched_mean": 4.725094339622641,
+     "unmatched_mean": -1.3656474820143887,
+     "verdict": "no clear difference"
+    },
+    "matches": 252
+   },
+   "worth 8:00": {
+    "call": "holds",
+    "against": "does not hold",
+    "worth": 2.2053141605962825,
+    "range": [
+     -3.579706357990564,
+     7.990334679183129
+    ],
+    "reads": "no clear difference"
+   },
+   "test 8:00": {
+    "tally": {
+     "cases": 846,
+     "no clear advice": 659,
+     "clear advice": 187
+    },
+    "rows": 187,
+    "matched": 67,
+    "advice": {
+     "does not hold": 30,
+     "holds": 157
+    },
+    "v": {
+     "effect": -5.207191654419013,
+     "range": [
+      -12.407253103347315,
+      1.9289769563918018
+     ],
+     "matched_mean": -2.6055223880597023,
+     "unmatched_mean": -1.368,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 1.8412022797370824,
+     "range": [
+      -9.822793983636128,
+      11.628733362381958
+     ],
+     "matched_mean": 0.7685074626865671,
+     "unmatched_mean": -3.788333333333333,
+     "verdict": "no clear difference"
+    },
+    "matches": 138
+   }
+  },
+  "3. eight at the stand with a flag: hold, or cap without holding": {
+   "K": 120,
+   "calls": {
+    "holds": 183,
+    "does not hold": 433
+   },
+   "worth 5:00": {
+    "call": "holds",
+    "against": "does not hold",
+    "worth": 6.115564923862717,
+    "range": [
+     1.9309804468253597,
+     10.300149400900075
+    ],
+    "reads": "better"
+   },
+   "test 5:00": {
+    "tally": {
+     "cases": 616,
+     "clear advice": 408,
+     "no clear advice": 208
+    },
+    "rows": 408,
+    "matched": 130,
+    "advice": {
+     "holds": 404,
+     "does not hold": 4
+    },
+    "v": {
+     "effect": 7.39902245224234,
+     "range": [
+      3.1142871378213126,
+      11.21624658535392
+     ],
+     "matched_mean": 4.636384615384616,
+     "unmatched_mean": -2.0264748201438847,
+     "verdict": "better"
+    },
+    "end": {
+     "effect": 2.8709906625609847,
+     "range": [
+      -4.686478129679777,
+      9.277125826447424
+     ],
+     "matched_mean": 2.55676923076923,
+     "unmatched_mean": 0.006834532374100229,
+     "verdict": "no clear difference"
+    },
+    "matches": 278
+   },
+   "worth 8:00": {
+    "call": "holds",
+    "against": "does not hold",
+    "worth": 2.0980711814759783,
+    "range": [
+     -2.7282541187185823,
+     6.924396481670539
+    ],
+    "reads": "no clear difference"
+   },
+   "test 8:00": {
+    "tally": {
+     "cases": 616,
+     "no clear advice": 421,
+     "clear advice": 195
+    },
+    "rows": 195,
+    "matched": 77,
+    "advice": {
+     "holds": 148,
+     "does not hold": 47
+    },
+    "v": {
+     "effect": 0.534454157032755,
+     "range": [
+      -6.4102970571574645,
+      7.942202950742025
+     ],
+     "matched_mean": 1.2067532467532462,
+     "unmatched_mean": -1.9868644067796615,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 4.446473831601767,
+     "range": [
+      -5.800245595659877,
+      13.690280324901089
+     ],
+     "matched_mean": 3.6025974025974024,
+     "unmatched_mean": -3.8955932203389825,
+     "verdict": "no clear difference"
+    },
+    "matches": 149
+   }
+  },
+  "4. a first flag brought up, no split: hand it on or keep it": {
+   "K": 90,
+   "calls": {
+    "hands it on": 226,
+    "keeps it": 620
+   },
+   "worth 5:00": {
+    "call": "hands it on",
+    "against": "keeps it",
+    "worth": -0.30380370829687064,
+    "range": [
+     -5.960081974214914,
+     5.352474557621173
+    ],
+    "reads": "no clear difference"
+   },
+   "test 5:00": {
+    "tally": {
+     "cases": 846,
+     "clear advice": 331,
+     "no clear advice": 515
+    },
+    "rows": 331,
+    "matched": 151,
+    "advice": {
+     "keeps it": 138,
+     "hands it on": 193
+    },
+    "v": {
+     "effect": 1.8541490568161771,
+     "range": [
+      -3.0361057755582257,
+      6.442662655463911
+     ],
+     "matched_mean": 1.0412582781456956,
+     "unmatched_mean": 0.35816666666666747,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 4.938327329767532,
+     "range": [
+      -2.341928024740218,
+      12.800778274793792
+     ],
+     "matched_mean": -0.21251655629139093,
+     "unmatched_mean": -1.504888888888889,
+     "verdict": "no clear difference"
+    },
+    "matches": 264
+   },
+   "worth 8:00": {
+    "call": "hands it on",
+    "against": "keeps it",
+    "worth": -2.097649686176559,
+    "range": [
+     -8.419153872756773,
+     4.223854500403655
+    ],
+    "reads": "no clear difference"
+   },
+   "test 8:00": {
+    "tally": {
+     "cases": 846,
+     "clear advice": 314,
+     "no clear advice": 532
+    },
+    "rows": 314,
+    "matched": 192,
+    "advice": {
+     "keeps it": 226,
+     "hands it on": 88
+    },
+    "v": {
+     "effect": 2.8778603575494515,
+     "range": [
+      -3.754385441465727,
+      8.8416863902955
+     ],
+     "matched_mean": 0.24739583333333304,
+     "unmatched_mean": -1.6318852459016393,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": 2.9413718632602097,
+     "range": [
+      -5.985013445508169,
+      11.616047927614764
+     ],
+     "matched_mean": -1.3640624999999995,
+     "unmatched_mean": -2.951065573770493,
+     "verdict": "no clear difference"
+    },
+    "matches": 227
+   }
+  },
+  "1. from the gates: a split, or all eight to the stand": {
+   "K": 120,
+   "calls": {
+    "eight to the stand": 945,
+    "a split": 531
+   },
+   "worth 5:00": {
+    "call": "a split",
+    "against": "eight to the stand",
+    "worth": -1.3545547925513248,
+    "range": [
+     -5.337182336235769,
+     2.6280727511331197
+    ],
+    "reads": "no clear difference"
+   },
+   "test 5:00": {
+    "tally": {
+     "cases": 1476,
+     "no clear advice": 1279,
+     "clear advice": 197
+    },
+    "rows": 197,
+    "matched": 128,
+    "advice": {
+     "eight to the stand": 173,
+     "a split": 24
+    },
+    "v": {
+     "effect": -5.115243842627169,
+     "range": [
+      -12.598786426988243,
+      2.873029589992516
+     ],
+     "matched_mean": -1.2468749999999995,
+     "unmatched_mean": 2.131159420289856,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": -5.507413840869553,
+     "range": [
+      -16.810034647534582,
+      5.101970653082905
+     ],
+     "matched_mean": -1.5749218749999994,
+     "unmatched_mean": 2.438550724637681,
+     "verdict": "no clear difference"
+    },
+    "matches": 168
+   },
+   "worth 8:00": {
+    "call": "a split",
+    "against": "eight to the stand",
+    "worth": -0.483573546350958,
+    "range": [
+     -5.239110509089663,
+     4.271963416387747
+    ],
+    "reads": "no clear difference"
+   },
+   "test 8:00": {
+    "tally": {
+     "cases": 1476,
+     "no clear advice": 1172,
+     "clear advice": 304
+    },
+    "rows": 304,
+    "matched": 142,
+    "advice": {
+     "eight to the stand": 184,
+     "a split": 120
+    },
+    "v": {
+     "effect": 0.30536257667081657,
+     "range": [
+      -4.840148217772702,
+      5.359627622053987
+     ],
+     "matched_mean": 0.6285915492957745,
+     "unmatched_mean": -0.998148148148147,
+     "verdict": "no clear difference"
+    },
+    "end": {
+     "effect": -0.24220774080287732,
+     "range": [
+      -7.297398324122387,
+      6.706445893615854
+     ],
+     "matched_mean": 0.784366197183099,
+     "unmatched_mean": -2.410679012345679,
+     "verdict": "no clear difference"
+    },
+    "matches": 247
+   }
+  }
+ },
+ "priced_by": {
+  "the win model": 2006
+ }
+}

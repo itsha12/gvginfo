@@ -1,0 +1,111 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+The main fight while a split is out (R-558), on 1006 matches: 3862 situations read from one side each; set aside, no told split on the enemy's ground in the first 20 s (players on their way, or the whole team's turn): 868; set aside, no clear decision (the numbers never held, or a player counted twice): 488; set aside, a split of each team out at once (a trade): too few to read apart: 432; set aside, flag lead not read: 36; set aside, no winner recorded: 5; set aside, no main team alive 20 s in, or the match over: 1
+
+A. How many (a situation is told once for the team up and once for the team down)
+   Up at the main fight, their split in our base     1385 in 553 matches; by one player 1006, by two or more 379; lasted (middle)  32 s; the split still on its way as the numbers are told: 230
+   Down at the main fight, our split out             1228 in 518 matches; by one player 893, by two or more 335; lasted (middle)  32 s; the split still on its way as the numbers are told: 200
+   Down at the main fight, their split in our base    649 in 335 matches; by one player 551, by two or more 98; lasted (middle)  28 s; the split still on its way as the numbers are told: 46
+   Up at the main fight, our split out                600 in 316 matches; by one player 505, by two or more 95; lasted (middle)  28 s; the split still on its way as the numbers are told: 37
+
+B. The readings: what any player knows (3862 situations). Each is two groups set side by side with a 90% range over whole matches. A kill = more of theirs die than of ours in the 90 s after the numbers are told.
+   M1 the team up at the main fight kills more often than the team down: up 34% (1985); down 24% (1877); difference +10% (+8 to +13)   HOLDS
+   M2 up by two or more kills more often than up by one: up by two or more 42% (474); up by one 31% (1511); difference +11% (+7 to +15)   HOLDS
+   M3 their split in our base and we are up at the main fight: we lose more pit NPCs than when we are down there (3 min): up at the main fight 1.13 (1385); down at the main fight 0.81 (649); difference +0.33 (+0.22 to +0.43)   HOLDS
+   M4 our split out and we are down at the main fight: we take more pit NPCs than when we are up there (3 min): down at the main fight 1.19 (1228); up at the main fight 0.83 (600); difference +0.36 (+0.26 to +0.47)   HOLDS
+   M5 a collapse on their split: they lose a player more often than when nobody is added (90 s): a collapse 43% (447); nobody added 35% (1311); difference +8% (+4 to +12)   HOLDS
+   M6 more sent on our split: more of their pit NPCs fall than when nobody is added (3 min): more sent 1.08 (259); nobody added 1.02 (1332); difference +0.06 (-0.10 to +0.21)   not clear
+
+   The trade: the side up at the main fight against the side down there, in win points (and the same comparison on the 60 s before, which the numbers cannot have caused)
+     their split in our base (up: fewer sent home than they split; down: more): 90 s on +0.9 (-0.0 to +1.9); 180 s on +1.2 (+0.1 to +2.4); the 60 s before +1.1 (+0.3 to +1.9)  NOT LEVEL before: partly who is up
+     our split out (up: they sent more home than we split; down: fewer): 90 s on +0.4 (-0.5 to +1.2); 180 s on +0.7 (-0.6 to +1.8); the 60 s before +0.9 (+0.1 to +1.7)  NOT LEVEL before: partly who is up
+
+C. As it fell: what followed each call, read 20 s in, 90 and 180 s on (a description set against no like spot: who makes a call follows the spot)
+   started at = own chance of winning when the numbers are told; 60 s before = what the minute before had done to it, in win points; pit NPCs are over the whole map, 180 s on.
+
+   Up at the main fight, their split in our base (1385)
+                                                          cases  started at  60 s before  they lose one  we lose one  net kills  our pit NPCs  their pit NPCs   flags  win pts 90  win pts 180
+     stay and kill                                          660         46%         -0.6            37%          28%      +0.29          1.19            0.69   -0.12        +0.4         +0.3
+     collapse on the split                                  258         52%         +0.1            43%          20%      +0.64          1.00            0.76   -0.02        +2.0         +1.1
+     run a flag for a backup                                134         41%         -0.4            26%          21%      +0.17          1.29            0.63   +0.18        -0.9         -0.9
+     push into their base for NPCs                          120         65%         +1.5            60%          28%      +1.00          0.96            1.73   -0.10        +0.6         -1.2
+     pull a defender back to the main fight                 115         45%         -0.6            35%          28%      +0.24          1.13            0.61   -0.02        +0.4         -0.4
+     fall back and reset                                     92         51%         +0.3            38%          30%      +0.52          1.12            0.74   -0.24        -0.5         +0.0
+     push their flagger                                       6         64%         +6.2            50%           0%      +1.33          0.83            2.00   +0.01        +6.4         +6.8   (under the floor)
+
+   Down at the main fight, our split out (1228)
+                                                          cases  started at  60 s before  they lose one  we lose one  net kills  our pit NPCs  their pit NPCs   flags  win pts 90  win pts 180
+     stay and fight                                         650         57%         +0.8            27%          35%      -0.26          0.61            1.31   +0.04        -0.1         -0.0
+     send more on the split                                 215         50%         -1.1            29%          36%      -0.25          0.71            1.08   +0.02        +1.2         +1.5
+     fall to footmen                                        164         56%         +0.5            24%          38%      -0.38          0.76            1.09   +0.05        -1.5         -1.1
+     bring players back from the split                      147         54%         -0.0            22%          31%      -0.23          0.75            0.91   +0.05        -0.1         +0.9
+     retreat to the pit                                      44         31%         +0.2            23%          57%      -0.93          1.57            1.32   +0.14        -1.7         +2.4
+     trade with a split                                       8         68%         -1.7            12%          38%      -0.38          0.12            1.00   +0.49        +4.7         +8.1   (under the floor)
+
+   Down at the main fight, their split in our base (649)
+                                                          cases  started at  60 s before  they lose one  we lose one  net kills  our pit NPCs  their pit NPCs   flags  win pts 90  win pts 180
+     stay and fight                                         286         46%         -0.2            33%          32%      -0.13          0.78            0.53   -0.01        -0.5         -1.6
+     collapse on the split                                  189         51%         -1.8            42%          32%      +0.08          0.72            0.58   +0.03        -0.1         +0.2
+     pull a defender back to the main fight                  88         41%         -1.4            25%          36%      -0.15          1.01            0.32   +0.04        +0.0         -0.4
+     fall to footmen                                         71         48%         -4.1            30%          41%      -0.41          0.94            0.39   +0.01        -0.7         -4.0
+     trade with a split                                      10         56%         -2.1            30%          10%      +0.70          0.50            0.80   -0.05        -1.1         -2.7   (under the floor)
+     retreat to the pit                                       5         17%         -7.8            40%          40%      -1.20          0.40            1.00   -0.04        +3.1        +14.2   (under the floor)
+
+   Up at the main fight, our split out (600)
+                                                          cases  started at  60 s before  they lose one  we lose one  net kills  our pit NPCs  their pit NPCs   flags  win pts 90  win pts 180
+     stay and kill                                          306         53%         +1.0            33%          37%      +0.10          0.47            0.83   -0.06        +0.3         +1.0
+     bring players back from the split                      109         64%         +2.1            40%          13%      +0.48          0.39            0.86   +0.14        +2.0         +4.0
+     run a flag for a backup                                 72         54%         +1.0            24%          29%      -0.17          0.31            0.72   +0.20        -0.5         -0.4
+     send more on the split                                  44         50%         +1.0            39%          39%      -0.05          0.73            1.07   -0.16        +0.3         +1.6
+     fall back and reset                                     32         40%         -0.4            12%          41%      -0.28          0.62            0.56   +0.05        -0.3         -3.3
+     push into their base for NPCs                           27         77%         +3.3            41%          52%      +0.26          0.56            1.11   -0.17        -4.1         -3.3   (under the floor)
+     push their flagger                                      10         54%         +0.9            30%          30%      -0.10          0.40            0.30   -0.57        +0.7         +3.0   (under the floor)
+
+D. Like spots: the call 20 s in, set against the 120 nearest cases of each other call from other matches, set level with the case read (the floor of 30 plays and 15 matches a call)
+   matched on: flag lead, seconds to the boost, own players at the main fight, their players at the main fight, own morale, their morale, strength gap, seconds to the base res, own chance of winning at that second, own main team's place, their main team's place, own dead, their dead, players on our split, their defenders on it, players on their split, our defenders on it, our monks' energy in the fight, their monks' energy in the fight
+   D1. Each call's worth at the same spot, 180 s on, in win points against the commonest call (the mean over every case of the scenario, with the 90% range such a comparison has at one spot). A reading, not advice.
+
+   Up at the main fight, their split in our base (1385); against "stay and kill" (660 cases)
+     collapse on the split                                 258 cases:  +0.9 (-3.1 to +4.9)   no clear difference
+     run a flag for a backup                               134 cases:  -1.1 (-4.6 to +2.4)   no clear difference
+     push into their base for NPCs                         120 cases:  -0.5 (-5.2 to +4.2)   no clear difference
+     pull a defender back to the main fight                115 cases:  -0.6 (-4.7 to +3.4)   no clear difference
+     fall back and reset                                    92 cases:  +2.7 (-1.6 to +6.9)   no clear difference
+     push their flagger                                      6 cases: too few to set beside it
+
+   Down at the main fight, our split out (1228); against "stay and fight" (650 cases)
+     send more on the split                                215 cases:  +2.0 (-2.1 to +6.1)   no clear difference
+     fall to footmen                                       164 cases:  -1.1 (-4.8 to +2.5)   no clear difference
+     bring players back from the split                     147 cases:  +2.0 (-1.8 to +5.8)   no clear difference
+     retreat to the pit                                     44 cases:  +2.9 (-5.7 to +11.6)   no clear difference
+     trade with a split                                      8 cases: too few to set beside it
+
+   Down at the main fight, their split in our base (649); against "stay and fight" (286 cases)
+     collapse on the split                                 189 cases:  +4.1 (+0.8 to +7.4)   better
+     pull a defender back to the main fight                 88 cases:  -1.3 (-4.5 to +1.9)   no clear difference
+     fall to footmen                                        71 cases:  -1.8 (-5.5 to +1.9)   no clear difference
+     trade with a split                                     10 cases: too few to set beside it
+     retreat to the pit                                      5 cases: too few to set beside it
+
+   Up at the main fight, our split out (600); against "stay and kill" (306 cases)
+     bring players back from the split                     109 cases:  +2.4 (-0.9 to +5.7)   no clear difference
+     run a flag for a backup                                72 cases:  -0.6 (-3.8 to +2.6)   no clear difference
+     send more on the split                                 44 cases:  +0.2 (-3.5 to +3.9)   no clear difference
+     fall back and reset                                    32 cases:  -4.8 (-8.5 to -1.0)   worse
+     push into their base for NPCs                          27 cases: too few to set beside it
+     push their flagger                                     10 cases: too few to set beside it
+
+   D2. The test on matches the advice never saw: where the advice is clear, teams whose call 20 s in matched it against those whose call did not, in win points; and the same test on the 60 s before, which no call can change.
+   Up at the main fight, their split in our base, 60 s on: 1385 cases, clear advice in 578 (push into their base for NPCs 343, fall back and reset 99, collapse on the split 86, pull a defender back to the main fight 34, stay and kill 10, run a flag for a backup 6), matched 43: +2.0 (-0.9 to +4.5) no clear difference; in how the match ended +1.6 (-9.2 to +11.7); in the 60 s before -0.0 (-2.3 to +2.0)
+   Up at the main fight, their split in our base, 90 s on: 1385 cases, clear advice in 534 (push into their base for NPCs 219, collapse on the split 130, fall back and reset 106, pull a defender back to the main fight 60, run a flag for a backup 15, stay and kill 4), matched 54: +3.4 (+0.1 to +6.9) better; in how the match ended -6.7 (-14.8 to +0.8); in the 60 s before +0.7 (-1.8 to +3.3)
+   Up at the main fight, their split in our base, 180 s on: 1385 cases, clear advice in 475 (fall back and reset 242, push into their base for NPCs 116, collapse on the split 56, run a flag for a backup 37, pull a defender back to the main fight 23, stay and kill 1), matched 47: -6.4 (-13.1 to -1.1) worse; in how the match ended -12.4 (-21.5 to -4.4); in the 60 s before -1.9 (-4.2 to +0.6)
+   Down at the main fight, our split out, 60 s on: 1228 cases, clear advice in 403 (send more on the split 260, bring players back from the split 111, fall to footmen 17, stay and fight 15), matched 62: +0.3 (-2.8 to +3.3) no clear difference; in how the match ended +2.9 (-5.5 to +10.8); in the 60 s before -2.1 (-4.2 to -0.0) NOT LEVEL
+   Down at the main fight, our split out, 90 s on: 1228 cases, clear advice in 455 (send more on the split 313, bring players back from the split 79, stay and fight 39, fall to footmen 24), matched 75: +0.4 (-2.9 to +3.8) no clear difference; in how the match ended +5.2 (-3.5 to +12.4); in the 60 s before -0.3 (-2.5 to +2.0)
+   Down at the main fight, our split out, 180 s on: 1228 cases, clear advice in 197: too few to call [send more on the split 141, bring players back from the split 48, stay and fight 4, fall to footmen 4]
+   Down at the main fight, their split in our base, 60 s on: 649 cases, clear advice in 249 (collapse on the split 149, pull a defender back to the main fight 44, fall to footmen 34, stay and fight 22), matched 66: -1.1 (-3.7 to +1.4) no clear difference; in how the match ended -4.0 (-13.0 to +7.5); in the 60 s before -0.5 (-2.7 to +1.8)
+   Down at the main fight, their split in our base, 90 s on: 649 cases, clear advice in 233 (collapse on the split 112, stay and fight 52, fall to footmen 40, pull a defender back to the main fight 29), matched 56: -1.2 (-4.0 to +1.6) no clear difference; in how the match ended -3.4 (-12.2 to +4.8); in the 60 s before +2.1 (-0.3 to +4.5)
+   Down at the main fight, their split in our base, 180 s on: 649 cases, clear advice in 256 (collapse on the split 172, stay and fight 32, pull a defender back to the main fight 30, fall to footmen 22), matched 55: +1.2 (-2.7 to +5.5) no clear difference; in how the match ended -8.6 (-15.8 to +0.1); in the 60 s before +1.7 (-0.3 to +4.0)
+   Up at the main fight, our split out, 60 s on: 600 cases, clear advice in 122: too few to call [bring players back from the split 62, run a flag for a backup 45, stay and kill 12, send more on the split 3]
+   Up at the main fight, our split out, 90 s on: 600 cases, clear advice in 244 (bring players back from the split 162, run a flag for a backup 56, stay and kill 22, send more on the split 4), matched 36: -0.0 (-2.9 to +3.0) no clear difference; in how the match ended -5.2 (-14.8 to +6.2); in the 60 s before +2.1 (-0.3 to +4.6)
+   Up at the main fight, our split out, 180 s on: 600 cases, clear advice in 199: too few to call [bring players back from the split 124, run a flag for a backup 56, stay and kill 14, send more on the split 5]
+Priced by: the win model 3,862 of 3,862 positions.

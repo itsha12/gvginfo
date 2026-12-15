@@ -1,0 +1,5699 @@
+{
+ "decisions": {
+  "1. The answer to their flag run (their monks only, R-688)": {
+   "cases": 3434,
+   "with energy": 3434,
+   "calls": {
+    "no runner out yet": 2655,
+    "a runner out": 651,
+    "a double run started": 128
+   },
+   "their monks in the fight": {
+    "average": {
+     "cuts": [
+      53.5,
+      63.0
+     ],
+     "bands": {
+      "under 54": {
+       "no runner out yet": {
+        "cases": 848,
+        "matches": 458,
+        "energy": 46.98018867924528,
+        "energy 60 s before": 53.29354838709677,
+        "started at": 61.01540094339624,
+        "the 60 s before": 0.9609642857142857,
+        "flags": -0.3832889963724304,
+        "net kills": 1.0200471698113207,
+        "net pit NPCs": 0.38089622641509435,
+        "win points": -0.7741627358490566,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 195,
+        "matches": 140,
+        "energy": 47.57948717948718,
+        "energy 60 s before": 54.86052631578947,
+        "started at": 52.734358974358976,
+        "the 60 s before": 0.7623560209424084,
+        "flags": 0.025181347150259045,
+        "net kills": 0.38461538461538464,
+        "net pit NPCs": 0.17435897435897435,
+        "win points": 0.8685128205128204,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 26,
+        "matches": 22,
+        "energy": 48.12692307692308,
+        "energy 60 s before": 56.06,
+        "started at": 44.70461538461538,
+        "the 60 s before": 0.2559999999999994,
+        "flags": -0.33961538461538454,
+        "net kills": -0.3076923076923077,
+        "net pit NPCs": -0.6923076923076923,
+        "win points": 1.39076923076923,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "54 to 63": {
+       "no runner out yet": {
+        "cases": 828,
+        "matches": 459,
+        "energy": 58.217874396135265,
+        "energy 60 s before": 58.004413619167714,
+        "started at": 52.85125603864734,
+        "the 60 s before": -0.17273067331670833,
+        "flags": -0.46109876543209877,
+        "net kills": 0.30917874396135264,
+        "net pit NPCs": -0.06038647342995169,
+        "win points": -0.9760265700483096,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 213,
+        "matches": 150,
+        "energy": 58.29014084507042,
+        "energy 60 s before": 58.88275862068966,
+        "started at": 51.36971830985916,
+        "the 60 s before": -0.6242156862745096,
+        "flags": 0.10638497652582159,
+        "net kills": 0.08450704225352113,
+        "net pit NPCs": 0.13145539906103287,
+        "win points": -0.030046948356807605,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 40,
+        "matches": 34,
+        "energy": 58.692499999999995,
+        "energy 60 s before": 57.43333333333333,
+        "started at": 50.921749999999996,
+        "the 60 s before": 1.3747222222222215,
+        "flags": 0.023249999999999993,
+        "net kills": 0.95,
+        "net pit NPCs": -0.05,
+        "win points": 6.542750000000001,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "63 or more": {
+       "no runner out yet": {
+        "cases": 840,
+        "matches": 421,
+        "energy": 67.57059523809524,
+        "energy 60 s before": 62.628169014084506,
+        "started at": 47.44480952380952,
+        "the 60 s before": -1.5173536895674304,
+        "flags": -0.3942442563482466,
+        "net kills": -0.3416666666666667,
+        "net pit NPCs": -0.20238095238095238,
+        "win points": -0.13216666666666674,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 205,
+        "matches": 149,
+        "energy": 67.5248780487805,
+        "energy 60 s before": 63.44690721649485,
+        "started at": 49.25112195121951,
+        "the 60 s before": -0.30622448979591776,
+        "flags": -0.167970297029703,
+        "net kills": -0.25365853658536586,
+        "net pit NPCs": -0.12195121951219512,
+        "win points": -1.0861463414634147,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 54,
+        "matches": 49,
+        "energy": 67.60925925925925,
+        "energy 60 s before": 63.243589743589745,
+        "started at": 48.73166666666667,
+        "the 60 s before": -0.5900000000000004,
+        "flags": 0.06388888888888888,
+        "net kills": 0.018518518518518517,
+        "net pit NPCs": 0.46296296296296297,
+        "win points": 0.6366666666666663,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -0.14952306331719178,
+      "the 60 s before": 2.1571389654865682
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      47.0,
+      59.0
+     ],
+     "bands": {
+      "under 47": {
+       "no runner out yet": {
+        "cases": 728,
+        "matches": 418,
+        "energy": 38.285714285714285,
+        "energy 60 s before": 46.83490959666204,
+        "started at": 61.10173076923077,
+        "the 60 s before": 0.58696675900277,
+        "flags": -0.3897058823529412,
+        "net kills": 0.9917582417582418,
+        "net pit NPCs": 0.3489010989010989,
+        "win points": -1.183118131868132,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 172,
+        "matches": 122,
+        "energy": 39.15988372093023,
+        "energy 60 s before": 48.00532544378698,
+        "started at": 50.339999999999996,
+        "the 60 s before": 0.3910650887573963,
+        "flags": 0.13070175438596493,
+        "net kills": 0.10465116279069768,
+        "net pit NPCs": 0.08139534883720931,
+        "win points": -0.12848837209302372,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 24,
+        "matches": 21,
+        "energy": 40.68333333333333,
+        "energy 60 s before": 50.5,
+        "started at": 51.32833333333333,
+        "the 60 s before": 0.7325000000000005,
+        "flags": -0.2020833333333333,
+        "net kills": 0.5833333333333334,
+        "net pit NPCs": -0.20833333333333334,
+        "win points": 3.8758333333333326,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "47 to 59": {
+       "no runner out yet": {
+        "cases": 919,
+        "matches": 487,
+        "energy": 51.588792165397166,
+        "energy 60 s before": 51.69909808342728,
+        "started at": 53.65599564744288,
+        "the 60 s before": -0.015823068309070352,
+        "flags": -0.44334448160535117,
+        "net kills": 0.45266594124047876,
+        "net pit NPCs": -0.007616974972796518,
+        "win points": -0.3687159956474431,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 236,
+        "matches": 159,
+        "energy": 51.65084745762712,
+        "energy 60 s before": 52.82946428571429,
+        "started at": 55.33491525423728,
+        "the 60 s before": -0.2610176991150442,
+        "flags": 0.03348936170212767,
+        "net kills": 0.4194915254237288,
+        "net pit NPCs": 0.2330508474576271,
+        "win points": 0.8400847457627117,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 44,
+        "matches": 38,
+        "energy": 51.915909090909096,
+        "energy 60 s before": 50.71621621621622,
+        "started at": 44.63409090909091,
+        "the 60 s before": 0.41891891891891725,
+        "flags": -0.15363636363636363,
+        "net kills": 0.25,
+        "net pit NPCs": -0.29545454545454547,
+        "win points": 4.140227272727274,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "59 or more": {
+       "no runner out yet": {
+        "cases": 869,
+        "matches": 427,
+        "energy": 65.3795166858458,
+        "energy 60 s before": 59.57403726708074,
+        "started at": 47.82925201380897,
+        "the 60 s before": -1.1483640836408366,
+        "flags": -0.3992731535756154,
+        "net kills": -0.34982738780207134,
+        "net pit NPCs": -0.16570771001150747,
+        "win points": -0.43210586881472957,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 205,
+        "matches": 155,
+        "energy": 65.74000000000001,
+        "energy 60 s before": 60.78762886597938,
+        "started at": 46.84834146341463,
+        "the 60 s before": -0.2492346938775503,
+        "flags": -0.1813366336633663,
+        "net kills": -0.37073170731707317,
+        "net pit NPCs": -0.15609756097560976,
+        "win points": -1.1505365853658542,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 52,
+        "matches": 46,
+        "energy": 65.93461538461538,
+        "energy 60 s before": 60.21538461538461,
+        "started at": 50.671538461538454,
+        "the 60 s before": -0.019750000000000247,
+        "flags": 0.13769230769230772,
+        "net kills": 0.11538461538461539,
+        "net pit NPCs": 0.4423076923076923,
+        "win points": 1.097307692307691,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -0.36312689826455363,
+      "the 60 s before": 1.4919318841259175
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "no runner out yet": {
+       "cases": 402,
+       "matches": 244,
+       "energy": 61.07960199004975,
+       "energy 60 s before": 60.70734908136483,
+       "started at": 50.879004975124374,
+       "the 60 s before": 0.6669329896907216,
+       "flags": -0.4864599483204134,
+       "net kills": -0.19402985074626866,
+       "net pit NPCs": 0.1318407960199005,
+       "win points": -0.9582835820895523,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a runner out": {
+       "cases": 112,
+       "matches": 91,
+       "energy": 61.018750000000004,
+       "energy 60 s before": 62.37641509433962,
+       "started at": 53.22000000000001,
+       "the 60 s before": -0.6212727272727265,
+       "flags": -0.06145454545454545,
+       "net kills": 0.2767857142857143,
+       "net pit NPCs": 0.3482142857142857,
+       "win points": 1.7706249999999992,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a double run started": {
+       "cases": 17,
+       "matches": 17,
+       "energy": 61.51176470588236,
+       "energy 60 s before": 62.400000000000006,
+       "started at": 46.0964705882353,
+       "the 60 s before": 2.4376923076923065,
+       "flags": -0.24176470588235296,
+       "net kills": -0.29411764705882354,
+       "net pit NPCs": 0.7058823529411765,
+       "win points": -2.6758823529411786,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "no runner out yet": {
+       "cases": 916,
+       "matches": 451,
+       "energy": 58.68471615720524,
+       "energy 60 s before": 58.94920634920635,
+       "started at": 52.55936681222707,
+       "the 60 s before": -0.24014722536806338,
+       "flags": -0.4513087248322148,
+       "net kills": 0.05458515283842795,
+       "net pit NPCs": -0.06331877729257641,
+       "win points": -1.2122489082969432,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a runner out": {
+       "cases": 220,
+       "matches": 163,
+       "energy": 59.39772727272727,
+       "energy 60 s before": 60.05253456221198,
+       "started at": 49.186727272727275,
+       "the 60 s before": 0.45935483870967736,
+       "flags": -0.07926940639269407,
+       "net kills": -0.05454545454545454,
+       "net pit NPCs": 0.045454545454545456,
+       "win points": -0.18804545454545482,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a double run started": {
+       "cases": 49,
+       "matches": 46,
+       "energy": 62.28163265306123,
+       "energy 60 s before": 62.141860465116274,
+       "started at": 50.286530612244896,
+       "the 60 s before": -0.6043181818181818,
+       "flags": 0.0683673469387755,
+       "net kills": -0.30612244897959184,
+       "net pit NPCs": -0.10204081632653061,
+       "win points": -0.27387755102040806,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "no runner out yet": {
+       "cases": 1198,
+       "matches": 506,
+       "energy": 55.50392320534225,
+       "energy 60 s before": 56.09242160278746,
+       "started at": 55.72437395659432,
+       "the 60 s before": -0.4932411408815904,
+       "flags": -0.3590701606086221,
+       "net kills": 0.7195325542570952,
+       "net pit NPCs": 0.09015025041736227,
+       "win points": -0.06678631051752924,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a runner out": {
+       "cases": 281,
+       "matches": 171,
+       "energy": 55.63985765124555,
+       "energy 60 s before": 56.977651515151514,
+       "started at": 51.74274021352313,
+       "the 60 s before": -0.2768560606060604,
+       "flags": 0.06347670250896058,
+       "net kills": 0.07829181494661921,
+       "net pit NPCs": -0.042704626334519574,
+       "win points": -0.770960854092527,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a double run started": {
+       "cases": 54,
+       "matches": 41,
+       "energy": 58.37777777777777,
+       "energy 60 s before": 55.73409090909092,
+       "started at": 47.833703703703705,
+       "the 60 s before": 0.6179545454545443,
+       "flags": -0.06833333333333334,
+       "net kills": 0.9444444444444444,
+       "net pit NPCs": -0.037037037037037035,
+       "win points": 7.243703703703704,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   }
+  },
+  "2. Our flag just in, their run still on its way: run again or not (from our cap; their monks only, R-693)": {
+   "cases": 1374,
+   "with energy": 1374,
+   "calls": {
+    "no runner out yet": 772,
+    "a runner out": 280,
+    "a double run started": 322
+   },
+   "their monks in the fight": {
+    "average": {
+     "cuts": [
+      56.7,
+      65.3
+     ],
+     "bands": {
+      "under 57": {
+       "no runner out yet": {
+        "cases": 226,
+        "matches": 162,
+        "energy": 49.26150442477876,
+        "energy 60 s before": 53.40222222222222,
+        "started at": 52.603672566371685,
+        "the 60 s before": -0.36888888888888915,
+        "flags": 0.410814479638009,
+        "net kills": 0.3008849557522124,
+        "net pit NPCs": 0.022123893805309734,
+        "win points": -0.3695575221238937,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 100,
+        "matches": 71,
+        "energy": 49.891999999999996,
+        "energy 60 s before": 55.78367346938776,
+        "started at": 42.798300000000005,
+        "the 60 s before": -0.5884693877551024,
+        "flags": 0.3572727272727273,
+        "net kills": -0.36,
+        "net pit NPCs": -0.51,
+        "win points": -0.09850000000000056,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 94,
+        "matches": 63,
+        "energy": 51.01063829787235,
+        "energy 60 s before": 55.31208791208791,
+        "started at": 51.03351063829788,
+        "the 60 s before": -1.0948351648351644,
+        "flags": 0.4137634408602151,
+        "net kills": 0.1702127659574468,
+        "net pit NPCs": -0.23404255319148937,
+        "win points": 3.60691489361702,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "57 to 65": {
+       "no runner out yet": {
+        "cases": 248,
+        "matches": 190,
+        "energy": 61.256048387096776,
+        "energy 60 s before": 59.90179372197309,
+        "started at": 49.496814516129035,
+        "the 60 s before": -0.5496428571428568,
+        "flags": 0.3023045267489712,
+        "net kills": -0.10080645161290322,
+        "net pit NPCs": -0.12903225806451613,
+        "win points": -0.4056048387096772,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 88,
+        "matches": 79,
+        "energy": 60.92613636363637,
+        "energy 60 s before": 58.04096385542168,
+        "started at": 49.67829545454545,
+        "the 60 s before": -1.2834939759036132,
+        "flags": 0.5725581395348838,
+        "net kills": 0.045454545454545456,
+        "net pit NPCs": 0.0,
+        "win points": 1.3931818181818172,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 95,
+        "matches": 70,
+        "energy": 61.134736842105255,
+        "energy 60 s before": 59.084883720930236,
+        "started at": 50.19452631578945,
+        "the 60 s before": -1.6425581395348834,
+        "flags": 0.38776595744680853,
+        "net kills": -0.06315789473684211,
+        "net pit NPCs": 0.14736842105263157,
+        "win points": 2.3888421052631568,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "65 or more": {
+       "no runner out yet": {
+        "cases": 243,
+        "matches": 183,
+        "energy": 68.72427983539094,
+        "energy 60 s before": 62.941428571428574,
+        "started at": 45.29045267489711,
+        "the 60 s before": -1.2081990521327017,
+        "flags": 0.188875,
+        "net kills": -0.3333333333333333,
+        "net pit NPCs": -0.09053497942386832,
+        "win points": 1.4828395061728397,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 77,
+        "matches": 63,
+        "energy": 68.44025974025973,
+        "energy 60 s before": 63.3463768115942,
+        "started at": 45.061558441558454,
+        "the 60 s before": -0.3956521739130436,
+        "flags": 0.32168831168831163,
+        "net kills": -0.7012987012987013,
+        "net pit NPCs": -0.09090909090909091,
+        "win points": 1.0533766233766229,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 112,
+        "matches": 84,
+        "energy": 69.09375,
+        "energy 60 s before": 64.07021276595744,
+        "started at": 46.96973214285714,
+        "the 60 s before": -0.5703191489361699,
+        "flags": 0.40918918918918923,
+        "net kills": -0.41964285714285715,
+        "net pit NPCs": 0.017857142857142856,
+        "win points": 0.7756250000000003,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -0.6379874338624342,
+      "the 60 s before": 0.3175331318298068
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      50.0,
+      63.0
+     ],
+     "bands": {
+      "under 50": {
+       "no runner out yet": {
+        "cases": 239,
+        "matches": 174,
+        "energy": 42.266945606694556,
+        "energy 60 s before": 47.19367088607594,
+        "started at": 49.77225941422594,
+        "the 60 s before": -0.5740928270042199,
+        "flags": 0.4028448275862069,
+        "net kills": 0.05439330543933055,
+        "net pit NPCs": -0.06276150627615062,
+        "win points": -0.24577405857740567,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 98,
+        "matches": 72,
+        "energy": 42.25816326530612,
+        "energy 60 s before": 48.990625,
+        "started at": 46.04683673469388,
+        "the 60 s before": -1.0717708333333336,
+        "flags": 0.42687500000000006,
+        "net kills": -0.4387755102040816,
+        "net pit NPCs": -0.5612244897959183,
+        "win points": -0.37214285714285705,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 86,
+        "matches": 55,
+        "energy": 43.41860465116279,
+        "energy 60 s before": 48.50235294117647,
+        "started at": 51.77255813953489,
+        "the 60 s before": -1.4750588235294109,
+        "flags": 0.3734117647058824,
+        "net kills": 0.1744186046511628,
+        "net pit NPCs": -0.3023255813953488,
+        "win points": 2.837209302325581,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "50 to 63": {
+       "no runner out yet": {
+        "cases": 233,
+        "matches": 185,
+        "energy": 57.02875536480687,
+        "energy 60 s before": 55.29,
+        "started at": 50.57248927038627,
+        "the 60 s before": -0.5254502369668239,
+        "flags": 0.28130434782608693,
+        "net kills": 0.030042918454935622,
+        "net pit NPCs": -0.07296137339055794,
+        "win points": -0.835236051502146,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 92,
+        "matches": 78,
+        "energy": 55.81630434782608,
+        "energy 60 s before": 52.0715909090909,
+        "started at": 45.5545652173913,
+        "the 60 s before": -0.6196590909090908,
+        "flags": 0.4782417582417583,
+        "net kills": 0.11956521739130435,
+        "net pit NPCs": 0.14130434782608695,
+        "win points": 2.2173913043478253,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 107,
+        "matches": 82,
+        "energy": 56.27663551401869,
+        "energy 60 s before": 53.240206185567004,
+        "started at": 50.293738317757,
+        "the 60 s before": -1.290927835051546,
+        "flags": 0.4216037735849057,
+        "net kills": 0.056074766355140186,
+        "net pit NPCs": 0.09345794392523364,
+        "win points": 2.659345794392522,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "63 or more": {
+       "no runner out yet": {
+        "cases": 245,
+        "matches": 178,
+        "energy": 67.16897959183675,
+        "energy 60 s before": 60.08436018957347,
+        "started at": 46.89902040816327,
+        "the 60 s before": -1.0100000000000002,
+        "flags": 0.21247933884297518,
+        "net kills": -0.23673469387755103,
+        "net pit NPCs": -0.06938775510204082,
+        "win points": 1.7533469387755114,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a runner out": {
+        "cases": 75,
+        "matches": 61,
+        "energy": 66.932,
+        "energy 60 s before": 59.68787878787879,
+        "started at": 45.56866666666667,
+        "the 60 s before": -0.5163636363636357,
+        "flags": 0.3317333333333333,
+        "net kills": -0.72,
+        "net pit NPCs": -0.21333333333333335,
+        "win points": 0.3510666666666657,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "a double run started": {
+        "cases": 108,
+        "matches": 81,
+        "energy": 67.91203703703702,
+        "energy 60 s before": 61.8685393258427,
+        "started at": 46.225648148148146,
+        "the 60 s before": -0.49325842696629185,
+        "flags": 0.4104672897196262,
+        "net kills": -0.5370370370370371,
+        "net pit NPCs": 0.09259259259259259,
+        "win points": 1.1510185185185184,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -1.0038814321380443,
+      "the 60 s before": -0.07569006427388747
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "no runner out yet": {
+       "cases": 122,
+       "matches": 89,
+       "energy": 62.29754098360656,
+       "energy 60 s before": 60.90877192982455,
+       "started at": 46.27254098360656,
+       "the 60 s before": 0.2934482758620689,
+       "flags": 0.34991735537190083,
+       "net kills": 0.0,
+       "net pit NPCs": 0.4016393442622951,
+       "win points": 1.7638524590163938,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a runner out": {
+       "cases": 34,
+       "matches": 32,
+       "energy": 63.06764705882353,
+       "energy 60 s before": 62.28387096774193,
+       "started at": 42.528823529411774,
+       "the 60 s before": 1.3706451612903234,
+       "flags": 0.4082352941176471,
+       "net kills": -0.7352941176470589,
+       "net pit NPCs": 0.47058823529411764,
+       "win points": -1.1455882352941194,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a double run started": {
+       "cases": 53,
+       "matches": 40,
+       "energy": 64.59433962264151,
+       "energy 60 s before": 64.98913043478261,
+       "started at": 49.16245283018868,
+       "the 60 s before": -0.16652173913043464,
+       "flags": 0.41792452830188676,
+       "net kills": -0.3584905660377358,
+       "net pit NPCs": 0.07547169811320754,
+       "win points": -1.0601886792452837,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "no runner out yet": {
+       "cases": 279,
+       "matches": 199,
+       "energy": 62.011111111111106,
+       "energy 60 s before": 59.75581395348837,
+       "started at": 47.39440860215053,
+       "the 60 s before": -0.9247286821705424,
+       "flags": 0.1812043795620438,
+       "net kills": -0.46236559139784944,
+       "net pit NPCs": -0.15053763440860216,
+       "win points": -0.27100358422939036,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a runner out": {
+       "cases": 89,
+       "matches": 69,
+       "energy": 60.949438202247194,
+       "energy 60 s before": 60.37073170731707,
+       "started at": 46.985056179775285,
+       "the 60 s before": -1.081585365853658,
+       "flags": 0.37747126436781614,
+       "net kills": -0.0898876404494382,
+       "net pit NPCs": -0.25842696629213485,
+       "win points": 3.8537078651685404,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a double run started": {
+       "cases": 116,
+       "matches": 87,
+       "energy": 63.09310344827586,
+       "energy 60 s before": 61.46037735849056,
+       "started at": 50.12284482758621,
+       "the 60 s before": -0.06396226415094333,
+       "flags": 0.3580701754385965,
+       "net kills": -0.4051724137931034,
+       "net pit NPCs": -0.008620689655172414,
+       "win points": 1.7632758620689655,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "no runner out yet": {
+       "cases": 316,
+       "matches": 221,
+       "energy": 57.35189873417722,
+       "energy 60 s before": 56.7506993006993,
+       "started at": 51.585221518987346,
+       "the 60 s before": -0.896888111888112,
+       "flags": 0.3805501618122977,
+       "net kills": 0.2879746835443038,
+       "net pit NPCs": -0.17721518987341772,
+       "win points": 0.11594936708860801,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a runner out": {
+       "cases": 142,
+       "matches": 99,
+       "energy": 56.70281690140845,
+       "energy 60 s before": 56.74379562043795,
+       "started at": 45.72964788732394,
+       "the 60 s before": -1.0605839416058396,
+       "flags": 0.4443971631205674,
+       "net kills": -0.3732394366197183,
+       "net pit NPCs": -0.3591549295774648,
+       "win points": -0.7758450704225358,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "a double run started": {
+       "cases": 132,
+       "matches": 79,
+       "energy": 57.56818181818182,
+       "energy 60 s before": 55.739495798319325,
+       "started at": 48.533181818181816,
+       "the 60 s before": -2.35344537815126,
+       "flags": 0.4380152671755725,
+       "net kills": 0.2196969696969697,
+       "net pit NPCs": -0.06818181818181818,
+       "win points": 3.8220454545454534,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   }
+  },
+  "4. Down a player or more at the main fight (not a family, R-557: context)": {
+   "cases": 2659,
+   "with energy": 2659,
+   "calls": {
+    "stay and fight": 1762,
+    "fall to footmen": 573,
+    "retreat to the pit": 289,
+    "trade with a split": 35
+   },
+   "our monks in the fight": {
+    "average": {
+     "cuts": [
+      50.0,
+      60.7
+     ],
+     "bands": {
+      "under 50": {
+       "stay and fight": {
+        "cases": 510,
+        "matches": 359,
+        "energy": 43.15098039215686,
+        "energy 60 s before": 53.73238866396761,
+        "started at": 29.370254901960784,
+        "the 60 s before": -5.014849699398797,
+        "flags": -0.10191752577319588,
+        "net kills": -3.3117647058823527,
+        "net pit NPCs": -1.7784313725490195,
+        "win points": -4.089960784313726,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 213,
+        "matches": 192,
+        "energy": 41.346009389671366,
+        "energy 60 s before": 53.67115384615385,
+        "started at": 25.257042253521128,
+        "the 60 s before": -9.680625,
+        "flags": -0.1791044776119403,
+        "net kills": -3.784037558685446,
+        "net pit NPCs": -2.708920187793427,
+        "win points": -1.643474178403755,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 124,
+        "matches": 118,
+        "energy": 42.17580645161291,
+        "energy 60 s before": 50.64590163934427,
+        "started at": 10.99,
+        "the 60 s before": -6.665080645161289,
+        "flags": 0.14008928571428572,
+        "net kills": -4.701612903225806,
+        "net pit NPCs": -3.1451612903225805,
+        "win points": -3.8117741935483873,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 6,
+        "matches": 6,
+        "energy": 43.11666666666667,
+        "energy 60 s before": 55.11666666666667,
+        "started at": 22.063333333333333,
+        "the 60 s before": 0.7866666666666662,
+        "flags": -0.02799999999999999,
+        "net kills": -3.5,
+        "net pit NPCs": 0.0,
+        "win points": 1.7800000000000011,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "50 to 61": {
+       "stay and fight": {
+        "cases": 593,
+        "matches": 390,
+        "energy": 55.187689713322094,
+        "energy 60 s before": 57.415384615384625,
+        "started at": 33.31475548060708,
+        "the 60 s before": -3.493030303030303,
+        "flags": -0.11865517241379309,
+        "net kills": -2.42495784148398,
+        "net pit NPCs": -0.9780775716694773,
+        "win points": -2.5186172006745364,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 168,
+        "matches": 148,
+        "energy": 54.902380952380945,
+        "energy 60 s before": 57.89938271604939,
+        "started at": 35.661964285714284,
+        "the 60 s before": -4.605740740740742,
+        "flags": -0.14968354430379746,
+        "net kills": -2.392857142857143,
+        "net pit NPCs": -1.5238095238095237,
+        "win points": -0.10934523809523851,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 78,
+        "matches": 71,
+        "energy": 55.15,
+        "energy 60 s before": 56.52987012987013,
+        "started at": 12.379615384615384,
+        "the 60 s before": -5.789615384615383,
+        "flags": -0.09760563380281688,
+        "net kills": -4.102564102564102,
+        "net pit NPCs": -2.5256410256410255,
+        "win points": -4.164358974358974,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 14,
+        "matches": 14,
+        "energy": 55.171428571428564,
+        "energy 60 s before": 56.607142857142854,
+        "started at": 46.40142857142857,
+        "the 60 s before": -2.3000000000000016,
+        "flags": -0.2815384615384615,
+        "net kills": -1.7857142857142858,
+        "net pit NPCs": 0.21428571428571427,
+        "win points": -3.2757142857142854,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "61 or more": {
+       "stay and fight": {
+        "cases": 620,
+        "matches": 444,
+        "energy": 66.87822580645161,
+        "energy 60 s before": 61.269521410579344,
+        "started at": 41.67883870967742,
+        "the 60 s before": -2.3287347931873477,
+        "flags": -0.08458471760797343,
+        "net kills": -1.4709677419354839,
+        "net pit NPCs": -0.4241935483870968,
+        "win points": -2.40908064516129,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 153,
+        "matches": 135,
+        "energy": 66.29019607843136,
+        "energy 60 s before": 60.45984251968505,
+        "started at": 40.20032679738562,
+        "the 60 s before": -3.2503125000000006,
+        "flags": -0.042885906040268464,
+        "net kills": -1.8562091503267975,
+        "net pit NPCs": -1.0522875816993464,
+        "win points": -2.624248366013072,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 71,
+        "matches": 65,
+        "energy": 66.18450704225353,
+        "energy 60 s before": 59.890625,
+        "started at": 9.76507042253521,
+        "the 60 s before": -6.237384615384616,
+        "flags": -0.030769230769230764,
+        "net kills": -3.535211267605634,
+        "net pit NPCs": -2.492957746478873,
+        "win points": -0.7707042253521126,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 14,
+        "matches": 13,
+        "energy": 67.42142857142856,
+        "energy 60 s before": 58.791666666666664,
+        "started at": 62.6892857142857,
+        "the 60 s before": 0.578333333333333,
+        "flags": 0.3649999999999999,
+        "net kills": -0.21428571428571427,
+        "net pit NPCs": 0.35714285714285715,
+        "win points": 0.7307142857142868,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -1.1366860552499474,
+      "the 60 s before": -3.50117728746761
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      44.0,
+      56.0
+     ],
+     "bands": {
+      "under 44": {
+       "stay and fight": {
+        "cases": 514,
+        "matches": 352,
+        "energy": 34.4079766536965,
+        "energy 60 s before": 47.66255060728744,
+        "started at": 30.761887159533075,
+        "the 60 s before": -4.554337349397591,
+        "flags": -0.10827515400410677,
+        "net kills": -3.21011673151751,
+        "net pit NPCs": -1.5428015564202335,
+        "win points": -3.976984435797665,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 215,
+        "matches": 190,
+        "energy": 33.25860465116279,
+        "energy 60 s before": 48.022380952380956,
+        "started at": 27.861627906976743,
+        "the 60 s before": -8.100333333333332,
+        "flags": -0.21044117647058824,
+        "net kills": -3.604651162790698,
+        "net pit NPCs": -2.4232558139534883,
+        "win points": -1.1935813953488372,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 99,
+        "matches": 96,
+        "energy": 32.538383838383844,
+        "energy 60 s before": 43.20927835051547,
+        "started at": 12.298888888888891,
+        "the 60 s before": -6.136363636363635,
+        "flags": 0.17250000000000001,
+        "net kills": -4.808080808080808,
+        "net pit NPCs": -3.080808080808081,
+        "win points": -4.142222222222222,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 9,
+        "matches": 9,
+        "energy": 33.98888888888889,
+        "energy 60 s before": 46.82222222222222,
+        "started at": 28.275555555555552,
+        "the 60 s before": 2.4533333333333323,
+        "flags": -0.04749999999999999,
+        "net kills": -2.7777777777777777,
+        "net pit NPCs": 0.1111111111111111,
+        "win points": -3.397777777777778,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "44 to 56": {
+       "stay and fight": {
+        "cases": 591,
+        "matches": 400,
+        "energy": 49.20067681895093,
+        "energy 60 s before": 51.77953321364453,
+        "started at": 32.47906937394247,
+        "the 60 s before": -3.7975535714285718,
+        "flags": -0.11101549053356283,
+        "net kills": -2.482233502538071,
+        "net pit NPCs": -1.128595600676819,
+        "win points": -2.871675126903553,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 159,
+        "matches": 146,
+        "energy": 48.795597484276726,
+        "energy 60 s before": 51.44183006535948,
+        "started at": 34.36396226415094,
+        "the 60 s before": -6.527254901960784,
+        "flags": -0.10442953020134225,
+        "net kills": -2.339622641509434,
+        "net pit NPCs": -1.6729559748427674,
+        "win points": -0.6492452830188676,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 101,
+        "matches": 96,
+        "energy": 48.840594059405944,
+        "energy 60 s before": 51.97299999999999,
+        "started at": 9.072475247524753,
+        "the 60 s before": -6.817623762376238,
+        "flags": -0.03829787234042553,
+        "net kills": -4.1683168316831685,
+        "net pit NPCs": -2.8415841584158414,
+        "win points": -2.8093069306930696,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 11,
+        "matches": 11,
+        "energy": 50.08181818181818,
+        "energy 60 s before": 49.5,
+        "started at": 44.98000000000001,
+        "the 60 s before": -4.815454545454546,
+        "flags": -0.28363636363636363,
+        "net kills": -1.6363636363636365,
+        "net pit NPCs": 0.0,
+        "win points": 0.41909090909091035,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "56 or more": {
+       "stay and fight": {
+        "cases": 618,
+        "matches": 438,
+        "energy": 64.22847896440129,
+        "energy 60 s before": 57.04411027568922,
+        "started at": 41.3731715210356,
+        "the 60 s before": -2.4804358353510896,
+        "flags": -0.08671118530884808,
+        "net kills": -1.4919093851132685,
+        "net pit NPCs": -0.4692556634304207,
+        "win points": -2.1548867313915854,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 160,
+        "matches": 141,
+        "energy": 63.618125000000006,
+        "energy 60 s before": 57.99850746268657,
+        "started at": 37.92181250000001,
+        "the 60 s before": -3.525925925925926,
+        "flags": -0.048709677419354856,
+        "net kills": -2.15625,
+        "net pit NPCs": -1.29375,
+        "win points": -2.5630625,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 73,
+        "matches": 66,
+        "energy": 63.48904109589041,
+        "energy 60 s before": 55.36666666666667,
+        "started at": 12.161369863013698,
+        "the 60 s before": -5.78223880597015,
+        "flags": -0.07303030303030304,
+        "net kills": -3.5205479452054793,
+        "net pit NPCs": -2.356164383561644,
+        "win points": -2.16958904109589,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 14,
+        "matches": 13,
+        "energy": 64.88571428571429,
+        "energy 60 s before": 54.775,
+        "started at": 65.02785714285714,
+        "the 60 s before": 0.8624999999999997,
+        "flags": 0.37,
+        "net kills": -0.42857142857142855,
+        "net pit NPCs": 0.5,
+        "win points": 0.07285714285714318,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -1.0797563000255526,
+      "the 60 s before": -2.5871704076367394
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stay and fight": {
+       "cases": 135,
+       "matches": 119,
+       "energy": 57.87481481481482,
+       "energy 60 s before": 59.58017241379311,
+       "started at": 32.31044444444444,
+       "the 60 s before": -5.969193548387099,
+       "flags": -0.046880000000000026,
+       "net kills": -2.303703703703704,
+       "net pit NPCs": -1.5851851851851853,
+       "win points": -0.7768148148148145,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall to footmen": {
+       "cases": 87,
+       "matches": 80,
+       "energy": 54.03448275862069,
+       "energy 60 s before": 59.08148148148149,
+       "started at": 25.14034482758621,
+       "the 60 s before": -7.804024390243903,
+       "flags": -0.17378048780487804,
+       "net kills": -3.6206896551724137,
+       "net pit NPCs": -2.5977011494252875,
+       "win points": 1.3704597701149424,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "retreat to the pit": {
+       "cases": 53,
+       "matches": 51,
+       "energy": 51.40943396226415,
+       "energy 60 s before": 54.265306122448976,
+       "started at": 14.824150943396225,
+       "the 60 s before": -9.646538461538462,
+       "flags": 0.03625000000000001,
+       "net kills": -4.0754716981132075,
+       "net pit NPCs": -3.056603773584906,
+       "win points": -5.507169811320755,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "trade with a split": {
+       "cases": 4,
+       "matches": 4,
+       "energy": 54.85,
+       "energy 60 s before": 57.075,
+       "started at": 68.8475,
+       "the 60 s before": 1.0974999999999981,
+       "flags": -0.16,
+       "net kills": -1.5,
+       "net pit NPCs": 0.75,
+       "win points": -1.1199999999999992,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stay and fight": {
+       "cases": 584,
+       "matches": 406,
+       "energy": 55.70770547945206,
+       "energy 60 s before": 57.76582524271845,
+       "started at": 32.89416095890411,
+       "the 60 s before": -3.902011494252873,
+       "flags": -0.19685612788632328,
+       "net kills": -2.712328767123288,
+       "net pit NPCs": -1.4537671232876712,
+       "win points": -3.5323972602739726,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall to footmen": {
+       "cases": 228,
+       "matches": 203,
+       "energy": 51.25,
+       "energy 60 s before": 55.883720930232556,
+       "started at": 30.504561403508777,
+       "the 60 s before": -7.5273023255813944,
+       "flags": -0.1564018691588785,
+       "net kills": -3.0350877192982457,
+       "net pit NPCs": -2.175438596491228,
+       "win points": -1.2210964912280702,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "retreat to the pit": {
+       "cases": 110,
+       "matches": 102,
+       "energy": 53.08909090909091,
+       "energy 60 s before": 56.46635514018692,
+       "started at": 9.568363636363637,
+       "the 60 s before": -6.32712962962963,
+       "flags": 0.04322916666666667,
+       "net kills": -4.072727272727272,
+       "net pit NPCs": -2.981818181818182,
+       "win points": -1.4815454545454547,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "trade with a split": {
+       "cases": 13,
+       "matches": 13,
+       "energy": 56.51538461538462,
+       "energy 60 s before": 57.27692307692307,
+       "started at": 36.080769230769235,
+       "the 60 s before": -0.15307692307692394,
+       "flags": 0.17230769230769233,
+       "net kills": -1.6923076923076923,
+       "net pit NPCs": 0.15384615384615385,
+       "win points": -1.3599999999999999,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stay and fight": {
+       "cases": 1004,
+       "matches": 518,
+       "energy": 55.6288844621514,
+       "energy 60 s before": 56.53516483516484,
+       "started at": 36.855836653386454,
+       "the 60 s before": -3.202521212121212,
+       "flags": -0.05360572012257406,
+       "net kills": -2.135458167330677,
+       "net pit NPCs": -0.6842629482071713,
+       "win points": -2.8936852589641435,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall to footmen": {
+       "cases": 219,
+       "matches": 181,
+       "energy": 53.82054794520548,
+       "energy 60 s before": 56.82139303482588,
+       "started at": 38.261917808219174,
+       "the 60 s before": -4.564378109452736,
+       "flags": -0.08641509433962266,
+       "net kills": -2.2146118721461185,
+       "net pit NPCs": -1.2420091324200913,
+       "win points": -2.788858447488585,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "retreat to the pit": {
+       "cases": 110,
+       "matches": 103,
+       "energy": 51.51,
+       "energy 60 s before": 52.93177570093458,
+       "started at": 10.758999999999999,
+       "the 60 s before": -4.659252336448597,
+       "flags": 0.008365384615384617,
+       "net kills": -4.454545454545454,
+       "net pit NPCs": -2.4909090909090907,
+       "win points": -3.6122727272727273,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "trade with a split": {
+       "cases": 17,
+       "matches": 16,
+       "energy": 60.05294117647058,
+       "energy 60 s before": 57.053333333333335,
+       "started at": 53.83588235294117,
+       "the 60 s before": -1.5293333333333345,
+       "flags": -0.03588235294117649,
+       "net kills": -1.2352941176470589,
+       "net pit NPCs": 0.17647058823529413,
+       "win points": -0.1641176470588217,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   },
+   "their monks in the fight": {
+    "average": {
+     "cuts": [
+      53.3,
+      63.2
+     ],
+     "bands": {
+      "under 53": {
+       "stay and fight": {
+        "cases": 537,
+        "matches": 366,
+        "energy": 46.47243947858473,
+        "energy 60 s before": 54.46458333333334,
+        "started at": 36.63027932960894,
+        "the 60 s before": -2.6155849056603775,
+        "flags": -0.022804642166344292,
+        "net kills": -2.7616387337057726,
+        "net pit NPCs": -1.318435754189944,
+        "win points": -5.3128864059590315,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 211,
+        "matches": 184,
+        "energy": 45.809004739336494,
+        "energy 60 s before": 54.041463414634144,
+        "started at": 34.91763033175355,
+        "the 60 s before": -5.114097560975609,
+        "flags": -0.10905,
+        "net kills": -3.227488151658768,
+        "net pit NPCs": -2.09478672985782,
+        "win points": -4.367725118483412,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 87,
+        "matches": 80,
+        "energy": 46.764367816091955,
+        "energy 60 s before": 53.9471264367816,
+        "started at": 13.468620689655172,
+        "the 60 s before": -4.543333333333333,
+        "flags": 0.08025974025974027,
+        "net kills": -4.413793103448276,
+        "net pit NPCs": -2.5977011494252875,
+        "win points": -4.807586206896552,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 10,
+        "matches": 10,
+        "energy": 47.47,
+        "energy 60 s before": 57.760000000000005,
+        "started at": 35.672000000000004,
+        "the 60 s before": -3.812,
+        "flags": 0.22111111111111115,
+        "net kills": -2.0,
+        "net pit NPCs": 0.1,
+        "win points": -3.4330000000000007,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "53 to 63": {
+       "stay and fight": {
+        "cases": 552,
+        "matches": 380,
+        "energy": 57.93224637681159,
+        "energy 60 s before": 58.45901960784313,
+        "started at": 32.22400362318841,
+        "the 60 s before": -4.29392156862745,
+        "flags": -0.14712149532710278,
+        "net kills": -2.4293478260869565,
+        "net pit NPCs": -1.2463768115942029,
+        "win points": -2.9009782608695653,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 190,
+        "matches": 169,
+        "energy": 58.01578947368421,
+        "energy 60 s before": 59.65351351351351,
+        "started at": 28.445999999999998,
+        "the 60 s before": -6.648502673796791,
+        "flags": -0.17486033519553076,
+        "net kills": -2.873684210526316,
+        "net pit NPCs": -2.2578947368421054,
+        "win points": 0.2551578947368426,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 100,
+        "matches": 97,
+        "energy": 58.824,
+        "energy 60 s before": 57.35252525252525,
+        "started at": 10.666400000000001,
+        "the 60 s before": -6.934949494949494,
+        "flags": 0.05318681318681322,
+        "net kills": -4.26,
+        "net pit NPCs": -3.09,
+        "win points": -1.0635,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 11,
+        "matches": 11,
+        "energy": 56.78181818181818,
+        "energy 60 s before": 61.127272727272725,
+        "started at": 55.73545454545455,
+        "the 60 s before": 0.9863636363636356,
+        "flags": -0.29900000000000004,
+        "net kills": -1.2727272727272727,
+        "net pit NPCs": -0.09090909090909091,
+        "win points": -1.1763636363636356,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "63 or more": {
+       "stay and fight": {
+        "cases": 612,
+        "matches": 432,
+        "energy": 68.19117647058823,
+        "energy 60 s before": 63.50305882352941,
+        "started at": 34.69614379084967,
+        "the 60 s before": -4.880941176470588,
+        "flags": -0.12041806020066888,
+        "net kills": -2.0408496732026142,
+        "net pit NPCs": -0.6895424836601307,
+        "win points": -0.6829248366013075,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 149,
+        "matches": 132,
+        "energy": 68.08657718120806,
+        "energy 60 s before": 63.292561983471074,
+        "started at": 31.199261744966446,
+        "the 60 s before": -8.723170731707317,
+        "flags": -0.21917241379310345,
+        "net kills": -2.442953020134228,
+        "net pit NPCs": -1.436241610738255,
+        "win points": -0.6165100671140945,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 80,
+        "matches": 77,
+        "energy": 68.41749999999999,
+        "energy 60 s before": 62.85256410256409,
+        "started at": 9.126875,
+        "the 60 s before": -7.167307692307692,
+        "flags": -0.07712328767123289,
+        "net kills": -3.7875,
+        "net pit NPCs": -3.1625,
+        "win points": -1.5577500000000002,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 13,
+        "matches": 13,
+        "energy": 68.67692307692307,
+        "energy 60 s before": 64.26363636363637,
+        "started at": 46.513076923076916,
+        "the 60 s before": 0.2418181818181803,
+        "flags": 0.2961538461538461,
+        "net kills": -1.3846153846153846,
+        "net pit NPCs": 0.6923076923076923,
+        "win points": 2.203846153846154,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -4.293259288000777,
+      "the 60 s before": 2.367185047095761
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      47.0,
+      58.4
+     ],
+     "bands": {
+      "under 47": {
+       "stay and fight": {
+        "cases": 529,
+        "matches": 362,
+        "energy": 37.62155009451796,
+        "energy 60 s before": 48.081923076923076,
+        "started at": 36.90618147448015,
+        "the 60 s before": -2.6235249042145594,
+        "flags": -0.044647058823529415,
+        "net kills": -2.506616257088847,
+        "net pit NPCs": -1.1965973534971646,
+        "win points": -5.091871455576559,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 207,
+        "matches": 183,
+        "energy": 37.86425120772947,
+        "energy 60 s before": 48.027227722772274,
+        "started at": 36.11183574879227,
+        "the 60 s before": -4.567475247524753,
+        "flags": -0.13598958333333333,
+        "net kills": -3.3285024154589373,
+        "net pit NPCs": -2.1449275362318843,
+        "win points": -4.956763285024153,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 85,
+        "matches": 79,
+        "energy": 38.94705882352941,
+        "energy 60 s before": 47.271764705882354,
+        "started at": 12.837176470588235,
+        "the 60 s before": -5.051647058823529,
+        "flags": 0.09736842105263159,
+        "net kills": -4.694117647058824,
+        "net pit NPCs": -2.541176470588235,
+        "win points": -5.126588235294118,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 10,
+        "matches": 10,
+        "energy": 37.989999999999995,
+        "energy 60 s before": 52.5,
+        "started at": 51.13199999999999,
+        "the 60 s before": -3.558000000000001,
+        "flags": 0.21888888888888888,
+        "net kills": -1.3,
+        "net pit NPCs": 0.3,
+        "win points": 0.7500000000000002,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "47 to 58": {
+       "stay and fight": {
+        "cases": 579,
+        "matches": 391,
+        "energy": 51.207081174438684,
+        "energy 60 s before": 52.44111111111111,
+        "started at": 31.341727115716754,
+        "the 60 s before": -3.9615925925925928,
+        "flags": -0.09755793226381462,
+        "net kills": -2.5837651122625216,
+        "net pit NPCs": -1.3160621761658031,
+        "win points": -3.0423316062176164,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 194,
+        "matches": 170,
+        "energy": 51.36443298969072,
+        "energy 60 s before": 52.55185185185185,
+        "started at": 28.16453608247423,
+        "the 60 s before": -7.309581151832461,
+        "flags": -0.10973544973544974,
+        "net kills": -2.551546391752577,
+        "net pit NPCs": -2.1597938144329896,
+        "win points": 0.3931443298969074,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 84,
+        "matches": 80,
+        "energy": 51.57619047619047,
+        "energy 60 s before": 52.42261904761905,
+        "started at": 10.520238095238096,
+        "the 60 s before": -6.091309523809524,
+        "flags": -0.010933333333333337,
+        "net kills": -4.011904761904762,
+        "net pit NPCs": -3.011904761904762,
+        "win points": -1.688214285714285,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 13,
+        "matches": 13,
+        "energy": 50.96153846153846,
+        "energy 60 s before": 54.26153846153846,
+        "started at": 35.31153846153847,
+        "the 60 s before": -0.4292307692307705,
+        "flags": -0.27416666666666667,
+        "net kills": -2.769230769230769,
+        "net pit NPCs": -0.5384615384615384,
+        "win points": -6.488461538461538,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "58 or more": {
+       "stay and fight": {
+        "cases": 593,
+        "matches": 423,
+        "energy": 66.13322091062395,
+        "energy 60 s before": 59.992555831265506,
+        "started at": 35.45011804384486,
+        "the 60 s before": -5.31468982630273,
+        "flags": -0.14682210708117444,
+        "net kills": -2.109612141652614,
+        "net pit NPCs": -0.7133220910623946,
+        "win points": -0.7035413153456999,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall to footmen": {
+        "cases": 149,
+        "matches": 133,
+        "energy": 65.7489932885906,
+        "energy 60 s before": 60.99583333333333,
+        "started at": 30.080402684563758,
+        "the 60 s before": -8.572540983606556,
+        "flags": -0.26601398601398607,
+        "net kills": -2.7315436241610738,
+        "net pit NPCs": -1.4899328859060403,
+        "win points": -0.10194630872483264,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "retreat to the pit": {
+        "cases": 98,
+        "matches": 95,
+        "energy": 65.07040816326531,
+        "energy 60 s before": 57.39473684210526,
+        "started at": 10.139795918367346,
+        "the 60 s before": -7.366526315789474,
+        "flags": -0.013222222222222229,
+        "net kills": -3.8469387755102042,
+        "net pit NPCs": -3.2551020408163267,
+        "win points": -0.7312244897959184,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "trade with a split": {
+        "cases": 11,
+        "matches": 11,
+        "energy": 66.7090909090909,
+        "energy 60 s before": 60.53333333333333,
+        "started at": 54.919090909090905,
+        "the 60 s before": 1.8388888888888886,
+        "flags": 0.379090909090909,
+        "net kills": -0.2727272727272727,
+        "net pit NPCs": 1.1818181818181819,
+        "win points": 5.293636363636363,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -4.467590319875676,
+      "the 60 s before": 2.787719600660778
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stay and fight": {
+       "cases": 171,
+       "matches": 130,
+       "energy": 63.160233918128654,
+       "energy 60 s before": 62.2125,
+       "started at": 36.76035087719298,
+       "the 60 s before": -5.010542635658916,
+       "flags": -0.14079268292682923,
+       "net kills": -2.0994152046783627,
+       "net pit NPCs": -0.5321637426900585,
+       "win points": 0.4669590643274852,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall to footmen": {
+       "cases": 64,
+       "matches": 54,
+       "energy": 60.5765625,
+       "energy 60 s before": 61.743636363636355,
+       "started at": 33.830781249999994,
+       "the 60 s before": -6.1010526315789475,
+       "flags": -0.16796874999999997,
+       "net kills": -2.140625,
+       "net pit NPCs": -1.0625,
+       "win points": 0.6656249999999986,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "retreat to the pit": {
+       "cases": 36,
+       "matches": 34,
+       "energy": 63.46944444444445,
+       "energy 60 s before": 59.95294117647059,
+       "started at": 8.528055555555554,
+       "the 60 s before": -8.796764705882353,
+       "flags": -0.103125,
+       "net kills": -4.388888888888889,
+       "net pit NPCs": -2.9722222222222223,
+       "win points": -0.9205555555555556,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "trade with a split": {
+       "cases": 2,
+       "matches": 2,
+       "energy": 67.0,
+       "energy 60 s before": 62.25,
+       "started at": 95.065,
+       "the 60 s before": 0.0200000000000089,
+       "flags": 0.895,
+       "net kills": 1.0,
+       "net pit NPCs": 1.0,
+       "win points": -0.7850000000000079,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stay and fight": {
+       "cases": 489,
+       "matches": 313,
+       "energy": 60.010224948875255,
+       "energy 60 s before": 60.291708542713565,
+       "started at": 32.951104294478526,
+       "the 60 s before": -3.2677694235588977,
+       "flags": -0.12501057082452433,
+       "net kills": -2.9100204498977504,
+       "net pit NPCs": -1.1022494887525562,
+       "win points": -4.5197750511247445,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall to footmen": {
+       "cases": 177,
+       "matches": 158,
+       "energy": 57.41694915254237,
+       "energy 60 s before": 59.53913043478261,
+       "started at": 30.446553672316384,
+       "the 60 s before": -6.635962732919255,
+       "flags": -0.21720238095238092,
+       "net kills": -3.327683615819209,
+       "net pit NPCs": -2.0508474576271185,
+       "win points": -3.4558757062146888,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "retreat to the pit": {
+       "cases": 102,
+       "matches": 96,
+       "energy": 57.72549019607843,
+       "energy 60 s before": 58.39108910891089,
+       "started at": 15.783823529411764,
+       "the 60 s before": -4.828910891089108,
+       "flags": -0.04977777777777778,
+       "net kills": -4.009803921568627,
+       "net pit NPCs": -2.843137254901961,
+       "win points": -3.4659803921568626,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "trade with a split": {
+       "cases": 7,
+       "matches": 7,
+       "energy": 59.528571428571425,
+       "energy 60 s before": 58.04,
+       "started at": 61.75857142857143,
+       "the 60 s before": -1.5960000000000016,
+       "flags": -0.21714285714285708,
+       "net kills": -1.1428571428571428,
+       "net pit NPCs": 1.2857142857142858,
+       "win points": -4.218571428571428,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stay and fight": {
+       "cases": 1041,
+       "matches": 522,
+       "energy": 56.21700288184438,
+       "energy 60 s before": 57.204802561366066,
+       "started at": 34.86363112391931,
+       "the 60 s before": -3.949156883671291,
+       "flags": -0.07925962487660415,
+       "net kills": -2.2007684918347743,
+       "net pit NPCs": -1.1412103746397695,
+       "win points": -2.6339961575408264,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall to footmen": {
+       "cases": 309,
+       "matches": 254,
+       "energy": 54.349190938511335,
+       "energy 60 s before": 56.91898305084745,
+       "started at": 31.931521035598703,
+       "the 60 s before": -6.56047138047138,
+       "flags": -0.1289383561643836,
+       "net kills": -2.7993527508090614,
+       "net pit NPCs": -2.116504854368932,
+       "win points": -1.2811650485436892,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "retreat to the pit": {
+       "cases": 129,
+       "matches": 120,
+       "energy": 56.21240310077519,
+       "energy 60 s before": 56.88294573643411,
+       "started at": 8.151937984496124,
+       "the 60 s before": -6.620697674418604,
+       "flags": 0.11067226890756303,
+       "net kills": -4.232558139534884,
+       "net pit NPCs": -3.0310077519379846,
+       "win points": -2.0353488372093027,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "trade with a split": {
+       "cases": 25,
+       "matches": 25,
+       "energy": 57.656000000000006,
+       "energy 60 s before": 61.688,
+       "started at": 38.081599999999995,
+       "the 60 s before": -0.6668000000000015,
+       "flags": 0.11217391304347828,
+       "net kills": -1.84,
+       "net pit NPCs": -0.08,
+       "win points": 0.49920000000000053,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   }
+  },
+  "5. Up a player or more at the main fight (not a family, R-557: context)": {
+   "cases": 2964,
+   "with energy": 2964,
+   "calls": {
+    "stay and kill": 2033,
+    "push into their base for NPCs": 495,
+    "push their flagger": 21,
+    "run a flag for a backup": 259,
+    "fall back and reset": 156
+   },
+   "our monks in the fight": {
+    "average": {
+     "cuts": [
+      53.2,
+      63.0
+     ],
+     "bands": {
+      "under 53": {
+       "stay and kill": {
+        "cases": 709,
+        "matches": 434,
+        "energy": 46.40944992947814,
+        "energy 60 s before": 54.69770773638969,
+        "started at": 75.77998589562766,
+        "the 60 s before": 2.8892120343839545,
+        "flags": -0.015471124620060792,
+        "net kills": 3.8335684062059237,
+        "net pit NPCs": 1.9449929478138224,
+        "win points": 5.02589562764457,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 139,
+        "matches": 119,
+        "energy": 47.04028776978418,
+        "energy 60 s before": 55.65724637681159,
+        "started at": 83.48438848920864,
+        "the 60 s before": 4.632536231884059,
+        "flags": -0.11999999999999998,
+        "net kills": 4.086330935251799,
+        "net pit NPCs": 2.4892086330935252,
+        "win points": 3.8832374100719425,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 7,
+        "matches": 7,
+        "energy": 46.74285714285714,
+        "energy 60 s before": 57.4,
+        "started at": 93.08714285714285,
+        "the 60 s before": 5.425714285714288,
+        "flags": 0.00714285714285715,
+        "net kills": 4.285714285714286,
+        "net pit NPCs": 2.0,
+        "win points": 4.424285714285715,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 75,
+        "matches": 70,
+        "energy": 46.17600000000001,
+        "energy 60 s before": 54.32432432432432,
+        "started at": 55.419466666666665,
+        "the 60 s before": 2.500945945945945,
+        "flags": 0.4509722222222222,
+        "net kills": 2.7733333333333334,
+        "net pit NPCs": 1.3333333333333333,
+        "win points": 7.448133333333332,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 33,
+        "matches": 32,
+        "energy": 46.260606060606065,
+        "energy 60 s before": 53.43030303030303,
+        "started at": 70.58242424242425,
+        "the 60 s before": 3.7421212121212126,
+        "flags": -0.14125000000000004,
+        "net kills": 1.1515151515151516,
+        "net pit NPCs": 0.8484848484848485,
+        "win points": 1.8115151515151524,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "53 to 63": {
+       "stay and kill": {
+        "cases": 644,
+        "matches": 434,
+        "energy": 57.85729813664597,
+        "energy 60 s before": 59.16436781609195,
+        "started at": 76.54251552795031,
+        "the 60 s before": 3.753459016393442,
+        "flags": 0.07565217391304349,
+        "net kills": 3.389751552795031,
+        "net pit NPCs": 1.8074534161490683,
+        "win points": 2.65082298136646,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 152,
+        "matches": 141,
+        "energy": 58.14539473684211,
+        "energy 60 s before": 58.99530201342283,
+        "started at": 86.35763157894736,
+        "the 60 s before": 7.054563758389261,
+        "flags": -0.07917293233082706,
+        "net kills": 4.276315789473684,
+        "net pit NPCs": 2.6447368421052633,
+        "win points": 1.651184210526316,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 7,
+        "matches": 7,
+        "energy": 59.15714285714286,
+        "energy 60 s before": 57.47142857142857,
+        "started at": 57.71714285714285,
+        "the 60 s before": 0.3914285714285753,
+        "flags": 0.33285714285714285,
+        "net kills": 1.5714285714285714,
+        "net pit NPCs": 1.2857142857142858,
+        "win points": 2.3914285714285732,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 91,
+        "matches": 83,
+        "energy": 57.7879120879121,
+        "energy 60 s before": 58.30681818181818,
+        "started at": 65.0032967032967,
+        "the 60 s before": 3.987727272727273,
+        "flags": 0.5920454545454547,
+        "net kills": 2.0,
+        "net pit NPCs": 1.3956043956043955,
+        "win points": 3.7656043956043956,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 60,
+        "matches": 55,
+        "energy": 58.06333333333334,
+        "energy 60 s before": 58.61186440677966,
+        "started at": 77.85283333333332,
+        "the 60 s before": 4.845762711864406,
+        "flags": 0.007272727272727278,
+        "net kills": 3.0,
+        "net pit NPCs": 1.6333333333333333,
+        "win points": -0.3763333333333329,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "63 or more": {
+       "stay and kill": {
+        "cases": 651,
+        "matches": 445,
+        "energy": 67.94331797235024,
+        "energy 60 s before": 63.50958904109589,
+        "started at": 71.25712749615975,
+        "the 60 s before": 4.536406250000001,
+        "flags": 0.0876725521669342,
+        "net kills": 2.8417818740399388,
+        "net pit NPCs": 1.0829493087557605,
+        "win points": 1.3227496159754222,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 176,
+        "matches": 152,
+        "energy": 67.76818181818182,
+        "energy 60 s before": 62.45828220858896,
+        "started at": 85.57295454545454,
+        "the 60 s before": 6.515333333333334,
+        "flags": 0.08975757575757577,
+        "net kills": 3.528409090909091,
+        "net pit NPCs": 2.403409090909091,
+        "win points": 1.7524431818181812,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 7,
+        "matches": 6,
+        "energy": 68.5,
+        "energy 60 s before": 66.26666666666667,
+        "started at": 76.91714285714285,
+        "the 60 s before": -7.981666666666666,
+        "flags": 0.46833333333333327,
+        "net kills": 4.428571428571429,
+        "net pit NPCs": 2.2857142857142856,
+        "win points": -1.289999999999999,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 91,
+        "matches": 88,
+        "energy": 67.2824175824176,
+        "energy 60 s before": 62.82394366197183,
+        "started at": 63.74362637362637,
+        "the 60 s before": 2.9259154929577464,
+        "flags": 0.6144943820224719,
+        "net kills": 1.6703296703296704,
+        "net pit NPCs": 0.43956043956043955,
+        "win points": 0.7332967032967036,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 58,
+        "matches": 56,
+        "energy": 68.33103448275862,
+        "energy 60 s before": 64.84186046511627,
+        "started at": 69.38258620689656,
+        "the 60 s before": 3.005000000000001,
+        "flags": -0.18578947368421056,
+        "net kills": 2.1551724137931036,
+        "net pit NPCs": 0.7413793103448276,
+        "win points": 0.7898275862068963,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 3.640022141726061,
+      "the 60 s before": -1.463208020050125
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      47.0,
+      58.0
+     ],
+     "bands": {
+      "under 47": {
+       "stay and kill": {
+        "cases": 697,
+        "matches": 436,
+        "energy": 38.113773314203726,
+        "energy 60 s before": 48.802478134110785,
+        "started at": 74.88340028694405,
+        "the 60 s before": 3.0076093294460637,
+        "flags": 3.1055900621122865e-05,
+        "net kills": 3.6929698708751793,
+        "net pit NPCs": 1.9010043041606888,
+        "win points": 4.9575322812051645,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 131,
+        "matches": 115,
+        "energy": 38.5412213740458,
+        "energy 60 s before": 48.503076923076925,
+        "started at": 84.18648854961832,
+        "the 60 s before": 4.607769230769231,
+        "flags": -0.15491525423728814,
+        "net kills": 4.4961832061068705,
+        "net pit NPCs": 2.2213740458015265,
+        "win points": 3.921984732824428,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 6,
+        "matches": 6,
+        "energy": 34.800000000000004,
+        "energy 60 s before": 48.4,
+        "started at": 92.81833333333334,
+        "the 60 s before": 6.4266666666666685,
+        "flags": 0.0050000000000000044,
+        "net kills": 4.166666666666667,
+        "net pit NPCs": 2.1666666666666665,
+        "win points": 4.435000000000001,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 68,
+        "matches": 65,
+        "energy": 36.63235294117647,
+        "energy 60 s before": 45.76029411764706,
+        "started at": 55.684264705882356,
+        "the 60 s before": 2.8844117647058822,
+        "flags": 0.541904761904762,
+        "net kills": 2.3529411764705883,
+        "net pit NPCs": 1.3088235294117647,
+        "win points": 7.363088235294118,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 39,
+        "matches": 38,
+        "energy": 38.83589743589744,
+        "energy 60 s before": 47.68205128205128,
+        "started at": 76.35974358974359,
+        "the 60 s before": 4.102820512820514,
+        "flags": -0.1738888888888889,
+        "net kills": 2.076923076923077,
+        "net pit NPCs": 1.3846153846153846,
+        "win points": -0.2258974358974345,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "47 to 58": {
+       "stay and kill": {
+        "cases": 647,
+        "matches": 437,
+        "energy": 50.84204018547141,
+        "energy 60 s before": 52.675762439807386,
+        "started at": 77.2421174652241,
+        "the 60 s before": 3.452628205128206,
+        "flags": 0.03589018302828619,
+        "net kills": 3.460587326120556,
+        "net pit NPCs": 1.757341576506955,
+        "win points": 2.869057187017001,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 152,
+        "matches": 137,
+        "energy": 50.93092105263158,
+        "energy 60 s before": 52.906,
+        "started at": 86.95618421052632,
+        "the 60 s before": 6.295133333333332,
+        "flags": -0.04115107913669064,
+        "net kills": 3.776315789473684,
+        "net pit NPCs": 2.6776315789473686,
+        "win points": 0.7965789473684203,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 6,
+        "matches": 6,
+        "energy": 51.833333333333336,
+        "energy 60 s before": 50.583333333333336,
+        "started at": 64.21500000000002,
+        "the 60 s before": -1.0099999999999956,
+        "flags": 0.10999999999999999,
+        "net kills": 2.3333333333333335,
+        "net pit NPCs": 1.1666666666666667,
+        "win points": 2.8333333333333344,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 106,
+        "matches": 94,
+        "energy": 51.18396226415094,
+        "energy 60 s before": 53.032999999999994,
+        "started at": 63.44962264150944,
+        "the 60 s before": 3.5312,
+        "flags": 0.5554285714285714,
+        "net kills": 2.0849056603773586,
+        "net pit NPCs": 1.2358490566037736,
+        "win points": 4.33688679245283,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 51,
+        "matches": 48,
+        "energy": 51.39019607843137,
+        "energy 60 s before": 52.258,
+        "started at": 75.74882352941178,
+        "the 60 s before": 4.6372,
+        "flags": 0.02041666666666664,
+        "net kills": 2.9019607843137254,
+        "net pit NPCs": 1.4509803921568627,
+        "win points": 0.6050980392156877,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "58 or more": {
+       "stay and kill": {
+        "cases": 660,
+        "matches": 446,
+        "energy": 65.36515151515151,
+        "energy 60 s before": 59.71866404715127,
+        "started at": 71.57636363636364,
+        "the 60 s before": 4.727960784313726,
+        "flags": 0.107397476340694,
+        "net kills": 2.9363636363636365,
+        "net pit NPCs": 1.190909090909091,
+        "win points": 1.2423030303030305,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 184,
+        "matches": 159,
+        "energy": 65.07119565217391,
+        "energy 60 s before": 58.88823529411765,
+        "started at": 84.48782608695653,
+        "the 60 s before": 7.105639534883721,
+        "flags": 0.07644970414201183,
+        "net kills": 3.6739130434782608,
+        "net pit NPCs": 2.5706521739130435,
+        "win points": 2.5234782608695654,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 9,
+        "matches": 8,
+        "energy": 65.44444444444444,
+        "energy 60 s before": 60.375,
+        "started at": 72.42777777777778,
+        "the 60 s before": -4.958749999999997,
+        "flags": 0.5625,
+        "net kills": 3.6666666666666665,
+        "net pit NPCs": 2.111111111111111,
+        "win points": -0.5477777777777764,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 83,
+        "matches": 81,
+        "energy": 65.02530120481929,
+        "energy 60 s before": 59.46923076923077,
+        "started at": 64.58120481927712,
+        "the 60 s before": 2.9918461538461534,
+        "flags": 0.5777777777777778,
+        "net kills": 1.9397590361445782,
+        "net pit NPCs": 0.5662650602409639,
+        "win points": 0.09168674698795243,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 61,
+        "matches": 59,
+        "energy": 65.64426229508197,
+        "energy 60 s before": 62.21521739130435,
+        "started at": 68.57967213114755,
+        "the 60 s before": 3.1859574468085112,
+        "flags": -0.15716666666666665,
+        "net kills": 1.8688524590163935,
+        "net pit NPCs": 0.6721311475409836,
+        "win points": 0.9993442622950813,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 3.417107763247234,
+      "the 60 s before": -1.6196165264986089
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stay and kill": {
+       "cases": 150,
+       "matches": 104,
+       "energy": 60.76666666666668,
+       "energy 60 s before": 62.21304347826088,
+       "started at": 69.66746666666666,
+       "the 60 s before": 6.451582733812948,
+       "flags": 0.18621428571428572,
+       "net kills": 2.986666666666667,
+       "net pit NPCs": 1.38,
+       "win points": 0.6246,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 54,
+       "matches": 48,
+       "energy": 65.78518518518518,
+       "energy 60 s before": 65.36170212765957,
+       "started at": 78.69092592592592,
+       "the 60 s before": 6.897291666666669,
+       "flags": 0.13384615384615386,
+       "net kills": 3.5925925925925926,
+       "net pit NPCs": 2.2777777777777777,
+       "win points": 3.310925925925924,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 3,
+       "matches": 2,
+       "energy": 68.66666666666667,
+       "energy 60 s before": 67.5,
+       "started at": 82.35,
+       "the 60 s before": -0.24499999999999522,
+       "flags": 0.5133333333333333,
+       "net kills": 2.6666666666666665,
+       "net pit NPCs": 1.3333333333333333,
+       "win points": -14.919999999999995,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 24,
+       "matches": 20,
+       "energy": 56.38333333333333,
+       "energy 60 s before": 62.81304347826087,
+       "started at": 74.91416666666666,
+       "the 60 s before": 1.1995652173913047,
+       "flags": 0.8513043478260869,
+       "net kills": 4.166666666666667,
+       "net pit NPCs": 1.5416666666666667,
+       "win points": 4.596666666666667,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 14,
+       "matches": 14,
+       "energy": 60.142857142857146,
+       "energy 60 s before": 63.18181818181818,
+       "started at": 70.41142857142856,
+       "the 60 s before": 0.8333333333333334,
+       "flags": -0.05538461538461537,
+       "net kills": 0.6428571428571429,
+       "net pit NPCs": -0.5,
+       "win points": -7.470000000000001,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stay and kill": {
+       "cases": 627,
+       "matches": 381,
+       "energy": 58.53094098883573,
+       "energy 60 s before": 60.00669014084507,
+       "started at": 73.82089314194576,
+       "the 60 s before": 3.1945950704225345,
+       "flags": 0.05929914529914531,
+       "net kills": 3.6794258373205744,
+       "net pit NPCs": 1.5996810207336523,
+       "win points": 3.501020733652313,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 167,
+       "matches": 143,
+       "energy": 59.27485029940121,
+       "energy 60 s before": 59.33999999999999,
+       "started at": 81.0582634730539,
+       "the 60 s before": 7.03351515151515,
+       "flags": -0.06256756756756755,
+       "net kills": 3.8502994011976046,
+       "net pit NPCs": 2.6107784431137726,
+       "win points": 4.421736526946107,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 8,
+       "matches": 8,
+       "energy": 55.2375,
+       "energy 60 s before": 62.325,
+       "started at": 61.155,
+       "the 60 s before": -0.18749999999999645,
+       "flags": 0.43875,
+       "net kills": 3.25,
+       "net pit NPCs": 1.25,
+       "win points": 6.415000000000003,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 81,
+       "matches": 75,
+       "energy": 59.41604938271606,
+       "energy 60 s before": 60.06301369863013,
+       "started at": 67.20135802469136,
+       "the 60 s before": 4.042054794520547,
+       "flags": 0.46358974358974353,
+       "net kills": 2.54320987654321,
+       "net pit NPCs": 1.3580246913580247,
+       "win points": 2.997037037037037,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 56,
+       "matches": 56,
+       "energy": 62.003571428571426,
+       "energy 60 s before": 61.51666666666667,
+       "started at": 75.0432142857143,
+       "the 60 s before": 4.420000000000001,
+       "flags": -0.17129629629629625,
+       "net kills": 2.8392857142857144,
+       "net pit NPCs": 1.1607142857142858,
+       "win points": 0.1108928571428569,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stay and kill": {
+       "cases": 1227,
+       "matches": 583,
+       "energy": 55.893724531377345,
+       "energy 60 s before": 57.5488309352518,
+       "started at": 75.52889975550123,
+       "the 60 s before": 3.519874213836479,
+       "flags": 0.025060658578856154,
+       "net kills": 3.256723716381418,
+       "net pit NPCs": 1.660961695191524,
+       "win points": 3.131841890790546,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 246,
+       "matches": 207,
+       "energy": 56.31138211382114,
+       "energy 60 s before": 57.93529411764706,
+       "started at": 89.45321138211382,
+       "the 60 s before": 5.329916317991631,
+       "flags": -0.038849557522123886,
+       "net kills": 4.073170731707317,
+       "net pit NPCs": 2.4878048780487805,
+       "win points": 0.7396747967479672,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 10,
+       "matches": 10,
+       "energy": 57.29,
+       "energy 60 s before": 56.81,
+       "started at": 85.77600000000001,
+       "the 60 s before": -0.517999999999998,
+       "flags": 0.015555555555555545,
+       "net kills": 3.8,
+       "net pit NPCs": 2.5,
+       "win points": 3.2120000000000006,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 152,
+       "matches": 135,
+       "energy": 57.096710526315796,
+       "energy 60 s before": 56.80437956204379,
+       "started at": 56.78407894736842,
+       "the 60 s before": 3.073503649635037,
+       "flags": 0.5643243243243244,
+       "net kills": 1.5526315789473684,
+       "net pit NPCs": 0.7894736842105263,
+       "win points": 4.045592105263158,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 81,
+       "matches": 77,
+       "energy": 57.523456790123454,
+       "energy 60 s before": 57.39078947368422,
+       "started at": 72.05432098765432,
+       "the 60 s before": 4.203289473684211,
+       "flags": -0.061558441558441576,
+       "net kills": 2.1604938271604937,
+       "net pit NPCs": 1.3703703703703705,
+       "win points": 2.2392592592592604,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   },
+   "their monks in the fight": {
+    "average": {
+     "cuts": [
+      48.2,
+      58.2
+     ],
+     "bands": {
+      "under 48": {
+       "stay and kill": {
+        "cases": 660,
+        "matches": 434,
+        "energy": 41.553939393939395,
+        "energy 60 s before": 52.00358255451714,
+        "started at": 82.22771212121212,
+        "the 60 s before": 4.663564814814815,
+        "flags": -0.007458471760797346,
+        "net kills": 4.6,
+        "net pit NPCs": 2.3833333333333333,
+        "win points": 3.986106060606061,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 188,
+        "matches": 163,
+        "energy": 41.06223404255319,
+        "energy 60 s before": 53.046994535519126,
+        "started at": 84.52303191489362,
+        "the 60 s before": 6.941069518716578,
+        "flags": -0.08171597633136093,
+        "net kills": 4.659574468085107,
+        "net pit NPCs": 3.047872340425532,
+        "win points": 3.6155851063829787,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 44.575,
+        "energy 60 s before": 52.45,
+        "started at": 67.3275,
+        "the 60 s before": -2.4749999999999956,
+        "flags": -0.31249999999999994,
+        "net kills": 3.0,
+        "net pit NPCs": 1.25,
+        "win points": 6.747500000000003,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 61,
+        "matches": 60,
+        "energy": 39.95737704918032,
+        "energy 60 s before": 52.04333333333334,
+        "started at": 61.72540983606558,
+        "the 60 s before": 6.541147540983607,
+        "flags": 0.7456666666666667,
+        "net kills": 2.8688524590163933,
+        "net pit NPCs": 1.7540983606557377,
+        "win points": 4.452459016393445,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 35,
+        "matches": 35,
+        "energy": 42.05714285714286,
+        "energy 60 s before": 51.87428571428571,
+        "started at": 86.68914285714285,
+        "the 60 s before": 5.455428571428573,
+        "flags": 0.095,
+        "net kills": 4.0285714285714285,
+        "net pit NPCs": 2.2857142857142856,
+        "win points": 0.011428571428571795,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "48 to 58": {
+       "stay and kill": {
+        "cases": 665,
+        "matches": 457,
+        "energy": 53.09338345864661,
+        "energy 60 s before": 55.70062305295951,
+        "started at": 75.52786466165415,
+        "the 60 s before": 3.2130495356037154,
+        "flags": 0.06502392344497607,
+        "net kills": 3.269172932330827,
+        "net pit NPCs": 1.5037593984962405,
+        "win points": 3.1026015037593977,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 132,
+        "matches": 121,
+        "energy": 53.29924242424242,
+        "energy 60 s before": 56.46850393700786,
+        "started at": 87.42484848484848,
+        "the 60 s before": 4.24390625,
+        "flags": -0.017661290322580642,
+        "net kills": 3.787878787878788,
+        "net pit NPCs": 2.0984848484848486,
+        "win points": 2.2417424242424238,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 9,
+        "matches": 9,
+        "energy": 51.06666666666667,
+        "energy 60 s before": 58.82222222222222,
+        "started at": 77.0988888888889,
+        "the 60 s before": 0.006666666666668795,
+        "flags": 0.495,
+        "net kills": 4.444444444444445,
+        "net pit NPCs": 1.7777777777777777,
+        "win points": 4.496666666666668,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 87,
+        "matches": 79,
+        "energy": 53.522988505747136,
+        "energy 60 s before": 56.51927710843374,
+        "started at": 58.70126436781611,
+        "the 60 s before": 1.8333734939759032,
+        "flags": 0.6218072289156628,
+        "net kills": 1.7816091954022988,
+        "net pit NPCs": 0.8505747126436781,
+        "win points": 4.91919540229885,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 59,
+        "matches": 59,
+        "energy": 53.867796610169485,
+        "energy 60 s before": 55.40701754385965,
+        "started at": 80.45610169491525,
+        "the 60 s before": 4.833508771929823,
+        "flags": -0.07872727272727272,
+        "net kills": 2.3220338983050848,
+        "net pit NPCs": 1.2542372881355932,
+        "win points": -0.01677966101694717,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "58 or more": {
+       "stay and kill": {
+        "cases": 646,
+        "matches": 432,
+        "energy": 64.83931888544892,
+        "energy 60 s before": 60.000814663951125,
+        "started at": 66.56433436532508,
+        "the 60 s before": 2.5564143426294823,
+        "flags": 0.07911433172302738,
+        "net kills": 2.329721362229102,
+        "net pit NPCs": 0.9953560371517027,
+        "win points": 2.7440557275541795,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 147,
+        "matches": 130,
+        "energy": 64.6095238095238,
+        "energy 60 s before": 59.799253731343285,
+        "started at": 82.27585034013605,
+        "the 60 s before": 5.204057971014493,
+        "flags": -0.0581203007518797,
+        "net kills": 3.1020408163265305,
+        "net pit NPCs": 1.8503401360544218,
+        "win points": 0.8701360544217678,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 6,
+        "matches": 6,
+        "energy": 62.133333333333326,
+        "energy 60 s before": 58.725,
+        "started at": 72.24000000000001,
+        "the 60 s before": 0.6320000000000034,
+        "flags": 0.20333333333333334,
+        "net kills": 1.1666666666666667,
+        "net pit NPCs": 2.3333333333333335,
+        "win points": -4.691666666666667,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 99,
+        "matches": 93,
+        "energy": 64.79494949494949,
+        "energy 60 s before": 59.42345679012346,
+        "started at": 61.97696969696969,
+        "the 60 s before": 1.8649382716049387,
+        "flags": 0.4253608247422681,
+        "net kills": 1.6565656565656566,
+        "net pit NPCs": 0.7272727272727273,
+        "win points": 2.738383838383838,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 59,
+        "matches": 58,
+        "energy": 65.55423728813561,
+        "energy 60 s before": 61.082608695652176,
+        "started at": 56.94694915254237,
+        "the 60 s before": 1.939782608695653,
+        "flags": -0.18033898305084747,
+        "net kills": 1.2203389830508475,
+        "net pit NPCs": 0.4406779661016949,
+        "win points": 2.023728813559321,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 1.4429444929434023,
+      "the 60 s before": 2.332722687096506
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      42.0,
+      53.0
+     ],
+     "bands": {
+      "under 42": {
+       "stay and kill": {
+        "cases": 651,
+        "matches": 425,
+        "energy": 32.28771121351767,
+        "energy 60 s before": 45.26041009463722,
+        "started at": 81.29560675883258,
+        "the 60 s before": 4.567115987460815,
+        "flags": 0.01329391891891892,
+        "net kills": 4.425499231950845,
+        "net pit NPCs": 2.182795698924731,
+        "win points": 3.7052688172043013,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 165,
+        "matches": 143,
+        "energy": 31.044848484848483,
+        "energy 60 s before": 46.86211180124223,
+        "started at": 85.24442424242424,
+        "the 60 s before": 6.439512195121951,
+        "flags": -0.058657718120805356,
+        "net kills": 4.593939393939394,
+        "net pit NPCs": 3.0606060606060606,
+        "win points": 4.4419393939393945,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 36.375,
+        "energy 60 s before": 51.0,
+        "started at": 49.82,
+        "the 60 s before": -14.899999999999995,
+        "flags": 0.025000000000000015,
+        "net kills": 3.0,
+        "net pit NPCs": 1.75,
+        "win points": 8.537500000000001,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 67,
+        "matches": 64,
+        "energy": 30.5044776119403,
+        "energy 60 s before": 44.301492537313436,
+        "started at": 59.332537313432844,
+        "the 60 s before": 5.23134328358209,
+        "flags": 0.6427272727272727,
+        "net kills": 2.0597014925373136,
+        "net pit NPCs": 1.164179104477612,
+        "win points": 5.100000000000001,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 39,
+        "matches": 39,
+        "energy": 32.57692307692308,
+        "energy 60 s before": 47.63947368421052,
+        "started at": 84.01692307692306,
+        "the 60 s before": 5.4436842105263175,
+        "flags": 0.06416666666666665,
+        "net kills": 3.8974358974358974,
+        "net pit NPCs": 1.8974358974358974,
+        "win points": -0.7576923076923077,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "42 to 53": {
+       "stay and kill": {
+        "cases": 665,
+        "matches": 453,
+        "energy": 46.80932330827068,
+        "energy 60 s before": 49.10454545454546,
+        "started at": 75.21601503759399,
+        "the 60 s before": 3.248790697674419,
+        "flags": 0.03636363636363636,
+        "net kills": 3.2917293233082705,
+        "net pit NPCs": 1.6195488721804512,
+        "win points": 2.836270676691729,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 150,
+        "matches": 140,
+        "energy": 46.596666666666664,
+        "energy 60 s before": 50.069655172413796,
+        "started at": 86.32566666666665,
+        "the 60 s before": 5.117210884353741,
+        "flags": -0.044926470588235304,
+        "net kills": 4.093333333333334,
+        "net pit NPCs": 2.2066666666666666,
+        "win points": 1.6176666666666666,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 8,
+        "matches": 8,
+        "energy": 46.0625,
+        "energy 60 s before": 48.3125,
+        "started at": 84.81625000000001,
+        "the 60 s before": 0.8600000000000043,
+        "flags": 0.3942857142857143,
+        "net kills": 4.25,
+        "net pit NPCs": 1.75,
+        "win points": 3.456250000000002,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 89,
+        "matches": 81,
+        "energy": 47.661797752808994,
+        "energy 60 s before": 50.07951807228916,
+        "started at": 63.859550561797754,
+        "the 60 s before": 2.2505952380952374,
+        "flags": 0.658,
+        "net kills": 2.49438202247191,
+        "net pit NPCs": 1.2247191011235956,
+        "win points": 4.327191011235956,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 53,
+        "matches": 52,
+        "energy": 47.16603773584906,
+        "energy 60 s before": 49.715384615384615,
+        "started at": 79.14547169811323,
+        "the 60 s before": 3.9559615384615374,
+        "flags": -0.09979591836734696,
+        "net kills": 2.6037735849056602,
+        "net pit NPCs": 1.2452830188679245,
+        "win points": 0.6894339622641523,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "53 or more": {
+       "stay and kill": {
+        "cases": 655,
+        "matches": 444,
+        "energy": 61.62076335877863,
+        "energy 60 s before": 55.6544731610338,
+        "started at": 68.02258015267176,
+        "the 60 s before": 2.6737816764132556,
+        "flags": 0.08675118858954041,
+        "net kills": 2.5114503816793894,
+        "net pit NPCs": 1.0961832061068701,
+        "win points": 3.310641221374046,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 152,
+        "matches": 132,
+        "energy": 61.52039473684211,
+        "energy 60 s before": 55.83550724637681,
+        "started at": 82.30776315789473,
+        "the 60 s before": 5.289084507042254,
+        "flags": -0.06297872340425531,
+        "net kills": 3.026315789473684,
+        "net pit NPCs": 1.881578947368421,
+        "win points": 0.841973684210525,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 7,
+        "matches": 7,
+        "energy": 57.6,
+        "energy 60 s before": 58.36,
+        "started at": 74.11857142857144,
+        "the 60 s before": 7.673333333333332,
+        "flags": 0.15285714285714286,
+        "net kills": 1.8571428571428572,
+        "net pit NPCs": 2.0,
+        "win points": -3.212857142857144,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 91,
+        "matches": 85,
+        "energy": 62.15934065934066,
+        "energy 60 s before": 55.204054054054055,
+        "started at": 58.78241758241759,
+        "the 60 s before": 2.1985135135135137,
+        "flags": 0.441123595505618,
+        "net kills": 1.4725274725274726,
+        "net pit NPCs": 0.7252747252747253,
+        "win points": 2.679670329670329,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 61,
+        "matches": 60,
+        "energy": 62.52459016393443,
+        "energy 60 s before": 55.84583333333333,
+        "started at": 60.1562295081967,
+        "the 60 s before": 2.9814583333333347,
+        "flags": -0.1532786885245902,
+        "net kills": 0.9836065573770492,
+        "net pit NPCs": 0.6557377049180327,
+        "win points": 1.8331147540983599,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 1.0481721064799294,
+      "the 60 s before": 1.7437952764074112
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stay and kill": {
+       "cases": 195,
+       "matches": 155,
+       "energy": 57.4,
+       "energy 60 s before": 58.06312499999999,
+       "started at": 72.16830769230769,
+       "the 60 s before": 3.3124705882352936,
+       "flags": 0.056741573033707866,
+       "net kills": 3.071794871794872,
+       "net pit NPCs": 2.164102564102564,
+       "win points": 4.2200512820512825,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 80,
+       "matches": 74,
+       "energy": 53.23625,
+       "energy 60 s before": 57.797333333333334,
+       "started at": 82.97587499999999,
+       "the 60 s before": 7.285569620253165,
+       "flags": -0.10716216216216216,
+       "net kills": 4.1375,
+       "net pit NPCs": 2.8,
+       "win points": 1.4593749999999992,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 4,
+       "matches": 4,
+       "energy": 56.0,
+       "energy 60 s before": 55.125,
+       "started at": 88.18,
+       "the 60 s before": 9.940000000000001,
+       "flags": 0.36,
+       "net kills": 4.0,
+       "net pit NPCs": 1.75,
+       "win points": 7.657500000000002,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 29,
+       "matches": 28,
+       "energy": 57.893103448275866,
+       "energy 60 s before": 59.55555555555556,
+       "started at": 62.210689655172416,
+       "the 60 s before": 7.188888888888889,
+       "flags": 0.5903571428571429,
+       "net kills": 3.0344827586206895,
+       "net pit NPCs": 2.0,
+       "win points": 2.125862068965517,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 18,
+       "matches": 18,
+       "energy": 58.166666666666664,
+       "energy 60 s before": 60.63333333333333,
+       "started at": 71.43388888888889,
+       "the 60 s before": 7.952666666666667,
+       "flags": 0.0023529411764705967,
+       "net kills": 1.2222222222222223,
+       "net pit NPCs": 1.2222222222222223,
+       "win points": -0.3061111111111112,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stay and kill": {
+       "cases": 664,
+       "matches": 441,
+       "energy": 52.96852409638554,
+       "energy 60 s before": 56.360626029654036,
+       "started at": 77.38605421686746,
+       "the 60 s before": 4.287581699346405,
+       "flags": 0.125702746365105,
+       "net kills": 3.7786144578313254,
+       "net pit NPCs": 1.9457831325301205,
+       "win points": 3.4546536144578313,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 174,
+       "matches": 157,
+       "energy": 51.56896551724138,
+       "energy 60 s before": 56.28313253012048,
+       "started at": 84.47678160919538,
+       "the 60 s before": 6.676904761904762,
+       "flags": -0.05409090909090908,
+       "net kills": 3.810344827586207,
+       "net pit NPCs": 2.6839080459770117,
+       "win points": 1.8533908045977012,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 6,
+       "matches": 6,
+       "energy": 53.18333333333334,
+       "energy 60 s before": 57.375,
+       "started at": 75.07666666666667,
+       "the 60 s before": -10.449999999999998,
+       "flags": 0.358,
+       "net kills": 3.8333333333333335,
+       "net pit NPCs": 2.3333333333333335,
+       "win points": -2.903333333333333,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 100,
+       "matches": 95,
+       "energy": 53.354,
+       "energy 60 s before": 55.06853932584269,
+       "started at": 63.6193,
+       "the 60 s before": 2.3813483146067416,
+       "flags": 0.6563157894736842,
+       "net kills": 2.48,
+       "net pit NPCs": 1.55,
+       "win points": 4.7524999999999995,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 51,
+       "matches": 50,
+       "energy": 57.0843137254902,
+       "energy 60 s before": 56.502173913043485,
+       "started at": 68.31901960784313,
+       "the 60 s before": 3.570217391304348,
+       "flags": -0.03255319148936173,
+       "net kills": 1.3333333333333333,
+       "net pit NPCs": 1.0196078431372548,
+       "win points": 4.083333333333333,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stay and kill": {
+       "cases": 1112,
+       "matches": 559,
+       "energy": 52.38741007194244,
+       "energy 60 s before": 54.66815476190476,
+       "started at": 73.77672661870504,
+       "the 60 s before": 3.1497238658777116,
+       "flags": -0.00237416904083571,
+       "net kills": 3.243705035971223,
+       "net pit NPCs": 1.3507194244604317,
+       "win points": 3.012517985611511,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 213,
+       "matches": 175,
+       "energy": 51.741314553990605,
+       "energy 60 s before": 55.243349753694574,
+       "started at": 85.38934272300469,
+       "the 60 s before": 4.184854368932039,
+       "flags": -0.03772727272727273,
+       "net kills": 3.9342723004694835,
+       "net pit NPCs": 2.023474178403756,
+       "win points": 3.1188262910798112,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 9,
+       "matches": 9,
+       "energy": 51.95555555555555,
+       "energy 60 s before": 58.233333333333334,
+       "started at": 65.94,
+       "the 60 s before": 0.6455555555555592,
+       "flags": 0.07777777777777778,
+       "net kills": 2.2222222222222223,
+       "net pit NPCs": 1.5555555555555556,
+       "win points": 2.9000000000000004,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 118,
+       "matches": 103,
+       "energy": 55.036440677966105,
+       "energy 60 s before": 56.647222222222226,
+       "started at": 57.98254237288134,
+       "the 60 s before": 2.7174311926605497,
+       "flags": 0.501965811965812,
+       "net kills": 1.3389830508474576,
+       "net pit NPCs": 0.3389830508474576,
+       "win points": 3.6760169491525434,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 84,
+       "matches": 80,
+       "energy": 54.2809523809524,
+       "energy 60 s before": 55.51948051948052,
+       "started at": 75.84309523809523,
+       "the 60 s before": 3.5345454545454547,
+       "flags": -0.1273170731707317,
+       "net kills": 3.0952380952380953,
+       "net pit NPCs": 1.2619047619047619,
+       "win points": -0.9991666666666661,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   }
+  },
+  "7. The answer to their split (our own monks only, R-688: every living backline monk of the team, since the defenders are the call)": {
+   "cases": 3141,
+   "with energy": 3141,
+   "calls": {
+    "fewer defenders than the split, 20 s in": 1650,
+    "as many as the split or more": 1491
+   },
+   "our team's monks": {
+    "average": {
+     "cuts": [
+      58.8,
+      67.0
+     ],
+     "bands": {
+      "under 59": {
+       "fewer defenders than the split, 20 s in": {
+        "cases": 542,
+        "matches": 329,
+        "energy": 52.36623616236162,
+        "energy 60 s before": 56.73977485928705,
+        "started at": 49.89416974169742,
+        "the 60 s before": -0.12646067415730322,
+        "flags": -0.09417624521072797,
+        "net kills": 0.5719557195571956,
+        "net pit NPCs": -0.43911439114391143,
+        "win points": 1.386937269372694,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "as many as the split or more": {
+        "cases": 498,
+        "matches": 272,
+        "energy": 52.29558232931726,
+        "energy 60 s before": 56.08452138492871,
+        "started at": 43.90528112449799,
+        "the 60 s before": 0.49803245436105503,
+        "flags": 0.012190082644628107,
+        "net kills": 0.010040160642570281,
+        "net pit NPCs": -0.14056224899598393,
+        "win points": 1.3378915662650601,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "59 to 67": {
+       "fewer defenders than the split, 20 s in": {
+        "cases": 502,
+        "matches": 327,
+        "energy": 63.046414342629475,
+        "energy 60 s before": 60.744181034482764,
+        "started at": 55.016195219123496,
+        "the 60 s before": 0.7369313304721031,
+        "flags": -0.04412244897959183,
+        "net kills": 0.9721115537848606,
+        "net pit NPCs": -0.1852589641434263,
+        "win points": 0.5373705179282869,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "as many as the split or more": {
+        "cases": 491,
+        "matches": 300,
+        "energy": 63.02464358452139,
+        "energy 60 s before": 61.121318681318684,
+        "started at": 49.71285132382892,
+        "the 60 s before": 0.8107877461706786,
+        "flags": 0.061055900621118014,
+        "net kills": 0.164969450101833,
+        "net pit NPCs": -0.07739307535641547,
+        "win points": -0.09930753564154782,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "67 or more": {
+       "fewer defenders than the split, 20 s in": {
+        "cases": 603,
+        "matches": 416,
+        "energy": 70.02852404643448,
+        "energy 60 s before": 64.15880681818182,
+        "started at": 60.49827529021559,
+        "the 60 s before": 0.5445170454545457,
+        "flags": 0.09757215619694397,
+        "net kills": 1.371475953565506,
+        "net pit NPCs": -0.48258706467661694,
+        "win points": 0.3947927031509122,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "as many as the split or more": {
+        "cases": 497,
+        "matches": 354,
+        "energy": 69.93340040241448,
+        "energy 60 s before": 64.05357142857143,
+        "started at": 57.13674044265594,
+        "the 60 s before": 1.0373758865248226,
+        "flags": 0.08287190082644628,
+        "net kills": 0.9577464788732394,
+        "net pit NPCs": -0.12474849094567404,
+        "win points": 0.6442655935613684,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 0.8559428321678322,
+      "the 60 s before": -0.5904178198114626
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      50.0,
+      64.0
+     ],
+     "bands": {
+      "under 50": {
+       "fewer defenders than the split, 20 s in": {
+        "cases": 514,
+        "matches": 321,
+        "energy": 42.63832684824902,
+        "energy 60 s before": 49.05877712031558,
+        "started at": 51.796614785992226,
+        "the 60 s before": -0.4063188976377952,
+        "flags": -0.06757575757575758,
+        "net kills": 0.72568093385214,
+        "net pit NPCs": -0.42217898832684825,
+        "win points": 1.286926070038911,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "as many as the split or more": {
+        "cases": 487,
+        "matches": 276,
+        "energy": 42.812525667351125,
+        "energy 60 s before": 48.631950207468876,
+        "started at": 44.441047227926084,
+        "the 60 s before": 0.2203312629399588,
+        "flags": -0.012700421940928262,
+        "net kills": -0.06365503080082136,
+        "net pit NPCs": -0.10061601642710473,
+        "win points": 1.623490759753594,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "50 to 64": {
+       "fewer defenders than the split, 20 s in": {
+        "cases": 549,
+        "matches": 355,
+        "energy": 56.8351548269581,
+        "energy 60 s before": 53.739399999999996,
+        "started at": 54.55670309653916,
+        "the 60 s before": 0.9699800796812753,
+        "flags": -0.08226168224299066,
+        "net kills": 0.848816029143898,
+        "net pit NPCs": -0.1785063752276867,
+        "win points": -0.08342440801457195,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "as many as the split or more": {
+        "cases": 495,
+        "matches": 303,
+        "energy": 56.28222222222222,
+        "energy 60 s before": 54.036483516483514,
+        "started at": 49.46115151515152,
+        "the 60 s before": 0.9870960698689961,
+        "flags": 0.08028865979381444,
+        "net kills": 0.27070707070707073,
+        "net pit NPCs": -0.07272727272727272,
+        "win points": -0.3983030303030305,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "64 or more": {
+       "fewer defenders than the split, 20 s in": {
+        "cases": 584,
+        "matches": 404,
+        "energy": 68.37602739726027,
+        "energy 60 s before": 59.83947368421053,
+        "started at": 59.188595890410966,
+        "the 60 s before": 0.5468713450292401,
+        "flags": 0.11234676007005255,
+        "net kills": 1.345890410958904,
+        "net pit NPCs": -0.5256849315068494,
+        "win points": 1.1025000000000003,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "as many as the split or more": {
+        "cases": 504,
+        "matches": 351,
+        "energy": 68.18392857142857,
+        "energy 60 s before": 59.45882352941176,
+        "started at": 56.63638888888889,
+        "the 60 s before": 1.203058419243986,
+        "flags": 0.08654471544715447,
+        "net kills": 0.9107142857142857,
+        "net pit NPCs": -0.16865079365079366,
+        "win points": 0.682996031746032,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 0.542498374786978,
+      "the 60 s before": -0.9494288884319061
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "fewer defenders than the split, 20 s in": {
+       "cases": 88,
+       "matches": 48,
+       "energy": 65.89659090909092,
+       "energy 60 s before": 62.338235294117645,
+       "started at": 64.33431818181818,
+       "the 60 s before": -0.3536619718309865,
+       "flags": 0.21813953488372104,
+       "net kills": 2.784090909090909,
+       "net pit NPCs": -0.22727272727272727,
+       "win points": 2.767045454545455,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "as many as the split or more": {
+       "cases": 67,
+       "matches": 34,
+       "energy": 62.91194029850747,
+       "energy 60 s before": 60.61147540983606,
+       "started at": 55.87552238805971,
+       "the 60 s before": 0.4037096774193558,
+       "flags": 0.04428571428571431,
+       "net kills": 2.0597014925373136,
+       "net pit NPCs": 0.08955223880597014,
+       "win points": 1.5610447761194017,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "fewer defenders than the split, 20 s in": {
+       "cases": 299,
+       "matches": 165,
+       "energy": 64.11204013377926,
+       "energy 60 s before": 62.420731707317074,
+       "started at": 52.90301003344482,
+       "the 60 s before": 0.21260162601626076,
+       "flags": -0.10758865248226951,
+       "net kills": 1.0167224080267558,
+       "net pit NPCs": -0.5852842809364549,
+       "win points": -0.2803678929765886,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "as many as the split or more": {
+       "cases": 192,
+       "matches": 123,
+       "energy": 64.74270833333333,
+       "energy 60 s before": 63.27179487179487,
+       "started at": 49.99239583333333,
+       "the 60 s before": -0.1396835443037969,
+       "flags": 0.01420212765957448,
+       "net kills": 0.8125,
+       "net pit NPCs": -0.15104166666666666,
+       "win points": 1.0014062500000007,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "fewer defenders than the split, 20 s in": {
+       "cases": 1260,
+       "matches": 534,
+       "energy": 61.341746031746034,
+       "energy 60 s before": 59.340096618357485,
+       "started at": 55.28715079365079,
+       "the 60 s before": 0.4254685990338167,
+       "flags": -0.0014030819140308166,
+       "net kills": 0.8539682539682539,
+       "net pit NPCs": -0.3388888888888889,
+       "win points": 0.8729126984126987,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "as many as the split or more": {
+       "cases": 1227,
+       "matches": 461,
+       "energy": 61.20578647106765,
+       "energy 60 s before": 59.18235877106046,
+       "started at": 49.98255908720457,
+       "the 60 s before": 0.894901185770751,
+       "flags": 0.05836666666666667,
+       "net kills": 0.21841890790546048,
+       "net pit NPCs": -0.1198044009779951,
+       "win points": 0.5222901385493074,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   }
+  },
+  "8. Our split, once out: stay and kill or fall back when defenders come (the split's own monks only, R-695; read 20 s after they reach it, R-696)": {
+   "cases": 3151,
+   "with energy": 3151,
+   "calls": {
+    "stayed": 2373,
+    "fell back": 694,
+    "died there": 84
+   },
+   "the split's monks": {
+    "average": {
+     "cuts": [
+      59.0,
+      67.0
+     ],
+     "bands": {
+      "under 59": {
+       "stayed": {
+        "cases": 610,
+        "matches": 231,
+        "energy": 49.64147540983607,
+        "energy 60 s before": 55.776302521008404,
+        "started at": 54.7631475409836,
+        "the 60 s before": 1.5974587458745877,
+        "flags": 0.0021262458471760877,
+        "net kills": -0.12950819672131147,
+        "net pit NPCs": 0.2819672131147541,
+        "win points": 1.1712950819672132,
+        "split deaths": 0.4,
+        "NPCs taken": 0.4098360655737705
+       },
+       "fell back": {
+        "cases": 162,
+        "matches": 110,
+        "energy": 49.53456790123457,
+        "energy 60 s before": 57.26496815286623,
+        "started at": 40.56407407407408,
+        "the 60 s before": -1.7920496894409936,
+        "flags": 0.025125,
+        "net kills": -0.8333333333333334,
+        "net pit NPCs": -0.3395061728395062,
+        "win points": -0.8092592592592593,
+        "split deaths": 0.4074074074074074,
+        "NPCs taken": 0.2777777777777778
+       },
+       "died there": {
+        "cases": 28,
+        "matches": 22,
+        "energy": 43.332142857142856,
+        "energy 60 s before": 58.11600000000001,
+        "started at": 23.271785714285713,
+        "the 60 s before": -1.7611111111111124,
+        "flags": -0.14464285714285713,
+        "net kills": -4.178571428571429,
+        "net pit NPCs": -1.5714285714285714,
+        "win points": -4.094285714285713,
+        "split deaths": 2.3214285714285716,
+        "NPCs taken": 0.07142857142857142
+       }
+      },
+      "59 to 67": {
+       "stayed": {
+        "cases": 535,
+        "matches": 238,
+        "energy": 63.119065420560744,
+        "energy 60 s before": 60.419758064516124,
+        "started at": 55.54140186915887,
+        "the 60 s before": 0.5419178082191779,
+        "flags": 0.07152380952380952,
+        "net kills": 0.12897196261682242,
+        "net pit NPCs": 0.577570093457944,
+        "win points": 0.7590467289719633,
+        "split deaths": 0.3794392523364486,
+        "NPCs taken": 0.4822429906542056
+       },
+       "fell back": {
+        "cases": 142,
+        "matches": 100,
+        "energy": 62.77323943661971,
+        "energy 60 s before": 60.192187499999996,
+        "started at": 41.90866197183099,
+        "the 60 s before": 0.2762406015037594,
+        "flags": -0.02657142857142858,
+        "net kills": -0.6267605633802817,
+        "net pit NPCs": -0.176056338028169,
+        "win points": -0.35126760563380377,
+        "split deaths": 0.38028169014084506,
+        "NPCs taken": 0.34507042253521125
+       },
+       "died there": {
+        "cases": 6,
+        "matches": 5,
+        "energy": 63.4,
+        "energy 60 s before": 65.48333333333333,
+        "started at": 17.974999999999998,
+        "the 60 s before": -4.603333333333333,
+        "flags": -0.2366666666666666,
+        "net kills": -4.5,
+        "net pit NPCs": -3.1666666666666665,
+        "win points": -8.290000000000001,
+        "split deaths": 1.1666666666666667,
+        "NPCs taken": 0.0
+       }
+      },
+      "67 or more": {
+       "stayed": {
+        "cases": 748,
+        "matches": 314,
+        "energy": 69.59665775401069,
+        "energy 60 s before": 62.94630281690141,
+        "started at": 56.39437165775401,
+        "the 60 s before": 0.20328125000000033,
+        "flags": 0.05847203274215552,
+        "net kills": -0.00267379679144385,
+        "net pit NPCs": 0.4786096256684492,
+        "win points": -0.9381283422459893,
+        "split deaths": 0.3302139037433155,
+        "NPCs taken": 0.6844919786096256
+       },
+       "fell back": {
+        "cases": 198,
+        "matches": 128,
+        "energy": 69.54444444444444,
+        "energy 60 s before": 63.293142857142854,
+        "started at": 52.199141414141415,
+        "the 60 s before": 0.25097142857142857,
+        "flags": 0.060000000000000005,
+        "net kills": 0.5202020202020202,
+        "net pit NPCs": 0.1111111111111111,
+        "win points": -0.47525252525252437,
+        "split deaths": 0.18686868686868688,
+        "NPCs taken": 0.24242424242424243
+       },
+       "died there": {
+        "cases": 3,
+        "matches": 3,
+        "energy": 70.33333333333333,
+        "energy 60 s before": 59.0,
+        "started at": 37.04666666666667,
+        "the 60 s before": 1.6400000000000008,
+        "flags": -0.25333333333333335,
+        "net kills": -2.0,
+        "net pit NPCs": -0.3333333333333333,
+        "win points": -2.976666666666669,
+        "split deaths": 1.0,
+        "NPCs taken": 0.0
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 1.4339353925184404,
+      "the 60 s before": 0.5758908658439621
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      58.0,
+      67.0
+     ],
+     "bands": {
+      "under 58": {
+       "stayed": {
+        "cases": 612,
+        "matches": 232,
+        "energy": 48.25588235294117,
+        "energy 60 s before": 54.701,
+        "started at": 54.93998366013072,
+        "the 60 s before": 1.4912499999999997,
+        "flags": 0.018986710963455142,
+        "net kills": -0.10947712418300654,
+        "net pit NPCs": 0.25326797385620914,
+        "win points": 1.4858333333333336,
+        "split deaths": 0.38235294117647056,
+        "NPCs taken": 0.3937908496732026
+       },
+       "fell back": {
+        "cases": 155,
+        "matches": 103,
+        "energy": 48.16580645161291,
+        "energy 60 s before": 56.152317880794705,
+        "started at": 39.931483870967746,
+        "the 60 s before": -1.7435714285714285,
+        "flags": -0.013137254901960788,
+        "net kills": -0.8387096774193549,
+        "net pit NPCs": -0.36774193548387096,
+        "win points": -0.7038064516129037,
+        "split deaths": 0.3870967741935484,
+        "NPCs taken": 0.25161290322580643
+       },
+       "died there": {
+        "cases": 27,
+        "matches": 22,
+        "energy": 42.788888888888884,
+        "energy 60 s before": 57.5375,
+        "started at": 24.005555555555556,
+        "the 60 s before": -1.6815384615384625,
+        "flags": -0.17037037037037037,
+        "net kills": -4.185185185185185,
+        "net pit NPCs": -1.5925925925925926,
+        "win points": -4.517407407407407,
+        "split deaths": 2.3333333333333335,
+        "NPCs taken": 0.07407407407407407
+       }
+      },
+      "58 to 67": {
+       "stayed": {
+        "cases": 544,
+        "matches": 234,
+        "energy": 62.6329044117647,
+        "energy 60 s before": 59.80958083832335,
+        "started at": 55.5520955882353,
+        "the 60 s before": 0.6747206165703277,
+        "flags": 0.04605607476635514,
+        "net kills": 0.11580882352941177,
+        "net pit NPCs": 0.6047794117647058,
+        "win points": 0.4401286764705887,
+        "split deaths": 0.4007352941176471,
+        "NPCs taken": 0.4963235294117647
+       },
+       "fell back": {
+        "cases": 150,
+        "matches": 102,
+        "energy": 62.07666666666667,
+        "energy 60 s before": 59.88962962962963,
+        "started at": 42.56739999999999,
+        "the 60 s before": 0.25205673758865244,
+        "flags": 0.010743243243243236,
+        "net kills": -0.6266666666666667,
+        "net pit NPCs": -0.14666666666666667,
+        "win points": -0.5879333333333338,
+        "split deaths": 0.4,
+        "NPCs taken": 0.36666666666666664
+       },
+       "died there": {
+        "cases": 7,
+        "matches": 6,
+        "energy": 62.628571428571426,
+        "energy 60 s before": 66.41428571428571,
+        "started at": 15.90142857142857,
+        "the 60 s before": -4.492857142857142,
+        "flags": -0.12428571428571421,
+        "net kills": -4.428571428571429,
+        "net pit NPCs": -2.857142857142857,
+        "win points": -6.058571428571429,
+        "split deaths": 1.2857142857142858,
+        "NPCs taken": 0.0
+       }
+      },
+      "67 or more": {
+       "stayed": {
+        "cases": 737,
+        "matches": 314,
+        "energy": 69.59674355495251,
+        "energy 60 s before": 62.81433691756271,
+        "started at": 56.2544776119403,
+        "the 60 s before": 0.18588339222614872,
+        "flags": 0.06309820193637619,
+        "net kills": -0.010854816824966078,
+        "net pit NPCs": 0.4816824966078697,
+        "win points": -0.9903663500678427,
+        "split deaths": 0.3283582089552239,
+        "NPCs taken": 0.6906377204884667
+       },
+       "fell back": {
+        "cases": 197,
+        "matches": 127,
+        "energy": 69.4751269035533,
+        "energy 60 s before": 62.96781609195402,
+        "started at": 52.1997461928934,
+        "the 60 s before": 0.14431034482758634,
+        "flags": 0.06404145077720208,
+        "net kills": 0.5228426395939086,
+        "net pit NPCs": 0.1065989847715736,
+        "win points": -0.39492385786801937,
+        "split deaths": 0.18781725888324874,
+        "NPCs taken": 0.2436548223350254
+       },
+       "died there": {
+        "cases": 3,
+        "matches": 3,
+        "energy": 70.33333333333333,
+        "energy 60 s before": 59.0,
+        "started at": 37.04666666666667,
+        "the 60 s before": 1.6400000000000008,
+        "flags": -0.25333333333333335,
+        "net kills": -2.0,
+        "net pit NPCs": -0.3333333333333333,
+        "win points": -2.976666666666669,
+        "split deaths": 1.0,
+        "NPCs taken": 0.0
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 1.7257811521308426,
+      "the 60 s before": 0.5723593300585493
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stayed": {
+       "cases": 1664,
+       "matches": 409,
+       "energy": 61.5092548076923,
+       "energy 60 s before": 59.59046624913013,
+       "started at": 54.84194110576923,
+       "the 60 s before": 0.8308361658735556,
+       "flags": 0.05309102015882712,
+       "net kills": -0.047475961538461536,
+       "net pit NPCs": 0.46935096153846156,
+       "win points": 0.2867007211538462,
+       "split deaths": 0.37560096153846156,
+       "NPCs taken": 0.5631009615384616
+      },
+      "fell back": {
+       "cases": 445,
+       "matches": 222,
+       "energy": 61.104269662921354,
+       "energy 60 s before": 60.40366748166259,
+       "started at": 45.750786516853935,
+       "the 60 s before": -0.43657894736842084,
+       "flags": 0.043325740318906604,
+       "net kills": -0.28314606741573034,
+       "net pit NPCs": -0.07640449438202247,
+       "win points": -0.5924719101123594,
+       "split deaths": 0.31910112359550563,
+       "NPCs taken": 0.2898876404494382
+      },
+      "died there": {
+       "cases": 37,
+       "matches": 30,
+       "energy": 48.77567567567568,
+       "energy 60 s before": 59.49411764705883,
+       "started at": 23.529729729729727,
+       "the 60 s before": -1.9513888888888893,
+       "flags": -0.16837837837837838,
+       "net kills": -4.054054054054054,
+       "net pit NPCs": -1.7297297297297298,
+       "win points": -4.684054054054054,
+       "split deaths": 2.027027027027027,
+       "NPCs taken": 0.05405405405405406
+      }
+     },
+     "two monks": {
+      "stayed": {
+       "cases": 217,
+       "matches": 103,
+       "energy": 60.125345622119816,
+       "energy 60 s before": 59.78619047619047,
+       "started at": 61.179585253456224,
+       "the 60 s before": 0.31819047619047536,
+       "flags": -0.015071090047393357,
+       "net kills": 0.3087557603686636,
+       "net pit NPCs": 0.28110599078341014,
+       "win points": -0.4104608294930866,
+       "split deaths": 0.31336405529953915,
+       "NPCs taken": 0.37327188940092165
+      },
+      "fell back": {
+       "cases": 56,
+       "matches": 38,
+       "energy": 61.93035714285715,
+       "energy 60 s before": 60.257999999999996,
+       "started at": 42.89321428571429,
+       "the 60 s before": -0.5009999999999994,
+       "flags": -0.1259259259259259,
+       "net kills": 0.07142857142857142,
+       "net pit NPCs": -0.42857142857142855,
+       "win points": -0.20714285714285877,
+       "split deaths": 0.26785714285714285,
+       "NPCs taken": 0.23214285714285715
+      }
+     },
+     "three or more": {
+      "stayed": {
+       "cases": 12,
+       "matches": 6,
+       "energy": 59.14166666666667,
+       "energy 60 s before": 60.166666666666664,
+       "started at": 64.18333333333335,
+       "the 60 s before": 6.090833333333333,
+       "flags": -0.17,
+       "net kills": 0.0,
+       "net pit NPCs": -0.25,
+       "win points": 2.5716666666666668,
+       "split deaths": 0.08333333333333333,
+       "NPCs taken": 0.16666666666666666
+      },
+      "fell back": {
+       "cases": 1,
+       "matches": 1,
+       "energy": 48.7,
+       "energy 60 s before": 53.5,
+       "started at": 96.72,
+       "the 60 s before": -0.32000000000000917,
+       "flags": -0.28,
+       "net kills": 1.0,
+       "net pit NPCs": 0.0,
+       "win points": 0.17000000000000348,
+       "split deaths": 0.0,
+       "NPCs taken": 0.0
+      }
+     }
+    }
+   }
+  },
+  "9. The base res in the danger zone (read 20 s before the res)": {
+   "cases": 316,
+   "with energy": 316,
+   "calls": {
+    "stayed through the res": 315,
+    "left before the res": 1
+   },
+   "our monks in the fight": {
+    "average": {
+     "cuts": [
+      52.5,
+      61.0
+     ],
+     "bands": {
+      "under 52": {
+       "stayed through the res": {
+        "cases": 103,
+        "matches": 95,
+        "energy": 46.01747572815533,
+        "energy 60 s before": 53.891262135922325,
+        "started at": 91.11951456310679,
+        "the 60 s before": 1.867378640776699,
+        "flags": -0.08978723404255319,
+        "net kills": 4.135922330097087,
+        "net pit NPCs": 2.0970873786407767,
+        "win points": 0.7202912621359224,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "52 to 61": {
+       "stayed through the res": {
+        "cases": 105,
+        "matches": 98,
+        "energy": 56.455238095238094,
+        "energy 60 s before": 59.25238095238096,
+        "started at": 92.44457142857144,
+        "the 60 s before": 1.3351428571428576,
+        "flags": -0.04772727272727273,
+        "net kills": 4.771428571428571,
+        "net pit NPCs": 2.2857142857142856,
+        "win points": 0.30399999999999977,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "61 or more": {
+       "stayed through the res": {
+        "cases": 106,
+        "matches": 103,
+        "energy": 65.7,
+        "energy 60 s before": 62.39528301886792,
+        "started at": 89.25443396226416,
+        "the 60 s before": 2.178490566037736,
+        "flags": -0.1475757575757576,
+        "net kills": 4.462264150943396,
+        "net pit NPCs": 2.207547169811321,
+        "win points": 1.5450000000000004,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "left before the res": {
+        "cases": 1,
+        "matches": 1,
+        "energy": 62.0,
+        "energy 60 s before": 58.0,
+        "started at": 90.44,
+        "the 60 s before": 7.310000000000006,
+        "flags": -1.66,
+        "net kills": 2.0,
+        "net pit NPCs": -1.0,
+        "win points": -1.539999999999997,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -0.7958769621631431,
+      "the 60 s before": -0.3590699573541418
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      45.0,
+      55.0
+     ],
+     "bands": {
+      "under 45": {
+       "stayed through the res": {
+        "cases": 93,
+        "matches": 85,
+        "energy": 38.0731182795699,
+        "energy 60 s before": 48.06021505376344,
+        "started at": 92.06419354838708,
+        "the 60 s before": 1.645913978494624,
+        "flags": -0.12609756097560976,
+        "net kills": 4.236559139784946,
+        "net pit NPCs": 2.0,
+        "win points": 1.0033333333333336,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "45 to 55": {
+       "stayed through the res": {
+        "cases": 116,
+        "matches": 110,
+        "energy": 49.116379310344826,
+        "energy 60 s before": 52.12931034482759,
+        "started at": 92.9239655172414,
+        "the 60 s before": 1.8959482758620694,
+        "flags": 0.008823529411764714,
+        "net kills": 4.879310344827586,
+        "net pit NPCs": 2.4655172413793105,
+        "win points": 1.1561206896551728,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "55 or more": {
+       "stayed through the res": {
+        "cases": 105,
+        "matches": 100,
+        "energy": 62.58857142857142,
+        "energy 60 s before": 58.59619047619048,
+        "started at": 87.73152380952381,
+        "the 60 s before": 1.8138095238095238,
+        "flags": -0.18360824742268045,
+        "net kills": 4.190476190476191,
+        "net pit NPCs": 2.0761904761904764,
+        "win points": 0.40438095238095234,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "left before the res": {
+        "cases": 1,
+        "matches": 1,
+        "energy": 62.0,
+        "energy 60 s before": 58.0,
+        "started at": 90.44,
+        "the 60 s before": 7.310000000000006,
+        "flags": -1.66,
+        "net kills": 2.0,
+        "net pit NPCs": -1.0,
+        "win points": -1.539999999999997,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 0.6172955974842771,
+      "the 60 s before": -0.21974639886386704
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stayed through the res": {
+       "cases": 48,
+       "matches": 46,
+       "energy": 58.00208333333333,
+       "energy 60 s before": 60.88125,
+       "started at": 79.371875,
+       "the 60 s before": -0.40124999999999883,
+       "flags": -0.20844444444444443,
+       "net kills": 2.9375,
+       "net pit NPCs": 1.5208333333333333,
+       "win points": 0.3256249999999996,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "left before the res": {
+       "cases": 1,
+       "matches": 1,
+       "energy": 62.0,
+       "energy 60 s before": 58.0,
+       "started at": 90.44,
+       "the 60 s before": 7.310000000000006,
+       "flags": -1.66,
+       "net kills": 2.0,
+       "net pit NPCs": -1.0,
+       "win points": -1.539999999999997,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stayed through the res": {
+       "cases": 105,
+       "matches": 95,
+       "energy": 56.79619047619048,
+       "energy 60 s before": 59.58476190476191,
+       "started at": 91.86733333333332,
+       "the 60 s before": 4.521714285714285,
+       "flags": -0.047934782608695645,
+       "net kills": 4.438095238095238,
+       "net pit NPCs": 2.1333333333333333,
+       "win points": 0.024857142857142713,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stayed through the res": {
+       "cases": 161,
+       "matches": 140,
+       "energy": 55.180745341614895,
+       "energy 60 s before": 57.18944099378882,
+       "started at": 93.7704347826087,
+       "the 60 s before": 0.6703726708074542,
+       "flags": -0.09347222222222223,
+       "net kills": 4.925465838509317,
+       "net pit NPCs": 2.440993788819876,
+       "win points": 1.5629813664596273,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   },
+   "their monks in the fight": {
+    "average": {
+     "cuts": [
+      46.0,
+      52.0
+     ],
+     "bands": {
+      "under 46": {
+       "stayed through the res": {
+        "cases": 98,
+        "matches": 92,
+        "energy": 39.58469387755102,
+        "energy 60 s before": 48.73367346938775,
+        "started at": 90.97469387755103,
+        "the 60 s before": 1.5573469387755108,
+        "flags": -0.09941176470588237,
+        "net kills": 4.469387755102041,
+        "net pit NPCs": 1.989795918367347,
+        "win points": -1.7032653061224494,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "46 to 52": {
+       "stayed through the res": {
+        "cases": 103,
+        "matches": 99,
+        "energy": 48.721359223300965,
+        "energy 60 s before": 51.68446601941748,
+        "started at": 90.76825242718446,
+        "the 60 s before": 1.81252427184466,
+        "flags": -0.06608695652173913,
+        "net kills": 4.786407766990291,
+        "net pit NPCs": 2.3398058252427183,
+        "win points": 2.185631067961166,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "52 or more": {
+       "stayed through the res": {
+        "cases": 101,
+        "matches": 96,
+        "energy": 58.88514851485148,
+        "energy 60 s before": 57.63131313131313,
+        "started at": 91.24168316831684,
+        "the 60 s before": 1.6320792079207924,
+        "flags": -0.13548387096774192,
+        "net kills": 4.3861386138613865,
+        "net pit NPCs": 2.128712871287129,
+        "win points": 2.255544554455445,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -3.9588098605778947,
+      "the 60 s before": -0.07473226914528164
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      39.0,
+      47.0
+     ],
+     "bands": {
+      "under 39": {
+       "stayed through the res": {
+        "cases": 96,
+        "matches": 92,
+        "energy": 29.522916666666664,
+        "energy 60 s before": 41.396875,
+        "started at": 90.67166666666667,
+        "the 60 s before": 0.8740625000000009,
+        "flags": -0.10275862068965516,
+        "net kills": 4.166666666666667,
+        "net pit NPCs": 2.1979166666666665,
+        "win points": -0.5122916666666673,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "39 to 47": {
+       "stayed through the res": {
+        "cases": 80,
+        "matches": 76,
+        "energy": 42.2,
+        "energy 60 s before": 46.55375,
+        "started at": 92.02974999999999,
+        "the 60 s before": 2.0696249999999994,
+        "flags": -0.12838235294117648,
+        "net kills": 5.1875,
+        "net pit NPCs": 2.3,
+        "win points": 1.2138750000000003,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "47 or more": {
+       "stayed through the res": {
+        "cases": 126,
+        "matches": 117,
+        "energy": 52.96031746031746,
+        "energy 60 s before": 50.87903225806452,
+        "started at": 90.58095238095237,
+        "the 60 s before": 2.0211904761904766,
+        "flags": -0.0822608695652174,
+        "net kills": 4.436507936507937,
+        "net pit NPCs": 2.0317460317460316,
+        "win points": 1.8895238095238092,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -2.4018154761904764,
+      "the 60 s before": -1.1471279761904758
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stayed through the res": {
+       "cases": 38,
+       "matches": 37,
+       "energy": 51.41052631578947,
+       "energy 60 s before": 54.86486486486486,
+       "started at": 93.3313157894737,
+       "the 60 s before": 2.8407894736842114,
+       "flags": -0.08823529411764706,
+       "net kills": 4.631578947368421,
+       "net pit NPCs": 2.6315789473684212,
+       "win points": 0.8573684210526316,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stayed through the res": {
+       "cases": 112,
+       "matches": 107,
+       "energy": 49.59910714285714,
+       "energy 60 s before": 53.83153153153152,
+       "started at": 88.89383928571428,
+       "the 60 s before": 2.155535714285715,
+       "flags": -0.06811881188118814,
+       "net kills": 4.526785714285714,
+       "net pit NPCs": 2.2410714285714284,
+       "win points": 2.434821428571428,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stayed through the res": {
+       "cases": 152,
+       "matches": 134,
+       "energy": 48.26513157894737,
+       "energy 60 s before": 51.31315789473685,
+       "started at": 91.95631578947368,
+       "the 60 s before": 1.018289473684211,
+       "flags": -0.12777777777777777,
+       "net kills": 4.546052631578948,
+       "net pit NPCs": 1.9736842105263157,
+       "win points": -0.12677631578947393,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   }
+  },
+  "10. After a wipe": {
+   "cases": 219,
+   "with energy": 219,
+   "calls": {
+    "stay and kill": 123,
+    "push into their base for NPCs": 74,
+    "push their flagger": 2,
+    "run a flag for a backup": 9,
+    "fall back and reset": 11
+   },
+   "our monks in the fight": {
+    "average": {
+     "cuts": [
+      60.5,
+      68.3
+     ],
+     "bands": {
+      "under 60": {
+       "stay and kill": {
+        "cases": 46,
+        "matches": 46,
+        "energy": 53.07826086956523,
+        "energy 60 s before": 57.92391304347826,
+        "started at": 87.5941304347826,
+        "the 60 s before": 3.9936956521739138,
+        "flags": 0.14875,
+        "net kills": 3.391304347826087,
+        "net pit NPCs": 3.1739130434782608,
+        "win points": 5.012391304347825,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 13,
+        "matches": 13,
+        "energy": 55.03846153846154,
+        "energy 60 s before": 57.94615384615385,
+        "started at": 92.71153846153847,
+        "the 60 s before": 4.112307692307692,
+        "flags": -0.03923076923076923,
+        "net kills": 3.6153846153846154,
+        "net pit NPCs": 3.3076923076923075,
+        "win points": -1.2915384615384637,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 54.125,
+        "energy 60 s before": 57.575,
+        "started at": 71.8175,
+        "the 60 s before": 3.412499999999997,
+        "flags": 0.8300000000000001,
+        "net kills": 3.25,
+        "net pit NPCs": 2.0,
+        "win points": 2.5574999999999988,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 54.974999999999994,
+        "energy 60 s before": 53.05,
+        "started at": 94.9975,
+        "the 60 s before": 6.855,
+        "flags": -0.2825,
+        "net kills": 4.25,
+        "net pit NPCs": 3.5,
+        "win points": -0.12000000000000621,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "60 to 68": {
+       "stay and kill": {
+        "cases": 37,
+        "matches": 37,
+        "energy": 64.45675675675675,
+        "energy 60 s before": 61.92972972972972,
+        "started at": 87.04081081081083,
+        "the 60 s before": 5.710810810810812,
+        "flags": -0.14314285714285716,
+        "net kills": 2.72972972972973,
+        "net pit NPCs": 2.4864864864864864,
+        "win points": 0.6729729729729713,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 28,
+        "matches": 28,
+        "energy": 64.80357142857142,
+        "energy 60 s before": 62.85,
+        "started at": 91.43892857142856,
+        "the 60 s before": 8.0075,
+        "flags": 0.15888888888888889,
+        "net kills": 3.2857142857142856,
+        "net pit NPCs": 3.2142857142857144,
+        "win points": 4.86357142857143,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 3,
+        "matches": 3,
+        "energy": 65.5,
+        "energy 60 s before": 59.23333333333333,
+        "started at": 93.34333333333333,
+        "the 60 s before": 0.8600000000000015,
+        "flags": -0.5666666666666668,
+        "net kills": 1.6666666666666667,
+        "net pit NPCs": 2.0,
+        "win points": 2.7333333333333285,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 62.95,
+        "energy 60 s before": 58.05,
+        "started at": 86.85000000000001,
+        "the 60 s before": 18.205000000000002,
+        "flags": -0.22999999999999998,
+        "net kills": 0.5,
+        "net pit NPCs": 2.5,
+        "win points": -2.275000000000005,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "68 or more": {
+       "stay and kill": {
+        "cases": 33,
+        "matches": 32,
+        "energy": 71.06060606060606,
+        "energy 60 s before": 64.93333333333334,
+        "started at": 90.75818181818181,
+        "the 60 s before": 7.785454545454546,
+        "flags": -0.08464285714285714,
+        "net kills": 3.3333333333333335,
+        "net pit NPCs": 2.787878787878788,
+        "win points": -0.08212121212121144,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 30,
+        "matches": 30,
+        "energy": 70.92333333333333,
+        "energy 60 s before": 60.763333333333335,
+        "started at": 85.55966666666667,
+        "the 60 s before": 9.10233333333333,
+        "flags": -0.07500000000000002,
+        "net kills": 2.966666666666667,
+        "net pit NPCs": 3.0,
+        "win points": -2.188333333333334,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 70.25,
+        "energy 60 s before": 57.25,
+        "started at": 95.64,
+        "the 60 s before": 29.355000000000004,
+        "flags": -0.35,
+        "net kills": 3.0,
+        "net pit NPCs": 3.0,
+        "win points": -4.5050000000000034,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 70.75,
+        "energy 60 s before": 70.5,
+        "started at": 98.02000000000001,
+        "the 60 s before": 3.720000000000012,
+        "flags": 0.4,
+        "net kills": 2.5,
+        "net pit NPCs": 4.0,
+        "win points": 1.1249999999999982,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 71.25,
+        "energy 60 s before": 62.05,
+        "started at": 95.465,
+        "the 60 s before": 1.6549999999999954,
+        "flags": -0.455,
+        "net kills": 8.5,
+        "net pit NPCs": 3.5,
+        "win points": 2.935000000000004,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 4.339891845122214,
+      "the 60 s before": -4.534845338524767
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      55.6,
+      67.0
+     ],
+     "bands": {
+      "under 56": {
+       "stay and kill": {
+        "cases": 44,
+        "matches": 44,
+        "energy": 45.684090909090905,
+        "energy 60 s before": 53.61590909090909,
+        "started at": 90.60795454545455,
+        "the 60 s before": 3.469545454545455,
+        "flags": 0.2440625,
+        "net kills": 3.2045454545454546,
+        "net pit NPCs": 3.1363636363636362,
+        "win points": 4.461590909090908,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 15,
+        "matches": 15,
+        "energy": 48.413333333333334,
+        "energy 60 s before": 53.766666666666666,
+        "started at": 96.00000000000001,
+        "the 60 s before": 3.8140000000000014,
+        "flags": -0.029285714285714286,
+        "net kills": 3.4,
+        "net pit NPCs": 3.066666666666667,
+        "win points": -0.44466666666666743,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 47.5,
+        "energy 60 s before": 50.4,
+        "started at": 71.8175,
+        "the 60 s before": 3.412499999999997,
+        "flags": 0.8300000000000001,
+        "net kills": 3.25,
+        "net pit NPCs": 2.0,
+        "win points": 2.5574999999999988,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 5,
+        "matches": 5,
+        "energy": 50.1,
+        "energy 60 s before": 48.6,
+        "started at": 95.54400000000001,
+        "the 60 s before": 5.618000000000001,
+        "flags": -0.202,
+        "net kills": 3.4,
+        "net pit NPCs": 3.6,
+        "win points": 0.3579999999999939,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "56 to 67": {
+       "stay and kill": {
+        "cases": 39,
+        "matches": 38,
+        "energy": 60.45128205128205,
+        "energy 60 s before": 57.06410256410256,
+        "started at": 83.54461538461535,
+        "the 60 s before": 7.604102564102566,
+        "flags": -0.26971428571428574,
+        "net kills": 3.128205128205128,
+        "net pit NPCs": 2.769230769230769,
+        "win points": 1.6630769230769222,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 24,
+        "matches": 24,
+        "energy": 61.708333333333336,
+        "energy 60 s before": 57.300000000000004,
+        "started at": 91.66208333333333,
+        "the 60 s before": 8.43625,
+        "flags": 0.06217391304347827,
+        "net kills": 3.4166666666666665,
+        "net pit NPCs": 3.8333333333333335,
+        "win points": 4.59625,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 61.5,
+        "energy 60 s before": 61.5,
+        "started at": 98.97,
+        "the 60 s before": 0.4249999999999976,
+        "flags": -0.30000000000000004,
+        "net kills": 2.5,
+        "net pit NPCs": 2.5,
+        "win points": 0.06999999999999229,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 1,
+        "matches": 1,
+        "energy": 62.2,
+        "energy 60 s before": 61.4,
+        "started at": 75.97,
+        "the 60 s before": 35.74,
+        "flags": -0.58,
+        "net kills": 1.0,
+        "net pit NPCs": 1.0,
+        "win points": -6.820000000000004,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "67 or more": {
+       "stay and kill": {
+        "cases": 33,
+        "matches": 31,
+        "energy": 70.33030303030303,
+        "energy 60 s before": 63.203030303030296,
+        "started at": 90.90515151515152,
+        "the 60 s before": 6.142727272727274,
+        "flags": -0.03535714285714287,
+        "net kills": 3.1515151515151514,
+        "net pit NPCs": 2.5454545454545454,
+        "win points": -0.25484848484848466,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 32,
+        "matches": 32,
+        "energy": 69.9125,
+        "energy 60 s before": 58.14375,
+        "started at": 84.13875,
+        "the 60 s before": 9.095625,
+        "flags": 0.02129032258064515,
+        "net kills": 2.96875,
+        "net pit NPCs": 2.65625,
+        "win points": -1.5593750000000013,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 69.0,
+        "energy 60 s before": 56.5,
+        "started at": 95.64,
+        "the 60 s before": 29.355000000000004,
+        "flags": -0.35,
+        "net kills": 3.0,
+        "net pit NPCs": 3.0,
+        "win points": -4.5050000000000034,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 3,
+        "matches": 3,
+        "energy": 69.0,
+        "energy 60 s before": 63.666666666666664,
+        "started at": 92.71000000000001,
+        "the 60 s before": 3.0566666666666777,
+        "flags": -0.10000000000000002,
+        "net kills": 1.6666666666666667,
+        "net pit NPCs": 3.0,
+        "win points": 3.4366666666666656,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 71.0,
+        "energy 60 s before": 62.0,
+        "started at": 95.465,
+        "the 60 s before": 1.6549999999999954,
+        "flags": -0.455,
+        "net kills": 8.5,
+        "net pit NPCs": 3.5,
+        "win points": 2.935000000000004,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": 3.6758660130718943,
+      "the 60 s before": -4.146519607843139
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stay and kill": {
+       "cases": 40,
+       "matches": 38,
+       "energy": 63.169999999999995,
+       "energy 60 s before": 62.6625,
+       "started at": 84.62724999999999,
+       "the 60 s before": 6.584750000000001,
+       "flags": -0.046363636363636336,
+       "net kills": 2.925,
+       "net pit NPCs": 2.325,
+       "win points": 1.0569999999999997,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 24,
+       "matches": 23,
+       "energy": 66.425,
+       "energy 60 s before": 63.4,
+       "started at": 89.79916666666668,
+       "the 60 s before": 5.617083333333333,
+       "flags": -0.3821739130434783,
+       "net kills": 3.3333333333333335,
+       "net pit NPCs": 2.6666666666666665,
+       "win points": -1.716666666666667,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 1,
+       "matches": 1,
+       "energy": 69.0,
+       "energy 60 s before": 54.0,
+       "started at": 94.4,
+       "the 60 s before": 51.57000000000001,
+       "flags": -1.71,
+       "net kills": 2.0,
+       "net pit NPCs": 3.0,
+       "win points": -12.130000000000008,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 2,
+       "matches": 2,
+       "energy": 68.0,
+       "energy 60 s before": 59.5,
+       "started at": 90.005,
+       "the 60 s before": 4.995000000000011,
+       "flags": -0.925,
+       "net kills": -1.5,
+       "net pit NPCs": 3.5,
+       "win points": 4.64,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 3,
+       "matches": 3,
+       "energy": 60.4,
+       "energy 60 s before": 59.800000000000004,
+       "started at": 89.12,
+       "the 60 s before": 20.24666666666667,
+       "flags": -0.7933333333333333,
+       "net kills": 4.666666666666667,
+       "net pit NPCs": 2.6666666666666665,
+       "win points": -1.020000000000006,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stay and kill": {
+       "cases": 46,
+       "matches": 44,
+       "energy": 60.739130434782616,
+       "energy 60 s before": 60.26521739130435,
+       "started at": 88.31760869565215,
+       "the 60 s before": 4.101521739130436,
+       "flags": -0.08500000000000002,
+       "net kills": 2.9565217391304346,
+       "net pit NPCs": 2.717391304347826,
+       "win points": 4.032391304347825,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 33,
+       "matches": 33,
+       "energy": 66.62424242424244,
+       "energy 60 s before": 60.64545454545454,
+       "started at": 86.5587878787879,
+       "the 60 s before": 9.81060606060606,
+       "flags": 0.2890625,
+       "net kills": 3.090909090909091,
+       "net pit NPCs": 3.4545454545454546,
+       "win points": 3.196060606060606,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 1,
+       "matches": 1,
+       "energy": 71.5,
+       "energy 60 s before": 60.5,
+       "started at": 96.88,
+       "the 60 s before": 7.140000000000002,
+       "flags": 1.01,
+       "net kills": 4.0,
+       "net pit NPCs": 3.0,
+       "win points": 3.1200000000000006,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 5,
+       "matches": 5,
+       "energy": 58.94,
+       "energy 60 s before": 60.52,
+       "started at": 79.118,
+       "the 60 s before": 0.5459999999999983,
+       "flags": 0.29000000000000004,
+       "net kills": 3.8,
+       "net pit NPCs": 2.2,
+       "win points": 0.32999999999999724,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 2,
+       "matches": 2,
+       "energy": 65.0,
+       "energy 60 s before": 57.05,
+       "started at": 90.745,
+       "the 60 s before": -2.9200000000000004,
+       "flags": -0.18,
+       "net kills": 3.5,
+       "net pit NPCs": 2.5,
+       "win points": 0.30999999999999917,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stay and kill": {
+       "cases": 30,
+       "matches": 30,
+       "energy": 61.690000000000005,
+       "energy 60 s before": 60.666666666666664,
+       "started at": 93.23866666666666,
+       "the 60 s before": 6.662333333333334,
+       "flags": 0.07576923076923078,
+       "net kills": 3.8,
+       "net pit NPCs": 3.7333333333333334,
+       "win points": 0.8329999999999992,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 14,
+       "matches": 14,
+       "energy": 61.77857142857142,
+       "energy 60 s before": 58.07857142857142,
+       "started at": 94.33642857142857,
+       "the 60 s before": 6.584285714285718,
+       "flags": 0.09384615384615384,
+       "net kills": 3.2857142857142856,
+       "net pit NPCs": 3.2142857142857144,
+       "win points": -0.7521428571428587,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 2,
+       "matches": 2,
+       "energy": 61.9,
+       "energy 60 s before": 63.7,
+       "started at": 93.87,
+       "the 60 s before": 5.475000000000002,
+       "flags": 1.41,
+       "net kills": 3.5,
+       "net pit NPCs": 2.0,
+       "win points": 4.874999999999996,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 3,
+       "matches": 3,
+       "energy": 59.03333333333334,
+       "energy 60 s before": 52.96666666666667,
+       "started at": 98.59,
+       "the 60 s before": 4.079999999999995,
+       "flags": 0.08,
+       "net kills": 4.666666666666667,
+       "net pit NPCs": 4.333333333333333,
+       "win points": 1.0933333333333313,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   },
+   "their monks in the fight": {
+    "average": {
+     "cuts": [
+      50.5,
+      62.0
+     ],
+     "bands": {
+      "under 50": {
+       "stay and kill": {
+        "cases": 41,
+        "matches": 40,
+        "energy": 40.856097560975606,
+        "energy 60 s before": 50.44615384615384,
+        "started at": 89.91731707317075,
+        "the 60 s before": 1.0634146341463424,
+        "flags": 0.10233333333333332,
+        "net kills": 3.292682926829268,
+        "net pit NPCs": 3.0,
+        "win points": 3.628536585365853,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 16,
+        "matches": 16,
+        "energy": 40.006249999999994,
+        "energy 60 s before": 48.31875,
+        "started at": 91.1375,
+        "the 60 s before": 6.919375000000002,
+        "flags": -0.046875,
+        "net kills": 2.625,
+        "net pit NPCs": 3.125,
+        "win points": -2.945000000000002,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 1,
+        "matches": 1,
+        "energy": 29.0,
+        "energy 60 s before": 40.0,
+        "started at": 96.88,
+        "the 60 s before": 7.140000000000002,
+        "flags": 1.01,
+        "net kills": 4.0,
+        "net pit NPCs": 3.0,
+        "win points": 3.1200000000000006,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 39.0,
+        "energy 60 s before": 41.5,
+        "started at": 98.545,
+        "the 60 s before": 0.015000000000003899,
+        "flags": -0.22499999999999998,
+        "net kills": 4.5,
+        "net pit NPCs": 3.0,
+        "win points": 0.5549999999999944,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 46.0,
+        "energy 60 s before": 49.85,
+        "started at": 99.02,
+        "the 60 s before": 5.78499999999999,
+        "flags": 0.06,
+        "net kills": 7.0,
+        "net pit NPCs": 4.5,
+        "win points": 0.5049999999999999,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "50 to 62": {
+       "stay and kill": {
+        "cases": 40,
+        "matches": 39,
+        "energy": 55.779999999999994,
+        "energy 60 s before": 53.54615384615385,
+        "started at": 92.07674999999999,
+        "the 60 s before": 6.945749999999999,
+        "flags": -0.25156249999999997,
+        "net kills": 3.275,
+        "net pit NPCs": 3.075,
+        "win points": 0.03449999999999971,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 15,
+        "matches": 14,
+        "energy": 56.49333333333334,
+        "energy 60 s before": 57.260000000000005,
+        "started at": 93.70133333333334,
+        "the 60 s before": 8.178666666666667,
+        "flags": 0.1346153846153846,
+        "net kills": 4.2,
+        "net pit NPCs": 3.4,
+        "win points": 0.30466666666666564,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 57.3,
+        "energy 60 s before": 57.775,
+        "started at": 91.88749999999999,
+        "the 60 s before": 3.3475000000000006,
+        "flags": 0.835,
+        "net kills": 4.5,
+        "net pit NPCs": 2.25,
+        "win points": 4.804999999999998,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 52.300000000000004,
+        "energy 60 s before": 58.45,
+        "started at": 92.6825,
+        "the 60 s before": 15.110000000000003,
+        "flags": -0.45,
+        "net kills": 3.0,
+        "net pit NPCs": 3.25,
+        "win points": -0.8075000000000054,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "62 or more": {
+       "stay and kill": {
+        "cases": 30,
+        "matches": 29,
+        "energy": 67.21666666666667,
+        "energy 60 s before": 64.06071428571428,
+        "started at": 81.21033333333332,
+        "the 60 s before": 7.353333333333335,
+        "flags": 0.085,
+        "net kills": 2.6333333333333333,
+        "net pit NPCs": 2.1,
+        "win points": 5.39333333333333,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 29,
+        "matches": 29,
+        "energy": 67.54137931034482,
+        "energy 60 s before": 63.942857142857136,
+        "started at": 85.3006896551724,
+        "the 60 s before": 6.997931034482758,
+        "flags": 0.0010714285714285645,
+        "net kills": 3.103448275862069,
+        "net pit NPCs": 2.6551724137931036,
+        "win points": -0.4199999999999994,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 1,
+        "matches": 1,
+        "energy": 63.1,
+        "energy 60 s before": 50.0,
+        "started at": 97.17,
+        "the 60 s before": -0.7600000000000051,
+        "flags": 1.51,
+        "net kills": 3.0,
+        "net pit NPCs": 0.0,
+        "win points": 0.8299999999999974,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 70.75,
+        "energy 60 s before": 64.75,
+        "started at": 94.065,
+        "the 60 s before": 0.2324999999999966,
+        "flags": -0.22,
+        "net kills": 6.75,
+        "net pit NPCs": 2.75,
+        "win points": 3.582500000000005,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -0.8506552419354845,
+      "the 60 s before": -3.829339717741934
+     }
+    },
+    "lowest monk": {
+     "cuts": [
+      47.0,
+      59.0
+     ],
+     "bands": {
+      "under 47": {
+       "stay and kill": {
+        "cases": 39,
+        "matches": 39,
+        "energy": 34.841025641025645,
+        "energy 60 s before": 45.444736842105264,
+        "started at": 90.73307692307692,
+        "the 60 s before": 2.8143589743589748,
+        "flags": 0.026785714285714277,
+        "net kills": 3.2051282051282053,
+        "net pit NPCs": 3.128205128205128,
+        "win points": 2.6610256410256405,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 12,
+        "matches": 12,
+        "energy": 34.858333333333334,
+        "energy 60 s before": 38.99166666666667,
+        "started at": 92.05416666666667,
+        "the 60 s before": 4.878333333333337,
+        "flags": -0.28250000000000003,
+        "net kills": 3.1666666666666665,
+        "net pit NPCs": 3.5,
+        "win points": -1.4183333333333359,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push their flagger": {
+        "cases": 1,
+        "matches": 1,
+        "energy": 29.0,
+        "energy 60 s before": 33.0,
+        "started at": 96.88,
+        "the 60 s before": 7.140000000000002,
+        "flags": 1.01,
+        "net kills": 4.0,
+        "net pit NPCs": 3.0,
+        "win points": 3.1200000000000006,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 1,
+        "matches": 1,
+        "energy": 28.0,
+        "energy 60 s before": 34.0,
+        "started at": 98.12,
+        "the 60 s before": -0.8199999999999874,
+        "flags": 1.55,
+        "net kills": 8.0,
+        "net pit NPCs": 2.0,
+        "win points": 1.0299999999999976,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 6,
+        "matches": 6,
+        "energy": 42.800000000000004,
+        "energy 60 s before": 50.11666666666667,
+        "started at": 94.795,
+        "the 60 s before": 12.001666666666667,
+        "flags": -0.246,
+        "net kills": 4.333333333333333,
+        "net pit NPCs": 3.6666666666666665,
+        "win points": -0.37000000000000366,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "47 to 59": {
+       "stay and kill": {
+        "cases": 42,
+        "matches": 40,
+        "energy": 51.7047619047619,
+        "energy 60 s before": 48.63,
+        "started at": 91.39595238095237,
+        "the 60 s before": 5.232142857142857,
+        "flags": -0.14029411764705882,
+        "net kills": 3.4285714285714284,
+        "net pit NPCs": 3.0952380952380953,
+        "win points": 2.0316666666666667,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 19,
+        "matches": 18,
+        "energy": 51.51052631578948,
+        "energy 60 s before": 53.44736842105263,
+        "started at": 92.65789473684211,
+        "the 60 s before": 9.214736842105262,
+        "flags": 0.11470588235294116,
+        "net kills": 3.526315789473684,
+        "net pit NPCs": 3.0526315789473686,
+        "win points": -1.4189473684210536,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 51.25,
+        "energy 60 s before": 50.875,
+        "started at": 96.10749999999999,
+        "the 60 s before": 3.127499999999997,
+        "flags": 0.61,
+        "net kills": 4.75,
+        "net pit NPCs": 3.0,
+        "win points": 2.8099999999999956,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      },
+      "59 or more": {
+       "stay and kill": {
+        "cases": 30,
+        "matches": 29,
+        "energy": 66.11,
+        "energy 60 s before": 62.41785714285714,
+        "started at": 80.95899999999999,
+        "the 60 s before": 7.084000000000002,
+        "flags": 0.050714285714285726,
+        "net kills": 2.533333333333333,
+        "net pit NPCs": 1.9,
+        "win points": 4.094666666666663,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "push into their base for NPCs": {
+        "cases": 29,
+        "matches": 29,
+        "energy": 66.17241379310344,
+        "energy 60 s before": 60.357142857142854,
+        "started at": 85.25137931034482,
+        "the 60 s before": 6.989999999999999,
+        "flags": 0.0882142857142857,
+        "net kills": 3.103448275862069,
+        "net pit NPCs": 2.689655172413793,
+        "win points": -0.3706896551724132,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "run a flag for a backup": {
+        "cases": 2,
+        "matches": 2,
+        "energy": 59.5,
+        "energy 60 s before": 50.0,
+        "started at": 89.63000000000001,
+        "the 60 s before": 0.4850000000000021,
+        "flags": 0.20499999999999996,
+        "net kills": 1.5,
+        "net pit NPCs": 0.5,
+        "win points": 4.4449999999999985,
+        "split deaths": null,
+        "NPCs taken": null
+       },
+       "fall back and reset": {
+        "cases": 4,
+        "matches": 4,
+        "energy": 70.75,
+        "energy 60 s before": 64.5,
+        "started at": 94.065,
+        "the 60 s before": 0.2324999999999966,
+        "flags": -0.22,
+        "net kills": 6.75,
+        "net pit NPCs": 2.75,
+        "win points": 3.582500000000005,
+        "split deaths": null,
+        "NPCs taken": null
+       }
+      }
+     },
+     "lowest third against highest": {
+      "win points": -0.578471968709257,
+      "the 60 s before": -2.2372151238591904
+     }
+    },
+    "how many monks": {
+     "one monk": {
+      "stay and kill": {
+       "cases": 50,
+       "matches": 49,
+       "energy": 52.552,
+       "energy 60 s before": 55.11777777777778,
+       "started at": 89.776,
+       "the 60 s before": 5.410999999999998,
+       "flags": 0.02189189189189189,
+       "net kills": 3.04,
+       "net pit NPCs": 2.54,
+       "win points": 2.996599999999999,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 26,
+       "matches": 26,
+       "energy": 56.03846153846154,
+       "energy 60 s before": 57.156000000000006,
+       "started at": 91.03615384615384,
+       "the 60 s before": 7.882307692307691,
+       "flags": 0.172,
+       "net kills": 2.1923076923076925,
+       "net pit NPCs": 2.576923076923077,
+       "win points": -2.733461538461538,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push their flagger": {
+       "cases": 1,
+       "matches": 1,
+       "energy": 29.0,
+       "energy 60 s before": 40.0,
+       "started at": 96.88,
+       "the 60 s before": 7.140000000000002,
+       "flags": 1.01,
+       "net kills": 4.0,
+       "net pit NPCs": 3.0,
+       "win points": 3.1200000000000006,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 2,
+       "matches": 2,
+       "energy": 41.0,
+       "energy 60 s before": 43.55,
+       "started at": 93.445,
+       "the 60 s before": 5.065000000000008,
+       "flags": 1.4849999999999999,
+       "net kills": 5.5,
+       "net pit NPCs": 2.5,
+       "win points": 5.359999999999998,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 3,
+       "matches": 3,
+       "energy": 62.833333333333336,
+       "energy 60 s before": 59.166666666666664,
+       "started at": 96.63333333333334,
+       "the 60 s before": 4.949999999999996,
+       "flags": -0.26333333333333336,
+       "net kills": 8.666666666666666,
+       "net pit NPCs": 4.0,
+       "win points": 1.9833333333333332,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "two monks": {
+      "stay and kill": {
+       "cases": 44,
+       "matches": 42,
+       "energy": 54.536363636363646,
+       "energy 60 s before": 55.665909090909096,
+       "started at": 86.5443181818182,
+       "the 60 s before": 6.000227272727273,
+       "flags": -0.07729729729729731,
+       "net kills": 2.8181818181818183,
+       "net pit NPCs": 2.727272727272727,
+       "win points": -0.17159090909091113,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 24,
+       "matches": 24,
+       "energy": 57.725,
+       "energy 60 s before": 58.258333333333326,
+       "started at": 84.56375,
+       "the 60 s before": 5.7479166666666694,
+       "flags": -0.0082608695652174,
+       "net kills": 3.875,
+       "net pit NPCs": 3.2083333333333335,
+       "win points": 1.1529166666666646,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 4,
+       "matches": 4,
+       "energy": 56.3,
+       "energy 60 s before": 56.75,
+       "started at": 94.4375,
+       "the 60 s before": 0.8224999999999982,
+       "flags": -0.020000000000000018,
+       "net kills": 4.0,
+       "net pit NPCs": 2.5,
+       "win points": 2.4024999999999963,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 5,
+       "matches": 5,
+       "energy": 58.220000000000006,
+       "energy 60 s before": 61.56,
+       "started at": 96.10600000000001,
+       "the 60 s before": 4.534000000000001,
+       "flags": -0.148,
+       "net kills": 3.6,
+       "net pit NPCs": 3.4,
+       "win points": 2.3219999999999996,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     },
+     "three or more": {
+      "stay and kill": {
+       "cases": 17,
+       "matches": 17,
+       "energy": 52.68235294117647,
+       "energy 60 s before": 54.10588235294118,
+       "started at": 88.77882352941178,
+       "the 60 s before": 0.43941176470588345,
+       "flags": -0.034375,
+       "net kills": 4.0588235294117645,
+       "net pit NPCs": 3.6470588235294117,
+       "win points": 9.980588235294116,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "push into their base for NPCs": {
+       "cases": 10,
+       "matches": 10,
+       "energy": 60.379999999999995,
+       "energy 60 s before": 59.529999999999994,
+       "started at": 94.09700000000001,
+       "the 60 s before": 9.344000000000001,
+       "flags": -0.3422222222222222,
+       "net kills": 4.5,
+       "net pit NPCs": 3.4,
+       "win points": -1.1329999999999996,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "run a flag for a backup": {
+       "cases": 1,
+       "matches": 1,
+       "energy": 63.1,
+       "energy 60 s before": 50.0,
+       "started at": 97.17,
+       "the 60 s before": -0.7600000000000051,
+       "flags": 1.51,
+       "net kills": 3.0,
+       "net pit NPCs": 0.0,
+       "win points": 0.8299999999999974,
+       "split deaths": null,
+       "NPCs taken": null
+      },
+      "fall back and reset": {
+       "cases": 2,
+       "matches": 2,
+       "energy": 52.3,
+       "energy 60 s before": 53.6,
+       "started at": 87.3,
+       "the 60 s before": 17.709999999999997,
+       "flags": -0.58,
+       "net kills": 4.5,
+       "net pit NPCs": 2.0,
+       "win points": -2.7249999999999996,
+       "split deaths": null,
+       "NPCs taken": null
+      }
+     }
+    }
+   }
+  }
+ },
+ "not read": {},
+ "split holds with no monk on the split (no energy to read)": 5506,
+ "danger zone both ways": {
+  "cases": 1882,
+  "cuts": [
+   56.0,
+   65.0
+  ],
+  "cells": {
+   "in the zone, monks under 56": {
+    "cases": 147,
+    "stayed": 1.0,
+    "deaths": 0.17006802721088435,
+    "their deaths": 3.1360544217687076,
+    "win points of the stays": 1.5070748299319725
+   },
+   "in the zone, monks 56 to 65": {
+    "cases": 111,
+    "stayed": 0.990990990990991,
+    "deaths": 0.08108108108108109,
+    "their deaths": 3.3603603603603602,
+    "win points of the stays": -0.37018181818181867
+   },
+   "in the zone, monks 65 or more": {
+    "cases": 57,
+    "stayed": 1.0,
+    "deaths": 0.12280701754385964,
+    "their deaths": 2.8771929824561404,
+    "win points of the stays": 1.5624561403508777
+   },
+   "outside the zone, monks under 56": {
+    "cases": 480,
+    "stayed": 0.9333333333333333,
+    "deaths": 0.11458333333333333,
+    "their deaths": 2.152083333333333,
+    "win points of the stays": -0.3859821428571437
+   },
+   "outside the zone, monks 56 to 65": {
+    "cases": 487,
+    "stayed": 0.9342915811088296,
+    "deaths": 0.07186858316221766,
+    "their deaths": 1.9733059548254621,
+    "win points of the stays": 0.6517362637362631
+   },
+   "outside the zone, monks 65 or more": {
+    "cases": 600,
+    "stayed": 0.9216666666666666,
+    "deaths": 0.058333333333333334,
+    "their deaths": 1.92,
+    "win points of the stays": -0.29869801084991
+   }
+  }
+ },
+ "priced_by": {
+  "the win model": 52740
+ }
+}

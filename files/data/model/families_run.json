@@ -1,0 +1,281 @@
+{
+ "about": "The families job (tools/golden/families.sh): every counted match, and the games kept as tests only (`tests_only` of `matches`), read by the engine, its gates, and the cases.py reports whose files sit beside this one. Read by the learning report's section \"The families: each held-out test\" and by the model page.",
+ "commit": "b71da41",
+ "branch": "r11-join",
+ "matches": 1009,
+ "moments": 47255,
+ "errors": 0,
+ "tests_only": 3,
+ "plays": 60937,
+ "key": {
+  "line": "The review key: 1 FAIL, 331 classic, pass, 15 history, does not hold (reported; blocks nothing), 159 history, holds, 396 no check (not marked, or nothing to test), 23 none, holds, 27 visible, holds, 5 weak, holds",
+  "classic_pass": 331,
+  "classic_fail": 1,
+  "gate": "The gate: 1 Classic rows fail, 1 of them owed, 0 not owed -> the gate passes",
+  "owed": [
+   "g2-2c76-missed-1: owed by round 11's two groups (PLAN 8 item 2; R-1190), since 2026-12-13; passes (Team v BcS, Solitude 12:49 (R-1159): 'At 12:49, Team has a mainteam at front door, and a split out back, with Mes/A just kind of standing in the middle.')",
+   "g2-5061-missed-1: owed by round 11's two groups (PLAN 8 item 2; R-1190): met by the two-groups record holding the two groups, three and four, not by a split play (R-1209), since 2026-12-13; fails (Men v NwAy, Weeping Stone 11:00 (R-1159): 'At 11:00, NwAy has a mainteam of 3 and a split of 4.')",
+   "g2-457b-missed-1: owed by round 11's two groups (PLAN 8 item 2; R-1190), since 2026-12-13; passes (SKT v NwAy, Solitude 12:54 (R-1159): 'SKT has a clear split of 3 at backdoor and clear mainteam at NwAy's Frontdoor.')",
+   "g2-572c-missed-1: owed by round 11's two groups (PLAN 8 item 2; R-1190), since 2026-12-13; passes (Men v hold, Meditation 14:13 (R-1159): 'Men has a split of 3 in hold's base; and mainteam of 5 at hold's backdoor area.')",
+   "g2-c553-missed-1: owed by round 11's two groups (PLAN 8 item 2; R-1190), since 2026-12-13; passes (ohno v One 11:26 to 13:16 (R-1163): ohno's Ranger and Ritualist on One's side after the push is driven out: 'That is a split.')",
+   "f1-c19f-10: owed by step 4d (R-1188: NwAy's back-door four a split from about 3:50), since 2026-12-14; passes (Men v NwAy, Corrupted 3:50 (R-1188): 'it's about 3:50 (when they are at backdoor and mainteam falls out front door).')",
+   "f1-9b5c-29-name: owed by round 11's set-off build (PLAN 8 item 1), since 2026-12-15; passes (HC v Team, Imperial 10:24 to 10:57 (R-1199): '1. That is a single run.' Told today as 'Team double run'.)",
+   "g2-6aaa-single-1: owed by round 11's set-off build (PLAN 8 item 1), since 2026-12-15; passes (Book v Crew, Jade 12:18 to 12:50 (R-1199): 'Single run.' Told today as 'Crew double run'.)",
+   "g2-1cb7-single-1: owed by round 11's set-off build (PLAN 8 item 1), since 2026-12-15; passes (ohno v Fun, Solitude 2:41 to 3:35 (R-1199): 'Single run.' Told today as 'ohno double run'.)",
+   "s1-21-join: owed by round 11's defenders record (PLAN 8 item 2), since 2026-12-15; passes (NwAy v Men, Corrupted 11:48 (R-441): 'This was a join of defense that lead to and even 4v4.' Passes on main; told a collapse on round 10's item 5.)",
+   "w1p2-8bf4-638-double: owed by round 11's set-off build (PLAN 8 item 1), since 2026-12-15; passes (hdm v hook, Uncharted 6:38 to 7:26 (R-472): hook's Mesmer leaves a split that goes on and runs the next flag: a hook double run. Told today as 'hook single run (Mesmer)'.)"
+  ],
+  "owed_now_passing": [
+   "g2-2c76-missed-1",
+   "g2-457b-missed-1",
+   "g2-572c-missed-1",
+   "g2-c553-missed-1",
+   "f1-c19f-10",
+   "f1-9b5c-29-name",
+   "g2-6aaa-single-1",
+   "g2-1cb7-single-1",
+   "s1-21-join",
+   "w1p2-8bf4-638-double"
+  ],
+  "failing_not_owed": []
+ },
+ "truths": {
+  "hold": 15,
+  "fail": 0,
+  "not_clear": 0,
+  "too_few": 0,
+  "failing": []
+ },
+ "digest": {
+  "lines": [
+   "the valued measures (dmg_v_usual, strip_value, strip_right, hex_right) differ in 566 of the 1009: 00331085, 00410f95, 0121638f, 01b33948, 01e26c63, 021c32e2, 023475ba, 02380efc, 029c0e7c, 037870de, 0408be72, 041fd700, 0426f3a7, 04a72e8e, 04befe7e, 05027b01, 05302d96, 05d64802, 0625a9e9, 064d60c1; the values file is the digest's, so they moved for another cause",
+   "measures whose values moved, over every match: baits, blind_attacks, blind_def_secs, blind_front_secs, blind_secs, castprev, cripple_secs, dazed_casts, degen, disable, disrupt_right, dmg, dmg_on_front, dmg_v_usual, drain, drain_on_monks, escapes_ready, focus, ground_back, healer_share, hex_removed, hex_right, hex_secs, interrupts, interrupts_on_healers, into_ready, intr_missed_share, intr_slow_share, intr_tried, kite, knockdowns, knockdowns_on_casting, npc_dmg, npc_heal, off_shield, res_first_s, res_stopped_share, res_tried, spike_kill_share, spike_spread, spikes, spikes_on_healers, strip_right, strip_value, strips, strips_wasted, water_share"
+  ],
+  "agrees": false,
+  "made_again": true,
+  "records_moved": false
+ },
+ "gates_failed": [],
+ "steps": {
+  "read-0": {
+   "ended": 0,
+   "seconds": 293,
+   "gb": 0.6
+  },
+  "read-1": {
+   "ended": 0,
+   "seconds": 351,
+   "gb": 0.6
+  },
+  "read-2": {
+   "ended": 0,
+   "seconds": 393,
+   "gb": 0.7
+  },
+  "read-3": {
+   "ended": 0,
+   "seconds": 390,
+   "gb": 0.6
+  },
+  "read-4": {
+   "ended": 0,
+   "seconds": 534,
+   "gb": 0.6
+  },
+  "read-5": {
+   "ended": 0,
+   "seconds": 576,
+   "gb": 0.6
+  },
+  "read-6": {
+   "ended": 0,
+   "seconds": 398,
+   "gb": 0.6
+  },
+  "read-7": {
+   "ended": 0,
+   "seconds": 427,
+   "gb": 0.7
+  },
+  "read-8": {
+   "ended": 0,
+   "seconds": 304,
+   "gb": 0.6
+  },
+  "read-9": {
+   "ended": 0,
+   "seconds": 496,
+   "gb": 0.6
+  },
+  "read-10": {
+   "ended": 0,
+   "seconds": 558,
+   "gb": 0.6
+  },
+  "read-11": {
+   "ended": 0,
+   "seconds": 565,
+   "gb": 0.6
+  },
+  "read-12": {
+   "ended": 0,
+   "seconds": 530,
+   "gb": 0.6
+  },
+  "read-13": {
+   "ended": 0,
+   "seconds": 388,
+   "gb": 0.6
+  },
+  "read-14": {
+   "ended": 0,
+   "seconds": 330,
+   "gb": 0.7
+  },
+  "read-15": {
+   "ended": 0,
+   "seconds": 531,
+   "gb": 0.7
+  },
+  "moments": {
+   "ended": 0,
+   "seconds": 272,
+   "gb": 0.2
+  },
+  "store": {
+   "ended": 0,
+   "seconds": 49,
+   "gb": 4.0
+  },
+  "key": {
+   "ended": 0,
+   "seconds": 11,
+   "gb": 2.6
+  },
+  "truths": {
+   "ended": 0,
+   "seconds": 33,
+   "gb": 3.3
+  },
+  "digest": {
+   "ended": 1,
+   "seconds": 93,
+   "gb": 5.2
+  },
+  "digest-make": {
+   "ended": 0,
+   "seconds": 92,
+   "gb": 5.2
+  },
+  "pressure-part-0": {
+   "ended": 0,
+   "seconds": 217,
+   "gb": 2.6
+  },
+  "pressure-part-1": {
+   "ended": 0,
+   "seconds": 315,
+   "gb": 2.6
+  },
+  "pressure-part-2": {
+   "ended": 0,
+   "seconds": 256,
+   "gb": 2.6
+  },
+  "pressure-part-3": {
+   "ended": 0,
+   "seconds": 191,
+   "gb": 2.6
+  },
+  "ladder": {
+   "ended": 0,
+   "seconds": 102,
+   "gb": 2.7
+  },
+  "test": {
+   "ended": 0,
+   "seconds": 219,
+   "gb": 3.0
+  },
+  "numbers": {
+   "ended": 0,
+   "seconds": 155,
+   "gb": 3.0
+  },
+  "main-fight": {
+   "ended": 0,
+   "seconds": 92,
+   "gb": 2.9
+  },
+  "splits": {
+   "ended": 0,
+   "seconds": 101,
+   "gb": 3.0
+  },
+  "pushes": {
+   "ended": 0,
+   "seconds": 78,
+   "gb": 2.7
+  },
+  "held": {
+   "ended": 0,
+   "seconds": 107,
+   "gb": 2.7
+  },
+  "res": {
+   "ended": 0,
+   "seconds": 110,
+   "gb": 3.0
+  },
+  "opening": {
+   "ended": 0,
+   "seconds": 116,
+   "gb": 2.7
+  },
+  "handoff": {
+   "ended": 0,
+   "seconds": 115,
+   "gb": 3.0
+  },
+  "accounts": {
+   "ended": 0,
+   "seconds": 131,
+   "gb": 3.1
+  },
+  "split-at-all": {
+   "ended": 0,
+   "seconds": 131,
+   "gb": 3.5
+  },
+  "energy": {
+   "ended": 0,
+   "seconds": 132,
+   "gb": 4.4
+  },
+  "excuse": {
+   "ended": 0,
+   "seconds": 19,
+   "gb": 2.7
+  },
+  "positions": {
+   "ended": 0,
+   "seconds": 44,
+   "gb": 4.0
+  },
+  "attempts": {
+   "ended": 0,
+   "seconds": 70,
+   "gb": 4.0
+  },
+  "pressure": {
+   "ended": 0,
+   "seconds": 23,
+   "gb": 2.6
+  },
+  "execution": {
+   "ended": 0,
+   "seconds": 448,
+   "gb": 3.2
+  }
+ }
+}

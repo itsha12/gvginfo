@@ -1,0 +1,163 @@
+The digest of the plays differs from HEAD: the plays themselves moved (a change to the readings), so the report files below differ in substance too.
+The report files against HEAD: 18 differ.
+  data/model/account_cases.json: 17,159 values; 0 fractions differ beyond the sixth digit only (largest 2.0e+00 of the value); DIFFERENT: 1456 words, 859 whole numbers, 2771 fractions, 3791 values in one file only
+      /games/a8ba43a8-7703-5131-a6ce-9e274fbd3ac4/1/usual/calls/one defender/nearest/0/0/0: 'Book' in HEAD, 'push' in this run
+      /games/b870f84e-b838-5f2a-ae83-b1e25499d9ee/1/usual/calls/add one/nearest/2/3: 'https://gvg.report/report/c06f6b5d-66e4-5023-aa03-3444f5ad5b57#map' in HEAD, 'https://gvg.report/report/a09cd678-2832-515f-a998-cf240fed8190#map' in this run
+      /games/572c2f95-b108-5dea-a98d-e7f39ae64514/10/usual/calls/mirror/nearest/0/3: 'https://gvg.report/report/51f98f7f-7516-51fa-a7db-748fe1d61aa6#map' in HEAD, 'https://gvg.report/report/bda542c7-57d7-565c-a061-56f8ba84df74#map' in this run
+      /games/15a20f7a-0112-519a-a5f9-797a6822bf1b/1/usual/calls/a collapse/nearest/1/0/0: 'Apes' in HEAD, 'hook' in this run
+      /games/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a/6/moved/60/quiet: False in HEAD, True in this run
+      /games/9b5cdf62-edce-5ca9-a6a4-c02d48c7eb96/16/usual/calls/mirror/nearest/1/3: 'https://gvg.report/report/e0b7d8e2-171b-535e-a4e9-b873121ab593#map' in HEAD, 'https://gvg.report/report/7d636b3e-ae88-511c-a3a8-f46f2e8ec23e#map' in this run
+      /games/d492aa6c-a12b-5bce-a5ec-9ada965676f0/5/id: 'd492aa6c-push_flagger-1-762-64' in HEAD, 'd492aa6c-push_flagger-1-762-71' in this run
+      /games/15a20f7a-0112-519a-a5f9-797a6822bf1b/2/usual/calls/mirror/nearest/1/1: '0:08' in HEAD, '3:28' in this run
+  data/model/attempts_cases.json: 688 values; 4 fractions differ beyond the sixth digit only (largest 8.1e-01 of the value); DIFFERENT: 0 words, 63 whole numbers, 211 fractions, 72 values in one file only
+      /tables/D-heal/missed (and not taken by anyone else)/1: 4688 in HEAD, 4687 in this run
+      /parts/H1. On the spikes and bursts | a burst: a strip took a prot or heal that landed during it/against_all/without/0: 9185 in HEAD, 9184 in this run
+      /tables/D-interrupt/no chance either way/0: 6385 in HEAD, 6384 in this run
+      /parts/H1. On the spikes and bursts | Deep Wound carried and not on him in time (R-751)/with/0: 14774 in HEAD, 14772 in this run
+      /parts/H1. On the spikes and bursts | Deep Wound carried and not on him in time (R-751)/without/0: 12027 in HEAD, 12026 in this run
+      /tables/D-strip/no chance either way/1: 26827 in HEAD, 26824 in this run
+      /tables/D-prot/missed (and not taken by anyone else)/1: 6945 in HEAD, 6944 in this run
+      /thrown/rows/Aegis coming during it, against targets still alive/against/0: 23081 in HEAD, 23076 in this run
+  data/model/energy_cases.json: 4,470 values; 0 fractions differ beyond the sixth digit only (largest 2.0e+00 of the value); DIFFERENT: 0 words, 466 whole numbers, 1897 fractions, 3000 values in one file only
+      /decisions/7. The answer to their split (our own monks only, R-688: every living backline monk of the team, since the defenders are the call)/our team's monks/lowest monk/bands/50 to 64/as many as the split or more/matches: 321 in HEAD, 303 in this run
+      /decisions/10. After a wipe/our monks in the fight/lowest monk/bands/56 to 67/stay and kill/cases: 21 in HEAD, 39 in this run
+      /decisions/2. Our flag just in, their run still on its way: run again or not (from our cap; their monks only, R-693)/their monks in the fight/how many monks/one monk/a runner out/matches: 36 in HEAD, 32 in this run
+      /decisions/10. After a wipe/our monks in the fight/lowest monk/bands/under 56/stay and kill/matches: 26 in HEAD, 44 in this run
+      /decisions/5. Up a player or more at the main fight (not a family, R-557: context)/their monks in the fight/average/bands/under 48/stay and kill/cases: 552 in HEAD, 660 in this run
+      /decisions/10. After a wipe/our monks in the fight/lowest monk/bands/56 to 67/push into their base for NPCs/cases: 17 in HEAD, 24 in this run
+      /decisions/7. The answer to their split (our own monks only, R-688: every living backline monk of the team, since the defenders are the call)/our team's monks/how many monks/one monk/fewer defenders than the split, 20 s in/matches: 50 in HEAD, 48 in this run
+      /decisions/1. The answer to their flag run (their monks only, R-688)/their monks in the fight/average/bands/under 54/no runner out yet/matches: 463 in HEAD, 458 in this run
+  data/model/excuse_cases.json: 104 values; 0 fractions differ beyond the sixth digit only (largest 2.3e-01 of the value); DIFFERENT: 8 words, 14 whole numbers, 24 fractions, 0 values in one file only
+      /moments/midline out/1/rid: '70134991-57bc-5b1d-a499-e6d242bb35af' in HEAD, '7cb3ef17-7a51-54de-aa0f-2b41f2bd6f9e' in this run
+      /moments/midline out/3/sentence: '27:06 to 27:51 hold does not kill: Stand Mes was out for 14 of 26 s (lowest 2; the minute before is not read).' in HEAD, '8:00 to 8:45 Chew does not kill: Water Ele was out for 22 of 44 s (lowest 0; the minute before is not read); the other 2 midline were not 
+      /moments/midline out/3/rid: 'c1fb82ff-3538-5a02-a2d4-3ab9d54765d8' in HEAD, '90f6bf08-15cd-5e38-aa98-23e1837b79e0' in this run
+      /moments/midline out/2/sentence: '8:00 to 8:45 Chew does not kill: Water Ele was out for 22 of 44 s (lowest 0; the minute before is not read); the other 2 midline were not out.' in HEAD, '22:26 to 23:11 DUM does not kill: Necromancer was out for 28 of 46 s (lowest 2; over the 60 s before he we
+      /moments/midline out/2/rid: '90f6bf08-15cd-5e38-aa98-23e1837b79e0' in HEAD, '70134991-57bc-5b1d-a499-e6d242bb35af' in this run
+      /moments/midline out/4/rid: 'd26a7f5c-428f-5b34-a25c-11b4dcb407be' in HEAD, 'c1fb82ff-3538-5a02-a2d4-3ab9d54765d8' in this run
+      /moments/midline out/4/sentence: '6:42 to 7:04 DMG does not kill: Necromancer 1 was out for 12 of 24 s (lowest 5; over the 60 s before he went from 66 to 12: spent 55 on casts, had 0 taken, and 1 came back); the other 3 midline were not out.' in HEAD, '27:06 to 27:51 hold does not kill: Stand 
+      /moments/midline out/1/sentence: '22:26 to 23:11 DUM does not kill: Necromancer was out for 28 of 46 s (lowest 2; over the 60 s before he went from 49 to 2: spent 100 on casts, had 0 taken, and 53 came back); the other 2 midline were not out.' in HEAD, '13:28 to 14:24 Fun does not kill: Fire E
+  data/model/execution_cases.json: 29,588 values; 0 fractions differ beyond the sixth digit only (largest 2.0e+00 of the value); DIFFERENT: 202 words, 5024 whole numbers, 14385 fractions, 98 values in one file only
+      /x3/readings/numbers, down/own/spike_kill_share/net kills 90/verdict: 'marks the situation' in HEAD, 'passes' in this run
+      /readings/split, the defence/own/dazed_casts/win points 90/clear: '-' in HEAD, '' in this run
+      /readings/split, the split's side/own/hex_removed/win points 90/clear: '' in HEAD, '+' in this run
+      /x3/readings/flagger pushed/their/res_stopped_share/win points 90/before: None in HEAD, -3.198082437275987 in this run
+      /x3/readings/held in its base/own/baits/win points 90/verdict: 'reads backwards' in HEAD, 'fails' in this run
+      /x3/readings/flagger pushed/own/dmg/net kills 90/verdict: 'fails' in HEAD, 'passes' in this run
+      /readings/push on a flagger/their/disable/net kills 90/clear: '' in HEAD, '-' in this run
+      /readings/held in its base/own/npc_heal/win points 90/clear: '' in HEAD, '+' in this run
+  data/model/flag_cases.json: 2,980 values; 1 fractions differ beyond the sixth digit only (largest 2.0e+00 of the value); DIFFERENT: 39 words, 963 whole numbers, 1696 fractions, 109 values in one file only
+      /advice_was/Their single run; they hold the stand; 15 s after their runner set off/send a runner/look at/0/said: 'hold single run (Earth Ele); RACK stays' in HEAD, 'hold single run (Earth Ele); RACK single run (Air Ele 2, handing it to Rit/Para)' in this run
+      /advice_was/Their single run; we hold the stand; 15 s after their runner set off/send a runner/look at/1/call: 'a runner sent by now' in HEAD, 'no runner yet' in this run
+      /advice_test/our flag just in, theirs still coming: run again, read 15 s after our cap, 60 s on/pre/verdict: 'no clear difference' in HEAD, 'better' in this run
+      /advice_test/their run, our answer read at 30 s, 60 s on/pre/verdict: 'no clear difference' in HEAD, 'better' in this run
+      /advice_was/Their single run; we hold the stand; 15 s after their runner set off/hold off/look at/2/rid: 'd492aa6c-a12b-5bce-a5ec-9ada965676f0' in HEAD, '572c2f95-b108-5dea-a98d-e7f39ae64514' in this run
+      /advice_was/Their single run; we hold the stand; 15 s after their runner set off/hold off/look at/1/said: 'RACK single run (Hammer); 옷옷옷옷 single run (8 Monk)' in HEAD, 'cope single run (Hammer A); HC stays' in this run
+      /advice_was/Their single run; we hold the stand; 15 s after their runner set off/send a runner/look at/2/rid: 'c19f13e3-7c93-5ea8-ae4c-16f2d75104da' in HEAD, '572c2f95-b108-5dea-a98d-e7f39ae64514' in this run
+      /advice_was/Their single run; they hold the stand; 15 s after their runner set off/hold off/look at/2/rid: 'e2ee084e-06d5-5e45-a0ac-8d7e02a8eec2' in HEAD, '4f645fbd-0559-5978-ac3b-7283366eb358' in this run
+  data/model/flag_ladder.json: 865 values; 0 fractions differ beyond the sixth digit only (largest 1.5e+00 of the value); DIFFERENT: 0 words, 277 whole numbers, 484 fractions, 0 values in one file only
+      /grid/They hold the stand; from the read; read 15; window 60/sent: 386 in HEAD, 398 in this run
+      /ladder/We hold the stand: every case/45 to 90 s after/cases: 586 in HEAD, 581 in this run
+      /grid/We hold the stand; from the read; read 45; window 180/not: 852 in HEAD, 828 in this run
+      /ladder/We hold the stand: where their flag got in/later than 90 s, or never/cases: 464 in HEAD, 463 in this run
+      /ladder/We hold the stand: where their flag got in/steps/15 to 30 s after against 30 to 45 s after/their flag holds, s fewer/4: 247 in HEAD, 243 in this run
+      /ladder/They hold the stand: where their flag got in/steps/15 to 30 s after against 30 to 45 s after/their flag holds, s fewer/4: 128 in HEAD, 136 in this run
+      /grid/We hold the stand; from the read; read 30; window 60/sent: 249 in HEAD, 246 in this run
+      /grid/They hold the stand; from the read; read 45; window 60/tally/3: 70 in HEAD, 69 in this run
+  data/model/handoff_cases.json: 2,397 values; 0 fractions differ beyond the sixth digit only (largest 1.1e+00 of the value); DIFFERENT: 0 words, 34 whole numbers, 166 fractions, 0 values in one file only
+      /checks/C2 ... the team loses a player in the 90 s more often/n/1: 276 in HEAD, 277 in this run
+      /checks/C1 with the stand ours, a flag run to the stand on the frontliner is returned more often than one handed on before it/n/0: 701 in HEAD, 700 in this run
+      /holding/by build/Hammer/cases: 7 in HEAD, 6 in this run
+      /priced_by/the win model: 18691 in HEAD, 18652 in this run
+      /frontliner/we do not hold the stand/run to the stand on the frontliner/cases: 1181 in HEAD, 1178 in this run
+      /checks/E1 a flag held on the Mes/A costs more NPCs in the three minutes from the hold than one held on the stand mesmer/n/0: 23 in HEAD, 22 in this run
+      /frontliner/we hold the stand at the pickup/never stood at the stand/matches: 148 in HEAD, 143 in this run
+      /frontliner/we hold the stand at the pickup/handed on before the stand/cases: 276 in HEAD, 277 in this run
+  data/model/held_cases.json: 175 values; 0 fractions differ beyond the sixth digit only (largest 1.7e+00 of the value); DIFFERENT: 0 words, 27 whole numbers, 115 fractions, 0 values in one file only
+      /checks/H3 held two or more down, a player dies more often than level or up/n/1: 1384 in HEAD, 1374 in this run
+      /checks/H4 the base res near when the hold begins, the hold is shorter than with the res far/n/0: 408 in HEAD, 411 in this run
+      /as_it_fell/level or up in players/held to the base res/matches: 141 in HEAD, 140 in this run
+      /counts/it breaks out/holds: 424 in HEAD, 414 in this run
+      /as_it_fell/level or up in players/it breaks out/matches: 219 in HEAD, 218 in this run
+      /as_it_fell/level or up in players/the hold ends otherwise/matches: 544 in HEAD, 547 in this run
+      /checks/H5 the base res near, a pit NPC is lost less often than with the res far/n/0: 408 in HEAD, 411 in this run
+      /checks/H4 the base res near when the hold begins, the hold is shorter than with the res far/n/1: 1639 in HEAD, 1633 in this run
+  data/model/main_fight_cases.json: 799 values; 0 fractions differ beyond the sixth digit only (largest 1.9e+00 of the value); DIFFERENT: 8 words, 235 whole numbers, 489 fractions, 67 values in one file only
+      /like_spots/Down at the main fight, their split in our base/calls/collapse on the split/reads: 'no clear difference' in HEAD, 'better' in this run
+      /checks/M5 a collapse on their split: they lose a player more often than when nobody is added (90 s)/reads: 'not clear' in HEAD, 'HOLDS' in this run
+      /advice_test/Down at the main fight, their split in our base/60/pre/verdict: 'worse' in HEAD, 'no clear difference' in this run
+      /advice_test/Down at the main fight, our split out/60/v/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /advice_test/Down at the main fight, our split out/90/end/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /advice_test/Up at the main fight, their split in our base/180/end/verdict: 'no clear difference' in HEAD, 'worse' in this run
+      /advice_test/Up at the main fight, their split in our base/180/v/verdict: 'no clear difference' in HEAD, 'worse' in this run
+      /advice_test/Up at the main fight, their split in our base/90/v/verdict: 'no clear difference' in HEAD, 'better' in this run
+  data/model/numbers_cases.json: 550 values; 0 fractions differ beyond the sixth digit only (largest 1.9e+00 of the value); DIFFERENT: 5 words, 163 whole numbers, 315 fractions, 36 values in one file only
+      /advice_test/Down on numbers from a runner away or players on the way/180/pre/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /advice_test/Down on numbers from a runner away or players on the way/60/v/verdict: 'worse' in HEAD, 'no clear difference' in this run
+      /advice_test/Down on numbers from kills/60/pre/verdict: 'no clear difference' in HEAD, 'worse' in this run
+      /advice_test/Down on numbers from a runner away or players on the way/60/pre/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /advice_test/Down on numbers from a runner away or players on the way/90/pre/verdict: 'no clear difference' in HEAD, 'better' in this run
+      /advice_test/Up on numbers from kills/90/advice/fall back and reset: 97 in HEAD, 165 in this run
+      /as_it_fell/Up on numbers from kills/run a flag for a backup/matches: 119 in HEAD, 190 in this run
+      /advice_test/Up on numbers from kills/60/tally/clear advice: 627 in HEAD, 761 in this run
+  data/model/opening_cases.json: 1,601 values; 2 fractions differ beyond the sixth digit only (largest 2.0e+00 of the value); DIFFERENT: 7 words, 280 whole numbers, 665 fractions, 2 values in one file only
+      /responders/4/0: 'Water Ele' in HEAD, 'Stand Mes' in this run
+      /like_spots/3. eight at the stand with a flag: hold, or cap without holding/test 5:00/v/verdict: 'no clear difference' in HEAD, 'better' in this run
+      /calls/split in the first 3:00/results/chance of winning at 5:00/reads: 'worse' in HEAD, 'no clear difference' in this run
+      /calls/they bring no flag: cap ours at once/results/chance of winning at 5:00/reads: 'no clear difference' in HEAD, 'better' in this run
+      /like_spots/4. a first flag brought up, no split: hand it on or keep it/test 5:00/end/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /like_spots/3. eight at the stand with a flag: hold, or cap without holding/worth 5:00/reads: 'no clear difference' in HEAD, 'better' in this run
+      /like_spots/3. at the stand with a flag, no split: hold it 15 s or more, or cap without holding/test 5:00/end/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /as_it_fell/6 a split/their flag on their usual split response/cases: 16 in HEAD, 14 in this run
+  data/model/positions_cases.json: 17 values; 0 fractions differ beyond the sixth digit only (largest 6.9e-03 of the value); DIFFERENT: 0 words, 3 whole numbers, 3 fractions, 0 values in one file only
+      /kinds/the attack's frontline snared/without/0: 45079 in HEAD, 45071 in this run
+      /matches: 1007 in HEAD, 1006 in this run
+      /attempts: 48508 in HEAD, 48500 in this run
+      /kinds/the attack's frontline snared/range/0: -14.628086866308204 in HEAD, -14.527653709950105 in this run
+      /kinds/the attack's frontline snared/range/1: -11.590350975292589 in HEAD, -11.607146920550866 in this run
+      /kinds/the attack's frontline snared/difference: -13.10611418710601 in HEAD, -13.106740405755904 in this run
+  data/model/pressure_cases.json: 1,141 values; 0 fractions differ beyond the sixth digit only (largest 1.3e-02 of the value); DIFFERENT: 0 words, 158 whole numbers, 48 fractions, 0 values in one file only
+      /rows/119/attempts: 3801 in HEAD, 3800 in this run
+      /rows/157/attempts: 18592 in HEAD, 18589 in this run
+      /rows/105/attempts: 21512 in HEAD, 21503 in this run
+      /rows/78/attempts: 2912 in HEAD, 2911 in this run
+      /rows/125/attempts: 27784 in HEAD, 27774 in this run
+      /rows/77/attempts: 4414 in HEAD, 4412 in this run
+      /rows/141/attempts: 56115 in HEAD, 56094 in this run
+      /rows/61/attempts: 17286 in HEAD, 17282 in this run
+  data/model/push_cases.json: 617 values; 0 fractions differ beyond the sixth digit only (largest 2.0e+00 of the value); DIFFERENT: 1 words, 128 whole numbers, 446 fractions, 0 values in one file only
+      /checks/U11 a push brings more kills in the 90 s/reads: 'not clear' in HEAD, 'HOLDS' in this run
+      /their_runs/two or more players, no runner of ours/matches: 81 in HEAD, 93 in this run
+      /checks/U3 a flagger who dies under the push: the flag is stopped more often/n/0: 88 in HEAD, 130 in this run
+      /checks/U13 a team that pushes is split on more often in the 90 s/n/1: 3332 in HEAD, 3318 in this run
+      /their_runs/one player, a runner of ours/runs: 137 in HEAD, 145 in this run
+      /counts/one player/pushes: 619 in HEAD, 651 in this run
+      /checks/U5 a push that stops the flag leaves the pushers better off in flags 90 s on/n/0: 260 in HEAD, 333 in this run
+      /checks/U11b ... and the same teams were already killing more in the 60 s before (if so, the kills mark the spot)/n/0: 406 in HEAD, 445 in this run
+  data/model/res_cases.json: 9,876 values; 1 fractions differ beyond the sixth digit only (largest 1.9e+00 of the value); DIFFERENT: 501 words, 802 whole numbers, 761 fractions, 75 values in one file only
+      /danger/calls/257/teams/0: 'RV' in HEAD, 'hook' in this run
+      /danger/calls/260/map: 'Corrupted Isle' in HEAD, "Nomad's Isle" in this run
+      /danger/calls/281/sentence: "Men had a 98% chance of winning and stayed through cope's base res of 2:00 in the danger zone (6 of 6 past their res shrine, 3 NPCs on them, 416 damage a player in the minute before, its monks at 58 on average, the lowest at 50), with nothing against the stay; it t
+      /danger/calls/278/rid: '899b9032-99e6-553c-abab-795628b2251b' in HEAD, '8c335636-553d-5e0d-aac2-818e6af9cd77' in this run
+      /danger/calls/304/stand: False in HEAD, True in this run
+      /danger/calls/281/rid: '649ef6f9-183b-58d4-a9f4-38e28a3d7823' in HEAD, '6e122b16-23f8-52d1-aee1-4e52ae9e6d03' in this run
+      /danger/calls/289/rid: '9d11070d-605a-5e2e-a76e-dd620dbc4fac' in HEAD, 'a327ac56-ff2c-5182-ab1c-26a164d3e53d' in this run
+      /danger/reading/read_worst/2/team: 'Crew' in HEAD, 'Book' in this run
+  data/model/split_at_all_cases.json: 386 values; 0 fractions differ beyond the sixth digit only (largest 1.9e+00 of the value); DIFFERENT: 0 words, 98 whole numbers, 284 fractions, 0 values in one file only
+      /as_it_fell/ahead (over 60%)/one player/matches: 243 in HEAD, 255 in this run
+      /when/morale (the eight summed)/30 or more under theirs/cases: 7336 in HEAD, 7464 in this run
+      /as_it_fell/ahead (over 60%)/no split/matches: 970 in HEAD, 974 in this run
+      /level/behind (under 40%)/one or two players/180/n/1: 10824 in HEAD, 10962 in this run
+      /as_it_fell/about level (40 to 60%)/two players/matches: 22 in HEAD, 25 in this run
+      /as_it_fell/behind (under 40%)/three players/matches: 107 in HEAD, 114 in this run
+      /when/flags/half a flag or more ahead/cases: 13537 in HEAD, 13838 in this run
+      /level/about level (40 to 60%)/one or two players/90/n/1: 2585 in HEAD, 2629 in this run
+  data/model/split_cases.json: 2,456 values; 0 fractions differ beyond the sixth digit only (largest 2.0e+00 of the value); DIFFERENT: 28 words, 604 whole numbers, 1577 fractions, 60 values in one file only
+      /like_spots/A split of three players/answers/add one/reads: 'no clear difference' in HEAD, 'better' in this run
+      /advice_test/A split of one player/60/v/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /moves/4/1: 'over by then' in HEAD, 'a defender on his way' in this run
+      /advice_test/A split of four or more/60/v/verdict: 'better' in HEAD, 'no clear difference' in this run
+      /factors/A split of three players/Where our main team stands/matters: 'may matter' in HEAD, None in this run
+      /moves/6/0: 'a defender on his way' in HEAD, 'nobody coming' in this run
+      /moves/11/1: 'one defender' in HEAD, 'mirror' in this run
+      /advice_test/A split of four or more/90/v/verdict: 'better' in HEAD, 'no clear difference' in this run
+In sum: 18 file(s) hold a different reading (a word, a count or a figure a report could print): to look into before the merge.

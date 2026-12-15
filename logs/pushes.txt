@@ -1,0 +1,92 @@
+plays_store: /tmp/families/plays.json read through its store (budget 512 MB)
+Prices: the win model's held-out chance of winning (1007 trained matches, read every 5 s; /tmp/series/winmodel_series.json.gz). A match with no held-out win model keeps the stand-in.
+Pushing the flagger (R-573), stage 1, on 1006 matches: 1467 pushes in 564 matches, each read from the side of the team that pushes; set aside, a Shadow of Haste run (R-456): 160; set aside, no winner recorded, or the flag lead not read: 9
+
+A. How many, by who pushes and where the flagger was
+   one player            651 in 352 matches; the flagger carrying 522, going back 74, at the stand 55; lasted (middle) 22 s; his team sent help in 26%
+   two or more players   486 in 303 matches; the flagger carrying 405, going back 29, at the stand 52; lasted (middle) 24 s; his team sent help in 32%
+   the main team         330 in 236 matches; the flagger carrying 238, going back 7, at the stand 85; lasted (middle) 37 s; his team sent help in 69%
+
+B. The readings, on pushes of a flagger carrying his flag (1165). Stopped = the flag does not get in on that run.
+   U1 two or more players stop the flag more often than one: two or more 34% (405); one player 19% (522); difference +14% (+9% to +19%)   HOLDS
+   U2 the main team stops the flag more often than players sent for him: the main team 40% (238); players 26% (927); difference +14% (+8% to +20%)   HOLDS
+   U3 a flagger who dies under the push: the flag is stopped more often: he dies 95% (130); he lives 20% (1035); difference +75% (+71% to +79%)   HOLDS
+   U4 a flag that still gets in is later against two or more than against one: two or more, or the main team 1.96 x the usual run (405); one player 1.67 x the usual run (415); difference +0.29 x the usual run (+0.08 x the usual run to +0.54 x the usual run)   HOLDS
+   U5 a push that stops the flag leaves the pushers better off in flags 90 s on: stopped 0.36 flags (333); got in -0.24 flags (832); difference +0.60 flags (+0.53 flags to +0.70 flags)   HOLDS
+   Not a reading: help sent. A team sends help to the pushes that need it, so help marks the push (SPEC 5, rule 4); it is shown below as it fell and never as a cause.
+
+C. As it fell, from the pushers' side, 90 s on (win points also 180 s on): a description set against no like spot; who pushes follows the spot
+   started at = the pushers' chance of winning when the push is told; 60 s before = what the minute before had done to it; late = arrival against the hall's usual run, flags that got in;
+   they lose one, we lose one = a death anywhere on the map; flags = change in the pushers' flag lead.
+
+   The flagger carrying (1165)
+                                                          cases  started at  60 s before  flag stopped  he dies  late (middle)  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     one player                                             522         56%         -0.2           19%       5%          1.22x            34%          27%     +0.17   -0.15        -0.9         -1.0
+       one player, his team sends help                      138         53%         -1.3            9%       0%          1.28x            22%          28%     +0.14   -0.19        -0.9         +0.2
+       one player, no help                                  384         58%         +0.2           23%       6%          1.17x            38%          27%     +0.18   -0.14        -0.9         -1.4
+     two or more players                                    405         63%         +1.2           34%      15%          1.37x            43%          27%     +0.28   +0.01        -0.9         -1.3
+       two or more players, his team sends help             121         51%         -0.2           18%       2%          1.42x            32%          33%     +0.26   -0.13        -0.0         +0.1
+       two or more players, no help                         284         68%         +1.8           40%      20%          1.34x            48%          24%     +0.29   +0.08        -1.3         -1.9
+     the main team                                          238         70%         +2.0           40%      20%          1.58x            54%          26%     +0.49   -0.05        -0.4         -0.2
+       the main team, his team sends help                   157         70%         +1.9           34%      10%          1.67x            48%          27%     +0.50   -0.14        -0.9         -0.1
+       the main team, no help                                81         71%         +2.0           51%      38%          1.48x            65%          25%     +0.47   +0.13        +0.7         -0.5
+
+   The flagger going back (110)
+                                                          cases  started at  60 s before  flag stopped  he dies  late (middle)  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     one player                                              74         52%         +0.1           20%       0%          1.42x            24%          27%     -0.04   -0.09        +0.6         +1.1
+       one player, his team sends help                       10         43%         +0.2           20%       0%          1.31x            10%          30%     -0.10   +0.43        -0.4         -6.4   (under the floor)
+       one player, no help                                   64         53%         +0.1           20%       0%          1.42x            27%          27%     -0.03   -0.17        +0.8         +2.2
+     two or more players                                     29         65%         -1.3           21%       7%          1.29x            31%          31%     -0.03   -0.15        -2.2         -2.8   (under the floor)
+       two or more players, his team sends help              12         67%         +0.8            8%       0%          1.15x            25%           8%     -0.17   -0.34        +0.4         +1.1   (under the floor)
+       two or more players, no help                          17         64%         -2.7           29%      12%          1.44x            35%          47%     +0.06   -0.02        -4.0         -5.6   (under the floor)
+     the main team                                            7         75%         +5.4           43%      14%          1.00x            43%          14%     +0.57   -0.07        -1.1         +1.5   (under the floor)
+       the main team, his team sends help                     4         72%         +1.7           25%       0%          1.05x             0%           0%     +0.00   -0.26        -4.5         +4.4   (under the floor)
+       the main team, no help                                 3         80%        +10.5           67%      33%          0.96x           100%          33%     +1.33   +0.19        +3.6         -2.3   (under the floor)
+
+   The flagger at the stand (192)
+                                                          cases  started at  60 s before  flag stopped  he dies  late (middle)  they lose one  we lose one  net NPCs   flags  win pts 90  win pts 180
+     one player                                              55         75%         +3.9           25%       0%          1.80x            42%          22%     +0.55   -0.29        -2.0         -0.7
+       one player, his team sends help                       21         69%         +2.9           24%       0%          1.81x            33%          24%     +0.24   -0.53        -6.8         -5.6   (under the floor)
+       one player, no help                                   34         78%         +4.6           26%       0%          1.68x            47%          21%     +0.74   -0.13        +0.9         +2.4
+     two or more players                                     52         73%         +0.8           37%      13%          2.04x            48%          17%     +0.44   -0.26        +0.3         -1.5
+       two or more players, his team sends help              22         62%         +0.5           18%       0%          2.06x            23%           9%     +0.55   -0.56        +1.8         +0.4   (under the floor)
+       two or more players, no help                          30         81%         +1.0           50%      23%          1.82x            67%          23%     +0.37   -0.02        -0.8         -2.8
+     the main team                                           85         77%         +4.5           44%      21%          1.68x            62%          21%     +0.69   -0.14        -1.0         +0.4
+       the main team, his team sends help                    68         75%         +3.6           37%      15%          1.73x            56%          21%     +0.51   -0.23        -2.0         -0.7
+       the main team, no help                                17         86%         +7.9           71%      47%          1.46x            88%          24%     +1.41   +0.26        +3.0         +4.8   (under the floor)
+
+D. Their run, by who pushed their flagger and whether the pushing team ran a flag of its own (3907 runs; the opening and runs answered from our own cap left out)
+   level = change in our flag lead 90 s on, less what the lead we held when their runner set off gives on its own; in brackets its 90% range over whole matches.
+   no push              no runner of ours  1715 in 681 matches; their flag gets in  66%; flags 90 s on -0.71; level -0.18 (-0.21 to -0.14)
+   no push              a runner of ours   1603 in 492 matches; their flag gets in  80%; flags 90 s on -0.28; level +0.12 (+0.09 to +0.15)
+   one player           no runner of ours   103 in  86 matches; their flag gets in  64%; flags 90 s on -0.81; level -0.14 (-0.29 to -0.00)
+   one player           a runner of ours    145 in 116 matches; their flag gets in  90%; flags 90 s on -0.21; level +0.19 (+0.08 to +0.32)
+   two or more players  no runner of ours   103 in  93 matches; their flag gets in  40%; flags 90 s on -0.23; level +0.38 (+0.23 to +0.51)
+   two or more players  a runner of ours    106 in  80 matches; their flag gets in  86%; flags 90 s on -0.25; level +0.16 (+0.02 to +0.31)
+   the main team        no runner of ours    68 in  62 matches; their flag gets in  40%; flags 90 s on -0.48; level +0.22 (+0.05 to +0.40)
+   the main team        a runner of ours     64 in  52 matches; their flag gets in  84%; flags 90 s on -0.10; level +0.35 (+0.16 to +0.54)
+   U6 with no runner of ours sent, one player pushing gets their flag stopped more often than nobody pushing: one player 36% (103); no push 34% (1715); difference +2% (-6% to +10%)   not clear
+   U7 with no runner of ours sent, two or more pushing get their flag stopped more often than one: two or more 60% (103); one player 36% (103); difference +24% (+14% to +34%)   HOLDS
+   U8 a team pushing with one player is better off in flags (level) where it also sends a runner of its own: a runner sent 0.19 flags (145); none sent -0.14 flags (103); difference +0.33 flags (+0.15 flags to +0.53 flags)   HOLDS
+   U9 with no runner of ours sent, one player pushing leaves us better off in flags (level) than nobody pushing: one player -0.14 flags (103); no push -0.18 flags (1715); difference +0.04 flags (-0.12 flags to +0.19 flags)   not clear
+   Read with care: who pushes and who runs follow the spot. These rows are where to look, never advice.
+
+E. His five questions, on the same runs: the 90 s from their runner's set-off, by who pushed their flagger
+                             runs  flags (level)   kills  60 s before  own deaths  60 s before  NPCs taken  NPCs lost  they split on us  main fight down, s
+     no push                 3318          -0.03    0.73         0.41        0.62         0.51        0.46       0.50               21%                20.9
+     one player               248          +0.06    0.86         0.41        0.52         0.25        0.52       0.30               23%                20.8
+     two or more players      209          +0.27    0.95         0.43        0.32         0.28        0.47       0.33               24%                19.3
+     the main team            132          +0.28    1.03         0.70        0.41         0.15        0.58       0.27               15%                17.3
+   Players sent for him (one, or two or more) against nobody pushing; the main team moving onto him is left out of these (it is the main fight moving, R-401):
+   U10 a push leaves the pushing team better off in flags 90 s on (level): a push 0.15 flags (457); no push -0.03 flags (3318); difference +0.18 flags (+0.12 flags to +0.27 flags)   HOLDS
+   U11 a push brings more kills in the 90 s: a push 0.90 kills (457); no push 0.73 kills (3318); difference +0.17 kills (+0.05 kills to +0.30 kills)   HOLDS
+   U11b ... and the same teams were already killing more in the 60 s before (if so, the kills mark the spot): a push 0.42 kills (445); no push 0.41 kills (3168); difference +0.01 kills (-0.08 kills to +0.09 kills)   not clear
+   U12 a push brings more NPCs in the 90 s: a push 0.50 NPCs (457); no push 0.46 NPCs (3318); difference +0.04 NPCs (-0.05 NPCs to +0.13 NPCs)   not clear
+   U13 a team that pushes is split on more often in the 90 s: a push 23% (457); no push 21% (3318); difference +2% (-1% to +6%)   not clear
+   U13b ... and loses more NPCs: a push 0.31 NPCs (457); no push 0.50 NPCs (3318); difference -0.19 NPCs (-0.27 NPCs to -0.12 NPCs)   AGAINST
+   U14 a team that pushes takes more deaths of its own in the 90 s: a push 0.43 deaths (457); no push 0.62 deaths (3318); difference -0.19 deaths (-0.29 deaths to -0.09 deaths)   AGAINST
+   U14b ... and was already taking more in the 60 s before: a push 0.26 deaths (445); no push 0.51 deaths (3168); difference -0.25 deaths (-0.31 deaths to -0.19 deaths)   AGAINST
+   U15 a team that pushes has its main fight a player down for longer in the 90 s: a push 20 s (457); no push 21 s (3318); difference -1 s (-2 s to +1 s)   not clear
+   A reading that holds here is where to look, never advice: a team pushes where it can afford to.
+   No family (R-597, his word on these figures): the one gain, two or more players stopping a flag, is the flag family's already. The readings stay as a report.
+Priced by: the win model 1,467 of 1,467 positions.
