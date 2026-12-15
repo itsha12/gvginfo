@@ -1889,9 +1889,10 @@ class Moments:
         counts then (half of the stretch's or more), is that play, begun at the first second of those players in it (the `t0` of its rows, both sides, and nothing else of them). A split already
         running is not moved; a stretch before a later play of it, farther before its first, or after its group's told split has ended (a new visit, R-1134) is a
         play of its own. Every stretch not joined is told as a split play of the existing form (`jobs._play`), an attacker's row (the one part) and
-        a defender's (the enemy players facing it, from the record's `enemy`, the defenders' record's own acts). Its job is not judged here: the split's
-        job table is `jobs.split_plays`' and is not written twice (`judged` False, `met` False, `ruled` False; said, never blank, R-460). No door is
-        named for a part in the field or inside. Returns the stretches with what was done ("moved": [play id, t0 before], or "new": the play ids)."""
+        a defender's. Who defends it is who is there at that moment (R-439), by the told splits' own readings (`jobs.stretch_defence`): the rows are headed by those
+        who defend it first, each later number is told with its second, and who comes is told as joining or collapsing; the whole of it is kept on both rows
+        (`defence`: "stretches" [from, to, the split's players then, its defenders], "came"). Its job is not judged here: the split's job table is
+        `jobs.split_plays`' and is not written twice (`judged` False, `met` False, `ruled` False; said, never blank, R-460). No door is named for a part in the field or inside. Returns the stretches with what was done ("moved": [play id, t0 before], or "new": the play ids)."""
         import jobs
         m, S, rid = self.m, SPLIT_STEP, self.m.o["meta"]["id"]
         words = lambda k: {1: "one player", 2: "two players", 3: "three players"}.get(k, f"{k} players")
@@ -1914,16 +1915,32 @@ class Moments:
                         if p["t0"] == first: p["t0"] = start
                     out.append(row); continue
             who = c["who"]
-            dfd = sorted({b for p in c["parts"] for b in p["enemy"]})
+            # its players second by second over the life of its groups, so that a defender's stay is read whole: inside the stretch those of the parts running then
+            gids, ids = {p["gid"] for p in c["parts"]}, {m.roles[a]: a for a in self.st.players[tm]}
+            G = {g["gid"]: g for g in next(r for r in self._two_groups if r["tm"] == tm and r["t0"] <= c["t0"] <= r["t1"])["groups"] if g["gid"] in gids}
+            living = lambda g, u: next((w for t, w in reversed(g["who"]) if t <= u), []) if g["t0"] <= u <= g["t1"] else []
+            lo, hi = min(g["t0"] for g in G.values()), min(max(g["t1"] for g in G.values()), int(self.over))
+            times = list(range(lo + lo % S, hi + 1, S))
+            running = lambda u: {p["gid"] for p in c["parts"] if p["t0"] <= u <= p["t1"]} if c["t0"] <= u <= c["t1"] else gids
+            dfc = jobs.stretch_defence(self, foe, times, [sorted({ids[z] for k in running(u) for z in living(G[k], u)}) for u in times], t0, t1, self.run_starts())
+            named = lambda L: [m.roles[b] for b in L]
+            dfd = named(next((L for a, b, k, L in dfc["stretches"] if L), []))      # those who defend it first: at its start, or the first to come
+            ck = jobs.clock
+            nums = [x for i, x in enumerate([(k, len(L), a) for a, b, k, L in dfc["stretches"]]) if i == 0 or x[:2] != (dfc["stretches"][i - 1][2], len(dfc["stretches"][i - 1][3]))]
+            along = "; numbers along the way: " + ", ".join(f"{k} v {n} from {ck(a)}" for k, n, a in nums) if len(nums) > 1 else ""
+            for a, call in sorted({(x["at"], x["call"]) for x in dfc["came"]}):
+                L = named(x["who"] for x in dfc["came"] if (x["at"], x["call"]) == (a, call))
+                along += f"; {', '.join(L)} " + (("collapses on it" if len(L) == 1 else "collapse on it") if call == "collapse" else ("joins the defence" if len(L) == 1 else "join the defence")) + f" at {ck(a)}"
             doors = {p["place"] for p in c["parts"]}
             door = next(iter(doors)) if len(doors) == 1 and next(iter(doors)).endswith("door") else None
             base = f"{m.tag[tm]}'s split" + (f" by the {door}" if door else "")
             k, n = len(who), len(dfd)
             job = "Not judged: a part of the team told as a split from the two-groups record; the split's job table has not read it"
-            kw = dict(size=k, defenders=n, group="split", judged=False, two_groups=[dict(p) for p in c["parts"]])
-            a_ = jobs._play(self, "split", "attacker", tm, t0, t1, who, f"{base}: {words(k)} ({', '.join(who)}) against {n} defending" + (f" ({', '.join(dfd)})" if n else ""), job, {}, ruled=False,
+            kw = dict(size=k, defenders=n, group="split", judged=False, two_groups=[dict(p) for p in c["parts"]],
+                      defence={"stretches": [[a, b, k_, named(L)] for a, b, k_, L in dfc["stretches"]], "came": [dict(x, who=m.roles[x["who"]]) for x in dfc["came"]]})
+            a_ = jobs._play(self, "split", "attacker", tm, t0, t1, who, f"{base}: {words(k)} ({', '.join(who)}) against {n} defending" + (f" ({', '.join(dfd)})" if n else "") + along, job, {}, ruled=False,
                             answer="undefended" if n == 0 else "a player or more down" if k < n else "even" if k == n else "a player or more up", **kw)
-            d_ = jobs._play(self, "split", "defender", foe, t0, t1, dfd, (f"{m.tag[foe]} against {base}: {n} ({', '.join(dfd)}) against {words(k)}" if n else f"{m.tag[foe]} against {base}: nobody against {words(k)}"), job, {}, ruled=False, **kw)
+            d_ = jobs._play(self, "split", "defender", foe, t0, t1, dfd, (f"{m.tag[foe]} against {base}: {n} ({', '.join(dfd)}) against {words(k)}" if n else f"{m.tag[foe]} against {base}: nobody against {words(k)}") + along, job, {}, ruled=False, **kw)
             for p in (a_, d_):
                 p["met"] = False
                 p["rid"], p["id"] = rid, f"{rid[:8]}-split-{p['tm']}-{p['t0']}-{len(P)}"
