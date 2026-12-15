@@ -4,15 +4,16 @@ gvg.report gives damage prevented over a match, by skill, and over the three sec
 stored replay, with its second, so it can be added up over any stretch; where a fight is cut is the report's setting, and nothing here knows a fight.
 
     from prevented import record, total
-    record(m)                              {"events": [...], "marks": {...}}
-    total(rec, t0, t1, team=, on=, who=)   the damage prevented and the blocks between two seconds (`block` "flat" or "usual")
+    record(m)                              {"events": [...], "marks": {...}, "usual": {...}}
+    total(rec, t0, t1, team=, on=, who=)   the damage prevented and the blocks between two seconds (`block` "usual", or "flat" to set beside gvg.report)
     python3 prevented.py <report id>       a match's totals by caster and skill beside gvg.report's
     python3 prevented.py check [n]         the development set's team totals beside gvg.report's
 
-An event: {t, team, who, on, skill, what, n} and, where they apply, `by`, `usual`, `mark`, `odds`
+An event: {t, team, who, on, skill, what, n} and, where they apply, `by`, `flat`, `mark`, `odds`
     t our second (one decimal) · team and who the caster's · on the player saved, or the Guild Lord · skill its id · by the attacker
     what  "prevented"   a hit made smaller or turned into health; n the damage prevented
-          "block"       an attack blocked; n 36, gvg.report's worth of any block; `usual` what that attack of his usually hits for this match (None unseen)
+          "block"       an attack blocked; n what that attacker's attack usually hits for (Denning, 15 December: "Their usual hit"); `flat` 36, gvg.report's worth of
+                        any block, kept as the check against its totals
           "to nothing"  a hit Shielding Hands, Aura of Faith or Shield of Absorption took down to 0; n None, since how big it was cannot be seen
           "hit under Protective Spirit"   n 1 a hit: a count, never damage
           "Aegis"       n the seconds it was on him, t its start: never damage
@@ -31,10 +32,14 @@ How each is read (the probe and the counts: ENGINE_NOTES, this reading's section
     Guardian and the rest  an attack that went off with no damage on a player with the block up. Not one that was stopped, that a Blind attacker made, or
                            that he left (he began the next thing before it could land)
 Not read: prots on a team's knights, archers and footmen (no prot on them is stored); gvg.report's match totals hold them.
+The usual hit   the middle one of that attacker's hits this match with that attack skill (a plain attack: his plain attacks), on players, or on a Lord for a
+                block on a Lord, where no prot on the target made the hit smaller. Under FEW of those: all his attacks; under FEW again, or an attacker the
+                replay does not show: every attack of the match. `usual` on the record counts the blocks resting on each
 A vampiric weapon's life steal (3 or 5 health, at the same moment as the hit itself) is no hit of its own: gvg.report counts none of it."""
 import bisect, collections, json, os, re, statistics, sys
 from common import REPO, skill_row
 
+FEW = 3                   # hits before a usual hit is read from them
 BLOCK_WORTH = 36          # gvg.report's flat worth of a blocked attack (casting.py checks it)
 USUAL_RANK = {"Shielding Hands": 14, "Aura of Faith": 14, "Reversal of Fortune": 13, "Life Sheath": 14}      # the median Protection Prayers of the casters whose rank was read
 STEAL = (3, 5)            # a vampiric weapon's life steal a hit, one-handed and two-handed
@@ -204,13 +209,20 @@ def record(m):
 
     # blocks
     A = _attacks(m, steals)
-    hit = collections.defaultdict(list)
+    hit, basis = collections.defaultdict(list), collections.Counter()
+    smaller = lambda b, t: any(iv[0] < t <= iv[1] for name in ("Shielding Hands", "Aura of Faith", "Shield of Absorption") for iv in up.get((b, name), ()))
+    ground = lambda b: "player" if b in m.PL else "Lord" if b in lords else "other"
     for a, b, s, t, n in A:
-        if n: hit[a, s].append(n); hit[a, "any"].append(n)
-    def usual(a, s):
-        L = hit.get((a, s)) or ()
-        if len(L) < 3: L = hit.get((a, None) if s is None else (a, "any")) or ()
-        return round(statistics.median(L), 1) if L else None
+        if not n or smaller(b, t): continue
+        g = ground(b)
+        for k in ((a, s, g), (a, "any", g), ("any", "any", g)): hit[k].append(n)
+    def usual(a, s, b):
+        g = ground(b)
+        for k, w in (((a, s, g), "that attack of his"), ((a, "any", g), "all his attacks"), (("any", "any", g), "every attack of the match")):
+            if a is None and k[0] is None: continue
+            if len(hit.get(k) or ()) >= FEW: basis[w] += 1; return round(statistics.median(hit[k]), 1)
+        basis["36, no hits to read"] += 1
+        return BLOCK_WORTH
     none = sorted((x for x in A if x[4] is None), key=lambda x: x[3])
     taken = set()
     for (b, name), L in up.items():
@@ -220,7 +232,7 @@ def record(m):
             c = [(abs(x[3] - iv[1]), k) for k, x in enumerate(none) if x[1] == b and k not in taken and abs(x[3] - iv[1]) <= 4]
             x = none[min(c)[1]] if c else None
             if c: taken.add(min(c)[1])
-            put(iv[1], iv, b, "block", BLOCK_WORTH, by=x and x[0], usual=usual(x[0], x[2]) if x else None)
+            put(iv[1], iv, b, "block", usual(x[0] if x else None, x[2] if x else None, b), flat=BLOCK_WORTH, by=x and x[0])
     blocks_up = lambda b, t: [(iv, name) for name in BLOCKS for iv in up.get((b, name), ()) if iv[0] <= t <= iv[1]]
     free = collections.defaultdict(lambda: [0, 0])                        # how often his attacks do nothing on a player with no block up: [attacks, no damage]
     for a, b, s, t, n in A:
@@ -232,13 +244,13 @@ def record(m):
         c = blocks_up(b, t)
         if not c: continue
         iv, name = min(c, key=lambda x: x[0][:2]); p = _chance(name, iv[3])
-        put(t, iv, b, "block", BLOCK_WORTH, by=a, usual=usual(a, s), mark="inferred", odds=round(p / (p + (1 - p) * miss(a)), 2))
+        put(t, iv, b, "block", usual(a, s, b), flat=BLOCK_WORTH, by=a, mark="inferred", odds=round(p / (p + (1 - p) * miss(a)), 2))
 
     for (b, name), L in up.items():
         if name == "Aegis":
             for iv in L: put(iv[0], iv, b, "Aegis", round((min(iv[1], iv[0] + 100) - iv[0]) / 10, 1))
     out.sort(key=lambda e: (e["t"], str(e["who"]), str(e["on"]), e["skill"], e["what"]))
-    return {"events": out, "marks": dict(collections.Counter(e["mark"] for e in out if e.get("mark")))}
+    return {"events": out, "marks": dict(collections.Counter(e["mark"] for e in out if e.get("mark"))), "usual": dict(basis)}
 
 
 def stored(m, over=None):
@@ -249,13 +261,13 @@ def stored(m, over=None):
     return R
 
 
-def total(rec, t0=-1e9, t1=1e9, team=None, on=None, who=None, block="flat"):
-    """{"prevented", "blocks"} over a stretch: the hits made smaller or turned into health, and the blocks at 36 ("flat") or at what the attack usually hits for ("usual", 36 where unseen)."""
+def total(rec, t0=-1e9, t1=1e9, team=None, on=None, who=None, block="usual"):
+    """{"prevented", "blocks"} over a stretch: the hits made smaller or turned into health, and the blocks at what the attack usually hits for ("usual") or at 36 ("flat")."""
     n = blocks = 0
     for e in rec["events"]:
         if not t0 <= e["t"] <= t1 or (team is not None and e["team"] != team) or (on is not None and e["on"] != on) or (who is not None and e["who"] != who): continue
         if e["what"] == "prevented": n += e["n"]
-        elif e["what"] == "block": o = e.get("odds", 1); blocks += o; n += o * (e["n"] if block == "flat" else e.get("usual", e["n"]))
+        elif e["what"] == "block": o = e.get("odds", 1); blocks += o; n += o * e["flat" if block == "flat" else "n"]
     return {"prevented": round(n, 1), "blocks": round(blocks, 1)}
 
 
@@ -264,7 +276,7 @@ def _beside(m):
     R, rows = record(m), collections.defaultdict(lambda: [0.0, 0.0])
     unknown = {(e["who"], _plain(m.sk(e["skill"]))) for e in R["events"] if e.get("mark") == "usual rank" and _plain(m.sk(e["skill"])) in ("shieldinghands", "auraoffaith")}
     for e in R["events"]:
-        if e["what"] in ("prevented", "block"): rows[e["who"], _plain(m.sk(e["skill"])), e["what"]][0] += e["n"] * e.get("odds", 1)
+        if e["what"] in ("prevented", "block"): rows[e["who"], _plain(m.sk(e["skill"])), e["what"]][0] += e.get("flat", e["n"]) * e.get("odds", 1)
     for a, L in (m.extras().o.get("skills") or {}).items():
         for q in L:
             n = _plain(m.sk(q[1]))
