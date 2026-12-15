@@ -940,15 +940,14 @@ def in_the_way(M, foe, b, u, s, mates):
     return min(d(M.P[b][u], M.P[a][u]) for a in there) <= min((d(M.P[b][u], M.P[m][u]) for m in front), default=1e9)
 
 
-def base_res_up(M, b, u, ground):
-    """The second this player came up at the base res, if he is alive at u and has not been off this ground since (`ground(second)`); else None. A base res is
-    told from a return by a skill as in `_hard_res` and `Moments.home_from`: within 3 s of the two-minute res."""
+def base_res_up(M, b, u):
+    """The second this player last came up, if that was at the base res and he is alive at u; else None. A base res is told from a return by a skill as in
+    `_hard_res` and `Moments.home_from`: within 3 s of the two-minute res."""
     if not (M.AL[b][u] and M.P[b][u]): return None
     died = max((td for td in M.st.death_times.get(b, []) if td < u), default=None)
     down = next((v for v in range(min(int(died), M.T), u + 1) if not M.AL[b][v]), None) if died is not None else None      # (his samples can show him alive for a second or two after the death)
     up = next((v for v in range(down, u + 1) if M.AL[b][v]), None) if down is not None else None
-    if up is None or min(M.st.res_phase(up), RES_EVERY - M.st.res_phase(up)) > 3: return None
-    return up if all(not M.P[b][v] or ground(v) for v in range(up, u + 1)) else None
+    return None if up is None or min(M.st.res_phase(up), RES_EVERY - M.st.res_phase(up)) > 3 else up
 
 
 def res_waits(M, foe, b, times, Ss):
@@ -959,11 +958,13 @@ def res_waits(M, foe, b, times, Ss):
     since he came up, is read as every other comer is."""
     own = M.st.side.get(foe)
     if not any(times[0] - RES_EVERY <= td <= times[-1] for td in M.st.death_times.get(b, [])): return set()      # he came up at no base res while it was out
-    out, at, up0 = set(), None, None                                       # at: the second he reached it, after the base res at up0
+    out, up0, at, seen, over = set(), None, None, None, False              # after the base res at up0: the second he reached it, the last second asked, and whether he has been over on the other side
     for u, s_ in zip(times, Ss):
-        up = base_res_up(M, b, u, lambda v: M.place_at(b, v)[1] == own)
+        up = base_res_up(M, b, u)
         if up is None or up < times[0]: continue
-        if up != up0: at, up0 = None, up
+        if up != up0: up0, at, seen, over = up, None, up - 1, False
+        over = over or any(M.P[b][v] and M.place_at(b, v)[1] != own for v in range(seen + 1, u + 1)); seen = u
+        if over: continue
         if at is None and any(M.AL[a][u] and M.P[a][u] and M._reach(M.P[b][u], M.P[a][u]) < CAST_R for a in s_): at = u
         if at is None: out.add(u)
     return out
@@ -1005,7 +1006,8 @@ def comes_as(M, foe, b, at, turned, runs):
     if any(r["a"] == b and r["set_off"] is not None and r["set_off"] <= at and r["pickup"] >= t for r in runs): return "flag"
     tk = takes_flag(M, foe, b, at)
     if tk is not None and tk - at <= PUSHFLAG_AHEAD_S: return "flag"
-    if base_res_up(M, b, t, home) is not None: return "base res"
+    up = base_res_up(M, b, t)
+    if up is not None and all(not M.P[b][v] or home(v) for v in range(up, t + 1)): return "base res"
     if M.AL[b][t] and M.P[b][t] and home(t): return "home"
     for u in range(t, max(t - 45, 0) - 1, -S_):
         if M.AL[b][u] and M.P[b][u] and not home(u):
