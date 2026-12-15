@@ -15,6 +15,8 @@ Mes/A). His words: "Both are a split but again, we don't need to get too hung up
 called. Are we falling into that error again?" Review key p7-9 turned to it; the name is a label only (R-1134).
 **D-2: answered 14 Dec, R-1188:** NwAy's four at Men's back door are a split from about 3:50 (tolkano 1789851043710915
 at 3:50); review key f1-c19f-10 moved from 4:22. Step 4d builds to it.
+**Later, his own review (put off by him, 13 Dec; R-1162's note):** the tested results list (held, did not hold, wrong,
+not tested, too few to tell): "I'll have to review the wrong, not tested, and too few to tell again later." Remind him.
 
 ## How to read this
 Rewritten each session; under 80 lines below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -28,7 +30,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   flag 34.2%, numbers 34.0%.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed (N6c waits on
   round 10; N6b's 22 read; W7 too few; H34's kills line holds on ten a side). Lane W's queued (TEST-QUEUE 2d).
-- **Round 11's Lord build** reads R-1184 to R-1187 (one final Lord play, no clock; R-1179 withdrawn) with R-1180 and
+- **Round 12's Lord build** (PLAN 8 item 7) reads R-1184 to R-1187 (one final Lord play, no clock; R-1179 withdrawn) with R-1180 and
   R-1181. Asks of it (Fable, `lord-talk-answers.md` "What it asks of a build"): the Lord damage credited to the play
   whose players hit the Lord; a kill's last seconds to the play that won it (the print's 2,183 s under no play, e.g. Fun
   v hold 11:33 to 11:37, https://tolkano.com/match/1792258899531919); the final play's start tested on his seconds (HC
@@ -67,18 +69,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   marked correct as a single run, is told as "Team double run" on today's engine against his mark: mended in round 11.
 
 ## Round 10: decided by Claude this round (his to overrule, R-899)
-Batch reads 6 to 16 (FA68 to FA78), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
-Batch read 17 (FA79): A11's two answers taken; A12 builds item 8a step 2 with no guard for captured lives, every carry
-read part-run or held stored on its run. 옷옷옷옷 v hdm 12:07 is one capture read as two flag lives: mended at its root in
-round 11, count first. hdm v hook 6:07 closed (hook's 7, the Ritualist, caps; R-472 holds); its second runner told as
-a single run goes to B12's tests with Team v Crew 3:59. R-1078's "could have got back" is the hall's walk from the stand
-to the spawn at the capper's pace (built in round 11). The set-off from the walk failed its count (five of his rows
-leave their windows; it cannot tell Dz v Team 6:08 from Book v hook 18:38): round 11 stores the walk beside the set-off
-and renames nothing. B11's rule ("counted from his second in the fight") was wrong at its root (R-512; 16 marked rows
-moved): withdrawn; round 11 records each defender's act and counts on the 82 first. `split_plays` running twice is
-R-519's loop. Item 5 on `r10-b4` reads R-441's own example (NwAy v Men 11:48) as a collapse: B12 mends it before the
-landing, or it is said to him at the checkpoint (R-452). `r10-b4-count`, `r10-psetoff` deleted (patches in the notes).
-R-1199's checks: option (b), firm and owed, f1-9b5c-29-name its own row (7629422d); R-1199's "the three are open" superseded.
+Batch reads 6 to 17 (FA68 to FA79), the 14 Dec marks, builders B7 and B9: word for word in `docs/archive/handoff-decided-2026-12.md`.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings

@@ -571,7 +571,7 @@ energy, degen, execution; the last section says where every ruling no other page
   credited to the play whose players hit the Lord, and the kill as its result (chic v DUM 17:40: chic's split gets the
   credit, and a team that stays for a flag while its Lord dies made the wrong call). No third kind. "Hit the Lord or
   hit players" inside a fight in a base is not measured as a call: its Lord damage and any kill are that play's
-  result, and no choice is read (R-1186). *Not built:* round 11 reads the final play's start from its shape, tested on
+  result, and no choice is read (R-1186). *Not built:* round 12 (PLAN 8 item 7) reads the final play's start from its shape, tested on
   his seconds (HC v Men 22:37, Team v hook and Crew v cope about 24:00, hold v RACK 24:48, his eight marked end rows;
   one the engine starts earlier than 22:37 goes to him), and gives every play's record its Lord damage and kill.
 - Coming off a Lord (R-1181), inside the final play: a team comes off to limit pressure, backing off to let its
@@ -585,8 +585,8 @@ energy, degen, execution; the last section says where every ruling no other page
   His tell (R-1180): the players stop trying to kill the enemy and go for Lord damage and the NPCs, read as most of
   the hits of a team's players in the other's base going on the pit NPCs and the Lord with no kill attempt begun on
   a defender; both teams are playing for 28:00 from the second the later one turns (HC v Men 22:36, his 22:37). Not
-  yet the engine's start: printed first on the other plays for 28:00 and his marked Lord rows (round 11).
-- As built (2026-11-23; replaced in round 11 by R-1184 to R-1187): the end of the match is read from where the players
+  yet the engine's start: printed first on the other plays for 28:00 and his marked Lord rows (round 12).
+- As built (2026-11-23; replaced in round 12 by R-1184 to R-1187): the end of the match is read from where the players
   stand, never from hits on a Lord. The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push on
   the Lord before it, told by the 25:00 line (R-653, `common.PLAY28_FROM`), is a Lord line on the row of the situation
   it grew out of: the held team's row, the killers' split, or the fight they won before they walked in (R-644, R-650);

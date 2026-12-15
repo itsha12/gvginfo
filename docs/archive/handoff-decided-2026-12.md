@@ -122,3 +122,15 @@ a trial in round 10, it leaves the round if it stops. The record's split list lo
 (R-381) and the chases, each kept under its reason. Item 3's record half waits on the join, not on builder B;
 `split_plays` giving different members on a second run is traced first. `r10-b10-print` and `r10-a-8-setoff` are
 deleted.
+
+Batch read 17 (FA79): A11's two answers taken; A12 builds item 8a step 2 with no guard for captured lives, every carry
+read part-run or held stored on its run. 옷옷옷옷 v hdm 12:07 is one capture read as two flag lives: mended at its root in
+round 11, count first. hdm v hook 6:07 closed (hook's 7, the Ritualist, caps; R-472 holds); its second runner told as
+a single run goes to B12's tests with Team v Crew 3:59. R-1078's "could have got back" is the hall's walk from the stand
+to the spawn at the capper's pace (built in round 11). The set-off from the walk failed its count (five of his rows
+leave their windows; it cannot tell Dz v Team 6:08 from Book v hook 18:38): round 11 stores the walk beside the set-off
+and renames nothing. B11's rule ("counted from his second in the fight") was wrong at its root (R-512; 16 marked rows
+moved): withdrawn; round 11 records each defender's act and counts on the 82 first. `split_plays` running twice is
+R-519's loop. Item 5 on `r10-b4` reads R-441's own example (NwAy v Men 11:48) as a collapse: B12 mends it before the
+landing, or it is said to him at the checkpoint (R-452). `r10-b4-count`, `r10-psetoff` deleted (patches in the notes).
+R-1199's checks: option (b), firm and owed, f1-9b5c-29-name its own row (7629422d); R-1199's "the three are open" superseded.

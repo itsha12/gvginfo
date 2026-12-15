@@ -7,7 +7,8 @@ whose a job is. The plan itself is `docs/PLAN.md`; the state is `docs/HANDOFF.md
 The coordinator runs down this list at every start and with every batch. Each line was missed at least once.
 1. **Hand over by size.** Read `get_usage` for every working session with each batch; past about 200k tokens a
    session finishes its current step, writes a handover section in its hand-in, and takes nothing more. Spares are
-   kept ready (a few Opus, a few Fable already switched to Fable) so a handover never waits. The plan's usage meter
+   kept ready (a few Opus, a few Fable already switched to Fable) so a handover never waits. Spares are taken only
+   from those not under the two back-up co-ordinators; if more are needed, ask him (his word, 14 December). The plan's usage meter
    is read with each batch and given in the **Running** line.
 2. **Opus builds by default; Fable only for steps that need it** (a deep GvG call, flagged by Fable Analysis with
    its reason written in HANDOFF, and proposed to the coordinator). Several Fable builders may run at once when that
