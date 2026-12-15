@@ -218,7 +218,7 @@ def _flag_rows(M):
         lead_ = next((first_leg[k] for k in ((f["tm"], int(f["start"]) + dt) for dt in (0, -1, 1)) if k in first_leg), None)
         pre_row, left_at = f["pregame"], None                             # this row is the opening's first flag (R-479), unless the flag was left on the field (R-581: since when)
         if r is not None and f["pregame"]:                               # who held the flag before the gates opened did not carry it in the match (Men v RACK 0:00: Hammer A, who then waits back for the next one)
-            ids = [a for a in ids if any(c[0] == a and (c[2] is None or c[2] > 0) for c in r["carries"])] or ids
+            ids = [a for a in ids if any(c[0] == a and M.carry_to(c) > 0 for c in r["carries"])] or ids
         if r is not None and M.not_run(r): continue                      # only brought up with the team, never capped or pushed for the stand: no run (R-505; 옷옷옷옷 v RACK 0:00, his mark: "RACK brings flag up on Warrior, but DOES NOT run the flag")
         if r is not None:
             went = r["set_off"] is not None and not pin(f["tm"], r["set_off"]) and not pin(f["tm"], r["pickup"])      # he walked back for it, his team not held in its base (a player falling back into his base with his team did not go to run)
@@ -241,7 +241,7 @@ def _flag_rows(M):
             brought = M.not_run_first(r)
             opening = f["pregame"] and f["how"] == "captured" and r["chain"] is not None and r["out_by"] is not None and not left and not brought
             if opening:                                                  # in the order they first carried it in the match (who held it before the gates, or put it down as they opened, did not)
-                ids = list(dict.fromkeys(c[0] for c in sorted(r["carries"], key=lambda c: c[1]) if c[0] in r["serious"] and (c[2] is None or c[2] > HANDOFF_GAP_S))) or r["chain_ids"]
+                ids = list(dict.fromkeys(c[0] for c in sorted(r["carries"], key=lambda c: c[1]) if c[0] in r["serious"] and M.carry_to(c) > HANDOFF_GAP_S)) or r["chain_ids"]
                 runner = m.roles[ids[0]]
             if pre_row and r["left_spawn"]: pre_row, left_at = False, 0
             if not opening and r["chain"] is not None and r["under_way"] is not None:
@@ -481,8 +481,8 @@ def flag_plays(M, K, pinned_at):
         # a flag of ours only brought up with the team meanwhile is said, since it is no run and no stay either (R-505; his words on 옷옷옷옷 v RACK 0:00: "RACK
         # brings flag up on Warrior, but DOES NOT run the flag")
         bu = next((q for q in M.run_starts() if q["tm"] == A and (M.not_run(q) or M.not_run_first(q)) and q["pickup"] <= w1
-                   and any((c[2] is None or c[2] >= w0) and c[1] <= w1 for c in q["carries"] if c[0] in q["serious"] and (M.not_run(q) or c[1] < q["chain"]))), None)
-        up = bu and f"brings a flag up with its team ({', '.join(dict.fromkeys(role[c[0]] for c in sorted(bu['carries'], key=lambda c: c[1]) if c[0] in bu['serious'] and (c[2] is None or c[2] >= w0) and c[1] <= w1 and (M.not_run(bu) or c[1] < bu['chain'])))}) but does not run it"
+                   and any(M.carry_to(c) >= w0 and c[1] <= w1 for c in q["carries"] if c[0] in q["serious"] and (M.not_run(q) or c[1] < q["chain"]))), None)
+        up = bu and f"brings a flag up with its team ({', '.join(dict.fromkeys(role[c[0]] for c in sorted(bu['carries'], key=lambda c: c[1]) if c[0] in bu['serious'] and M.carry_to(c) >= w0 and c[1] <= w1 and (M.not_run(bu) or c[1] < bu['chain'])))}) but does not run it"
         sent = "" if f.get("left_at") is None else ", sent for the flag left lying since " + (clock(f["left_at"]) if f["left_at"] > 0 else "before the gates opened")      # R-581
         said0 = f"{M.m.tag[B]} {theirs} ({both(f, carried(f))}{sent}{', to the Obelisk flag stand' if f['other_stand'] else ''})"
         said1 = f"{M.m.tag[A]} has a flag already in hand{mine_}" if inhand else f"{M.m.tag[A]} {up or 'stays'}" if not new else f"{M.m.tag[A]} {ours}{mine_}"

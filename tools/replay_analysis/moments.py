@@ -959,7 +959,7 @@ class Moments:
                 order = list(dict.fromkeys(L["serious"]))
                 L["form"] = None
                 if L["how"] != "captured": continue
-                nxt = next((x for x in lives[i + 1:] if any(c[2] is None or c[2] - c[1] >= SERIOUS_CARRY_S for c in x["carries"]) and (x["how"] == "captured" or self.travelled(tm, x["carries"], part=False))), None)
+                nxt = next((x for x in lives[i + 1:] if any(c[2] is None or c[2] - c[1] >= SERIOUS_CARRY_S for c in x["carries"]) and (x["how"] == "captured" or self.travelled(tm, x["carries"], part=False, lives=[x]))), None)
                 n = next((c[0] for c in nxt["carries"] if c[2] is None or c[2] - c[1] >= SERIOUS_CARRY_S), None) if nxt else None
                 tc = min(int(L["end"]), self.T)
                 back = False
@@ -2886,7 +2886,7 @@ class Moments:
             ser = [c for c in L["carries"] if c[0] in L["serious"]]
             if not ser: continue
             a, tp = ser[0][0], cl(ser[0][1])
-            end = cl(L["end"] if L["end"] is not None else (ser[-1][2] if ser[-1][2] is not None else T))
+            end = cl(L["end"] if L["end"] is not None else self.carry_to(ser[-1], [L]))
             with_team = lambda x, u: self.AL[x][u] and sum(1 for b in st.players[tm] if b != x and self.AL[b][u] and d(self.P[x][u], self.P[b][u]) < FIGHT_LINK) >= 3
             left = next((u for u in range(tp, max(tp - 90, -1), -1) if with_team(a, u)), None)
             back = next((u for u in range(tp, min(end + 20, T) + 1) if with_team(a, u)), None)
@@ -2900,15 +2900,16 @@ class Moments:
                 near = [b for b in st.players[foe] if self.AL[b][end] and self.P[c][end] and d(self.P[b][end], self.P[c][end]) < FIGHT_LINK]
                 over = [b for b in self.main_team(foe, end) if self.AL[b][end] and self._deep(b, end)]
                 back_cap = not near and len(over) >= 3
-            split = any(c[0] in self._over(tm, u)[0] for c in ser for u in range(cl(c[1]) - cl(c[1]) % SPLIT_STEP, cl(c[2] if c[2] is not None else end) + 1, SPLIT_STEP))
+            split = any(c[0] in self._over(tm, u)[0] for c in ser for u in range(cl(c[1]) - cl(c[1]) % SPLIT_STEP, cl(self.carry_to(c, [L])) + 1, SPLIT_STEP))
             died = [m.roles[c[0]] for c in ser if c[2] is not None and any(abs(td - c[2]) <= 2 for td in st.death_times.get(c[0], []))]
             drop = None
-            if L["how"] != "captured" and ser[-1][2] is not None and self.hall is not None and self.P[ser[-1][0]][cl(ser[-1][2])]:
-                drop = self.place_words(*self.place_at(ser[-1][0], cl(ser[-1][2])))
+            e_, how_ = self.carry_end(L, next(j for j, c in enumerate(L["carries"]) if c is ser[-1]))      # a put-down, recorded or shown by the flag object; a limit is none (R-460)
+            if L["how"] != "captured" and "end_not_known" not in how_ and self.hall is not None and self.P[ser[-1][0]][cl(e_)]:
+                drop = self.place_words(*self.place_at(ser[-1][0], cl(e_)))
             owner, since = st.stand_owner(tp)
             clock = round(BOOST_EVERY - (tp - since) % BOOST_EVERY) if owner == foe else None
             # the way it was run (R-373): the drawn flag run followed to the stand and on the walk back for it, and the own door it went out by
-            trk = [self.P[c[0]][u] for c in ser for u in range(cl(c[1]), cl(c[2] if c[2] is not None else end) + 1) if self.AL[c[0]][u]]
+            trk = [self.P[c[0]][u] for c in ser for u in range(cl(c[1]), cl(self.carry_to(c, [L])) + 1) if self.AL[c[0]][u]]
             if self.hall is not None:                          # ... to his arrival at the stand: what he walks while he holds it there is not the route
                 i = next((i for i, p in enumerate(trk) if p and d(p, self.hall.stand) <= ROUTE_ENDS), None)
                 if i is not None: trk = trk[:i + 1]
@@ -2919,7 +2920,7 @@ class Moments:
             door = None
             if self.hall is not None:
                 for c in ser:
-                    for u in range(cl(c[1]), cl(c[2] if c[2] is not None else end) + 1, SPLIT_STEP):
+                    for u in range(cl(c[1]), cl(self.carry_to(c, [L])) + 1, SPLIT_STEP):
                         if not self.AL[c[0]][u]: continue
                         k_, sd_ = self.place_at(c[0], u)
                         if sd_ == st.side.get(tm) and k_ in ("front door", "back door"): door = k_; break
@@ -2929,7 +2930,7 @@ class Moments:
             held, cap_boost = 0, None
             if L["how"] == "captured" and self.hall is not None:
                 u = end
-                while u > tp and any(c[1] <= u <= (c[2] if c[2] is not None else end) and self.AL[c[0]][u] and self.place_at(c[0], u)[0] == "stand" for c in ser): u -= 1      # in the flag stand area itself: the walk across the greater stand area is not a hold
+                while u > tp and any(c[1] <= u <= self.carry_to(c, [L]) and self.AL[c[0]][u] and self.place_at(c[0], u)[0] == "stand" for c in ser): u -= 1      # in the flag stand area itself: the walk across the greater stand area is not a hold
                 held = end - u
                 o2, s2 = st.stand_owner(max(L["end"] - 1, 0))
                 if o2 == foe: cap_boost = round(BOOST_EVERY - (L["end"] - s2) % BOOST_EVERY)
@@ -3177,7 +3178,7 @@ class Moments:
             nxt = next((y for y in lives[i + 1:] if y["team"] == L["team"] and y["serious"]), None)
             n = next((c[0] for c in nxt["carries"] if c[0] in nxt["serious"]), None) if nxt else None
             for k, c in enumerate(ser):
-                e = c[2] if c[2] is not None else end
+                e = self.carry_to(c, [L])                       # with no put-down recorded, the flag lies on the ground from where his carry ends
                 span[L["team"]].append((c[1], e, c[0], None, n, None))
                 after = ser[k + 1][1] if k + 1 < len(ser) else end
                 if e < after: span[L["team"]].append((e, after, None, self.P[c[0]][min(max(int(e), 0), T)], n, ser[k + 1][0] if k + 1 < len(ser) else None))
@@ -3631,7 +3632,7 @@ class Moments:
                         out.append({"t": s0, "tm": tm, "team": m.tag[tm], "kind": "held back", "who": [m.roles[who]], "s": u - s0, "place": self.place_words(*self.place_at(who, s0)),
                                     "capped": L["how"] == "captured" and abs(L["end"] - u) <= 2, "foe": m.tag[3 - tm]})
                 for u in range(max(int(ser[0][1]), 0), end + 1):
-                    a = next((c[0] for c in ser if c[1] <= u <= (c[2] if c[2] is not None else end)), None)
+                    a = next((c[0] for c in ser if c[1] <= u <= self.carry_to(c, [L])), None)
                     held = a is not None and self.AL[a][u] and self.P[a][u] and st.stand_owner(u)[0] == 3 - tm and self.place_at(a, u)[0] in ("stand", "greater stand")
                     if held and s0 is None: s0, who = u, a
                     elif not held: close(u); s0 = None
@@ -3876,7 +3877,7 @@ class Moments:
             if L["start"] < 0:                               # a first flag is read from where it was first left lying longer than FLAG_LEFT_S (R-586), though it was put down again later for less (cope v Team: left 0:11 to 2:58, capped 3:16)
                 i0 = next((k for k in range(1, len(ser)) if ser[k - 1][2] is not None and ser[k - 1][2] >= 0 and ser[k][1] - ser[k - 1][2] > FLAG_LEFT_S), i0)
             for c2 in ser[max(i0, 0):]:
-                for v in range(max(int(c2[1]), 0), min(int(c2[2] if c2[2] is not None else self.T), self.T) + 1, 2):
+                for v in range(max(int(c2[1]), 0), min(int(self.carry_to(c2, [L])), self.T) + 1, 2):
                     if not (self.AL[c2[0]][v] and self.P[c2[0]][v]): continue
                     k_, s_ = self.place_at(c2[0], v)
                     if not (s_ == own and k_ in ("pit", "base")) and (c2[0], v - v % SPLIT_STEP) not in part: out_t, out_by = v, c2[0]; break           # out of its base and pit: on its way out by a door
@@ -3942,7 +3943,7 @@ class Moments:
           end_not_known    neither: the latest second he can still have had it and what bounds it, the first of his death, the flag's next pickup in the
                            same life (a team has one flag, R-339), the end of the flag's life and, where none of them ends it, the end of the match. That
                            second is a limit, not a put-down (R-460).
-        The one reading of a carry's end, asked by `execution._split_defended` and by the runs of `decisions.record`."""
+        The one reading of a carry's end: every reading of a flag that runs a carry to its end asks it, here, or through `carry_to`."""
         a, p0, p1 = L["carries"][j][:3]
         if p1 is not None: return p1, {}
         by = [(td, "his death") for td in self.st.death_times.get(a, ()) if td >= p0][:1]
@@ -3955,6 +3956,12 @@ class Moments:
         if c is not None and c["how"] in ("unseen put-down", "unseen capture") and c["e"] / 10 <= t:
             return c["e"] / 10, {"end_read": "no put-down recorded: " + ("the flag object lies where he stood" if c["how"] == "unseen put-down" else "his team's capture, he at the stand")}
         return t, {"end_not_known": f"no put-down recorded: over at the latest by {what}"}
+
+    def carry_to(self, c, lives=None):
+        """The second the carry c (player, pickup, put-down or None) ended: its put-down or capture, else `carry_end` in the flag life that holds it,
+        one of `lives` (all of the match's, `flag_lives`, where none is given)."""
+        if c[2] is not None: return c[2]
+        return next(self.carry_end(L, j)[0] for L in (lives or self.flag_lives()) for j, x in enumerate(L["carries"]) if tuple(x[:3]) == tuple(c[:3]))
 
     def _held_carries(self, L):
         """The seconds of this flag's carries in which it is held at home (R-576: "definitely not a flag run; he just holds the flag for a bit whilst he
@@ -3975,8 +3982,8 @@ class Moments:
         if self.hall is None: return out
         own = self.st.side.get(tm)
         home = lambda a, u: (lambda k_, s_: s_ == own and k_ in HOME_GROUND)(*self.place_at(a, u))
-        cs = sorted((c for c in L["carries"] if c[2] is None or c[2] >= 0), key=lambda c: c[1])
-        secs = [[u for u in range(max(int(c[1]), 0) // S * S, min(int(c[2] if c[2] is not None else T), T) + 1, S) if self.AL[c[0]][u] and self.P[c[0]][u]] for c in cs]
+        cs = sorted((c for c in ((c[0], c[1], self.carry_to(c, [L])) for c in L["carries"]) if c[2] >= 0), key=lambda c: c[1])
+        secs = [[u for u in range(max(int(c[1]), 0) // S * S, min(int(c[2]), T) + 1, S) if self.AL[c[0]][u] and self.P[c[0]][u]] for c in cs]
         goes = [False] * len(cs)                                # the flag leaves its own ground in this carry, or in the hands it is passed to
         for i in range(len(cs) - 1, -1, -1):
             goes[i] = any(not home(cs[i][0], u) for u in secs[i]) or (i + 1 < len(cs) and self.handed_on(cs[i], cs[i + 1]) and goes[i + 1])
@@ -4032,7 +4039,7 @@ class Moments:
         for c in L["carries"]:
             b = c[0]
             if c[1] < 2: continue
-            e0 = c[2] if c[2] is not None else T
+            e0 = self.carry_to(c, [L])
             us = [u for u in range(max(int(c[1]), 0) // S * S, min(int(e0), T) + 1, S) if self.AL[b][u] and self.P[b][u]]
             if not us or not all((lambda k_, s_: s_ == own and k_ in HOME_GROUND)(*self.place_at(b, u)) for u in us): continue
             if not any(C.get((b, u)) == "defence" for u in range(max(us[0] - JOIN_S, 0) // S * S, us[-1] + 1, S)): continue
@@ -4048,14 +4055,14 @@ class Moments:
         if self._pr is None: self.run_starts()
         return (a, int(t) - int(t) % SPLIT_STEP) in (self._pr or ())
 
-    def travelled(self, tm, carries, part=True):
+    def travelled(self, tm, carries, part=True, lives=None):
         """Was this flag taken anywhere: carried out of its own base and pit. A flag picked up and put down again by a
         player fighting in his own base is not a run (his mark, hdm v hook 8:46: "the runner never leaves the fight and
         he never runs; the flag is dropped and returned"); nor is a defender's part-run (R-535, `part_run_at`). `part`
-        False asks only where the flag went (the flag's own record, `flag_lives`)."""
+        False asks only where the flag went (the flag's own record, `flag_lives`, which gives the life it asks about as `lives`)."""
         own = self.st.side.get(tm)
         for c in carries:
-            for u in range(max(int(c[1]), 0), min(int(c[2] if c[2] is not None else self.T), self.T) + 1, 2):
+            for u in range(max(int(c[1]), 0), min(int(self.carry_to(c, lives)), self.T) + 1, 2):
                 if not self.AL[c[0]][u]: continue
                 k_, s_ = self.place_at(c[0], u)
                 if not (s_ == own and k_ in ("pit", "base")) and not (part and (self.part_run_at(c[0], u) or self.held_at(c[0], u))): return True
@@ -4635,7 +4642,7 @@ class Moments:
         own = self.st.side.get(tm)
         for L in self.flag_lives():
             if L["team"] != tm or not L["carries"]: continue
-            cs = sorted(([c[0], max(int(c[1]), 0), min(int(c[2]), self.T) if c[2] is not None else self.T] for c in L["carries"] if c[2] is None or c[2] >= 0), key=lambda c: c[1])
+            cs = sorted(([c[0], max(int(c[1]), 0), min(int(e), self.T)] for c, e in ((c, self.carry_to(c, [L])) for c in L["carries"]) if e >= 0), key=lambda c: c[1])
             if not cs or not (cs[0][1] <= t <= cs[-1][2]): continue
             if L.get("how") == "captured" and L["end"] - t <= FLAG_UP_CAP_S: continue      # going in now or within seconds: that is a cap (said with the stand, R-547), not a flag kept up
             now = next((c for c in cs if c[1] <= t <= c[2]), None)

@@ -139,7 +139,7 @@ def _runs(M):
             r = dict(L, tm=L["team"]); lives.append(r)        # kept, so brought_up's cache (by the record's id) stays good
             if M.not_run(r): continue
             for a, s, e in L["carries"]:
-                R[a].append((s, e if e is not None else (L["end"] if L["end"] is not None else M.T)))
+                R[a].append((s, M.carry_to((a, s, e), [L])))
         G = collections.defaultdict(list)                     # going back: from the engine's set-off to the pickup (run_starts, R-548), not only brought up
         for r in M.run_starts():
             if r.get("set_off") is None or r.get("pickup") is None or M.not_run(r): continue
