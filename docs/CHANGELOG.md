@@ -5,6 +5,102 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1199 filed)
+- R-1199: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41 are single runs (a second runner is gone from when he leaves his team for home); R-856 item 1's example taken back. Review key: f1-9b5c-29 gains a name check, two rows added (open, owed by round 11's set-off); DEFINITIONS, PLAN 8 item 1, HANDOFF (Book v hook answered; next ruling R-1200).
+
+## 2026-12-15 (Opus, R-1198 filed)
+- R-1198: Jade's portal is R-312's coral way (R-312 marked); on Isle of the Dead front v back door does not really matter (R-1196's list stands without it). DEFINITIONS' halls' ways line and HANDOFF (the Dead question answered; next ruling R-1199) (documents only).
+
+## 2026-12-15 (Fable, the talk on fights filed)
+- R-1197: fights are told as one account a fight, in his ten parts, each against the usual of the top third of players; data first, the report's form after; no build now. PLAN 8 item 6 rewritten; HANDOFF "Open for Denning" and the next ruling number (documents only).
+
+## 2026-12-15 (Opus, batch read 17 filed)
+- HANDOFF: batch read 17's Decided lines (A12's step 2; the set-off from the walk failed its count, round 11 stores it; B11's rule withdrawn by R-512; R-441's example on `r10-b4` mended by B12 before the landing or said); State (A12, B12 running; `r10-b4-count`, `r10-psetoff` deleted); Open: Book v hook 18:38; batch read 16 moved to the archive.
+- WORKFLOW checklist 12: examples shown against his ruling, never "unchanged from the base"; WRONG-TURNS row 83 (D) (documents only).
+
+## 2026-12-15 (Opus, the halls' ways filed)
+- R-1195 (a collapse route is the other way to catch a split during a collapse or to add to one, and works both ways; none on Corrupted, Druid's, Isle of the Dead, Isle of Jade: nothing to draw, R-385's stand test there) and R-1196 (his three hall lists: front v back door, collapse routes, the three flag-run choices; on Imperial the runner's door is not told).
+- DEFINITIONS (Collapse) two lines; PLAN 8 item 3 reworded (no routes for him to draw; Imperial's blank flag door a reader fault) and PLAN 12's route row pointed at them; HANDOFF: the doors check answered, Isle of the Dead's door put to him.
+
+## 2026-12-15 (Fable, the talk on next steps filed)
+- R-1190 (round 10 may land with the six two-group rows owed; they are round 11's two-groups tests), R-1191 (the plan after round 10, rounds 11 to 16, in his order) and R-1192 (put off, parked, dropped, replaced). PLAN section 8 carries the plan and the list; HANDOFF's Open for Denning and next ruling (R-1193). Owed: PLAN 12's rows still carry their old rounds. Documents only.
+- R-1193: the sweep for more put-off items, nine placed by him (four put off, chains along the flag lead dropped, four in the plan); the sweep's other finds folded into PLAN 8's items by Claude. HANDOFF next ruling R-1195. R-1194: fights and the final Lord play are each put to him, item by item, before they are built.
+
+## 2026-12-15 (Opus, batch read 16 filed)
+- HANDOFF: batch read 16's Decided lines (item 8a as worded withdrawn, the record follows the part-run and held-at-home readings; 8b a print first; the set-off fault a print first; 8c stands; a defender counted from the second he is in the split's fight, a trial); State: 8c on `r10-a-8`, item 6 re-run on `r10-e2`, A11, B11, P-setoff running; batch read 15 moved to the archive (documents only).
+
+## 2026-12-15 (Opus, batch read 15 filed)
+- HANDOFF: batch read 15's Decided lines (step 4b with 4c and 4d round 11's first piece, a print first; batch read 14's no-numbers rule withdrawn; B9's calls stand; Apes v cope listed, counted by B10); State and the landing text; batch read 14 and B9 moved to the archive. Review key: g2-572c-missed-1's open "no push on the flagger" check retired (his f1-572c-46 mark is correct). WRONG-TURNS row 82 (D).
+
+## 2026-12-14 (Opus, batch read 14 and builder B9 filed)
+- HANDOFF: batch read 14's Decided lines (step 4b part 2 not kept; step 4b's build asks no name, a count first, outside round 10's landing) and B9's (a split's numbers stop when its players have left; res-where-fell join pending Fable Analysis); State: item 5 done on `r10-b4` ad729830, part 2 kept on `r10-a-4b2-wip`; batch read 13 and B7 moved to the archive; WRONG-TURNS rows 80 (A) and 81 (D) (documents only).
+
+## 2026-12-14 (Opus, Development check fix)
+- `dev-check.yml`: one reading alone (the comparison's checkout or read failed) is put back under its side instead of stopping "Score and compare" at its `cp`; the summary says "a reading is missing: <side>" and the run fails (R-460).
+- `dev-check.yml` "Score and compare": a failing gate (`review.py score` exits 1) no longer stops the step under `bash -e` before the comparison's score, `compare.py` and `summary.md` (run 49216157576 had none); the rc files still carry it, so the gate still fails.
+
+## 2026-12-14 (Opus, batch read 11 filed)
+- HANDOFF, from Fable Analysis 73's batch read 11: eight Decided lines (a split player in by the split's own door has joined; Book v Crew 13:50 and hdm v Men 24:08 back, batch read 10's 24:08 reversed and marked; one count of a split fight); item 5: `r10-b4` does not join, Opus builder B5 in two steps (a print, then `split_plays` only); f1-a8ba-34 said to him at the checkpoint.
+- Round 11's Lord line: p4-10 to p4-12 to the play for 28:00 (seconds kept), the three Lord-line rows' new checks, R-1180's three candidates printed first, L-1 and L-2 held. Batch read 9's Decided lines moved word for word to the archive. No RULINGS or key change (documents only).
+
+## 2026-12-14 (Opus, round 11's Lord build asks filed)
+- HANDOFF State and PLAN 12's Lord row: the Fable Lord talk's asks of the round 11 build (Lord damage and a kill's last seconds credited to the play, the final play's start tested on HC v Men 22:37 and his eight end rows, R-650's rows listed first; end rows in hand with Opus spare 16). HANDOFF: his word of 14 Dec, keep building round 10, a spare Fable may serve as an Opus builder (documents only).
+
+## 2026-12-14 (Opus, D-1 filed: R-1189)
+- RULINGS R-1189 (his D-1 answer, option c, his words): Dz v Team 3:24 to 3:46 and RACK v chic 25:20 to 26:54 are both splits joined by the 7 Monk, the main team the players at home; R-1140 marked amended in part (his card 9 correction replaced); restates R-1134 and R-1093: the name is a label, item 4's work goes to the parts. DEFINITIONS main-team line carries it.
+- Review key p7-9: name check turned (RACK's 7 Monk, Hammer A, Ranger the split; Prot, 8 Monk, Mes/A at home the main team), the old under `retired_checks`. HANDOFF: D-1 answered, 4a re-scoped to the parts, 4b to take out any play the name cuts; next ruling R-1190.
+
+## 2026-12-14 (Opus, batch read 10 filed)
+- HANDOFF, from Fable Analysis 72's batch read 10: D-1 re-asked reworded (Dz v Team 3:28 against RACK v chic 26:48, options a, b, c, recommended a); batch read 9's "two of the three backline monks" withdrawn; item 4a again as a Fable builder from `r10-a-4a-wip` d90e48a2, 4b waits on D-1; B4's departure accepted, three checks owed; nine Decided lines. Batch reads 6 to 8's Decided lines moved word for word to `docs/archive/handoff-decided-2026-12.md`.
+- Review key: name checks p7-1 trimmed to 5:55 and p7-9 to 27:07, what he watched (as cards 2 and 5), each with "trimmed". No RULINGS change; next ruling R-1189.
+
+## 2026-12-14 (Opus, WORKFLOW's five stale items and D-2 filed: R-1188)
+- WORKFLOW, his yes of 14 Dec to trim-recommendation section 6: hand-over at about 200k tokens (the 100k lines go); spares by kind, not lane; a lane session works from a brief and hands in ("rewrites HANDOFF", "Next" as its brief go); R-1028 and the rule of thumb standing rules ("a trial" and the round 2 comparison go); end-state page and mock report marked suspended with the report sentences. Old text in `docs/archive/workflow-cut-2026-12.md`.
+- RULINGS R-1188 (D-2, his words): Men v NwAy, NwAy's four at Men's back door a split from about 3:50 (R-1093); review key f1-c19f-10's split start 4:22 -> about 3:50 (3:44 to 4:08), old checks retired, no other row touched; DEFINITIONS Splits cites it.
+- Marks only (Decided by Claude): R-1010, R-1030 (R-1179 withdrawn), R-647 (25:00 line replaced by R-1184), R-1180 (built with R-1184 to R-1187). HANDOFF: D-2 answered, next ruling R-1189, H34's line reworded.
+
+## 2026-12-14 (Opus, his Lord rulings filed: R-1184 to R-1187)
+- RULINGS: R-1184 (one Lord play, the final one, no clock), R-1185 (everything else on a Lord the result of its ordinary play, which gets the credit; answers the question of before 21:00), R-1186 ("hit the Lord or hit players" in a base fight not a call), R-1187 (the in-between kind goes: Crew v cope, hold v RACK, Team v hook are the final play), on his "Yes, file them" (Fable Analysis, notes `lord-talk-answers.md`).
+- Marked where they stand: R-1179 withdrawn; R-641, R-646, R-653 replaced; R-644, R-650 replaced (as amended); R-652, R-656 restated by R-1185.
+- DEFINITIONS "The Lord push" replaced in place (first bullet and As built), its line in the uncited section; PLAN 12's Lord row; TEST-QUEUE W14 and section 4's Lord row; HANDOFF: the Lord question answered, next ruling R-1188. No review key change; his eight marked end rows not checked.
+
+## 2026-12-14 (Opus, batch read 9 filed; WORKFLOW trim)
+- HANDOFF, from Fable Analysis 71's batch read 9 (builder A's stops on items 2b, 1 and 4): D-1 (Dz v Team 3:28, Team's 7 Monk at Dz's back door: a split, recommended a) and D-2 (Men v NwAy 3:50 to 4:22, when the four at the back door become a split, recommended a) under Open for Denning; neither stops the build.
+- HANDOFF State: round 10's branches (`r10-a` bf679561, `r10-b4` 90ce87bf on `r10-b4-base` e2d2ee8e, WIP `r10-a-4-wip` 2ca1daf3); item 4 re-cut into 4a (a Fable builder, its reason written) and 4b, 4c, 4d (Opus); batch read 9's nine "Decided by Claude" lines.
+- HANDOFF kept under 80 lines: round 9's stale "Next" cut to its three open items (fa53 and fa54 checks, fa48 s3-s4, the `round-8` branches); older Decided lines packed; Cautions lines held in CLAUDE.md and WORKFLOW dropped.
+- WORKFLOW trimmed on Fable spare 3's recommendation (6f7929c1, 37390999): repeats held once, checklist numbers unchanged, history to `docs/archive/workflow-cut-2026-12.md`.
+
+## 2026-12-14 (Opus, RESULTS batch read 8)
+- RESULTS "Batch 11" (Fable Analysis 70's batch read 8, sections 1 to 3): N6c filed as a count on his TFS count (the whole living team past its own doors); batch read 7's base-stander rule withdrawn; his cell 9, too few; waits on round 10's split and main-team items. N6b's 22 read: mostly deaths of a base fight already on; a waiter in range died in 16 of 540. W7 too few (85 back-door runs against 268 front; raw lean only).
+- RESULTS "Batch 10", H34: ten a side read (section 4), the kills line holds and is filed (one more kill in two pushes, nearly all in their base, up again within 30 s); the window fault named, the figure not re-cut.
+- Results list: H34, q27, breakout changed; W7 moved to too few. knowledge/results.md regenerated.
+- PLAN 12: a break-out, who waits at a base res, the route of a run, the Lord push's count (its question open). HANDOFF: batch read 8's eight "Decided by Claude" lines; the Lord question waits on a cold read.
+
+## 2026-12-14 (Opus, Lane pass fix)
+- Lane pass: a one-shard run joined nothing and still passed (lane N6). Each shard's files now sit under `shard-<k>/`, found by name; the run fails if a shard, a worker or a game is missing or `merged/` is empty (R-460). Tested on GitHub: one shard 3 of 3 joined, four shards 12 of 12, a script writing nothing failed. ENGINE_NOTES s9.
+
+## 2026-12-14 (Opus, RESULTS batches 10 and 11)
+- RESULTS "Batch 10" (Fable Analysis 69's batch read 7, section 1; lanes 4b, 4c, 4d): the held rows run again on round 9's engine, the filed scripts unchanged; every row stands (24 within the filed range, 11 identical, H47-reach still wrong) but H34, changed (pool 795 to 1,085; new: kills before a res under 30 s off +0.52, not said to him until ten a side are read). T2c stands too (-0.193 kills a minute held; filed later the same day).
+- RESULTS "Batch 11" (sections 3 to 5; lanes N2b, N5d, N6, N6c, W7): H3b's choice held, small (+1.3 points); H21-cost's added line (+9.5 points of their boost stopped per 10 s of slack into their hold); N6c's ten a side failed (3 of 10), its rule mended to his meaning and run again; N6b's 22 owed as a print; W7 read by the door taken, the casting-range label dropped, one comparison named.
+- Results list: the rerun rows carry round 9's sizes with the filed beside them; H34 rewritten with both; H3b, H21-cost, H21-kills, breakout, q27 changed; W7 added. knowledge/results.md regenerated.
+- R-652 marked amended in part by R-1179 (a Lord visit from 21:00 on that ends before the play for 28:00 is set); DEFINITIONS "The Lord push" gains the line. PLAN 12: the route of a run, a break-out, who waits at a base res, the Lord push print's figures.
+- HANDOFF: round 10's "Decided by Claude" lines from batch read 7; the Lord question before 21:00 waits on one count, not on him.
+
+## 2026-12-14 (Opus, RESULTS batch 9)
+- RESULTS "Batch 9" (Fable Analysis 68's batch read 6; lanes N2, N3a, N5d, N7 on round 9's engine): N2c holds (+0.19 kills a spike on the player at -16% or worse); H13 held in part (+0.39 further kills, pit or base); H3b a rate held (about five times), the choice waits on the removal-cast read; H11 no difference for the res itself; H21-kills no difference on the named window, H21-cost unchanged until the slack check; N7 items 1, 2, 4 held, item 5 a count with no benchmark mark.
+- Results list: four rows changed (H13, H3b, H11, H21-kills), five added (N2c, N7-1, N7-2, N7-4, N7-5); knowledge/results.md regenerated.
+- HANDOFF: round 10's "Decided by Claude" lines from builder A2's step 2b read; nothing new waits on him. ENGINE_NOTES 14 waits for item 2.
+
+## 2026-12-14 (Opus, ruling R-1183 and batch 8)
+- R-1183: five held results (H9, H32, H30, H56, T10) stored as facts beside their decisions in round 10, his "Round 10"; PLAN 12 gains the row, with the six that need a new reading for a later round.
+- RESULTS "Batch 8" (Fable Analysis 67's batch read 5): N1 (H6-cuts holds as an edge just won; H6-lasts no difference at the same size; row 42), N5 (N5a, N5b, F26 counts; H4's line), N6 (q29, q27, the break-out as counts), N7 item 3 (R-1141), lane 4b's rows on round 9 and the owed counts; results list rows and `knowledge/results.md` regenerated.
+- Checks before filing, scripts over downloaded files and 20 replays: N1a's own deaths counted from the kill's second (-0.56, unchanged); N1c's bursts held inside the build kind (-0.08, holds); H34's ten spots a side read against the replay (all fit). HANDOFF: next ruling R-1184.
+
+## 2026-12-14 (Opus, rulings R-1179 to R-1182)
+- His Lord push answers: the push before the play for 28:00 a play of its own, the earlier play ending where it begins (R-1179; R-644, R-650 amended, R-1030 closed; round 11); his tell for 28:00 (R-1180); coming off a Lord to limit pressure, not base res (R-1181). DEFINITIONS "The Lord push", PLAN 12's row.
+- The runner's half parked (R-1182, amends R-1171): his own range to Men's Stand Mesmer at Men v RACK 3:37; P8's print dropped; PLAN 12 and DEFINITIONS execution corrected.
+- Lane W mended as batch read 3 set out and queued in TEST-QUEUE 2d (rows 8 and 40 written). HANDOFF: next ruling R-1183.
+
 ## 2026-12-13 (Opus, rulings R-1176 to R-1178)
 - His answers to P10 (Meditation's places): a door is the whole area, R-384 stands (R-1176); Meditation's front door is the flag run side, no swap (R-1177); its collapse routes typed "Collapse route", builder F (R-1178). Commentary HM56 corrected: Men's Dervish takes HC's knight at 23:28. Next ruling R-1179.
 

@@ -12123,6 +12123,20 @@
       "clear": null
      },
      "auto": true
+    },
+    {
+     "none": {
+      "play": "flag",
+      "at": [
+       624,
+       657
+      ],
+      "want": {
+       "scenario~": "Team double run"
+      }
+     },
+     "open": true,
+     "was": "HC v Team 10:24 to 10:57 (R-1199): '1. That is a single run.' Team's Warrior stays in the fight at the stand until 10:41, 17 s after Monk 5's cap, and picks the next flag up at 10:57: a single run, never 'Team double run'. Added 2026-12-15 so the name is tested, not only the play's start; owed by round 11's set-off build (PLAN 8 item 1): fails on today's engine, which tells a double run here (R-460)"
     }
    ]
   },
@@ -41495,18 +41509,6 @@
      "why": "Men v hold, Meditation 13:52 to 15:20 (R-1170, Classic, missed; his account of 13 Dec, the engine's clock): 'Hold had three defending the split': hold's Earth Ele, Mesmer and 7 Monk defend it from 13:52"
     },
     {
-     "none": {
-      "play": "push flagger",
-      "team": "Men",
-      "at": [
-       866,
-       904
-      ]
-     },
-     "open": true,
-     "why": "Men v hold, Meditation 13:52 to 15:20 (R-1170, Classic, missed; his account of 13 Dec, the engine's clock): Men's three are a split in hold's base, not 'Men pushes hold's flagger (Earth Ele, at the spawn) with 3 players' (14:26 to 15:04 on main's engine)"
-    },
-    {
      "has": {
       "play": "split",
       "side": "defender",
@@ -41564,7 +41566,22 @@
      "said": "I meant the number 3 ele (water ele).",
      "reading": "A check, not a ruling (R-452): the Ele hold sends back to the split's defence is its party slot 3, the Water Ele, which the engine's fights have joining the three's fight at 14:19. The engine's fights hold it; no 'three Eles' print is owed. It is a check on hold's defence of the split, open only because no Men split is told there yet (item 4)."
     }
-   }
+   },
+   "retired_checks": [
+    {
+     "none": {
+      "play": "push flagger",
+      "team": "Men",
+      "at": [
+       866,
+       904
+      ]
+     },
+     "open": true,
+     "why": "Men v hold, Meditation 13:52 to 15:20 (R-1170, Classic, missed; his account of 13 Dec, the engine's clock): Men's three are a split in hold's base, not 'Men pushes hold's flagger (Earth Ele, at the spawn) with 3 players' (14:26 to 15:04 on main's engine)",
+     "retired": "2026-12-15: retired (Fable Analysis 77's batch read 15, section 5): it was Fable's check (Fable Analysis 61, from R-1170), not his; his own mark on f1-572c-46 ('Men pushes hold's flagger (Earth Ele, at the spawn) with 2 players') is 'correct', and both can be true (hold's Earth Ele is the flagger and one of the three hold players on Men's three in the base). Open checks are not scored, so no count moves."
+    }
+   ]
   },
   {
    "id": "g2-c553-missed-1",
@@ -41656,6 +41673,82 @@
      "open": true,
      "why": "ohno v One 11:26 to 13:16 (R-1163, Classic, missed): 'That is a split.': ohno's main team is Hammer, Mesmer, Prot, 7 Monk, 8 Monk (the AoB Derv dead at 11:26, resed in ohno's pit by 11:59); the split is not part of it.",
      "retired": "2026-12-14: trimmed to 11:50 to 11:59 (Fable Analysis 74's batch read 12, section 3); the check above replaces it."
+    }
+   ]
+  },
+  {
+   "id": "g2-6aaa-single-1",
+   "set": "g2",
+   "scheme": 2,
+   "row": 0,
+   "rid": "6aaa0f6d-da4e-5666-a036-7527fc7bd9d4",
+   "match": "Book v Crew, Jade",
+   "window": [
+    738,
+    770
+   ],
+   "type": "flag",
+   "call": "",
+   "shown": "(put to him in words, batch read 17 'For him (again)' 2: told today 'Crew double run (first runner Stand Mes, capping the flag before; second runner Hammer, back for this one)', from 12:18)",
+   "band": "not marked before",
+   "grade": "classic",
+   "mark": "correct",
+   "at": "12:18 to 12:50",
+   "said": "Single run.",
+   "ruling": "R-1199",
+   "link": "https://tolkano.com/match/1791497697865084 at 12:15",
+   "checks": [
+    {
+     "none": {
+      "play": "flag",
+      "at": [
+       738,
+       770
+      ],
+      "want": {
+       "scenario~": "Crew double run"
+      }
+     },
+     "open": true,
+     "was": "Book v Crew 12:18 to 12:50 (R-1199): 'Single run.' Crew's Stand Mes caps at 12:21; Crew's Hammer fights at the greater stand until 12:36 and picks the next flag up at 12:50: a single run, never 'Crew double run'; owed by round 11's set-off build (PLAN 8 item 1): fails on today's engine, which tells a double run here (R-460)"
+    }
+   ]
+  },
+  {
+   "id": "g2-1cb7-single-1",
+   "set": "g2",
+   "scheme": 2,
+   "row": 0,
+   "rid": "1cb73c20-1b06-5b7b-a728-25c7640f8a84",
+   "match": "ohno v Fun, Solitude",
+   "window": [
+    161,
+    215
+   ],
+   "type": "flag",
+   "call": "",
+   "shown": "(put to him in words, batch read 17 'For him (again)' 3: told today 'ohno double run (first runner Monk 5 (WoC), capping the flag before; second runner Dervish 1, back for this one)', from 2:41)",
+   "band": "not marked before",
+   "grade": "classic",
+   "mark": "correct",
+   "at": "2:41 to 3:35",
+   "said": "Single run.",
+   "ruling": "R-1199",
+   "link": "https://tolkano.com/match/1789849593960343 at 2:40",
+   "checks": [
+    {
+     "none": {
+      "play": "flag",
+      "at": [
+       161,
+       215
+      ],
+      "want": {
+       "scenario~": "ohno double run"
+      }
+     },
+     "open": true,
+     "was": "ohno v Fun 2:41 to 3:35 (R-1199): 'Single run.' ohno's Monk 5 caps at 2:46; ohno's Dervish falls back with his group to ohno's front door by 3:07, leaves alone at 3:19 and picks the next flag up at 3:35: a single run, never 'ohno double run'; owed by round 11's set-off build (PLAN 8 item 1): fails on today's engine, which tells a double run here (R-460)"
     }
    ]
   }

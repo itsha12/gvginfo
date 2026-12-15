@@ -97,7 +97,9 @@ energy, degen, execution; the last section says where every ruling no other page
 - His order of the main team's name (R-1129 to R-1133): together (all but two of the team, the dead counted as apart);
   a part round the back is the split, unless the whole team came round the back together (R-1130); the part with the 7
   Monk, the Prot's where there is no 7 Monk or he is dead (R-1131); the flags; size only last (R-1133); no rule of a base
-  held in (R-1132, amending R-506). *As built:* a label stored beside the plays (`Moments.name_label`, the record's
+  held in (R-1132, amending R-506). But a split the 7 Monk joins stays a split while the Prot and most of the team are
+  at home: the home part is the main team (R-1189, R-1139, R-560; Dz v Team 3:24 to 3:46, RACK v chic 25:20 to 26:54,
+  "Both are a split"). The name is a label on the parts and cuts no play (R-1134, R-1189). *As built:* a label stored beside the plays (`Moments.name_label`, the record's
   `name_label`, branch `r8-label`), read by nothing; the plays still use the name of the lines above (R-1134 waits).
 - A player cannot be in two fights at once, and some are in neither: moving to position with no output (R-488).
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).
@@ -184,10 +186,12 @@ energy, degen, execution; the last section says where every ruling no other page
   who goes back to run the next flag while the first is still capping; a runner who caps and goes back himself is a
   single run, and a player home from a split who picks up the next flag is no second runner (R-472). The second runner sets off
   before the capper could have got back; he is late when he sets off after the cap (R-1078, amending R-472). It is told from
-  when the second player goes back: until then the first run of the pair is a single run (R-485). The test is
+  when the second player goes back: until then the first run of the pair is a single run (R-485). He has gone back when
+  he leaves his team for home, not when he first shifts homeward among them: a team that caps and afterwards sends a
+  different player is a single run (R-1199: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41; Dz v Team 6:08 a double). The test is
   whether a team mate of the capper walked back for the next flag by the cap, not where he stood at the capture; a
   capper's own set-off is never read before his cap; a double run from its start is one run, told when it starts
-  (R-854). There is no minimum lead: a second runner gone 1 s before the cap counts (R-856). A second runner who leaves the field and stops short of his spawn on his way home has gone back from when he turned for home (R-960: hold v RACK 3:04, Men v RACK 0:51). A hand-off and a double run are told apart afterwards, by what the players go on to do (R-340); in the
+  (R-854). There is no minimum lead: a second runner truly gone 1 s before the cap counts (R-856; its HC v Team example taken back by R-1199). A second runner who leaves the field and stops short of his spawn on his way home has gone back from when he turned for home (R-960: hold v RACK 3:04, Men v RACK 0:51). A hand-off and a double run are told apart afterwards, by what the players go on to do (R-340); in the
   flag grid a hand-off counts as a single run (R-426).
 - A flag returned (R-620, R-622): a flag put down goes back only when an enemy player picks it up, never by itself;
   its cost is the delay of the next cap, the boost it can lose and the player sent back, and what is measured is
@@ -410,7 +414,8 @@ energy, degen, execution; the last section says where every ruling no other page
   crossing.
 - A team in two groups is two teams until they properly merge: each group is its own fight, counted on its own,
   whatever it is called, since the defending team can turn on either and kill it before the other group's monks are
-  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10). Two doors, or two bases, are two splits;
+  in range; by whichever doors they stand at (R-1093; Crew v hook 4:40 to 7:10; Men v NwAy from about 3:50, the four
+  at the back door while the main team falls out the front, R-1188). Two doors, or two bases, are two splits;
   strung out at one door, or on the way in by one lane, is one split, though its players are out of casting range of
   each other; a player is on a split from when he arrives (R-1124, confirming R-1093, R-421 and set 4 card 7). For measurement, size decides an uneven
   divide (the larger group is the main team, the runner counted with the part he returns to) and the flag job
@@ -536,29 +541,59 @@ energy, degen, execution; the last section says where every ruling no other page
   the engine reads one defender there: two more are within reach for 10 s each, under the 12 s.
 - Whether to collapse has no fixed line (R-122); a quick collapse that does not kill fails twice (R-123). Not built:
   the snare on the defender (R-121) and the shadow with a snare (R-125; R-434, item 9).
+- A collapse route is the other way, between the middle and a base, taken to catch a split during a collapse or to
+  add a player to a split; it works both ways (a split goes back to its main team by it). It is not the defenders' way
+  home (R-1195). Halls with one: Meditation, Solitude, Uncharted, Weeping Stone, Nomad's, Imperial (there "over the
+  bridge", R-388), Wurms, Frozen (R-1196). "Through mid" is along it there (R-385, R-388, R-1178); on halls without one
+  (Corrupted, Druid's, Isle of the Dead, Isle of Jade, and the rest) it stays the flag stand and the greater stand area
+  (R-385). *Not built:* read only in the story's words (round 11, PLAN 8 item 3).
+- The halls' ways (R-1196): front door against back door matters on Corrupted, Meditation, Solitude, Druid's,
+  Uncharted, Jade, Weeping Stone, Nomad's, Imperial, Warrior's, Wurms, Frozen and Burning (not on Isle of the Dead,
+  R-1198). A flag run's front or back door is read but need not be told as a rule; on Imperial Isle the door a
+  runner leaves his base by is not told. The flag-run choices besides the door: Druid's (the vine seed or the front
+  door), Jade (the portal, R-312's coral way, or the bridge; R-1198), Imperial (the short way or the long way). *Not built:* round 11, PLAN 8 item 3.
 
 ## The Lord push
-- Two kinds of play, told apart (R-640, R-641, amending R-435). The play for 28:00: late in the match each team
-  decides whom it sends to the enemy's base (for the kill, or for the most Lord damage) and whom it keeps to defend
-  (to protect its Lord and hold Lord damage down), by the Lord damage it already has, its DP and the pit NPCs alive
-  in each pit; where the other team makes its own play in answer, the two are one play, told once (R-640). And a
-  push on the Lord before it, by a team already in a situation, which the other team often answers by waiting to
-  kill the pushers and not by a push of its own (R-641); it is told with the situation it grew out of (the push
-  into the base, the stay after a wipe, the split), with the Lord figures beside it, never as a row of its own
-  (R-644). Its three signs, read together (R-646): it is early (25:00 is his "maybe" for the cut, not a line he
-  has set), one team is already in the enemy's base, and the other team makes no push of its own in return.
-  R-1010, which would build this push as a play of its own, is held (R-1030): Fable Analysis reads the Lord notes,
-  these rulings and his marked Lord rows and puts one proposal; until he rules on it, R-644 stands as written here.
+- One Lord play only: the final one, the play for 28:00 (R-1184, with R-640; it replaces R-641's two kinds and R-646's
+  three signs, R-1187). Late in the match each team decides whom it sends to the enemy's base (for the kill, or for
+  the most Lord damage) and whom it keeps to defend (to protect its Lord and hold Lord damage down), by the Lord
+  damage it already has, its DP and the pit NPCs alive in each pit; where the other team makes its own play in answer,
+  the two are one play, told once (R-640). It happens at most once a game, has no clock (sometimes at 24:00, sometimes
+  at 26:00, sometimes earlier; very rarely after a base res) and is told by its shape alone (R-1184; R-653's 25:00
+  line is gone). Keeping all eight home to kill the pushers is a choice inside it, not another kind, and the send and
+  keep choices can change inside the one play (Team v hook from about 24:00: hook sends eight and Team keeps eight,
+  then after the wipe Team sends eight and hook keeps eight; R-1187). His three November examples are this play: Crew
+  v cope and Team v hook from about 24:00, hold v RACK 24:48 (R-1187, replacing R-641's sorting of them and R-650's
+  Lord lines). There is no push on the Lord before it: R-1187 withdraws R-1179.
+- Everything else on a Lord is the result of an ordinary play (R-1185, restating R-652 and R-656): a team on a Lord
+  before the final play, at any clock, is told as the play its players are in (the split, the push into the base, the
+  numbers advantage, the wipe), which keeps its name. That play's record carries the Lord damage gained while it ran,
+  credited to the play whose players hit the Lord, and the kill as its result (chic v DUM 17:40: chic's split gets the
+  credit, and a team that stays for a flag while its Lord dies made the wrong call). No third kind. "Hit the Lord or
+  hit players" inside a fight in a base is not measured as a call: its Lord damage and any kill are that play's
+  result, and no choice is read (R-1186). *Not built:* round 11 reads the final play's start from its shape, tested on
+  his seconds (HC v Men 22:37, Team v hook and Crew v cope about 24:00, hold v RACK 24:48, his eight marked end rows;
+  one the engine starts earlier than 22:37 goes to him), and gives every play's record its Lord damage and kill.
+- Coming off a Lord (R-1181), inside the final play: a team comes off to limit pressure, backing off to let its
+  monks' energy recover when the pit NPCs still up make it take a lot of damage; sometimes to try to kill the defenders instead. Not because of
+  the defenders' base res: its clock is stored and explains no stop. Each stop stores the pit NPCs alive, the lower
+  monk's energy band coming off and going back on, the damage taken just before, a kill attempt begun on a defender
+  (never told from where the hits land), and a pushing player's death.
 - "28" is the end of the match, not the clock at 28:00 (R-642): a replay may run to 28:14, and a play for 28:00
   may end in a Lord kill before it, so neither the length of the match nor how it ended tells the play. It is set
   when the match allows, often before the 26:00 base res; about 24:30 is his estimate of the earliest, not a line.
-- As built (2026-11-23): the end of the match is read from where the players stand, never from hits on a Lord.
-  The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push before it is a Lord line on the
-  row of the situation it grew out of: the held team's row, the killers' split, or the fight they won before they
-  walked in (R-644, R-650). An earlier visit to a Lord is not told as a Lord row (R-652), and a Lord kill before
-  21:00 is left told nowhere as a Lord row (R-656). The line between the
-  two is 25:00: a Lord kill by a team that sent its players before 25:00 is a push before it (R-653). The result
-  is the match: the Lord killed first, or more aggressiveness at the end (R-142, R-632).
+  His tell (R-1180): the players stop trying to kill the enemy and go for Lord damage and the NPCs, read as most of
+  the hits of a team's players in the other's base going on the pit NPCs and the Lord with no kill attempt begun on
+  a defender; both teams are playing for 28:00 from the second the later one turns (HC v Men 22:36, his 22:37). Not
+  yet the engine's start: printed first on the other plays for 28:00 and his marked Lord rows (round 11).
+- As built (2026-11-23; replaced in round 11 by R-1184 to R-1187): the end of the match is read from where the players
+  stand, never from hits on a Lord. The play for 28:00 is one row a match, both teams in it (R-640, R-651). A push on
+  the Lord before it, told by the 25:00 line (R-653, `common.PLAY28_FROM`), is a Lord line on the row of the situation
+  it grew out of: the held team's row, the killers' split, or the fight they won before they walked in (R-644, R-650);
+  R-650's three rows (hold v RACK 24:48, Crew v cope 24:44, Team v hook 24:02) carry such lines and become the final
+  play. An earlier visit to a Lord is not told as a Lord row (R-652), and a Lord kill before 21:00 is told nowhere as
+  a Lord row (R-656). The result is the match: the Lord killed first, or more aggressiveness at the end (R-142,
+  R-632).
 - Sent: a player whose place while the play is on is in the enemy's base (R-446), read while the play is on and
   not at its last second (R-654: a player who left less than 12 s before the end counts where he stood, R-579),
   or who died on his way into it (his mark on hold v Dz 26:15, Classic: "hold sends 3 but they die before reaching
@@ -856,7 +891,9 @@ energy, degen, execution; the last section says where every ruling no other page
   than 50% slower than the usual wait from the first chance to the removal landing (2.1 s, so 3.15 s), and the
   record says how much slower in per cent (R-941); a monk who cast something else first is no excuse (R-961); where the record shows the removal took another condition, the
   monk is not at fault; a monk out of range is not at fault for the cast (whether he could have stood in range is
-  positioning, round 3: R-923). The runner's defence on a pusher is a chance each time it is ready over the push.
+  positioning, round 3: R-923; for any player it is his own casting range of the enemy his defensive skills were
+  needed on, as RACK's Mes/A out of range of Men's Stand Mesmer at Men v RACK 3:37: R-1182, parked, a stored fact when
+  built, not a fault). The runner's defence on a pusher is a chance each time it is ready over the push.
   Good play is said for the team that made it: the runner's hex on the pusher, a team mate attacking the pusher,
   Energy Surge on pushers balled together, a quick removal, a prot ahead of a burst.
 - The skills these readings go by are six groups, each a rule over the skill tags with named exceptions (R-921;
@@ -1019,6 +1056,10 @@ Every ruling in the register is either cited on a current page (this one, `docs/
   flags, above. R-1166 to R-1168 (the stay into the engine with no Train batch, round 9 waits, the fit after the readings),
   R-1169 and R-1171 (the grid's new row and the rows to join, in PLAN 12), R-1170 (Men v hold, review key g2-572c),
   R-1172 (a split's start at the parting, round 10's item 2) and R-1173 (falling back, round 10's item 6) are process.
+  R-1179 (withdrawn by R-1187), R-1180 and R-1181 (his tell for the play for 28:00, why a team comes off a Lord) and
+  R-1184 to R-1187 (one Lord play, the final one, with no clock; everything else on a Lord the result of its ordinary
+  play; "hit the Lord or hit players" not a call; the in-between kind gone) are cited under the Lord push, above;
+  R-1182 (the runner's half, parked) under execution, above.
 
 - **His GvG knowledge, on the tactics page** (68): R-020 to R-022, R-024 to R-033, R-035 to R-039, R-041, R-046,
   R-060 to R-077, R-079 to R-084, R-086, R-087, R-112, R-113, R-115, R-117 to R-119, R-124, R-126, R-144, R-145,

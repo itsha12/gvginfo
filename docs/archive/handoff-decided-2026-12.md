@@ -1,0 +1,124 @@
+# HANDOFF: older Decided by Claude lines (round 10)
+
+Moved word for word from HANDOFF's "Round 10: decided by Claude this round" on 14 Dec (batch read 10's filing), to keep
+HANDOFF under 80 lines. Still his to overrule (R-899).
+
+Batch read 6 (FA68; ENGINE_NOTES 14 gets them when item 2 lands): a defence apart needs half or more of the enemies in the
+player's group on an enemy split or push record. On the walk back, "with his main team" and "one group at home" count
+only held 12 s (R-1094, R-350). A later joiner of a split is a team mate until he joins. Dz v Team's split told 3:20
+starts 2:41, hdm v HC's 14:22 at 14:12, Men v hold's 20:20 at 19:14. The main team's group on the walk is the largest by
+players not on the split, until item 4. No monk is marked against the Infuse benchmark (nor an unused ready interrupt).
+Batch read 7 (FA69): held rows rerun on round 9 quote round 9's sizes, the filed beside; no month split, no ten a side but
+H34's. H21-cost on two pools: "it fits" is enough when the stand is not held against us; into their hold slack counts. A
+run's route is read by the door taken. R-1179's Lord visit from 21:00 is withdrawn (R-1187); nothing
+before 21:00 is asked. H19 is read from round 10's items 6 and 7; H34's push in comes with round 11's Lord build (R-1184 to R-1187).
+Batch read 8 (FA70): batch read 7's break-out rule withdrawn (fails his TFS example); in its place the whole living team
+past its own doors, as his TFS count does; whether a split already away counts is not known, nothing built on it. N6c
+runs no more passes, waits on round 10's split and main-team items; W7 filed too few, not run before item 9. A death at a
+base res is a waiter's only if he stood in casting range when the res landed (16 of 540). H34's kills line is filed with
+its ten a side; its window opens the second after the spot when built; not re-cut. The Lord question: answered (R-1185).
+
+Moved on 14 Dec (batch read 11's filing):
+Batch read 9 (FA71): ~~on a three-monk team the part with two of the backline monks is the main team~~ (withdrawn by batch
+read 10: three of his marks are against it); R-1136 unchanged for two-monk teams. R-1124 goes into item 4's rule 1:
+groups at one door or on one lane are one part; two doors or places are two once held 12 s. A7's 12 s hold on the
+main-team name is withdrawn; rule 6 is tested on the table, not built as a hold. 옷옷옷옷 v Team 0:38 to 4:10 is R-1131:
+Team's three at the stand with the 7 Monk are its main team. Item 4 is built as steps 4a (Fable builder), 4b, 4c, 4d
+(Opus). The arrival counts a member only from his own joining, never before the split's start; the test "RACK v chic
+arrival 17:41" is withdrawn. The seven answers at the crossing stand; 16 is the count before their told second. P2's rows
+8 and 9 were forecasts, not tests; "Men v hold 13:08 to 13:36 (R-1125)" is read as R-1129; "Men's split from 13:52" is
+not his word (14:13 is). a3-stop-read section 6 waits for item 4 whole.
+
+Moved on 14 Dec (batch read 12's filing):
+Batch read 10 (FA72): the main team's name is R-1131 with R-1139 as filed (the 7 Monk's part on the enemy's ground, the
+Prot and more than half the living team at home: the home part) and R-560 (a split the 7 Monk joins stays one). A 7 Monk
+alone names no main team; flags and size then name no part without him. A team's players on its own ground are one part
+though out of casting range. On the enemy's field a lane is the nearest door's by the walk, not the last door passed
+(after its print). Name checks p7-1 and p7-9 trimmed to what he watched (5:55, 27:07), as cards 2 and 5. cope v Team 3:25
+stays an owed name check; nothing built on it alone. B4's ground half and told second kept (its hdm v Men 24:08 gone: reversed by batch read 11); meow v One's test withdrawn.
+The left_by test is "his own time on the earlier record ends at his crossing"; the three overlaps go to step 4d.
+Batch read 11 (FA73): a split player who comes in by the split's own door has joined from his arrival, though an enemy
+meets him before the first fight, and the defender who meets him defends that split (R-1124 (2), (3), R-1093, his mark
+f1-c19f-30): Book v Crew 13:50 and hdm v Men 24:08 told as on the base (batch read 10's 24:08 reversed). One at the other
+door, in the field or on his own side is read as B4 reads him (R-1124 (1); batch read 11b). A defender is judged
+against the split on the fight at his turn second, that change's leavers included (Book v hook 15:38 a join). One count
+of a split fight: the membership, in change rows and numbers along the way. 옷옷옷옷 v RACK f1-a8ba-34: RACK's Ritualist
+never joined at 15:04; the sentence loses "2 v 1 from 15:04, 1 v 1 from 15:20", checks stand, said at the checkpoint.
+Item 5's mend: Opus, two steps, the first a print read by Fable Analysis. Round 11: p4-10, -11, -12 the play for 28:00,
+seconds kept as tests; the three Lord-line rows' checks replaced from R-1187 and his 14 Dec words; who is sent counted
+from setting out. R-1180's "from the second the later one turns" not built as worded; three candidates printed first.
+
+Moved on 14 Dec (batch read 13's filing; batch read 12's Book v hook line had been withdrawn by batch read 13 before the move):
+Marks of 14 Dec (no new rule): R-1010 and R-1030 (R-1179, which released them, withdrawn by R-1187; no longer a
+play, R-1185); R-647's 25:00 line replaced by R-1184; R-1180 built with R-1184 to R-1187, not R-1179; H34's line reworded.
+Batch read 11b: the door is an exemption inside B4's test, not a replacement; "in the field has not joined" (batch read
+11, 1c) withdrawn as against R-1124 (2) and his mark f1-d492-27. hold v OG 20:50, NwAy v Men 21:22 joins as the base told;
+RACK v chic 20:02 and 옷옷옷옷 v Team 12:46 stay gone. Root B is built only if none of its 14 base rows is on a row he marked.
+Batch read 12 (FA74): on the parts R-1093 with R-1094 governs; the lane of R-1124 (2) does not join two groups of a team
+standing in two different fights, only players strung out in one fight or walking in. Men v hold 13:20 to 13:36 is two
+parts (R-1129 stands on its Classic row's two checks); Men v NwAy 7:16 is one split at the record (R-1124 (2)), not one
+part. Step 4b: `main_team` answers with the parts' label under one switch, and a second part of two or more on the
+enemy's ground is a split though the whole team is there; part 1 is a run on a WIP branch, read before it is kept. The
+parts' label is frozen as 4a2 built it; a failing name line is listed, not mended. 4a2's three departures and its R-560
+narrowing stand. Five name checks trimmed to the seconds the parting is dated (Men v RACK 12:36, HC v cope 2:02, ohno v
+Book 15:18, ohno v One 11:50; RACK v chic's 26:48 check retired). Root B is built; root C's TFS v 옷옷옷옷 7:04 is a join;
+root D waits for the Mes/A at 6:10 on f1-c19f-10, mended in `split_plays` on builder B's line. Co-ordinator 13: root B
+of item 5 goes ahead: a row counts as marked only by its own mark, not by lying in a marked row's window (TFS v 옷옷옷옷
+1:12, Men v NwAy 11:02); those rows shown before and after.
+Batch read 13 (FA75): step 4b part 1's switch withdrawn: no play reads the parts' label. The label stays a stored fact
+(R-496), frozen, its four faults in section 2; no further step of round 10 is spent on the name. Step 4b part 2:
+`main_team` stays the old name. Where a whole team is on the enemy's ground, a part of two or more that is not the part
+most of the named players stand in is a split; a held split player who has walked to that part has left the split; a
+named part of one player changes nothing. R-1189's line in the label is wider than his answer (three out, three at
+home); five out with the 7 Monk: R-1132's main team of five: noted on the label, not built. R-1124 (2) joins the players
+of one split; it does not make a split and the team coming in behind it one part (Dz v Team 6:44); batch read 12's table
+line on it withdrawn. Book v hook 14:22 to 17:28 is one split of Book's four outside their held base (R-506, R-1132);
+batch read 12's "two splits" withdrawn; Book v hook leaves item 3's tests. Item 3's play half is B2's step 2 as built,
+shown by a print. `held_out` (R-506 as built) reads every player of a held-in team who is outside the base, not only
+those who walked out of it; Book v hook is the case (two visits inside one split, 14:38 to 15:06 and from 15:38).
+Builder B7 (item 5 step 2; batch read 13: they stand): a defender's turn for the leaver count is no later than the first
+reading of his unbroken stay on the fight (no new number). "The split's own door" is the record's door or the door its
+players stand by, and the joiner reaches it while a team mate of the split stands by it (without the team-mate clause
+Book v hook 15:10 came back, run 49294214374). One count is each part's membership as it stood; a riser or returner is
+not counted in the part before (f1-c19f-30's "1 v 1 from 12:44"); equal-number change rows are swaps and stay. Root B:
+arrivals only (a leave of a collapse player inside the window stays, Men v NwAy 11:02 Prot); the window is the collapse
+play's own stretch.
+Batch read 14 (FA76): step 4b part 2's switch is not kept. No further rule that reads one second is built for a team in
+parts on the enemy's ground; the old name, the label and a stand-side rule have each failed his rows on Men v hold.
+Step 4b's build asks no name: while a whole team is on the enemy's ground in two groups or more, each group of two or
+more apart is one record of the same kind, from its parting to its merge; no "main fight" numbers play is written for
+those seconds. A count first; a Fable builder builds it; outside round 10's landing. At Men v hold 13:20 to 13:50 the
+old name is right by R-1129; the fault was part 2's rule (a). The split record follows the readings; `attempts` is not
+changed. `split_plays` counts a member for 20 s after his spell (`inspan`); left as it is until the next build. "0 v 0
+from 18:38" (push v True) is a fault of B7's step D and is mended. The header against the numbers along the way (180
+rows on the base) is not mended: it waits for the report's final form (R-1046). Book v hook's header naming one player
+is the told second and stands. NwAy v hook 3:04 follows s1-20's row.
+Builder B9 (item 5; co-ordinator 13's calls): a split's numbers stop when all its players have left (item 3's rule; push
+v True's last now "4 v 1 from 17:58"). A player resed where he fell and walking in gains no join row (Book v hook 15:10,
+Book's Prot; hold v OG 7:50, OG's Ritualist): not built, pending Fable Analysis. B9's point 4 not done: the 16 R-381
+skips ("solo other") and the 1 chase are right skips.
+Batch read 15 (FA77): step 4b, with 4c and 4d, is round 11's first piece. No builder starts on it in round 10. It
+opens with a print on all 82 games; who builds it is said after that print (in place of batch read 14's "a Fable
+builder builds it"). Batch read 14's "no main-fight numbers play while the team is in two groups" is withdrawn:
+numbers plays stay as they are through a parting (f1-c19f-27, f1-572c-44; R-1170's "killed in a 5v4"). The whole-team
+stretch is not the frame of that build. The unit is R-1134's: a part on the enemy's ground while the rest is
+elsewhere, from arrival to merge or going home, its members by the second. A group's record is of the split kind, so
+the key's owed checks stand as written. B9: a split's numbers stop when all its players have left. A player resed
+where he fell is no join, whenever he died; he is on the split from the second he rises. The 17 untold decisions are
+right skips. Apes v cope 3:28 "4 v 8" is a wrong count (the split by its fight, the defence by its ground); counted by
+B10 before any mend. g2-572c-missed-1's open check "no push on the flagger 14:26 to 15:04" is retired: his mark on
+f1-572c-46 is "correct".
+Batch read 16 (FA78): item 8a as worded (a flag that never leaves home ground opens no run) is withdrawn: it deletes
+runs he named (HC v cope 2:53, R-576; Men v RACK 0:57, R-960; 옷옷옷옷 v RACK 4:58; Men v hold 0:53). A10's narrower rule
+(no run without a set-off) is not taken: it keeps R-535's HC v cope 2:20 as a run and fails Men v NwAy 13:51. In its
+place: the record of decisions opens no flag run where every serious carry is read as a part-run (R-535) or a flag
+held at home (R-576), the readings the plays already use; the entry is kept under its reason. Item 8b as worded is not
+trialled; a print of the record's runner against the plays' comes first. The set-off fault (Book v hook 18:38, 4:06)
+is real; A10's trial rule is dead; a print on all 82 comes before any mend. R-1078's "before the capper could have got
+back" is measured from the hall's walk and the team's own pace. 8c stands: the capper is not misnamed on today's
+engine; Team v Crew 3:59 and item 10's play half are `jobs.py`'s. A defender is counted in a split's numbers from the
+second he is in its fight (R-1110); one who has turned and is not there yet belongs to the collapse (R-508); built as
+a trial in round 10, it leaves the round if it stops. The record's split list loses the lone players who hit nothing
+(R-381) and the chases, each kept under its reason. Item 3's record half waits on the join, not on builder B;
+`split_plays` giving different members on a second run is traced first. `r10-b10-print` and `r10-a-8-setoff` are
+deleted.

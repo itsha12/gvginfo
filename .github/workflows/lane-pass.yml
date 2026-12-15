@@ -1,0 +1,323 @@
+name: Lane pass
+
+# A lane's own per-second pass over many games, on GitHub's machines instead of Denning's PC (his word, 14 December 2026: "Why are
+# the 82 game runs running on my computer?"; docs/WORKFLOW.md, the build checklist; docs/ENGINE_NOTES.md section 9). The Development
+# check reads the plays and records of the development set; a lane that needs engine output those files do not hold (a player's
+# place each second, the main team, jobs.pinned at a wipe) writes a short script and runs it here, over the counted games.
+#
+# The script lives outside the engine, under tools/lane_scripts/ (never tools/replay_analysis/: every file there is in the cache
+# key). It is read from the commit the run was started from (push a branch with it, then `--ref <that branch>`; or main); the
+# engine is read from `engine` (default main), so a lane's script never changes the engine it reads.
+#
+# The script's contract (tools/lane_scripts/README.md):
+#   python3 <script> <ids file> <out dir> [args]       run from the engine's checkout (repo root), PYTHONPATH = tools/replay_analysis
+#   <ids file>  one report id a line: this worker's games          <out dir>  write the outputs here (any files)
+#   env: LANE_INPUTS (folder holding the input files), LANE_PART ("shard-worker"), LANE_REPO (the engine's checkout)
+#   It loads a game with replaylib.Match.from_branch(rid) (the replays branch is fetched). A game that fails is written as
+#   {"error": ...} under its id, never dropped (R-460); a script that stops exits non-zero and the run fails.
+#
+# Start:  gh workflow run lane-pass.yml --ref <branch> -f script=tools/lane_scripts/<lane>/<script>.py [-f games=counted|read|dev|list]
+#         [-f ids=<id,id,...> or a file path] [-f inputs=<paths in the branch>] [-f inputs_run=<run id> -f inputs_artifact=<name>]
+#         [-f shards=8] [-f limit=<first n games, for a test>] [-f args="..."] [-f engine=main]
+# Read:   gh run view <run id> (the summary); gh run download <run id> -n lane-pass (merged/ = every .json and .pkl of the same
+#         name joined, when each is a dict by game; parts/ = everything else by shard and worker; logs/; summary.md)
+#
+# Read-only: pushes nothing, writes no data file back, holds no concurrency group (several may run at once, beside a Train batch).
+on:
+  workflow_dispatch:
+    inputs:
+      script:
+        description: "The lane's script, a path in the branch the run is started from (under tools/lane_scripts/)"
+        required: true
+      engine:
+        description: "Branch or commit whose engine the script imports (and whose counted.json picks the games)"
+        default: "main"
+      games:
+        description: "counted = common.replay_ids(); read = common.read_ids() (with the tests-only games); dev = the development set (main's dev_set.json); list = the ids input"
+        type: choice
+        options: ["counted", "read", "dev", "list"]
+        default: "counted"
+      ids:
+        description: "games=list: report ids, comma-separated, or a file in the branch (one id a line)"
+        default: ""
+      inputs:
+        description: "Input files or folders in the branch, space-separated, copied into $LANE_INPUTS"
+        default: ""
+      inputs_run:
+        description: "A run id whose artifact is downloaded into $LANE_INPUTS (e.g. a Development check's or an earlier lane pass's)"
+        default: ""
+      inputs_artifact:
+        description: "The artifact name in inputs_run (blank = every artifact of that run, each in its own folder)"
+        default: ""
+      shards:
+        description: "Machines (1 to 20); each runs one worker a core"
+        default: "8"
+      limit:
+        description: "Only the first n games of the set (sorted by id), for a test (blank = all)"
+        default: ""
+      args:
+        description: "Extra arguments passed to the script after <ids file> <out dir>"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+  ENGINE: ${{ inputs.engine || 'main' }}
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    outputs:
+      shards: ${{ steps.split.outputs.shards }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.ENGINE }}
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .lane
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - name: The games, split into shards
+        id: split
+        env:
+          GAMES: ${{ inputs.games }}
+          IDS: ${{ inputs.ids }}
+          SHARDS: ${{ inputs.shards }}
+          LIMIT: ${{ inputs.limit }}
+          SCRIPT: ${{ inputs.script }}
+        run: |
+          [ -f ".lane/$SCRIPT" ] || { echo "The script $SCRIPT is not in $(git -C .lane rev-parse --short HEAD) (the branch the run was started from)"; exit 1; }
+          case "$SCRIPT" in tools/replay_analysis/*) echo "A lane script never lives in tools/replay_analysis/ (the cache key): use tools/lane_scripts/"; exit 1;; esac
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          git fetch --depth 1 origin +main:refs/remotes/origin/main
+          git show origin/main:data/model/dev_set.json > /tmp/dev_set.json
+          mkdir -p /tmp/ids
+          python3 - <<'PY'
+          import json, os, sys
+          sys.path.insert(0, "tools/replay_analysis")
+          import common
+          g, ids_in = os.environ["GAMES"], os.environ["IDS"].strip()
+          if g == "counted": ids = common.replay_ids()
+          elif g == "read": ids = common.read_ids()
+          elif g == "dev":
+              have = set(common.read_ids())
+              ids = [r for r in json.load(open("/tmp/dev_set.json"))["matches"] if r in have]
+          else:
+              p = os.path.join(".lane", ids_in)
+              ids = [l.strip() for l in open(p)] if ids_in and os.path.isfile(p) else [x.strip() for x in ids_in.split(",")]
+              ids = [x for x in ids if x]
+              known = common.replay_index(all_dates=True)
+              gone = [x for x in ids if x not in known]
+              if gone: sys.exit(f"{len(gone)} ids are not in the stored replays: {', '.join(gone[:10])} (R-460)")
+          ids = sorted(set(ids))
+          if os.environ["LIMIT"].strip(): ids = ids[:int(os.environ["LIMIT"])]
+          if not ids: sys.exit("no games in the set (R-460)")
+          n = max(1, min(20, int(os.environ["SHARDS"] or 8), len(ids)))
+          for k in range(n):
+              open(f"/tmp/ids/shard_{k}.txt", "w").write("".join(r + "\n" for r in ids[k::n]))
+          open("/tmp/ids/all.txt", "w").write("".join(r + "\n" for r in ids))
+          with open(os.environ["GITHUB_OUTPUT"], "a") as f: f.write("shards=" + json.dumps(list(range(n))) + "\n")
+          print(f"{len(ids)} games ({os.environ['GAMES']}) in {n} shards")
+          PY
+          echo "engine $ENGINE at $(git rev-parse --short HEAD); script $SCRIPT at $(git -C .lane rev-parse --short HEAD)" | tee /tmp/ids/commits.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: lane-ids
+          path: /tmp/ids
+          retention-days: 3
+
+  shard:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    strategy:
+      fail-fast: false
+      matrix:
+        k: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ env.ENGINE }}
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.sha }}
+          path: .lane
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries (the engine's pins)
+        run: |
+          nproc && free -g
+          pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          name: lane-ids
+          path: /tmp/ids
+      - name: The replays and the inputs
+        env:
+          INPUTS: ${{ inputs.inputs }}
+          INPUTS_RUN: ${{ inputs.inputs_run }}
+          INPUTS_ARTIFACT: ${{ inputs.inputs_artifact }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          mkdir -p /tmp/in
+          for p in $INPUTS; do
+            [ -e ".lane/$p" ] || { echo "input $p is not in the branch (R-460)"; exit 1; }
+            cp -r ".lane/$p" /tmp/in/
+          done
+          if [ -n "$INPUTS_RUN" ]; then
+            gh run download "$INPUTS_RUN" -R "$GITHUB_REPOSITORY" -D /tmp/in ${INPUTS_ARTIFACT:+-n "$INPUTS_ARTIFACT"}
+          fi
+          ls -la /tmp/in
+      - name: Run the script, one worker a core
+        env:
+          SCRIPT: ${{ inputs.script }}
+          ARGS: ${{ inputs.args }}
+          K: ${{ matrix.k }}
+        run: |
+          # Everything goes under /tmp/out/shard-$K, so the gather finds this shard by name whether one artifact is
+          # downloaded (flat into the path) or many (one folder each).
+          O=/tmp/out/shard-$K
+          W=$(nproc); mkdir -p /tmp/split $O/parts $O/logs $O/split
+          n=$(wc -l < /tmp/ids/shard_$K.txt); [ "$W" -gt "$n" ] && W=$n
+          for w in $(seq 0 $((W-1))); do awk -v w=$w -v W=$W '(NR-1)%W==w' /tmp/ids/shard_$K.txt > /tmp/split/$w.txt; done
+          cp /tmp/split/*.txt $O/split/; echo "$W" > $O/workers.txt
+          export LANE_INPUTS=/tmp/in LANE_REPO="$PWD" PYTHONPATH="$PWD/tools/replay_analysis"
+          pids=()
+          for w in $(seq 0 $((W-1))); do
+            mkdir -p $O/parts/$K-$w
+            LANE_PART=$K-$w python3 ".lane/$SCRIPT" /tmp/split/$w.txt $O/parts/$K-$w $ARGS > $O/logs/$K-$w.txt 2>&1 &
+            pids+=($!)
+          done
+          rc=0
+          for i in "${!pids[@]}"; do
+            wait "${pids[$i]}"; r=$?; echo "$K-$i $r" >> $O/rc.txt
+            echo "worker $K-$i: exit $r, $(wc -l < /tmp/split/$i.txt) games"; tail -n 5 $O/logs/$K-$i.txt
+            [ $r -ne 0 ] && rc=1
+          done
+          git status --short > $O/logs/files_touched_$K.txt
+          exit $rc
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: lane-shard-${{ matrix.k }}
+          path: /tmp/out
+          if-no-files-found: error
+          retention-days: 3
+
+  gather:
+    needs: [plan, shard]
+    if: ${{ !cancelled() && needs.plan.result == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: lane-shard-*
+          path: /tmp/shards
+      - uses: actions/download-artifact@v8
+        with:
+          name: lane-ids
+          path: /tmp/ids
+      - name: Join the shards
+        env:
+          SCRIPT: ${{ inputs.script }}
+          GAMES: ${{ inputs.games }}
+          PLANNED: ${{ needs.plan.outputs.shards }}
+        run: |
+          find /tmp/shards -maxdepth 3 | head -50
+          python3 - <<'PY'
+          import os, json, pickle, shutil, collections
+          S, R = "/tmp/shards", "/tmp/result"
+          os.makedirs(f"{R}/merged"); os.makedirs(f"{R}/parts"); os.makedirs(f"{R}/logs")
+          want = [l.strip() for l in open("/tmp/ids/all.txt") if l.strip()]
+          rcs, byname, bad = {}, collections.defaultdict(list), []
+          # A shard is a folder shard-<k>, found by name at any depth: download-artifact puts one artifact flat into the
+          # path and several in a folder each, and a one-shard run once joined nothing and passed (lane N6, 14 December; R-460).
+          shard_dirs = {}
+          for root, dirs, _ in os.walk(S):
+              for d in list(dirs):
+                  if d.startswith("shard-") and d[6:].isdigit():
+                      shard_dirs[int(d[6:])] = os.path.join(root, d); dirs.remove(d)   # never into a shard's own outputs
+          planned = json.loads(os.environ["PLANNED"])
+          if sorted(shard_dirs) != sorted(planned):
+              bad.append(f"shards found {sorted(shard_dirs)}, planned {sorted(planned)}")
+          seen = []
+          for k in sorted(shard_dirs):
+              base = shard_dirs[k]
+              nw = int(open(f"{base}/workers.txt").read()) if os.path.exists(f"{base}/workers.txt") else None
+              got = [l.split() for l in open(f"{base}/rc.txt") if l.strip()] if os.path.exists(f"{base}/rc.txt") else []
+              for p, r in got: rcs[p] = int(r)
+              if nw is None or len(got) != nw: bad.append(f"shard {k}: {len(got)} workers reported, {nw} started")
+              for f in os.listdir(f"{base}/split") if os.path.isdir(f"{base}/split") else []:
+                  seen += [l.strip() for l in open(f"{base}/split/{f}") if l.strip()]
+              for f in os.listdir(f"{base}/logs") if os.path.isdir(f"{base}/logs") else []: shutil.copy(f"{base}/logs/{f}", f"{R}/logs/{f}")
+              for part in sorted(os.listdir(f"{base}/parts")) if os.path.isdir(f"{base}/parts") else []:
+                  for root, _, files in os.walk(f"{base}/parts/{part}"):
+                      for f in files: byname[os.path.relpath(os.path.join(root, f), f"{base}/parts/{part}")].append((part, os.path.join(root, f)))
+          shards_in = len(shard_dirs)
+          if sorted(seen) != sorted(want): bad.append(f"the workers were given {len(set(seen))} games, the set holds {len(want)}")
+          L = ["# Lane pass", "", open("/tmp/ids/commits.txt").read().strip() + f"; games: {os.environ['GAMES']}, {len(want)}.", ""]
+          fails = [p for p, r in rcs.items() if r]
+          L.append(f"Workers: {len(rcs)} on {shards_in} machines; " + (f"**{len(fails)} stopped**: {', '.join(sorted(fails))} (logs/)" if fails else "every one exited 0") + ".")
+          if fails: bad.append(f"{len(fails)} workers stopped")
+          L.append(""); L.append("| file | joined | games | errors |"); L.append("|---|---|---|---|")
+          for name, parts in sorted(byname.items()):
+              joined, err = None, 0
+              if name.endswith((".json", ".pkl")):
+                  try:
+                      d = {}
+                      for p, path in parts:
+                          v = json.load(open(path)) if name.endswith(".json") else pickle.load(open(path, "rb"))
+                          if not isinstance(v, dict): raise TypeError("not a dict")
+                          dup = set(d) & set(v)
+                          if dup: raise KeyError(f"{len(dup)} keys in two parts")
+                          d.update(v)
+                      out = f"{R}/merged/{name}"; os.makedirs(os.path.dirname(out), exist_ok=True)
+                      json.dump(d, open(out, "w")) if name.endswith(".json") else pickle.dump(d, open(out, "wb"))
+                      err = sum(1 for x in d.values() if isinstance(x, dict) and "error" in x)
+                      miss = len(set(want) - set(d)) if set(d) & set(want) else None
+                      joined = f"merged/{name}"
+                      L.append(f"| {name} | {joined} | {len(d)}" + (f" ({miss} of the set missing)" if miss else "") + f" | {err} |")
+                      if miss: bad.append(f"{name}: {miss} games of the set missing")
+                      if not d: bad.append(f"{name}: joined, but empty")
+                      continue
+                  except Exception as e: joined = f"not joined ({type(e).__name__}: {e})"
+              for p, path in parts:
+                  out = f"{R}/parts/{p}/{name}"; os.makedirs(os.path.dirname(out), exist_ok=True); shutil.copy(path, out)
+              L.append(f"| {name} | parts/*/{name} ({len(parts)} parts){'; ' + joined if joined else ''} | | |")
+          if not byname: bad.append("no worker wrote any file")
+          elif not os.listdir(f"{R}/merged"): bad.append("nothing joined into merged/ (the contract: one dict by game id, as .json or .pkl)")
+          L += ["", "## Result: " + ("**FAILED** - " + "; ".join(bad) if bad else "every worker finished"), "",
+                f"Every file: `gh run download {os.environ.get('GITHUB_RUN_ID', '')} -n lane-pass`."]
+          open(f"{R}/summary.md", "w").write("\n".join(L) + "\n")
+          open(f"{R}/failed.txt", "w").write("\n".join(bad))
+          PY
+          cp /tmp/ids/all.txt /tmp/ids/commits.txt /tmp/result/
+          cat /tmp/result/summary.md >> "$GITHUB_STEP_SUMMARY"; cat /tmp/result/summary.md
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: lane-pass
+          path: /tmp/result
+          if-no-files-found: error
+          retention-days: 30
+      - name: Fail loudly if a worker stopped, a game is missing or nothing was joined (R-460)
+        run: |
+          [ -f /tmp/result/failed.txt ] || { echo "the join wrote no result (R-460)"; exit 1; }
+          if [ -s /tmp/result/failed.txt ]; then echo "FAILED:"; cat /tmp/result/failed.txt; exit 1; fi
+          [ -n "$(find /tmp/result/merged -type f -size +2c)" ] || { echo "merged/ is empty: nothing was joined (R-460)"; exit 1; }
+          if [ "${{ needs.shard.result }}" != "success" ]; then echo "a shard did not finish: ${{ needs.shard.result }}"; exit 1; fi
