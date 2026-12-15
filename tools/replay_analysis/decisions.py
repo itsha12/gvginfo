@@ -1272,7 +1272,7 @@ def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
 
 
 AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who",
-              "monks_went", "helped", "resed_by"}
+              "monks_went", "helped", "resed_by", "met_by"}
 
 
 def named(D, nm):
