@@ -19,7 +19,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1220, SO THE NEXT RULING IS R-1221)
+## State (2026-12-15; rulings to R-1221, SO THE NEXT RULING IS R-1222)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.

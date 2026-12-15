@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1221 filed)
+- R-1221 (a push turns when it goes for the pit NPCs, from inside the pit or at range; it generally hits the flagger); R-1220 marked, DEFINITIONS, PLAN 8, HANDOFF (documents only).
+
 ## 2026-12-15 (Opus, set 10 marked, R-1220)
 - His 13 marks of set 10 in the review key (p11-1 to p11-13; three told right are firm, the rest open until the build); R-1220; DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
 
