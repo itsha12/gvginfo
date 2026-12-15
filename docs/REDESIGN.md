@@ -115,7 +115,8 @@ is `docs/PLAN.md` since 30 November. "What waits" and "Family 4" stand, below.
 Nothing here is built before its line is crossed. After the rebuild, at every Train batch's report, Claude reads the count or the check named beside each item and brings him the
 ones that have crossed it, with what the data says; he does not have to remember them.
 1. **The held flag cards: closed (R-1207, 15 December).** A flag in hand (R-553) and a double run from the side of the
-   team that sends its second runner are identified in round 11 (PLAN 8 item 5) and no card is written: hypotheses
+   team that sends its second runner are identified (the double run is read since round 11; a flag in hand is counted only, PLAN 8
+   round 12, item a) and no card is written: hypotheses
    test whether they were the right decision.
 2. **The kinds of missed chance and good play that fail their check** (R-848): an interrupt ready on their monks and
    none landed; a strip before a burst; spell immunity on the target; too deep and a monk following (R-834); Aegis

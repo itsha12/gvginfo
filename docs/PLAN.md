@@ -79,7 +79,7 @@ replays" runs on GitHub, up to 500 a run, in the same queue as the Train batch; 
 Done (the archive page above).
 
 ## 8. The rounds after it (each round's list is put to him at its start)
-Rounds 1 to 10 are done (`docs/HANDOFF.md`). Their lists as set out on 30 November and
+Rounds 1 to 11 are done (`docs/HANDOFF.md`). Their lists as set out on 30 November and
 1 December, and his answers of 30 November in full, are in `docs/archive/plan-rounds-2026-11.md` (moved word for word
 on 13 December 2026, R-1146). What still binds from them:
 
@@ -91,55 +91,18 @@ stand as written.
 
 **The plan from round 10 on (R-1190 to R-1192; his order of 14 December 2026, agreed in the Fable talk on next
 steps).** The rounds are an order, not walls: anything that can run in parallel does, and each item lands when it
-passes. Round 10 is on main with eleven rows owed, all to round 11 (R-1190; HANDOFF State).
+passes. Round 11 is on main with one row owed (HANDOFF State).
 
-*Round 11, the foundation (four items and the flag records, landed separately).*
-1. **The flag set-off:** the second a player leaves the fight to go home for a flag. A player drifting with his team
-   is read as already gone, so a single run is told as an early double (R-1199: HC v Team 10:24, Book v Crew 12:18,
-   ohno v Fun 2:41, all single runs; Dz v Team 6:08 a double). Built by reading the act as leaving his team for home
-   (R-1199), not the pace of a walk; no "main group" asked. Counted on all 82 first; the print's 35 early set-offs are
-   candidates, each traced, not cases. Test: his 63 flag rows keep their seconds; the three open checks of R-1199 pass, and
-   Men v Crew 11:32 stays as it is. Who can be a second runner (R-1210): a player home from a split, or resed at his base, is one when he
-   picks up the next flag sooner than the first runner could have; tests: hdm v 옷옷옷옷 6:38 and 18:21 are double runs
-   (https://tolkano.com/match/1790539516660729 at 6:38 and 18:21). With it (R-1193): the last second anybody could still set off for a run (R-1018's
-   replacement for the 30 s question).
-2. **Two groups:** a team on the enemy's side in two groups, the bigger fight told and the other group missed (Men v
-   hold 14:13, https://tolkano.com/match/1793564937212998); with it, who counts as on a split or defending it when he
-   arrives late from home or the base res (the rows that failed the most builds, `stopped-builds-count.md`). Built by
-   adding the missed group as its own split record, the rows already told left untouched (R-1134's unit). Test: the
-   six owed rows (R-1190; Men v NwAy 11:00 is met by the record holding its two groups, not by a split play, R-1209); a player home for his flag while a split is in his base is never a collapse, told as joining
-   (R-1202: NwAy v Men 11:48, the owed row s1-21-join; hdm v hook 6:24 and 7:16); NwAy v SKT, 14:56 to
-   16:21 on Tolkano (14:48 to 16:13 on our clock, https://tolkano.com/match/1789675588805767 at 14:56): SKT's split of
-   three with NwAy's three answering it, beside the five against five (R-1205); no row he marked correct moves; a row it cannot meet goes to him as a GvG question. With
-   it (R-1193): when a split left (the seconds from the defenders turning for it until it pulls out; defenders who
-   keep chasing a split that has gone).
-3. **Doors and ways:** where a team is going, identified only (comparisons are hypotheses), on the halls of R-1196:
-   front door against back door for a split and a run on the thirteen halls where it matters; the collapse route (R-1195:
-   the other way to catch a split during a collapse, or to add to one, and a split's way back to its main team) on the
-   eight halls that have one; the three flag-run choices (Druid's vine seed or front door, Jade's portal or bridge,
-   Imperial's short way or long way). A run's door out and back; a split's route to the enemy base (through mid, a
-   teleporter). Three builds, with Isle of Solitude's teleporter (R-877) and Isle of Weeping Stone's gate (R-312, R-315).
-   Nothing for him to draw (R-1195): halls without a collapse route keep R-385's stand test. Imperial Isle's blank flag
-   door is a reader fault (the door is read only from the pick-up, and Imperial's flags spawn outside the base); there
-   the run is told as short way or long way, not a door (R-1196).
-   The ways it reads are the inputs of round 14's door and flag-path hypotheses (item 13).
-4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them (R-995, R-1200; Dervishes only, R-1201), read from one swing
-   landing on two or more NPCs. The count is in (`npc-ball-count.md`, notes folder). The build counts swings on two or
-   more NPCs in stretches where a knight or footman was being fought, and leaves out archer-only swings and the Lord's
-   room (the bodyguard with the Guild Lord), which cannot be balled. A small execution build.
-5. **Flag records:** a flag dropped to answer a split (whose drop, how long it lay, whether it was lost); double runs
-   and a flag held in hand, identified only (R-1207, R-553): whether either was right is for hypotheses (item 13), no
-   card; the flag brought into a fight (R-1085) and the two unread forms of
-   keeping eight (the team behind does not run; nobody caps first; R-1095); snares and knockdowns on a runner:
-   only where each landed is stored (R-1193). After the set-off mend, which names a double. With them, a carry with no
-   put-down recorded, read too long in two ways: first, one the engine closes itself runs on past a capture by the
-   carrier's own team (75 of the 510 round 10 added, 48 matches; the team's next capture also bounds it; tests: Book v
-   hdm 0:08 ends 1:26, https://tolkano.com/match/1795208410997439, RV v DUM's Mes/A -0:34 ends 2:25,
-   https://tolkano.com/match/1794647235243035, hold v Men's Mesmer -0:12 to 7:31 stays,
-   https://tolkano.com/match/1794343255461358; count first a flag object on his own spawn inside an open carry, 4 of the 44
-   long ones, no rule yet); then one read to the end of the flag's life though he died or a team mate took the flag up
-   (R-530's rows, 207 pushes at most in 95 matches). The six flag runs a split's new end moves (Crew v hook 7:41 among
-   them) are tests of item 2's "when a split left".
+*Round 11, the foundation: on main (15 December).* Its five items as set out, word for word: `docs/archive/plan-cut-2026-12.md`;
+how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
+- **1. The flag set-off** (R-1199, R-1210, R-1211): read as the act of leaving his team for home, never the pace of a walk. His 63
+  flag rows keep their seconds.
+- **2. Two groups** (R-1190, R-1202, R-1205): an added split is its own record; a play already told is not moved by it. A player
+  home for his flag while a split is in his base is told as joining.
+- **3. Doors and ways** (R-1195, R-1196, R-1198): where a team is going is identified only; comparisons are the hypotheses of
+  item 13. Halls without a collapse route keep R-385's stand test.
+- **4. NPCs balled** (R-1200, R-1201): Dervishes only, a knight or footman among the NPCs.
+- **5. Flag records** (R-1207, R-1193): identified, no card and no verdict.
 
 *Round 12, what decides games.* Item 6's contents are settled (R-1197, his answer to R-1194 for fights). Item 7's are put
 to him before it is built: the list, each explained in GvG terms, and he says what is in (R-1194).
@@ -155,10 +118,56 @@ to him before it is built: the list, each explained in GvG terms, and he says wh
    3:34), NwAy v Men 20:48 (https://tolkano.com/match/1789804082744405; NwAy falling back, 8 v 8 until Men's Ritualist
    runs the flag) and Crew v cope 3:41 (https://tolkano.com/match/1792005815733364; not a stay, R-1208) are each told as an 8 v 8.
    Out: the runner's half of positioning. Left for now: R-1197's list.
-7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view. With it: L-1 and
-   L-2 (HANDOFF) and the three pit figures measured again (R-873).
+7. **The final Lord play** (R-1184 to R-1187, R-1180, R-1181). It replaces the last minutes' view. With it: the three
+   pit figures measured again (R-873), and what the build is asked (Fable, `lord-talk-answers.md`, "What it asks of a build"; R-1179
+   is withdrawn): the Lord damage credited to the play whose players hit the Lord; a kill's last seconds to the play that won it
+   (the print's 2,183 s under no play, e.g. Fun v hold 11:33 to 11:37, https://tolkano.com/match/1792258899531919); the final
+   play's start tested on his seconds (HC v Men 22:37, https://tolkano.com/match/1793918450769290, with DEFINITIONS' three) and his
+   eight marked end rows, any start earlier than 22:37 shown to him. End rows read (batch read 11 s2: 4 hold, 4 move; the key is
+   changed when this is built, not before): Claude rewrites p4-10, p4-11, p4-12 to the play for 28:00, their seconds kept as tests
+   of the start; the three Lord-line rows (f1-d492-63, p4-4, p4-8) get new checks from R-1187 and his 14 December words; who is
+   sent is counted from setting out. R-1180's "from the second the later one turns" is not built as worded: a print of three
+   candidate starts first (s2c). Put to him with the list (`batch-read-11.md`, "For him"): L-1, Dz v Crew 21:52, the final play or
+   Crew's split; L-2, what starts the final play when one team keeps all home.
 8. **The price fit's preparation**, so round 13 is the fit itself: DIRECTION's "for the next fit" lists (the faults,
    the inputs to try, the price's parts by rule), each row's Usual and Faults joining after the fit (R-1171).
+
+*Round 12, left from round 11* (counted or found, not built; notes `r12-from-r11.md`). Each is counted on the 82 first. Parts of
+round 11 not done:
+- **a. A flag in hand, nobody answering a cap, both flags up and nobody capping** (R-1207, R-1095): counted on the 82 only (414
+  stretches of 10 s or more in 73 games; 78 caps unanswered; 81 stretches with both flags up). A record must tell a carrier held up by enemies
+  from a team choosing to wait.
+- **b. The added splits** (489 in 283 games): no way in or back, no "when it left", no judged job; 41 share a player with a split
+  told at the same time. `cases.py` sets them aside (`_two_groups_split`) until then.
+- **c. The door a run is told to leave by** is still the old field, wrong on 144 of 989 runs; the new record (`ways.run_ways`) is right.
+  The ways on Wurms, Frozen, Warrior's and Burning have never been read on a counted game.
+- **d. hdm v HC 3:46 to 4:38** (https://tolkano.com/match/1793741033246603) is told as one run, two by R-706. Two patches are in the
+  notes (`r11-run-starts.patch`, `r11-run-starts-rest.patch`); cope's Warrior, cope v hold 8:06 to 9:27
+  (https://tolkano.com/match/1792529820170126), may be his to answer first.
+- **e. Men v NwAy 11:00** (g2-5061-missed-1, https://tolkano.com/match/1788820552239359): the record holds the two groups; the row's
+  check cannot read a record that is a list, so it needs a new form in `review.py`.
+- **f. ohno v One 11:26** (https://tolkano.com/match/1789837325566566) is told only from 11:54.
+
+Found on the way:
+- **g. RJT v RACK 12:26** (https://tolkano.com/match/1793779842649488): told as one player against three where he marked two. Two
+  clauses are rebuilt: when a split player is back with his team (R-502's clause, by the one measure of R-1094 and R-1134), and which
+  fight a player is in once he stops trading (R-519); the tests are in `batch-read-23.md` s3. Same game 4:56: the collapse he marked is told with
+  nobody named, since R-488's 12 s has the Prot already there: on his marking page. With it Men v Apes 1:52
+  (https://tolkano.com/match/1793999153370610), four of Apes he marked as a collapse, told as joining because one was home a few seconds before
+  the others ("a player already home joins" is Claude's reading).
+- **h. 49 rows he marked right had drifted before round 11** (`r11-unchecked-rows.md` s7): sorted, then mended. The 245 rows he
+  marked right that carry no check get one, in his words, never by a script.
+- **i. Two pushes told wrong:** Book v hdm 3:18 "pushed by 8" (R-401, https://tolkano.com/match/1795208410997439); chic v meow 5:46 to
+  12:11 "pushed by 1" for 385 s (https://tolkano.com/match/1795507320293677).
+- **j. A lone pusher who stays** and is told by no split play (28 rows; count first).
+- **k. Doubles that name one player as both runners:** 93, all but two in the opening. The stored `r1078` still calls Men v Crew 11:32
+  late (https://tolkano.com/match/1790979575895112).
+- **l. A base res read as a res where he fell** (`fell_rose`; count first); then the exception made for RJT v RACK 12:28 goes.
+- **m. Doors:** a split's door name carried over from its last one (OG v cope 23:30, https://tolkano.com/match/1792268603691382); a
+  teleporter step missed (옷옷옷옷 v RACK 8:15, https://tolkano.com/match/1792262302849712); 22 stored split starts at the players' own door.
+- **n. When a split left:** whose turn starts the clock (the last defender's, as built, or the team's) is settled before anything
+  reads it.
+- **o. RJT v RACK 7:26 and 11:54:** he marked both the split and the player-down play right; only the split is told now. Asked on his marking page.
 
 *Round 13, the price.*
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.
@@ -232,21 +241,21 @@ price (R-1161); they join the round after the price is fitted (R-1171).
 | The opening: the halls' first-minute errands (R-878): Druid's Isle's vine seed, Isle of Meditation's top obelisk (R-880) | not read | n/a | the same errand | flags, NPCs | round 14, item 14 (R-1191); the obelisk's caps read 2 to 3 s early (R-970); no vine seed in the win model (R-971) | n/a | no | no | no |
 | The opening: the errands of Warrior's Isle and Burning Isle (R-878, R-879); what killing the Burning Isle sentinels is for (R-1143) | not read | n/a | the same errand | flags, NPCs | round 14, item 14 (R-1191): the matches fetched (R-901), a print when a Train batch has taken them in, then the build | n/a | no | no | no |
 | The opening: the errands of Frozen Isle and Isle of Wurms (R-878, R-879) | not read | n/a | the same errand | flags, NPCs | put off (R-1192): not played until February or March 2027 (his word, 12 Dec). **Reminder: a Train batch run in February or March 2027 brings this row back** (What waits 6; R-924) | n/a | n/a | n/a | n/a |
-| Flag runs: their run, run again | read; cards | deaths; saving a run (step 1) | the answer is their decision | flag seconds, flags | in the report; read at the end of its exchange (R-986); the set-off mend and the last second anybody could still set off, round 11, item 1 (R-1199, R-1193) | his | yes | waits gate | built; waits R-947 |
-| Flag runs: in hand, double run | read; identified, not judged (R-1207) | as above | as above | flags | round 11, item 5, the flag records (R-1191), after the set-off mend; whether it was right is a hypothesis, no card (R-1207, amending R-554) | his (overcap 90 s) | no | no | no |
-| Saving a flag run: a snare, a knockdown or a spell at the runner interrupted, by a team mate or by the runner himself (a player's Pin Down among them); snare or Cripple removed, and which condition the removal took; knockdown prevented | n/a | read (step 1) | the snare or knockdown landed: their good play | flag seconds | read; where each snare or knockdown on a runner landed, stored only, round 11, item 5 (R-1193) | not set | n/a | n/a | n/a |
+| Flag runs: their run, run again | read; cards | deaths; saving a run (step 1) | the answer is their decision | flag seconds, flags | in the report; read at the end of its exchange (R-986); the set-off and the last second anybody could still set off read (round 11, ENGINE_NOTES 59; R-1199, R-1193) | his | yes | waits gate | built; waits R-947 |
+| Flag runs: in hand, double run | the double run read; a flag in hand counted only; identified, not judged (R-1207) | as above | as above | flags | the double run read (ENGINE_NOTES 59; R-1210, R-1211); a flag in hand, round 12, item a; whether it was right is a hypothesis, no card (R-1207, amending R-554) | his (overcap 90 s) | no | no | no |
+| Saving a flag run: a snare, a knockdown or a spell at the runner interrupted, by a team mate or by the runner himself (a player's Pin Down among them); snare or Cripple removed, and which condition the removal took; knockdown prevented | n/a | read (step 1) | the snare or knockdown landed: their good play | flag seconds | read; where each snare or knockdown on a runner landed, stored only (round 11, ENGINE_NOTES 64; R-1193) | not set | n/a | n/a | n/a |
 | The runner pushed: his own defence on the pusher, each time it is ready over the push; his team's help (a team mate on the pusher, a hex or Energy Surge on the pushers: good play; none: a fault); his speed skills | n/a | read (step 3) | the pusher: a snare ready and unused while the runner got away; his time away from his team | flag seconds, deaths | round 2, built; the pusher's snare round 2, step 13a; his time away round 4 | not set | n/a | n/a | n/a |
 | Positioning to play defensively: a runner or a monk who could have stood in range and did not | n/a | the monk's half: round 9, item 2 (deaths with no monk in reach); the runner's half not read | n/a | flag seconds, deaths | the monk's half read; the runner's half out (R-1197, R-1192; R-1182): a player out of his own casting range of the enemy his defensive skills were needed on (Men v RACK 3:37) | n/a | n/a | n/a | n/a |
-| The way the flag is run; the route of a run (W7) | n/a (R-879, R-882); the door the run leaves its own base by is read on three halls (Jade, Meditation, Druid's); compared, too few (batch read 8) | route recorded, not judged | n/a | deaths, flag seconds | the halls' ways, round 11, item 3 (R-1195, R-1196, R-1198); their hypotheses, round 14, item 13 | n/a | n/a | n/a | n/a |
-| A flag handed on, dropped or left lying; a flag returned; a runner dropping it to answer a split (R-923) | read (notes 17 to 19); the drop to answer a split not read | not read: whose drop, the seconds it lay, the flag lost | who came for it | flag seconds, a flag | the drop to answer a split, round 11, item 5 (R-923, R-1191), after the set-off mend | not set | no | no | no |
+| The way the flag is run; the route of a run (W7) | n/a (R-879, R-882); the door the run leaves its own base by is read on three halls (Jade, Meditation, Druid's); compared, too few (batch read 8) | route recorded, not judged | n/a | deaths, flag seconds | the halls' ways stored, read by no play (round 11, ENGINE_NOTES 62; R-1195, R-1196, R-1198); the door the plays tell, round 12, item c; their hypotheses, round 14, item 13 | n/a | n/a | n/a | n/a |
+| A flag handed on, dropped or left lying; a flag returned; a runner dropping it to answer a split (R-923) | read (notes 17 to 19); the drop to answer a split stored | not read: whose drop, the seconds it lay, the flag lost | who came for it | flag seconds, a flag | the drop to answer a split stored, read by no play (round 11, ENGINE_NOTES 64; R-923) | not set | no | no | no |
 | A push on a flagger | read; account (round 1) | deaths; the runner pushed (step 3) | the two rows above | flag seconds, deaths | in the report | Claude's (60 s) | no | waits gate | built; waits R-947 |
-| Splits and their answer | read; account and trade line (round 1) | deaths; target choice (step 5); escapes (step 4) | the answer and the collapse: read as decisions | NPCs, kills, flags | in the report; two groups, round 11, item 2 (R-1190, R-1191) | his (60 s) | yes | waits gate | built; waits R-947 |
+| Splits and their answer | read; account and trade line (round 1) | deaths; target choice (step 5); escapes (step 4) | the answer and the collapse: read as decisions | NPCs, kills, flags | in the report; two groups told (round 11, ENGINE_NOTES 60, 61; R-1190); the added splits' ways, leaving and job, round 12, item b | his (60 s) | yes | waits gate | built; waits R-947 |
 | Split: target choice by attempt, NPCs among them | n/a | read (step 5) | the defenders' targets on it, the same way | NPCs, kills | read; footmen as a target put off (R-1193) | not set | n/a | n/a | n/a |
 | A split or a push: how fast NPCs fell against what its bars usually take (`npcpower`, R-433) | n/a | built and stored (round 8), read by nothing | the defender keeping them up | NPCs | still no, until a play needs it (R-1161) | not set | n/a | n/a | n/a |
 | Split: NPC damage taken against the job | n/a | read (step 5) | n/a | deaths, the job | read | not set | n/a | n/a | n/a |
-| Split: NPCs balled for a Dervish (Dervishes only, R-1201) | n/a | not read | n/a | NPCs | round 11, item 4 (R-1191, R-1200, R-1201): a ball is one swing on two or more NPCs, a knight or footman among them | not set | n/a | n/a | n/a |
+| Split: NPCs balled for a Dervish (Dervishes only, R-1201) | n/a | read: his swings on knights and footmen that landed on two NPCs or more | n/a | NPCs | stored, read by no play (round 11, ENGINE_NOTES 63; R-1200, R-1201): a ball is one swing on two or more NPCs, a knight or footman among them | not set | n/a | n/a | n/a |
 | Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | read (step 4) | the collapse: its snares landed (good play); a snare ready and unused while he got away | deaths | read | not set | n/a | n/a | n/a |
-| Split: when it left (the seconds from the defenders turning for it to its leaving) | n/a | not read | defenders chasing a split that has left: their seconds away from their main fight | deaths, player-seconds | round 11, item 2, with two groups (R-1193) | not set | n/a | n/a | n/a |
+| Split: when it left (the seconds from the defenders turning for it to its leaving) | n/a | stored | defenders chasing a split that has left: their seconds away from their main fight | deaths, player-seconds | stored, read by nothing (round 11, ENGINE_NOTES 61; R-1193); whose turn starts the clock, round 12, item n | not set | n/a | n/a | n/a |
 | Split: the escape's path (the space of a split); half-running back | n/a | not read | the defenders in reach: their walked seconds to it (R-1093) | deaths, NPCs | the space stored, judged by nothing; half-running back put off (R-1193) | n/a | n/a | n/a | n/a |
 | Healing NPCs and the team | n/a | one figure a team | their heals on an NPC stopped | NPCs, Lord health | read; healing on pit NPCs by which NPC put off (R-1193) | not set | n/a | n/a | n/a |
 | The main fight while a split is out | read | read at 6 v 6 or fewer (step 2, R-914) | the one row reads both teams | kills | round 2, built; its sentences round 2 | his (60 to 90 s) | yes | waits gate | built; waits R-947 |
@@ -271,8 +280,8 @@ price (R-1161); they join the round after the price is fitted (R-1171).
 | Nothing done where a choice was open (the job to kill and no attempt; capped and nobody sent where nobody could run or there was no lead: with a lead and a player free it is a stay, and the team behind with a flag at home and a free player is keeping eight, the row below, R-1095) | read as moments | n/a | the other team's same moments | flags, kills | stored (ENGINE_NOTES 49, 51) | not set | no | no | no |
 | Chains along the flag lead | n/a | n/a | n/a | flags, a boost | dropped as a reading, a hypothesis if he wants it (R-1193) | n/a | no | no | no |
 | What a decision did to the numbers in each fight: a flag run, run again, a double run, a split, the answer to a split (R-1082, R-1084) | recorded: for each decision, the bodies, attackers and ratio in each fight over its own window, what teams usually kill on those terms, what it bought elsewhere | where the terms gave a kill to make and none came: why no kill came (round 4's record) | the same decision on the other side of each fight | kills, deaths, flag advantage, NPCs | stored (`decisions.py`, ENGINE_NOTES 51) | the decision's own window | no | no | no |
-| Keeping eight: the flag given up for the fight (R-1095, R-1087), in three forms: the team ahead stays (eight against seven); the team behind does not run; nobody caps first (zugzwang needs both flags ready to cap) | the stay read (R-1151, R-1165); the two other forms not read | kills made against the usual on those terms; their monks' energy at its start and end | the team that runs seven on eight, or gives up the boost | flag advantage, kills, a boost | the two unread forms (the team behind does not run; nobody caps first), round 11, item 5 (R-1095, R-1191) | its own length | no | no | no |
-| The flag brought into a fight: carried in on a weapon character, handed off, or dropped (R-1085; R-1086, his working view) | recorded (ENGINE_NOTES 51): three branches, each a trade, none a fault | no fault for the kill not made while he carries (R-1085) | the kill to make it gives or takes from the other side | kills, flag advantage, a flag | round 11, item 5, the flag records (R-1085, R-1191) | to the cap, the hand-off or the drop | no | no | no |
+| Keeping eight: the flag given up for the fight (R-1095, R-1087), in three forms: the team ahead stays (eight against seven); the team behind does not run; nobody caps first (zugzwang needs both flags ready to cap) | the stay read (R-1151, R-1165); the two other forms not read | kills made against the usual on those terms; their monks' energy at its start and end | the team that runs seven on eight, or gives up the boost | flag advantage, kills, a boost | the two unread forms (the team behind does not run; nobody caps first) counted only, round 12, item a (R-1095) | its own length | no | no | no |
+| The flag brought into a fight: carried in on a weapon character, handed off, or dropped (R-1085; R-1086, his working view) | recorded (ENGINE_NOTES 51): three branches, each a trade, none a fault | no fault for the kill not made while he carries (R-1085) | the kill to make it gives or takes from the other side | kills, flag advantage, a flag | stored, with who brought it, whether a hand-off was open and where it was put down (round 11, ENGINE_NOTES 64; R-1085) | to the cap, the hand-off or the drop | no | no | no |
 | His held results stored as facts beside their decisions (R-1183): no wording, no verdict, no win chance, read by nothing until he says the kind is ready (R-496) | stored as sizes only for five (H9, H32, H30, H56, T10); six need a new reading first (T6b, H21-cost, H57, H6 cut, H34, H19) | n/a | each result's other side as filed (RESULTS) | as each result: flags, deaths, kills, NPCs | round 13, item 10 (R-1183, R-1191); the five readings T6b, H21-cost, H57, H6 cut and H34, round 14, item 15; H19 put off with the fall back (R-1192) | n/a | n/a | n/a | n/a |
 
 Its count at a checkpoint is the ledger, in win points (R-958): a first one at round 2's checkpoint, counted from the

@@ -151,14 +151,20 @@ cost elsewhere is kept beside it, never in its test (R-427).
 
 | Play | Its job (in short) |
 |---|---|
-| flag | their run (single or double) against ours (stay, single run, double run, a flag already in hand), R-426 |
+| flag | their run (single or double) against ours (stay, single run, double run, a flag already in hand), R-426; a runner sets off when he leaves his team for home (R-1199); a player home from a split, resed at his base or home all along is a second runner when he picks up the next flag sooner than the first runner could have (R-1210, R-1211) |
 | push flagger | stop their flagger, or make him 30% later than the hall's usual; from his side, get him through (R-427, R-434) |
-| split | the attacker's job set by the answer it met (a split that ties up more defenders than its number does its job by losing nobody, as does one collapsed on, R-517, R-523); the defender's by what it sent; a collapse and a full collapse are their own calls (R-429); a part-run (R-536), naming its carrier alone; the defenders are named by who met the split, and a swap among them is a leave and a join, each a row (R-511, R-1110); who came and who turned first is read by place; it ends when its players have left it or it has become the main team (R-560) |
+| split | the attacker's job set by the answer it met (a split that ties up more defenders than its number does its job by losing nobody, as does one collapsed on, R-517, R-523); the defender's by what it sent; a collapse and a full collapse are their own calls (R-429); a part-run (R-536), naming its carrier alone; the defenders are named by who met the split, and a swap among them is a leave and a join, each a row (R-511, R-1110); who came and who turned first is read by place; it ends when its players have left it, died or been reached by the rest of their team (R-560, R-1134); a collapse is counted on the whole defence (R-441), and a player home for his flag, up from the base res or home already joins (R-1202); a team's second group is a split play of its own, marked `two_groups` and not judged (R-1093, R-1190) |
 | numbers | a numbers difference in the main fight from kills, players split elsewhere or a wipe |
 | boost | deny their boost, or concede it for kills |
 | pinned | held in the own base: hold the NPCs and lose nobody until the base res, or break out (R-434, R-478); what it does there is read as execution, not a family (R-621) |
 | base res | in the enemy base as their dead come back: be out, or be set for the fight |
 | lord | the push on the Guild Lord, both sides: the result is the match (R-435) |
+
+Stored beside the plays since round 11 and read by no play (R-496; ENGINE_NOTES 59 to 64): what each defender of a split
+does (`split_defenders`); every stretch of a team in two groups (`two_groups`); when a split left and who turned for it
+(`split_left`); the doors and ways of runs, splits and collapses (`ways.py`); NPCs balled by a Dervish (`npc_balls`); the
+last second anybody could still set off; a flag dropped to answer a split or brought into a fight; the snares and
+knockdowns that landed on a runner.
 
 ## 6. Similar cases, prices and the advice test (`cases.py`)
 
@@ -253,7 +259,7 @@ cost elsewhere is kept beside it, never in its test (R-427).
   the family's fourth stage: who sent whom and when, the position (who holds the stand, who it favours, R-547), what the
   team gave up or gained against the alternatives on average. Other families' cards follow at their fourth stage
   (R-844). **No card is written (R-1207)** for a flag in hand or for a double run from the sender's side: they are
-  identified (round 11, PLAN 8 item 5), and hypotheses test whether they were right.
+  identified (the double run is read, a flag in hand only counted), and hypotheses test whether they were right.
 - **The accounts** (`cases.py accounts`; `cases.accounts` for the exporter; R-903): a split and its answer, the
   opening and a push on a flagger as sentences, each with the chance of winning before and after and what the
   stand-in's change was made of (R-904). Only a split carries similar spots, a reading until its size's test on unseen

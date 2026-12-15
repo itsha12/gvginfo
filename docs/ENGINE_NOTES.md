@@ -63,6 +63,12 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 56. The stay, stored (round 9, R9-8; R-1151, R-1162, R-546; `decisions.stays`): beside the record of decisions, read by no play
 - 57. Giving ground: the main team goes home (round 10, item 6; R-1169; `facts3.giving_ground`): stored on the engine's own ground-back move, no label, read by nothing
 - 58. Each fight's own state (round 10, item 7; `fightstate.py`): the fight state over each fight's own players, beside the whole team's, read by nothing
+- 59. The flag set-off and second runners (round 11, item 1; R-1199, R-1210, R-1211): read from leaving his team for home; moves plays
+- 60. A team in two groups (round 11, item 2; R-1093, R-1190; `Moments.two_groups`): the missed group told as a split play of its own
+- 61. Who joins, who collapses, the defenders' record, and when a split left (round 11, item 2; R-441, R-1202, R-1193; `jobs.split_defenders`, `jobs.split_left`)
+- 62. Doors and ways of runs, splits and collapses (round 11, item 3; R-1195, R-1196, R-1198; `ways.py`): stored, read by no play
+- 63. NPCs balled by a Dervish (round 11, item 4; R-1200, R-1201; `execution.npc_balls`): stored, read by no play
+- 64. Flag records (round 11, item 5; R-923, R-1085, R-1193): a flag dropped to answer a split, brought into a fight, what landed on a runner; stored
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -255,13 +261,21 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   **Over the pool (trial 49445126344, 1,008 matches):** 511 carries added in 270 matches (unseen put-down 327, hand-on 126, in hand at the
   end 36, death 22), none lost. **Role names do change, in 7 matches:** with two Mesmers and no running skill on either bar, `_role_names`
   calls "Mes/A" the one with more carries, so an added carry can swap the two names through the whole match. Each swap follows a pickup the
-  record holds; it is a label (R-237), and no play is cut by it. **Known fault, owed to round 11 (PLAN 8 item 5):** 75 of 510 added
-  carries, in 48 matches, run on past a capture by the carrier's own team (4,736 s after it; 26 of the 44 carries over two minutes),
-  because the closing reads flag objects, his death, a team mate's flag event and the end, never `objectives.flagstand_captures`, which
-  holds every capture by party even where no player is named. Up to 18 of the 90 new "flagger pushed" plays, 8 changed ones and 39 flag
-  rows rest on the wrong part (Book v hdm, https://tolkano.com/match/1795208410997439 at 3:18: Book capped at 1:26, so the "flagger pushed
-  by 8" there is the main fight in Book's base). The mend: his team's next capture also bounds the carry. Tests: Book v hdm 0:08 ends 1:26;
-  RV v DUM's Mes/A -0:34 ends 2:25; hold v Men's Mesmer -0:12 to 7:31 stays.
+  record holds; it is a label (R-237), and no play is cut by it. Its known fault, a carry
+  running on past a capture by his own team, is mended (next line).
+- **Where such a carry ends (round 11, `Match._carries`, R-339):** a carry the record never closes also ends at his team's next capture at the
+  latest (`objectives.flagstand_captures`, every capture by team): a team has one flag, and once it is capped he no longer holds it. `how` is
+  "unseen capture" where he is at the stand, "unseen hand-on" where a team mate took it there. A pickup of his after a close the replay shows begins the
+  next carry. Before, 100 of 516 such carries in 1,009 matches ran past their team's capture, 4,766 s in all. Tests: Book v hdm 0:08 ends 1:26
+  (https://tolkano.com/match/1795208410997439); RV v DUM's Mes/A -0:34 ends 2:25 (https://tolkano.com/match/1794647235243035); hold v Men's
+  Mesmer -0:12 to 7:31 stays (https://tolkano.com/match/1794343255461358).
+- **Where any carry ends (round 11, `Moments.carry_end`, `carry_to`; the one reading, R-464):** the record's put-down or capture; else what the
+  replay shows (`end_read`): the flag lying where he stood, his team's capture with him at the stand, his last one where he took the flag up again;
+  else the latest second he can have had it (`end_not_known`, a limit and not a put-down, R-460): the first of his death, the flag's next pickup
+  in the same life, the end of its life, the match's end. Asked by the split-defended reading (R-530, section 44), a run's end and the home
+  carries. `flag_lives` leaves such a carry open, and five other readings still run it to the end of the flag's life.
+- **`extras.py` (round 11):** a read of the replays branch that fails stops the run with git's exit code and its own message; it was one
+  unnamed error.
 
 ### 9. Checking the reading after every change
 - Check the reading after every change (R-453), on the branch: `moments.py all <file> --dev` (the development
@@ -970,6 +984,12 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     lost collapse at xxx v ohno 29aad8d4 24:28** to 24:44: ohno's Prot, back with his main team since 22:24, comes as the fifth defender for 12 s; the
     hold told "Prot collapse from the main fight" (R-429) and 6b does not, "who came" being read against the defenders of the stretch before, which
     now runs from 18:08 and lists him.
+- **Round 11 (R-1134): the main team's name ends no split.** Round 10's end "main team" (the split has become the main team) and the cut made
+  where the name moved between two parts are taken out of `split_plays`; a split ends when its players leave it, die or are reached by the rest
+  of their team, and the record of decisions closes on the same second. What the next line says of the name holding a player no longer stands,
+  nor its test on hdm v Men. Tests: hdm v Men 16:22 runs to 24:58 again (https://tolkano.com/match/1792268622438647; 259 readings, the two
+  groups never merged) and its 11:44; Crew v cope 17:42; QenK v Fun 9:54; push v True 24:12. A gate split's stored start is 0:04 to 0:08, the
+  seconds its players leave.
 - Round 10, item 3 (`split_plays`, and the record of decisions; R-560, R-487, R-363, R-392): a split ends when its players leave it. A split
   player followed past his record's end stops when he is merged with the rest of his team, or when the main team's name holds him and none of the
   rest (the split has become the main team): the record's own "main team joined" end, read once. The end and the told stretches are kept on
@@ -987,8 +1007,8 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   - A split joiner by the split's own door is not held in another fight; one who reaches its door while a team mate stands there is of the split
     from the told second (f1-c19f-10, Men v NwAy 6:10). A defender told with a full collapse has no row of his own.
   - Change rows and the numbers along the way read one count, the membership.
-  - Known: NwAy v Men 11:48 is told as a collapse against R-441 (owed row s1-21-join, round 11's defenders' record, R-1202); a defender can be
-    counted while still walking to the split (hdm v hook 10:10).
+  - Round 11 (section 61): who joins and who collapses is read on the whole defence, so NwAy v Men 11:48 is told as a join (R-1202), and a
+    defender up from the base res is counted from when he is with the defenders (hdm v hook 10:10).
 
 ### 14. When a split starts
 - When a split starts (R-562, `split_plays` on the branch): when its players are committed, and the enemy can know they
@@ -1023,6 +1043,9 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   next 30 s, the defenders on their own ground at it, 30 s and 60 s on and those of them in the split's fight by `fights`, and the seconds stood
   in all and the longest unbroken. "Never stood there" is a stored outcome (270 of 3,746 over the pool). Read by no play (R-496). Whether a
   split never 12 s on their ground (R-350) is a split is not decided.
+- Round 11: Men v NwAy's split told at 13:00 is stored as starting 11:55 (https://tolkano.com/match/1788820552239359; its Fire Ele, the Air Ele
+  at 12:38), after NwAy was last one group at about 12:10. R-1174's figure is 10:43; R-1209 reads the stretch before as defending the back. The
+  two are set out in DEFINITIONS, not settled.
 
 ### 15. How flags are told on the page
 - How flags are told on the page (R-520, R-521): the opening is one row, `jobs.opening` (who went where from the
@@ -2470,9 +2493,9 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   1:32, HC v Team 4:24, HC v cope 3:24, R-1156's HC v Men 20:06 pushes. No play moved (`compare.py`: 7,094 the same); the `pushed` places
   of `execution.record` shift where rows went. The play half (a push play told beside the split) is `moments.py`'s, builder A's.
   A runner's carries are sorted by when each began: two can begin on the same tenth of a second, one with no recorded end (chic v ohno
-  e796707f, 10:37). Over the pool: 444 spans split defended, in 264 matches. **Known, owed to round 11 (PLAN 8 item 5):** a carry with no
-  recorded end is read to the end of the flag's life, so a runner can be read carrying after a team mate has the flag (5 pushes certain, 207
-  at most in 95 matches; at most 33 of the 444). Stored beside the plays, read by none.
+  e796707f, 10:37). Over the pool: 444 spans split defended, in 264 matches. A carry with no
+  recorded end is read to `Moments.carry_end` (round 11, section 8). Round 11 also: a pushed span inside a told split takes that split play's
+  answer; else R-530 is asked (20 s after the flag has gone), but not of a main team's push (R-573) or of a push play already told. Stored beside the plays, read by none.
 
 ### 40. The TQs
 - Retired (R-843 to R-845, R-894): `tq.py` is gone. How they worked is in `docs/engine_notes/archive.md`.
@@ -3256,6 +3279,8 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   runner, H30 on every flag run, H56 on every answer to a split, T10 on every split (a cost, not a choice). They sit on every entry of the kind,
   not only where the test's situation holds; read by nothing (R-496).
 - A push on their runner has no arrival where the pushed flag was never captured on the record (about 31% of rows).
+- Round 11: the set-off and second runners (section 59); ways on runs and splits (section 62); a flag dropped to answer a split and the flag
+  brought into a fight (section 64); `split_stretches` fills the stretches of a split that held no reading (`read_from`, or `nobody` on it).
 
 ### 52. The space of a split, in walked seconds (round 6, item 2b; R-441, R-508, R-316, R-460, R-496; `facts3.split_space`, branch `r6-split-space`)
 - What it is. A stored fact only: the key `facts3.split_space` of the match's record, through `facts3.add`; the one key this work adds. No play, job, call or result reads it
@@ -3572,7 +3597,7 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   label is drawn from it.
 - **Not built:** a chosen or driven label (section 6.5: none in round 10); the fight state at the move (item 7,
   `fightstate.py`, builder D). The 666 records are the same with
-  round 10's split starts joined; run again when round 11's two groups land: ground() reads the main team and the split records.
+  round 10's split starts joined; to be run again now that round 11's two groups are in: ground() reads the main team and the split records.
 
 ### 58. Each fight's own state (round 10, item 7; Fable Analysis 61's read, section 1, items 6 and 7; R-496, R-460; `fightstate.py`): stored beside the whole team's figure, read by nothing
 
@@ -3613,3 +3638,108 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   engine's groups as they are).
 - **Plays:** none move (`compare.py`, the development set against main d2fb1327): nothing in the moments layer reads
   the fight state.
+
+### 59. The flag set-off and second runners (round 11, item 1; R-1199, R-1210, R-1211, R-472, R-1078, R-1018, R-1193; `moments.py`, `decisions.py`): moves plays
+
+- **Report part / grid row:** "Flag runs: their run, run again" and "Flag runs: in hand, double run".
+- **The set-off** is the act of leaving his team for home, not the pace of a walk (R-1199). `left_team` is read on every run beside the old walk
+  back (`walk_from`). It is the set-off only for a player other than the one who capped, whose walk starts by the cap and who had not left his team
+  before it; every other run keeps the walk. His 63 flag rows keep their seconds.
+- **Who can be a second runner.** A player home from a split or resed at his base (`home_from`, `home_second_runner`; R-1210), and one who
+  was home all along (`home_all_along`, the switch `HOME_ALL_ALONG_DOUBLE`; R-1211: on his own ground every second of the capper's carry, and not
+  with the main team at the cap). He is one when he picks up the next flag sooner than the capper could have (`picked_up_sooner`: the hall's
+  walk home at the capper's own usual pace), unless he hands it to the capper (`to_capper`: a single run; not asked of R-1210's players). The first
+  runner is the stored capper of the flag before. The second runner named is who carries it out.
+- **Stored, read by no play:** the last second anybody could still set off (`_last_set_off`, R-1018); the run's legs and who took the flag out
+  (`legs`, `taken_out_by`); which of R-472's tests kept a player out (`r472_exclusion`); `r1078`, whether the double was late.
+- **Tests.** Single runs: HC v Team 10:24 (https://tolkano.com/match/1793916787231830), Book v Crew 12:18
+  (https://tolkano.com/match/1791497697865084), ohno v Fun 2:41, Men v Crew 11:32 (https://tolkano.com/match/1790979575895112), hook v hold 4:39.
+  Double runs: hdm v 옷옷옷옷 6:38 and 18:21 (https://tolkano.com/match/1790539516660729), hdm v hook 6:38 (https://tolkano.com/match/1791318826736662),
+  Dz v Team 6:08, hook v hold 14:55 (https://tolkano.com/match/1793562839928070).
+- **Over the pool** (trial 49512618160, 1,009 matches, before R-1211's change): double runs 1,976 to 2,146, of which 168 by a resed
+  player, in 141 matches.
+- **Known:** 93 doubles name one player as both runners, all but two in the opening; `r1078` calls Men v Crew 11:32 late; hdm v HC 3:46
+  is one run where R-706 has two (PLAN 8 round 12, items d and k).
+
+### 60. A team in two groups (round 11, item 2; R-1093, R-1094, R-1134, R-1189, R-1190, R-1205; `Moments.two_groups`, `two_group_splits`, `two_group_plays`): adds plays, moves none
+
+- **Report part / grid row:** "Splits and their answer". A team on the enemy's side in two groups had its bigger fight told and the other missed.
+- **The record:** one row for every spell in which a team stands in two or more groups of two or more living players, apart by R-1094's test (no
+  monk of either in casting range of the other, held 12 s). Each group: who was in it and when, the ground it stood on and by which door, its
+  arrival, the enemies on it, what it did, the flag, and whether a told play counts it (`told`). No group is named main or split (R-1134).
+- **The plays:** a group of two or more on the enemy's ground that no told split counts is told as a split play of its own, an attacker's
+  row and a defender's, marked `two_groups`. Parts at one door are one part (R-1124). A stretch under 12 s is not told (R-350), but one that ends under 12 s before a told
+  split begins is the start of that split. A group defending against an enemy split is the answer and no split (R-1092). After its own
+  told split has ended a group is a new play. An even divide is told with no main team named. Its defenders are read by
+  `jobs.stretch_defence`, the told splits' own readings. It is not judged (`judged` False), and `cases.py` leaves it out (`_two_groups_split`).
+- **Tests:** Men v NwAy 3:50 (told from 3:56, https://tolkano.com/match/1789851043710915); SKT v NwAy 12:30 and NwAy v SKT 15:28 to 16:32
+  (https://tolkano.com/match/1789675588805767); Team v BcS 12:12 (https://tolkano.com/match/1792261725927552); Men v hold 13:58
+  (https://tolkano.com/match/1793564937212998); ohno v One 11:54 (https://tolkano.com/match/1789837325566566). None told: Men v NwAy 11:00
+  (R-1209) and his four stretches of R-1204.
+- **Over the pool** (trial 49512618160): 489 splits added in 283 matches; the seconds in no play of either team 6.2% to 6.0%.
+- **Known:** 41 of the 489 share a player with a split told at the same time; no way in or back, no "when it left" and no job on an added split
+  (PLAN 8 round 12, item b); ohno v One is told from 11:54, his 11:26 (item f).
+
+### 61. Who joins, who collapses, the defenders' record, and when a split left (round 11, item 2; R-441, R-429, R-1202, R-512, R-1110, R-508, R-1193, R-1092; `jobs.py`)
+
+- **Report part / grid row:** "Splits and their answer" and "Split: when it left".
+- **How a defender comes** (`comes_as`; moves plays): home for his flag, up from the base res, or home already when he turned: he joins, whatever the
+  numbers (R-1202; "home already" is Claude's reading). Every other comer follows R-441: a collapse where the whole defence, those there with
+  those who come, is at least one more than the split, else a join. Both in one change are two rows (R-514). A defender away under 12 s has not left and is
+  not named as coming (R-488).
+- **When a resed defender counts** (`res_waits`): once he has stood within casting range of a counted defender 12 s unbroken, or is in casting
+  range of a split player himself (hdm v hook 8:17 and about 10:31, his two moments, https://tolkano.com/match/1791318826736662).
+- **A full collapse with no turn read** needs players met who did not come up from the base res (Team v BcS 18:11). One exception stands, RJT v RACK
+  12:28, until a res at the base is told from a res where he fell (PLAN 8 round 12, item l).
+- **The defenders' record** (`split_defenders`, stored, read by no play): for every told split, each defender's acts with their seconds: in the split's
+  way (R-512), in casting range (R-1110), trading, coming for it (R-508), home for his flag (R-577, R-1202), in another fight; and each change of
+  the defence with who came, as what, and how it is told.
+- **When a split left** (`split_left`, stored, read by nothing): each split player's last walk out, when he was gone and how (home, back with his
+  team, caught on his way out, killed where he stood); the split's own (`out` its last living player's, `out_first`, `out_any`), the stretches it
+  stood again (`stood`), every enemy's turn for it (`turns`) and who was still after it (`after`). A chase runs to R-1092's end.
+- **Tests:** NwAy v Men 11:48, a join (https://tolkano.com/match/1789804082744405); hdm v hook 6:24 and 7:16; RJT v RACK's last split player
+  leaving at 7:04 (https://tolkano.com/match/1793779842649488).
+- **Over the pool** (trial 49512618160): collapses 1,508 to 1,094 (of 550 no longer told, 427 are now joins), full collapses 599 to 582.
+- **Known:** a defender who turns late restarts the clock of `split_left`; `stood` misses a fight that moves; RJT v RACK 4:56 is no longer told
+  as the collapse he marked (PLAN 8 round 12, items g and n).
+
+### 62. Doors and ways of runs, splits and collapses (round 11, item 3; R-1195, R-1196, R-1198, R-309, R-312, R-315, R-388; `ways.py`): stored, read by no play
+
+- **Report part / grid row:** "The way the flag is run; the route of a run" and "Splits and their answer". Where a team was going is identified
+  only; whether it was the better way is a hypothesis (PLAN 8 item 13).
+- **A run** (`run_ways`, on each flag run): the door the flag left by, with who carried it; the capper's walk home and the door he came in by; the hall's
+  choice where it has one: Druid's (over the vine or the front door way), Jade (portal or bridge), Imperial (the short way or the long way; no door
+  told there). A step back by Shadow of Haste is no way walked (R-456).
+- **A split** (`split_ways`, on each split): each player's way in and door, the players who set out on it told from those who came to add to
+  it, and his way back to his main team; one way for the split only where they all took it.
+- **A collapse** (`collapse_way`, in the defenders' record): each collapser's way, and each joiner's, from his turn until he stands with a split
+  player: the door he left by, the collapse route, the gate or the teleporter. None walked says which: already at the split, already at home, or the main
+  fight was at his own door.
+- A collapse route is read on the eight halls of R-1196. A teleporter is read in its drawn direction only; Solitude's goes out, never in
+  (R-309). Gates are read on Weeping Stone alone. Isle of the Dead's doors are marked as not mattering (R-1198). A way not read says why (R-460).
+  No cut was set.
+- **Counted on the development set:** 450 splits and 1,235 runs. No counted game was played on Wurms, Frozen, Warrior's or Burning: their ways
+  are unread.
+- **Known:** the door the plays tell is still the old field, wrong on 144 of 989 runs where this record is right; a teleporter step missed at 옷옷옷옷
+  v RACK 8:15 (https://tolkano.com/match/1792262302849712) (PLAN 8 round 12, items c and m).
+
+### 63. NPCs balled by a Dervish (round 11, item 4; R-995, R-1200, R-1201; `execution.npc_balls`): stored, read by no play
+
+- **Report part / grid row:** "Split: NPCs balled for a Dervish".
+- **The reading:** a ball is one swing that landed on two NPCs or more, a knight or footman among them. Swings on NPCs 8 s apart or less are one
+  stretch. Each stretch: his swings on knights and on footmen, how many balled, what with, the damage they did and how much of it
+  by the balls. Swings that missed, and those on archers, the Bodyguard or the Guild Lord alone, are kept apart and never counted against him.
+- On each play's execution record (`npc_balls`) and for the whole match; `python3 execution.py npcballs <id>` prints a match's.
+- **Over the pool** (trial 49512618160): 2,562 stretches in 625 matches; 48% of swings balled (knights 50%, footmen 46%); the usual over stretches of five
+  swings or more is 50%, from 0 to 78%; 40 damage a swing. The usual is not stored in the engine.
+- **The limit, permanent:** the replays hold no NPC's place, so nothing says a second NPC was in reach. No line between good and bad is set (R-465).
+
+### 64. Flag records (round 11, item 5; R-923, R-535, R-1085, R-1193, R-288, R-496; `decisions.py`, `execution.landed_on_runner`): stored, read by no play
+
+- **Report part / grid row:** "A flag handed on, dropped or left lying", "The flag brought into a fight", "Saving a flag run".
+- **A flag dropped to answer a split** (`_dropped_for_split`, the kind "flag dropped to answer a split"): whose drop, how long the flag lay, and whether
+  it was lost. 158 on the development set. A part-run put down to defend is one act with both facts stored.
+- **The flag in a fight** gains who brought it (`brought`), whether a hand-off was open (`handoff_open`) and where it was put down (`put_down`).
+- **Landed on a runner** (`landed`, on each flag run): every snare and knockdown that landed on him, by whom and how long. No verdict, and R-288's
+  signs are not used.
+- **Not built:** a flag in hand, nobody answering a cap, and both flags up with nobody capping: counted only (PLAN 8 round 12, item a).

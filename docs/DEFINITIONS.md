@@ -71,8 +71,9 @@ energy, degen, execution; the last section says where every ruling no other page
   never reaches the fight and one held in another fight have not come.
 - A player home for his team's flag while a split is in his base (going home for it, at his spawn for it, or carrying
   it) is never a collapse, whatever the numbers: standing with the defenders he is counted with them and told as
-  joining (R-1202, with R-441, R-1156, R-430: NwAy v Men 11:48, the 4 v 4; hdm v hook 6:24 and 7:16). *Not built:*
-  round 11's defenders record (PLAN 8 item 2), owed test s1-21-join.
+  joining (R-1202, with R-441, R-1156, R-430: NwAy v Men 11:48, the 4 v 4; hdm v hook 6:24 and 7:16). *As built* (round 11,
+  ENGINE_NOTES 61): so is a defender up from the base res who has been with the defenders 12 s, and one who was at
+  home already (the last is Claude's reading; his mark at Men v Apes 1:52 stands against it, PLAN 8 round 12, item g).
 - The main team: in an even split, the group on the stand side, responsible for flags; monks only break a tie (R-335,
   R-355). In an uneven divide, the larger part (R-421, R-487). An even divide with both groups on the main flag
   path is a push team (forward, at the enemy's door) and a defence team (at its own), not a main team and a split
@@ -420,9 +421,10 @@ energy, degen, execution; the last section says where every ruling no other page
   who stay at the enemy's door while the larger part of their team forms elsewhere are a split (R-561; Men v hold
   19:38, Men v Apes 7:10). *As built:* the rest of the
   team is who is not on the split at that second (R-439): a player who went home from it is of the rest (Men v hold
-  11:10, "warrior is just jointing the mainteam fight that is now in pit"). A split that has become its team's main
-  team is over, and the record of decisions closes on the same second as the play (round 10; hdm v Men 16:22, over by
-  18:04; ENGINE_NOTES 13).
+  11:10, "warrior is just jointing the mainteam fight that is now in pit"). A split ends when its
+  players leave it, die or are reached by the rest of their team, never because the main team's name has moved to them
+  (R-1134; round 11, ENGINE_NOTES 13; hdm v Men 16:22 runs to 24:58, https://tolkano.com/match/1792268622438647), and the
+  record of decisions closes on the same second as the play.
 - When a split starts, is told and arrives are three seconds (round 10; ENGINE_NOTES 14). It starts when its players
   part from the main team, at home too (R-1172, R-1174); it is told when the enemy would see
   it (R-510, R-562), and no play's time moves with the start; it arrives when its players first stand on the
@@ -430,7 +432,9 @@ energy, degen, execution; the last section says where every ruling no other page
   read by no play (R-496).
 - Players who stay at the back of their own base while the rest fight at the front door, the enemy's other players at
   the stand, are read as defending the back, not as a split of their own team (R-1209, his "I think", not firm; Men v
-  NwAy 11:00). How it is said waits with the sentences.
+  NwAy 11:00). How it is said waits with the sentences. *Set out, not settled:* R-1174 (earlier) has the same four a split
+  from their parting at about 10:43, told at 13:00. The two meet only if R-1209 holds until NwAy is one group again at
+  about 12:10 and the split told at 13:00 is a new one: as built, its stored start is 11:55.
 - A lone player is splitting only when he hits NPCs or trades damage with a defender (R-381). *As built:* asked of the
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the
@@ -446,13 +450,13 @@ energy, degen, execution; the last section says where every ruling no other page
   a split grows past the rest (R-1113), or the larger part goes round the back into the other team's base while the
   smaller part stays on the flag: the part round the back is the split, whatever its size (R-1123; hdm v hook 0:08 to
   2:20, ohno v NwAy 1:10 to 1:42); in his own speech, and in the report's final form, the
-  flag side is the main team. The other group is the split, whichever walked away. A split is a split while it
+  flag side is the main team. The other group is the split, whichever walked away. *As built* (round 11, ENGINE_NOTES 60): the missed group is told as a split play of its own beside the plays already told, held 12 s; an even divide is told with no main team named. A split is a split while it
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
   the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
   engine names the split by who left the largest group; round 6, items 1 and 2.
 - Not a split: the last one or two of a main team that wiped, left behind (R-442; R-439). But two players who stay on the
   enemy's side after their push is driven out are a split (R-1163: ohno v One 11:26 to 13:16, its Ranger and Ritualist in One's pit and by
-  its back door). A group that went out to answer a
+  its back door; told from 11:54 as built, PLAN 8 round 12, item f). A group that went out to answer a
   split and follows it home stays the answer while the group it chases is in front of it, until that group is dead or
   back with its team; if it then stays on their ground and hits their NPCs or base, it is a split from that second
   (R-1092, refining review key s1-20, s1-26; Crew v hook 3:00 to 5:08, the game of 19 September). "Named by what it is
@@ -542,7 +546,9 @@ energy, degen, execution; the last section says where every ruling no other page
 - A collapse is its own call, apart from defending: players leave the main fight to kill the split and go back, at the
   cost of flags (R-429). The defence must become at least one more than the split; a join that makes it even is a join
   (R-441). A player who comes and stays is "add one"; come and go is a collapse (R-429). *As built:* a visit of 45 s or
-  less (`COLLAPSE_VISIT_S`, draft).
+  less (`COLLAPSE_VISIT_S`, draft), counted on the whole defence, those already there with those who come (round 11,
+  ENGINE_NOTES 61); those who come for a flag, from the base res or were home already join, whatever the numbers; a
+  collapse and a join in one change are two rows (R-514).
 - A full collapse is the whole team turning on the split. The split's job: survive and gain elsewhere. The defence's
   job: kill it or drive it out, at the cost of flags (R-428, R-429, amending R-111). It counts from the turn, a few seconds on, when a player in the game could tell the team is
   going to collapse, whether or not it reaches the split (R-508). *As built:* five or more making for the split
@@ -569,12 +575,14 @@ energy, degen, execution; the last section says where every ruling no other page
   home (R-1195). Halls with one: Meditation, Solitude, Uncharted, Weeping Stone, Nomad's, Imperial (there "over the
   bridge", R-388), Wurms, Frozen (R-1196). "Through mid" is along it there (R-385, R-388, R-1178); on halls without one
   (Corrupted, Druid's, Isle of the Dead, Isle of Jade, and the rest) it stays the flag stand and the greater stand area
-  (R-385). *Not built:* read only in the story's words (round 11, PLAN 8 item 3).
+  (R-385). *As built* (round 11, ENGINE_NOTES 62): each
+  player's way in and back on a split, and each collapser's way, are stored and read by no play (R-496).
 - The halls' ways (R-1196): front door against back door matters on Corrupted, Meditation, Solitude, Druid's,
   Uncharted, Jade, Weeping Stone, Nomad's, Imperial, Warrior's, Wurms, Frozen and Burning (not on Isle of the Dead,
   R-1198). A flag run's front or back door is read but need not be told as a rule; on Imperial Isle the door a
   runner leaves his base by is not told. The flag-run choices besides the door: Druid's (the vine seed or the front
-  door), Jade (the portal, R-312's coral way, or the bridge; R-1198), Imperial (the short way or the long way). *Not built:* round 11, PLAN 8 item 3.
+  door), Jade (the portal, R-312's coral way, or the bridge; R-1198), Imperial (the short way or the long way). *As built* (round 11,
+  ENGINE_NOTES 62): stored on each run and split, read by no play; the door a play tells is still the old field (PLAN 8 round 12, item c).
 
 ## The Lord push
 - One Lord play only: the final one, the play for 28:00 (R-1184, with R-640; it replaces R-641's two kinds and R-646's
@@ -697,8 +705,8 @@ energy, degen, execution; the last section says where every ruling no other page
 - A team's own next flag already up the field, carried or lying where it was put down and later taken up again,
   is said on the card (his words on Men v hold 2:07, 2026-11-20). A team that sends nobody while its next flag is
   already up is deciding with a flag in hand, not staying (R-553). A flag in hand and a double run are
-  identified, never judged; whether either was right is tested as a hypothesis (R-1207). *Not yet built:* round 11, PLAN
-  8 item 5.
+  identified, never judged; whether either was right is tested as a hypothesis (R-1207). *As built* (round 11): the
+  double run is read (ENGINE_NOTES 59); a flag in hand is counted only (PLAN 8 round 12, item a).
 - Who ran first is read on the same clock: the runner who turned for home first. A run is the answer to theirs only
   when its runner turned for home no earlier than theirs did (R-546, R-498; his words on hold v RACK 11:00,
   2026-11-19: hold sending an Earth Ele and RACK responding 11 s later, not hold deciding whether to run).
@@ -900,7 +908,7 @@ energy, degen, execution; the last section says where every ruling no other page
   attempt, seconds of flag time on a flag run, NPCs on a split that is there to take them (R-909, R-910); at 28:00
   the unit is aggressiveness (R-632, R-634). The attack's setups are a why on a spike that failed, and a figure over a play
   (R-911); a setup may be on the caster himself (Wearying Strike, Golden Fang Strike: R-918; Wounding Strike is not
-  checked, too rare, and stays a figure: R-994). NPCs balled is read on Dervishes only, not on Warriors (R-995, R-1201): a ball is one swing landing on two or more NPCs, at least one a knight or footman; archers with archers and the bodyguard with the Guild Lord cannot be balled and are not counted against a team; good play is the team that made the most damage by balling a knight or footman with another NPC (R-1200; *not built*, round 11). A
+  checked, too rare, and stays a figure: R-994). NPCs balled is read on Dervishes only, not on Warriors (R-995, R-1201): a ball is one swing landing on two or more NPCs, at least one a knight or footman; archers with archers and the bodyguard with the Guild Lord cannot be balled and are not counted against a team; good play is the team that made the most damage by balling a knight or footman with another NPC (R-1200; *as built*, round 11, ENGINE_NOTES 63: his swings and the damage they did are stored on the play; whether a second NPC was in reach is not in the replay). A
   Mind skill that missed its bonus is a fault where the caster's energy with what a double high set would have added
   to the set he held (30 off a wand and focus, 32 off a staff, 42 off a shield set, 10 off a single high: R-667's
   scale) would have been more than the target's, whoever the target is and whether or not the caster showed a high

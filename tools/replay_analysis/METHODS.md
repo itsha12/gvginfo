@@ -176,6 +176,8 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
   from 7 September (`common.PICK_FROM`). Three earlier games which hold rows he marked are tests only (R-866,
   `common.TESTS_ONLY`): a full run reads them (`common.read_ids()`) and the gates score them; they are in no case,
   figure or training set (`common.counted` takes them out of a plays file). Henchman games are out (R-476, R-477).
+  So is a match that is not whole: its replay holds no end, with no result on gvg.report and no Lord's death
+  (`integrity.whole`; listed with `not_whole` in `data/model/henchman_games.json`; today one, Men v hook a7d72fe7, observed 0:00 to 4:43).
   A stored replay counts only once a Train batch has taken it in (R-901: fetching a match is not training on it):
   `data/model/counted.json`, written by `batch.py add` alone (the Train batch with `add_batch` = yes) and read by
   `common.taken_in`; a replay fetched since is read by no run, a trial included, and is in no case, figure or benchmark. Strength and lineup ratings still use every stored result; today's Elo table never trains the model

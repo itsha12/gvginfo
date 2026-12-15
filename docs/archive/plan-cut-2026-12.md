@@ -172,3 +172,53 @@ R-981: the win model's fit of record is the price).
 | Keeping eight: the flag given up for the fight (R-1095, R-1087), in three forms: the team ahead stays (eight against seven); the team behind does not run; nobody caps first (zugzwang needs both flags ready to cap) | not read; round 6, item 5's design; the flag state each second stored in item 4; counted first for the stay (`brief-r5-counts.md`, C1b) | kills made against the usual on those terms; their monks' energy at its start and end | the team that runs seven on eight, or gives up the boost | flag advantage, kills, a boost | round 5, item 12; the two unread forms (the team behind does not run; nobody caps first), round 11, item 5 (R-1095, R-1191) | its own length | no | no | no |
 | The flag brought into a fight: carried in on a weapon character, handed off, or dropped (R-1085; R-1086, his working view) | not read; round 5, item 12: three branches, each a trade, none a fault | no fault for the kill not made while he carries (R-1085) | the kill to make it gives or takes from the other side | kills, flag advantage, a flag | round 11, item 5, the flag records (R-1085, R-1191) | to the cap, the hand-off or the drop | no | no | no |
 | His held results stored as facts beside their decisions (R-1183): no wording, no verdict, no win chance, read by nothing until he says the kind is ready (R-496) | stored as sizes only: round 10 for five whose spot the record already tells (H9 and H32 beside "push on their runner", H30 beside "flag run", H56 beside "answer to a split", T10 beside "split" as a cost); six need a new reading first: T6b (the kill that made the edge, linked to the run), H21-cost (the runner's usual run time), H57 ("held at its base" on a run), H6 cut (a numbers-edge decision, or the monk band on the numbers play), H34 (a "push in from the stand" decision), H19 (the fall back, round 10's item 6) | n/a | each result's other side as filed (RESULTS) | as each result: flags, deaths, kills, NPCs | round 13, item 10 (R-1183, R-1191); the five readings T6b, H21-cost, H57, H6 cut and H34, round 14, item 15; H19 put off with the fall back (R-1192) | n/a | n/a | n/a | n/a |
+
+## 8, round 11's list as it stood until it landed (moved word for word on 15 December 2026)
+
+*Round 11, the foundation (four items and the flag records, landed separately).*
+1. **The flag set-off:** the second a player leaves the fight to go home for a flag. A player drifting with his team
+   is read as already gone, so a single run is told as an early double (R-1199: HC v Team 10:24, Book v Crew 12:18,
+   ohno v Fun 2:41, all single runs; Dz v Team 6:08 a double). Built by reading the act as leaving his team for home
+   (R-1199), not the pace of a walk; no "main group" asked. Counted on all 82 first; the print's 35 early set-offs are
+   candidates, each traced, not cases. Test: his 63 flag rows keep their seconds; the three open checks of R-1199 pass, and
+   Men v Crew 11:32 stays as it is. Who can be a second runner (R-1210): a player home from a split, or resed at his base, is one when he
+   picks up the next flag sooner than the first runner could have; tests: hdm v 옷옷옷옷 6:38 and 18:21 are double runs
+   (https://tolkano.com/match/1790539516660729 at 6:38 and 18:21). With it (R-1193): the last second anybody could still set off for a run (R-1018's
+   replacement for the 30 s question).
+2. **Two groups:** a team on the enemy's side in two groups, the bigger fight told and the other group missed (Men v
+   hold 14:13, https://tolkano.com/match/1793564937212998); with it, who counts as on a split or defending it when he
+   arrives late from home or the base res (the rows that failed the most builds, `stopped-builds-count.md`). Built by
+   adding the missed group as its own split record, the rows already told left untouched (R-1134's unit). Test: the
+   six owed rows (R-1190; Men v NwAy 11:00 is met by the record holding its two groups, not by a split play, R-1209); a player home for his flag while a split is in his base is never a collapse, told as joining
+   (R-1202: NwAy v Men 11:48, the owed row s1-21-join; hdm v hook 6:24 and 7:16); NwAy v SKT, 14:56 to
+   16:21 on Tolkano (14:48 to 16:13 on our clock, https://tolkano.com/match/1789675588805767 at 14:56): SKT's split of
+   three with NwAy's three answering it, beside the five against five (R-1205); no row he marked correct moves; a row it cannot meet goes to him as a GvG question. With
+   it (R-1193): when a split left (the seconds from the defenders turning for it until it pulls out; defenders who
+   keep chasing a split that has gone).
+3. **Doors and ways:** where a team is going, identified only (comparisons are hypotheses), on the halls of R-1196:
+   front door against back door for a split and a run on the thirteen halls where it matters; the collapse route (R-1195:
+   the other way to catch a split during a collapse, or to add to one, and a split's way back to its main team) on the
+   eight halls that have one; the three flag-run choices (Druid's vine seed or front door, Jade's portal or bridge,
+   Imperial's short way or long way). A run's door out and back; a split's route to the enemy base (through mid, a
+   teleporter). Three builds, with Isle of Solitude's teleporter (R-877) and Isle of Weeping Stone's gate (R-312, R-315).
+   Nothing for him to draw (R-1195): halls without a collapse route keep R-385's stand test. Imperial Isle's blank flag
+   door is a reader fault (the door is read only from the pick-up, and Imperial's flags spawn outside the base); there
+   the run is told as short way or long way, not a door (R-1196).
+   The ways it reads are the inputs of round 14's door and flag-path hypotheses (item 13).
+4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them (R-995, R-1200; Dervishes only, R-1201), read from one swing
+   landing on two or more NPCs. The count is in (`npc-ball-count.md`, notes folder). The build counts swings on two or
+   more NPCs in stretches where a knight or footman was being fought, and leaves out archer-only swings and the Lord's
+   room (the bodyguard with the Guild Lord), which cannot be balled. A small execution build.
+5. **Flag records:** a flag dropped to answer a split (whose drop, how long it lay, whether it was lost); double runs
+   and a flag held in hand, identified only (R-1207, R-553): whether either was right is for hypotheses (item 13), no
+   card; the flag brought into a fight (R-1085) and the two unread forms of
+   keeping eight (the team behind does not run; nobody caps first; R-1095); snares and knockdowns on a runner:
+   only where each landed is stored (R-1193). After the set-off mend, which names a double. With them, a carry with no
+   put-down recorded, read too long in two ways: first, one the engine closes itself runs on past a capture by the
+   carrier's own team (75 of the 510 round 10 added, 48 matches; the team's next capture also bounds it; tests: Book v
+   hdm 0:08 ends 1:26, https://tolkano.com/match/1795208410997439, RV v DUM's Mes/A -0:34 ends 2:25,
+   https://tolkano.com/match/1794647235243035, hold v Men's Mesmer -0:12 to 7:31 stays,
+   https://tolkano.com/match/1794343255461358; count first a flag object on his own spawn inside an open carry, 4 of the 44
+   long ones, no rule yet); then one read to the end of the flag's life though he died or a team mate took the flag up
+   (R-530's rows, 207 pushes at most in 95 matches). The six flag runs a split's new end moves (Crew v hook 7:41 among
+   them) are tests of item 2's "when a split left".

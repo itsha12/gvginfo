@@ -352,6 +352,7 @@ for a second or longer with 90 or more landing on him in 3 s, hits and degen; Ru
 | Did not snare the target | No | Snares ready and unused on a target who escaped |
 | The kill undone at once by Death Pact Signet or a quick res not stopped | No | Res casts after a kill against our interrupts ready (Rule 1) |
 | The lead not kept long enough to convert | Partly: its length read; every attempt made during it listed with its sum (stage 4). Most plays with the job to kill make none (31% make one) | Whether making no attempt is a fault of its own (his) |
+| NPCs balled by a Dervish (R-995, R-1200, R-1201) | Yes: his swings on knights and footmen that landed on two NPCs or more, and the damage they did, on the play's record (`npc_balls`) | The usual by kind over the counted matches; never whether a second NPC was in reach (no NPC has a place in the replays) |
 
 **Snares on gvg.report's bars** (1,915 matches to 9 November 2026; bars carrying the skill). The engine reads every
 skill that cripples or slows except Rule 23's. For scale, frontline interference: Empathy 693, Faintheartedness 199,

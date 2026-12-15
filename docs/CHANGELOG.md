@@ -5,6 +5,13 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, round 11 on main)
+- Round 11 into main in one piece (`r11-landing` bf8865b1) on his word; Development check 49544391833 green, 331 Classic pass, 1 owed (g2-5061-missed-1); trial 49544454678: TRIAL-FIGURES.
+- R-1211 filed (hook v hold 14:55 is a double run: a player home all along can be a second runner); R-472, R-1078, R-1210 marked; review key w2-4629-37 gains his words and a check; ten owed rows struck.
+- Moves plays: the flag set-off and second runners; a team's second group told as a split; joins and collapses on the whole defence; the main team's name ends no split. Stored only: the defenders' record, when a split left, doors and ways, NPCs balled, flag records.
+- A match that is not whole is out (METHODS). ENGINE_NOTES 8, 13, 14, 44, 51 and new sections 59 to 64; SPEC; EXECUTION; DEFINITIONS as built; R-1174 against R-1209 set out, not settled.
+- PLAN 8: round 11 cut to what binds (archive), its leftovers are round 12's items a to o; the Lord build's notes moved there from HANDOFF. WRONG-TURNS rows 84 to 86.
+
 ## 2026-12-15 (Opus, R-1210 filed)
 - R-1210 (a player home from a split or resed at his base is a second runner when he picks up the next flag sooner than the first runner could have; the exclusion was Claude's reading): R-472, R-1078 and R-1021 marked, DEFINITIONS, PLAN 8 item 1, HANDOFF (next ruling R-1211) (documents only).
 
