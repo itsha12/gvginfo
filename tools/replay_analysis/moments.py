@@ -58,7 +58,7 @@ from state import d
 from hallmap import _seg_dist, mid, HOP_END
 
 HOME, THEIRS = ("own pit", "own base"), ("enemy pit", "enemy base")
-HOME_ALL_ALONG_DOUBLE = False          # waits on Denning (hook v hold 14:55, https://tolkano.com/match/1793562839928070): is a player who was home all along (`Moments.home_all_along`) a second runner when he takes the next flag up sooner than the capper could have? "A double": True. "A single": it stays False
+HOME_ALL_ALONG_DOUBLE = True           # R-1211, Denning 15 Dec 2026 ("Hook v hold is a double run", 14:55, https://tolkano.com/match/1793562839928070): a player who was home all along (`Moments.home_all_along`) is a second runner when he takes the next flag up sooner than the capper could have (R-472's test)
 HOME_GROUND = ("pit", "base", "front door", "back door", "front footies", "back footies")      # a team's own ground, out to its doors and footmen (place_at kinds on its own side)
 LEAD_WORDS = (None, "half a flag", "a flag", "a flag and a half", "two flags")      # the bands of the flag lead (R-408)
 FAMILY = {1: "Flag decision", 2: "Answer to a split", 3: "Numbers advantage"}
@@ -4725,8 +4725,8 @@ class Moments:
         could have"): the runner of this pickup took his team's next flag up sooner than the player who capped the one before could have
         (`picked_up_sooner`). Where he came from does not matter: `home_from` where R-1210 names it (resed at his base, home from a split), else "sooner
         than the capper" (he went back after the cap, xxx v ohno 15:48). But a flag he then hands on to that same
-        capper is the capper's own half run, a single (R-504; `to_capper`; Men v Crew 11:32, hook v hold 4:39). Nor, until he has answered, a player who was
-        home all along (HOME_ALL_ALONG_DOUBLE; `home_all_along`). Neither is asked of the players R-1210 names:
+        capper is the capper's own half run, a single (R-504; `to_capper`; Men v Crew 11:32, hook v hold 4:39). A second runner too, by R-1211: a player who was
+        home all along (HOME_ALL_ALONG_DOUBLE; `home_all_along`). The hand-on is not asked of the players R-1210 names:
         he ruled hdm v 옷옷옷옷 6:38 and 18:21 doubles, and both flags were capped by the capper of the one before. None: no second runner by the
         pickup (R-1199's three singles: each took it up later than the capper could have)."""
         lives = [L for L in self.flag_lives() if L["team"] == r["tm"]]
