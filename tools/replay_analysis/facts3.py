@@ -829,6 +829,7 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     if EX is not None and attempts is not None:
         import parts2
         out["parts2"] = parts2.record(M, EX, attempts, pressure)      # round 12, job G (R-1197, R-1213): spikes and their catch, damage, healing landed as events, the groups of each second, monk energy; stored, read by nothing (R-496)
+        for k in ("prevented", "parts"): parts2.with_groups(M, (out[k] if k == "parts" else out[k]["events"]))      # `grp` on every stored event (batch read 25)
     import flaghand
     out["flag_hand"] = flaghand.stored(M)      # round 12, job I (R-1207, R-553, R-1095): a flag in hand, a cap nobody answers, both flags up; stored, read by nothing (R-496)
     out["main_fight_states"] = main_fight_states(M, attempts)
