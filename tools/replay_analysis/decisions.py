@@ -27,6 +27,8 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        brief-r5-counts (kept as seconds); R-1014 at the cap (`could_not` where it fails, with why). Readings choose their lengths and
                        show the spread
   flag on the ground   our flag lying on the ground after our cap, ahead, nobody of ours going for it (answer 4): where it lies and who dropped it
+  lone player out      a split record of one player who hits no NPC and trades no damage (`solo` "other", R-381: not splitting): off the split list,
+                       stored with its reason and who went to meet him (`met_by`), no "answer to a split" of its own
   split                its first member's `left` to the split record's end (`Moments.attempts`); `players` everyone ever on it, `stretches` who was on
                        it when, from the groups (step L mend 5)
   answer to a split    the first answerer's first second defending this split (the record's answer from its told second, `facts3.split_answer`'s
@@ -723,12 +725,13 @@ def record(M, rid, S, job_stretch=None):
           for r in facts3.split_answer(M)}
     for s in sp:
         tm, x = s["tm"], s["x"]
-        both =[o for o in sp if o["tm"] != tm and o["t0"] <= s["t1"] and o["t1"] >= s["t0"]]
+        lone = x.get("solo") == "other"                     # R-381: a lone player who hits no NPC and trades no damage is not splitting (the plays skip him)
+        both =[o for o in sp if o["tm"] != tm and o["t0"] <= s["t1"] and o["t1"] >= s["t0"] and o["x"].get("solo") != "other"]
         tells = [{"other_split_t0": round(o["t0"], 1), "other_players": o["ids"], "left_first": "this" if s["t0"] < o["t0"] else "other" if o["t0"] < s["t0"] else "same second",
                   "headed_for_their_base": {"this": s["theirs"], "other": o["theirs"]},
                   "already_out_as_an_answer": {"this": any((away(s["t0"]) or {}).get(a, {}).get("why") == "defending" for a in s["ids"]),
                                                "other": any((away(o["t0"]) or {}).get(a, {}).get("why") == "defending" for a in o["ids"])}} for o in both]
-        add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
+        if not lone: add("split", tm, s["t0"], s["t1"], s["ids"], halves=s["halves"], solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"],
             groups=OLD_GROUPS + "; its start is round 4's `left`", both_out=tells, stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
             players_are="everyone ever on it (the split record's members); who was on it when is in `stretches`", arrival=x["arrival"])
         foe = 3 - tm
@@ -746,6 +749,14 @@ def record(M, rid, S, job_stretch=None):
         if a0 is not None and a0 < x["t_in"]:               # the split stood on their ground before it was told (facts3's arrival up to 10 s before): no clamp
             kw["stood_on_their_ground_before_told"] = {"s": round(x["t_in"] - a0, 1), "arrived": round(arr, 1) if arr is not None else None,
                                                        "note": "the split stood on their ground before it was told"}
+        if lone:
+            # round 10 (batch read 16 section 6 point 4): a lone player the split record calls `solo` "other" (R-381: he hits no NPC and trades no
+            # damage with a defender, so he is not splitting) is off the split list; stored under its reason (R-460), with who went to meet him as
+            # fields, never an "answer to a split" decision
+            add("lone player out", tm, s["t0"], s["t1"], s["ids"], why="not splitting (R-381): a lone player who hits no NPC and trades no damage with a defender",
+                solo=x.get("solo"), arrived=x.get("t_in"), members_not_read=s["not_read"], stretches=split_stretches(tm, s["t0"], s["t1"], s["ids"]),
+                arrival=x["arrival"], met_by=dfn, met_by_from=round(a0, 1) if a0 is not None else None, sent=cls, halves_sent=kw["halves_sent"])
+            continue
         if a0 is None:
             other = any(defending(t, a) for t in range(int(s["t0"]), int(s["t1"]) + 1) for a in dfn)
             kw["not_read"] = ("answerers named, none read defending this split" if other else
