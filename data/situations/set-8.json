@@ -1,0 +1,471 @@
+{
+ "id": "set-8",
+ "title": "Round 11, what changed (eighth set)",
+ "about": "Fourteen moments of the kinds round 11 changed: is a player coming home a collapse or a join (1, 6, 8, 9, 13, 14), a split or the main fight (2, 7, 10, 12), one fight or two (3, 11), when a split ends (4) and a double run (5). The ones that teach the most come first, so stop wherever you like.",
+ "how": "For each one, open the Tolkano link, watch the times given and answer the question. Every time is Tolkano's clock, right to within about 2 seconds. The number after a player is his place in Tolkano's party list, for example Hammer (2). The cards do not say what the engine tells, so your answer is your own; you are told after you have marked them. The reason is optional, and is the place for anything the choices miss. A draft stays in this browser until you press Save.",
+ "situations": [
+  {
+   "n": 1,
+   "lines": [
+    "RJT v RACK, Nomad's Isle. https://tolkano.com/match/1793779842649488 Watch 4:40 to 5:30.",
+    "RACK's Hammer (2), Ranger (3) and Prot (6) are at RJT's front door. RJT's Hammer (2), Mes/A (4) and 8 Monk (8) are there with them.",
+    "RJT's Prot (6) is at the greater stand. He walks in to RJT's front door at about 4:59, stands by his 8 Monk at 5:04, and is back at the greater stand by 5:10."
+   ],
+   "question": "What is RJT's Prot doing from 4:59 to 5:10?",
+   "options": [
+    {
+     "key": "a",
+     "text": "collapsing on RACK's split"
+    },
+    {
+     "key": "b",
+     "text": "joining the defence"
+    },
+    {
+     "key": "c",
+     "text": "neither: he was already one of the defenders"
+    },
+    {
+     "key": "d",
+     "text": "neither: he is not part of this fight"
+    },
+    {
+     "key": "e",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map",
+    "at": "4:40"
+   },
+   "tolkano": "https://tolkano.com/match/1793779842649488"
+  },
+  {
+   "n": 2,
+   "lines": [
+    "RJT v RACK, Nomad's Isle. https://tolkano.com/match/1793779842649488 Watch 7:10 to 7:50.",
+    "RJT's AoB Derv (1), Ranger (3), Stand Mes (5) and 7 Monk (7) are at RACK's front door against RACK's AoB Derv (1), Stand Mes (5), 7 Monk (7) and 8 Monk (8).",
+    "RACK's Hammer (2), Ranger (3) and Prot (6) are in RJT's base.",
+    "RJT's Ranger leaves RACK's front door for home at about 7:26. RJT's other three stay."
+   ],
+   "question": "What should be told of RJT's players at RACK's front door, from 7:26 to 7:42?",
+   "options": [
+    {
+     "key": "a",
+     "text": "RJT's split, and nothing else"
+    },
+    {
+     "key": "b",
+     "text": "RJT a player down in the main fight, and nothing else"
+    },
+    {
+     "key": "c",
+     "text": "both"
+    },
+    {
+     "key": "d",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map",
+    "at": "7:10"
+   },
+   "tolkano": "https://tolkano.com/match/1793779842649488"
+  },
+  {
+   "n": 3,
+   "lines": [
+    "OG v Dz, Isle of Meditation. https://tolkano.com/match/1792254371440225 Watch 2:30 to 3:40.",
+    "All eight of OG are on Dz's side.",
+    "Assassin 1 (1), Air Ele 1 (3) and 8 Monk (8) are by Dz's back footmen and back door, with the Mesmer (5) near them from about 2:38 to 3:04. Dz's Assassin 2 (2), Stand Mes (5) and Ritualist (8) are there.",
+    "The rest of OG are at Dz's front door, against the rest of Dz."
+   ],
+   "question": "How would you tell this?",
+   "options": [
+    {
+     "key": "a",
+     "text": "two fights: OG's group at the back is a split of its own"
+    },
+    {
+     "key": "b",
+     "text": "too messy to call: no split here"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/a921418b-c4d1-5872-aca9-18f9ad99bf40#map",
+    "at": "2:30"
+   },
+   "tolkano": "https://tolkano.com/match/1792254371440225"
+  },
+  {
+   "n": 4,
+   "lines": [
+    "hdm v Men, Uncharted Isle. https://tolkano.com/match/1792268622438647 Watch 16:15 to 25:00. If that is too long, watch 17:45 to 19:35.",
+    "Men's AoB Derv (2), Ranger (3), Ritualist (4) and 7 Monk (7) are at hdm's front door and in hdm's pit, against hdm's Dervish (5), Ritualist 3 (6), Mesmer (7) and 8 Monk (8).",
+    "hdm's other four are at Men's back door and in Men's pit, against Men's other four.",
+    "hdm's Ritualist 1 (3) dies in Men's pit at 17:55 and is resed at 17:59. He stands with hdm's four at home until about 18:40, then goes out by the back door and is at Men's back door again by about 19:20.",
+    "Men's AoB Derv dies at 24:55."
+   ],
+   "question": "Men's four in hdm's base: when does that split end?",
+   "options": [
+    {
+     "key": "a",
+     "text": "at about 18:00, when hdm's Ritualist 1 is resed. From there it is the main fight"
+    },
+    {
+     "key": "b",
+     "text": "at about 24:58. It is one split the whole time"
+    },
+    {
+     "key": "c",
+     "text": "neither: the time I see is in my reason",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/368cb5d2-f517-5137-ae27-0607789747a8#map",
+    "at": "16:15"
+   },
+   "tolkano": "https://tolkano.com/match/1792268622438647"
+  },
+  {
+   "n": 5,
+   "lines": [
+    "Apes v Team, Corrupted Isle. https://tolkano.com/match/1794768650266047 Watch 9:50 to 11:25.",
+    "Team's Ranger (3) caps at 9:59 and stays with his team.",
+    "Team's Water Ele (5) is alone at Apes's back door. He leaves it at about 10:15, is home at about 10:26, and picks up Team's next flag at 10:37. He caps it at 11:20."
+   ],
+   "question": "Is this a double run or a single run by Team?",
+   "options": [
+    {
+     "key": "a",
+     "text": "a double run: the Ranger first, the Water Ele second"
+    },
+    {
+     "key": "b",
+     "text": "a single run by the Water Ele"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/26fc55ad-3036-5e2e-ab07-272810dac765#map",
+    "at": "9:50"
+   },
+   "tolkano": "https://tolkano.com/match/1794768650266047"
+  },
+  {
+   "n": 6,
+   "lines": [
+    "BcS v Team, Isle of Solitude. https://tolkano.com/match/1791498422833882 Watch 12:55 to 13:50.",
+    "BcS's Fire Ele (1), Air Ele (2), Ritualist (3) and 8 Monk (8) are at Team's back door. Team's Hammer (1), Stand Mes (3) and 8 Monk (8) are there against them.",
+    "Team's Mes/A (4) and Ritualist (5) come back together to Team's front door at about 13:10.",
+    "The Ritualist goes on to the back door at about 13:30 and reaches BcS's players at about 13:48. The Mes/A stays at the front door and picks up Team's flag at 13:34.",
+    "BcS's 8 Monk dies at 13:33."
+   ],
+   "question": "What are Team's Mes/A and Ritualist doing?",
+   "options": [
+    {
+     "key": "a",
+     "text": "both collapse on BcS's split"
+    },
+    {
+     "key": "b",
+     "text": "both join the defence"
+    },
+    {
+     "key": "c",
+     "text": "the Ritualist collapses; the Mes/A does not"
+    },
+    {
+     "key": "d",
+     "text": "the Ritualist joins the defence; the Mes/A does not"
+    },
+    {
+     "key": "e",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/7969ece1-75b9-52a4-a822-9c84e5541a44#map",
+    "at": "12:55"
+   },
+   "tolkano": "https://tolkano.com/match/1791498422833882"
+  },
+  {
+   "n": 7,
+   "lines": [
+    "DMG v Free, Corrupted Isle. https://tolkano.com/match/1789331975434328 Watch 6:40 to 7:25.",
+    "DMG's Stand Mes (3) is dead. DMG's Dervish 1 (1), Necromancer (2) and Monk 4 (4) are leaving Free's base by the back door.",
+    "DMG's Dervish 2 (5), Mes/A (6) and 8 Monk (8) are at Free's front door. DMG's 7 Monk (7) is at the stand.",
+    "All eight of Free come from their back door to their front door. They reach DMG's Dervish 2 at about 7:00, and DMG's three are back at the greater stand by about 7:16."
+   ],
+   "question": "DMG's three at Free's front door, from 6:54 to 7:14: what are they?",
+   "options": [
+    {
+     "key": "a",
+     "text": "a split of three, with Free's eight turning on it"
+    },
+    {
+     "key": "b",
+     "text": "DMG's main team: this is the main fight"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/d9e8531e-e43b-594a-acad-6737954e1230#map",
+    "at": "6:40"
+   },
+   "tolkano": "https://tolkano.com/match/1789331975434328"
+  },
+  {
+   "n": 8,
+   "lines": [
+    "DUM v chic, Uncharted Isle. https://tolkano.com/match/1791876151977610 Watch 5:45 to 6:35.",
+    "Seven of chic are at DUM's back door and in DUM's pit, against most of DUM. chic's Water Ele (1) is alone at DUM's front footmen.",
+    "DUM's Air Ele (5) goes out to the front door and front footmen at about 5:52.",
+    "DUM's Mes/A (3) picks up DUM's flag in the pit at 5:50, walks to the front door, and puts it down there at 5:59. The Air Ele picks it up at 6:00. The Mes/A is at the front footmen from about 6:10, and the Air Ele leaves with the flag at about 6:20."
+   ],
+   "question": "What is DUM's Mes/A doing about chic's Water Ele?",
+   "options": [
+    {
+     "key": "a",
+     "text": "collapsing on chic's split"
+    },
+    {
+     "key": "b",
+     "text": "joining the defence"
+    },
+    {
+     "key": "c",
+     "text": "neither: he is only bringing the flag out"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/7be03dbe-529d-5cf5-adbb-fb1f0043ca33#map",
+    "at": "5:45"
+   },
+   "tolkano": "https://tolkano.com/match/1791876151977610"
+  },
+  {
+   "n": 9,
+   "lines": [
+    "Book v Apes, Isle of Meditation. https://tolkano.com/match/1791578925133856 Watch 9:35 to 10:30.",
+    "Book's Ritualist (5) is in Apes's pit. Book's Ranger (3) and others of Book are at Apes's front door.",
+    "Apes's Ritualist (5) is home, in the pit, the whole time.",
+    "Apes's AoB Derv (1) comes over from the front door side at about 10:00. From about 10:04 he, Apes's Ritualist and Book's Ritualist are together at Apes's back door."
+   ],
+   "question": "What is Apes's Ritualist doing from about 10:02?",
+   "options": [
+    {
+     "key": "a",
+     "text": "collapsing on Book's split"
+    },
+    {
+     "key": "b",
+     "text": "joining the defence"
+    },
+    {
+     "key": "c",
+     "text": "neither: he was defending already, before 10:02"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/2125c1f6-8075-5960-a5f2-14695d8b8c25#map",
+    "at": "9:35"
+   },
+   "tolkano": "https://tolkano.com/match/1791578925133856"
+  },
+  {
+   "n": 10,
+   "lines": [
+    "DUM v RV, Corrupted Isle. https://tolkano.com/match/1789807311867860 Watch 2:10 to 2:55.",
+    "DUM's Stand Mes (5), Prot (6) and 7 Monk (7) are at RV's front door. DUM's Dervish 1 (1), Mes/A (4) and 8 Monk (8) have just left RV's back door and are walking home.",
+    "Seven of RV go out by their back door at about 2:26, towards DUM's base. RV's 8 Monk (8) stays at his front footmen.",
+    "DUM's Dervish 3 (3) caps at 2:32. The Prot leaves RV's front door at about 2:28 and goes home. The Stand Mes and 7 Monk stay."
+   ],
+   "question": "DUM's players at RV's front door, from 2:24 to 2:40: what are they?",
+   "options": [
+    {
+     "key": "a",
+     "text": "a split by the front door"
+    },
+    {
+     "key": "b",
+     "text": "DUM's main team"
+    },
+    {
+     "key": "c",
+     "text": "no play worth telling: nobody is fighting them"
+    },
+    {
+     "key": "d",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/7da1998b-6ed6-5ec9-a944-e58330e2034e#map",
+    "at": "2:10"
+   },
+   "tolkano": "https://tolkano.com/match/1789807311867860"
+  },
+  {
+   "n": 11,
+   "lines": [
+    "Men v Apes, Imperial Isle. https://tolkano.com/match/1793999153370610 Watch 5:20 to 6:07.",
+    "Men's Hammer (1), Ranger (3), Stand Mes (5), Prot (6) and 7 Monk (7) are in Apes's pit, against Apes's Ritualist (4), Mesmer (5), Prot (6) and 7 Monk (7).",
+    "Men's AoB Derv (2), Mes/A (4) and 8 Monk (8) are at Apes's back door, against Apes's Dervish (1), Necromancer (3) and 8 Monk (8). Apes's 8 Monk dies at 5:41.",
+    "Apes's Warrior (2) is away with the flag and caps it at 5:41."
+   ],
+   "question": "How would you tell this?",
+   "options": [
+    {
+     "key": "a",
+     "text": "two fights: 5 v 4 in the pit, and Men's three on their own against three at the back door"
+    },
+    {
+     "key": "b",
+     "text": "one fight, with both groups in it"
+    },
+    {
+     "key": "c",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map",
+    "at": "5:08"
+   },
+   "tolkano": "https://tolkano.com/match/1793999153370610"
+  },
+  {
+   "n": 12,
+   "lines": [
+    "RJT v RACK, Nomad's Isle. https://tolkano.com/match/1793779842649488 Watch 11:36 to 12:32.",
+    "RJT's Hammer (2), Ranger (3), Stand Mes (5) and 7 Monk (7) are in RACK's base and at RACK's front door, against RACK's AoB Derv (1), Mes/A (4), Stand Mes (5), 7 Monk (7) and 8 Monk (8).",
+    "RACK's Hammer (2), Ranger (3) and Prot (6) are at RJT's front door and in RJT's pit.",
+    "RJT's AoB Derv (1) dies at 11:53 and is resed at 12:00. RJT's four fall back towards the greater stand from about 12:06. The Ranger dies at 12:10, the 7 Monk at 12:28."
+   ],
+   "question": "What should be told of RJT's four, from 11:54 to 12:28?",
+   "options": [
+    {
+     "key": "a",
+     "text": "RJT's split, and nothing else"
+    },
+    {
+     "key": "b",
+     "text": "RJT a player down in the main fight, and nothing else"
+    },
+    {
+     "key": "c",
+     "text": "both"
+    },
+    {
+     "key": "d",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/eea5ba87-ac20-5ba3-a6c9-965f11ca8a65#map",
+    "at": "11:36"
+   },
+   "tolkano": "https://tolkano.com/match/1793779842649488"
+  },
+  {
+   "n": 13,
+   "lines": [
+    "Men v HC, Corrupted Isle. https://tolkano.com/match/1795117730251519 Watch 18:35 to 19:40.",
+    "Men's Ranger (3) is alone at HC's back door and back footmen. HC's 7 Monk (7) is there against him.",
+    "HC's 8 Monk (8) leaves the stand at about 18:42 and is at his own front door at about 18:48. He picks up HC's flag in the pit at 19:13 and goes back to the front door with it."
+   ],
+   "question": "What is HC's 8 Monk doing about Men's Ranger?",
+   "options": [
+    {
+     "key": "a",
+     "text": "collapsing on Men's split"
+    },
+    {
+     "key": "b",
+     "text": "joining the defence"
+    },
+    {
+     "key": "c",
+     "text": "neither: he is only home for the flag"
+    },
+    {
+     "key": "d",
+     "text": "depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/41e0f492-eafe-5112-a06d-13d165e3205b#map",
+    "at": "18:35"
+   },
+   "tolkano": "https://tolkano.com/match/1795117730251519"
+  },
+  {
+   "n": 14,
+   "lines": [
+    "Men v Apes, Imperial Isle. https://tolkano.com/match/1793999153370610 Watch 1:37 to 2:25.",
+    "Men's Ranger (3) is alone in Apes's pit. Men's 7 Monk (7) and Stand Mes (5) go to Apes's back door from the stand at about 1:56 to 2:02.",
+    "Apes's Dervish (1) leaves the stand at about 1:42 and is on Men's Ranger in the pit by about 1:58.",
+    "Apes's Mesmer (5), Prot (6) and 7 Monk (7) leave the greater stand at about 1:55 and are at their back door by about 2:00, beside Men's two."
+   ],
+   "question": "Who of Apes collapses on Men's split?",
+   "options": [
+    {
+     "key": "a",
+     "text": "all four"
+    },
+    {
+     "key": "b",
+     "text": "the Mesmer, Prot and 7 Monk. The Dervish joins the defence"
+    },
+    {
+     "key": "c",
+     "text": "nobody: all four join the defence"
+    },
+    {
+     "key": "d",
+     "text": "neither, or depends on",
+     "depends": true
+    }
+   ],
+   "replay": {
+    "url": "https://gvg.report/report/149fbdc6-f703-5171-a24e-9165a20cecb6#map",
+    "at": "1:25"
+   },
+   "tolkano": "https://tolkano.com/match/1793999153370610"
+  }
+ ]
+}
