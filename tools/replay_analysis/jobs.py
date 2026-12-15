@@ -183,7 +183,7 @@ def _flag_rows(M):
         # the next flag about his base from 4:08 to 4:27). Every case is kept on `M.r472_count` with what was read, for the count
         if r2 is not None:
             on = [x for x in splits if x["tm"] == f["tm"] and any(a_ == r2["a"] and any(s_ <= went_at and e_ >= went_at - SPLIT_GAP_S for s_, e_ in _spans(qm)) for a_, qm in zip(x["ids"], x["members"]))]
-            left_it = r2["set_off"] is not None and went_at == r2["set_off"]
+            left_it = r2["set_off"] is not None and went_at == r2["set_off"] and r2.get("left_team") is not None      # he left his team mates with a walk home still before him (`left_team`)
             at_home = _carried_at_home(M, r2)
             if went_at <= int(f["end"]) + SPLIT_STEP:
                 u_ = min(max(int(went_at), 0), M.T)

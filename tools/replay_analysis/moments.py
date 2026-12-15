@@ -3556,6 +3556,15 @@ class Moments:
                     with_him = lambda b: not going or dist_of(b, v) > dist_of(b, w) + 40      # ... and so does the team mate: they fall back together. A team mate he walks past, who stays where he is, is not with him
                     held = any(by(b, v) and by(b, w) and with_him(b) for b in mates) or (not going and any(by(b, v) for b in foes) and any(by(b, w) for b in foes))
                     if held and dist(v) > ref - FIGHT_CLOSE: u, ref = v, dist(v)
+            # ... asked where R-1199 asks it, and nowhere else (the first build read it on every run: nine Classic rows of his failed, checks 49450935199
+            # and 49451942521, each on a run that is no second runner's or on a double told a few seconds later that then passed the other team's
+            # runner): of a player other than the capper of his team's flag before, whose walk starts by that cap and who by the act had not left his
+            # team by it. He is then no second runner (R-472, R-854: gone back by the cap) and his set-off is his leaving. Every other run keeps the
+            # walk's start, as told until now (R-1191: the rows already told are left untouched); the leaving is stored beside it (`left_team`)
+            left = u
+            u = walk_from
+            before = [L2["end"] for L2 in lives if L2["team"] == tm and L2["how"] == "captured" and L2["end"] <= tp and L2.get("capper") != a]
+            if before and walk_from <= max(before) + SPLIT_STEP < left: u = left
             runner = L["capper"] if L.get("capper") in L["serious"] else L["serious"][-1]     # who ran it in: the capper, else the last serious carrier (a brief pickup handed on is not a runner: golden hdm v One 17:24)
             # when the flag is under way: it first stands off its own base and pit in the carry that takes it in, counting the carries before that one from which it was
             # handed on (put down and taken up by a team mate within HANDOFF_GAP_S). Read from the flag, not from who capped it: a flag carried out at once and handed on
@@ -3623,7 +3632,7 @@ class Moments:
                     v = max(v, int(ser[i0 - 1][2]))
                     if dl(v) is not None and dl(v) >= SENT_MIN: sent_off = v
             out.append({"a": a, "runner": runner, "how": L["how"], "sent_off": sent_off, "serious": list(L["serious"]), "carries": [tuple(c2[:3]) for c2 in L["carries"]], "tm": tm, "pickup": tp, "set_off": set_off, "moment": moment, "moment_rule": rule, "waited_back": waited_back, "left_spawn": left_spawn,
-                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by, "walk_from": walk_from if not pre else None, "walk_pace": walk_pace, "drift_ground": drift,
+                        "waited": waited if not pre and tp - waited >= 10 else None, "under_way": out_t, "out_by": out_by, "walk_from": walk_from if not pre else None, "left_team": left if not pre and dist(left) is not None and dist(left) - SPAWN_R > 1500 else None, "walk_pace": walk_pace, "drift_ground": drift,
                         "chain": min(max(int(ser[i0][1]), 0), self.T) if ser and i0 > 0 and ser[i0 - 1][2] is not None else None, "first_end": ser[i0 - 1][2] if ser and i0 > 0 else None,      # the flag lay on the ground and was taken up again: when, and until when it had been carried before
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd

@@ -638,7 +638,7 @@ def record(M, rid, S, job_stretch=None):
                     held[f["carrier"]] += 1
             held_list = [{"carrier": a, "s": s, "kind": "weapon character" if weapon_character(m, a) else monk_kind(m, a) or "other"} for a, s in held.items()]
             runs.append({"tm": tm, "start": start, "end": end, "players": players, "runner": runner, "life": L, "brought_up": bool(fl and fl.get("brought_up")),
-                         "walk": {"walk_from": so.get("walk_from") if so and off is not None else None, "drift_s": (off - so["walk_from"]) if so and off is not None and so.get("walk_from") is not None else None,
+                         "walk": {"left_team": so.get("left_team") if so else None, "walk_from": so.get("walk_from") if so and off is not None else None, "drift_s": (off - so["walk_from"]) if so and off is not None and so.get("walk_from") is not None else None,
                                   "drift_ground": so.get("drift_ground") if so and off is not None else None, "walk_pace": so.get("walk_pace") if so else None},
                          "set_off_read": off is not None, "no_set_off": no_set_off(L, runner, so) if off is None else None,
                          "no_end": no_end(L) if L["how"] is None else None, "home": home_reading(L), "legs": None, "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
@@ -673,7 +673,7 @@ def record(M, rid, S, job_stretch=None):
             wait_from_our_cap_s=round(r["start"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             pickup_from_our_cap_s=round(r["pickup"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             double={"by_form": r["double_form"], "by_set_off": r["after"] == "set off before our cap"}, back_how=r["back_how"], held_at_stand=r["held"],
-            walk_from=r["walk"]["walk_from"], drift_s=r["walk"]["drift_s"], drift_ground=r["walk"]["drift_ground"], walk_pace=r["walk"]["walk_pace"],      # step 2: the walk's own start beside the set-off (R-1199: he had not left his team yet)
+            left_team=r["walk"]["left_team"], walk_from=r["walk"]["walk_from"], drift_s=r["walk"]["drift_s"], drift_ground=r["walk"]["drift_ground"], walk_pace=r["walk"]["walk_pace"],      # step 2: the walk's own start beside the set-off (R-1199: he had not left his team yet)
             legs=r["legs"][0], taken_out_by=r["legs"][1], taken_out_at=r["legs"][2], taken_out_is_runner=r["legs"][1] == r["runner"] if r["legs"][1] is not None else None,
             taken_out_set_off=round(r["start"], 1) if r["set_off_read"] and r["legs"][1] == r["runner"] else None,
             taken_out_no_set_off=None if r["set_off_read"] and r["legs"][1] == r["runner"] else "the flag was not taken out of its base" if r["legs"][1] is None
