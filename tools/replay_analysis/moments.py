@@ -1787,7 +1787,7 @@ class Moments:
           4. the enemy groups facing it (`enemy`) are none of them faced by another part of its team (R-1093; strung out in one fight is one, R-1124 (2));
           5. in the open field an enemy group faces it; at a door, the footmen, the base or the pit it counts from its arrival (R-1124 (3)).
         A group's readings are joined over breaks up to `join` (R-350), the groups of one team into one stretch the same way (one play a team, R-1134); a
-        stretch shorter than `join` is not told. Each stretch: {"tm", "team", "t0", "t1", "parts": [{"gid", "t0", "t1", "who" (living at its start), "place"
+        stretch shorter than `join` is not told. Each stretch: {"tm", "team", "t0", "t1", "parts": [{"gid", "t0", "t1", "who" (living in it at its start, and who comes to it and stays JOIN_S or more, R-1124 (3), R-350), "place"
         (the commonest), "enemy" (the enemy players facing it)}], "held": the told split plays of its own team that hold one of its groups as attackers later
         in the spell, [split id, from, the group's players counted], earliest first; "before": the last second one of them held it earlier in the spell, None if none}."""
         def living(g, u):
@@ -1836,7 +1836,10 @@ class Moments:
                     enemy = sorted({z for u in on for e in g["enemy"] if e[1] <= u <= e[2] + 1 for z in e[3]})
                     own = [(i, f, t, w) for i, sd, f, t, w in g["told"] if sd == "attacker" and 2 * len(w) >= len(living(g, f))]      # held by a told split of its own team, by clause 1's measure
                     held, before = sorted({(f, i, tuple(w)) for i, f, t, w in own if f > b}), max((t for i, f, t, w in own if t < a), default=None)
-                    by[(r["tm"], r["team"])].append({"gid": gid, "t0": a, "t1": b, "who": living(g, a), "place": place, "enemy": enemy, "_held": held, "_before": before})
+                    first = living(g, a)
+                    came = collections.Counter(z for u in on for z in living(g, u) if z not in first)
+                    who = list(first) + sorted(z for z, n in came.items() if n * step >= join)
+                    by[(r["tm"], r["team"])].append({"gid": gid, "t0": a, "t1": b, "who": who, "place": place, "enemy": enemy, "_held": held, "_before": before})
         for (tm, team), parts in by.items():
             parts.sort(key=lambda p: p["t0"])
             cur = None
