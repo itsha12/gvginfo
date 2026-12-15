@@ -4456,14 +4456,11 @@ class Moments:
             for x in g[1:]:
                 e["at"].update(x["at"])
                 e["ns"] += [None] * ((x["start"] - e["last"]) // S - 1) + x["ns"]; e["last"] = x["last"]; e["all"] |= x["all"]
-            # a count is told from the second it begins (R-488 leaves a short count out; it moves no start): where the first count of the stretch is not told, the
-            # stretch is told from the first that is, with the players, the place and the reason of that second. `since`: the second the difference itself began
-            e["since"], e["counts"] = e["start"], self._counts_told(e)
-            t0 = e["counts"][0]["from"]
-            if t0 > e["start"]:
-                f, n, _, now, _ = read(idx[t0])
-                e.update(start=t0, ns=e["ns"][(t0 - e["since"]) // S:], at={u: v for u, v in e["at"].items() if u >= t0}, place=(f["kind"], f["side"]),
-                         ids={tm: frozenset(a for a in f["ids"][tm] if a in now) for tm in self.st.teams}, all=set().union(*[F[u]["ids"][tm] for u in e["at"] if u >= t0 for tm in self.st.teams]))
+            # a count is told from the second it begins (R-488 leaves a short count out; it moves no start): the situation starts where the difference does, and
+            # where its first count is not told, the numbers, the players counted, the place and the reason are those of the first that is, with its own second
+            e["counts"] = self._counts_told(e)
+            f, _, _, now, _ = read(idx[e["counts"][0]["from"]])
+            e["told_place"], e["told_ids"] = (f["kind"], f["side"]), {tm: frozenset(a for a in f["ids"][tm] if a in now) for tm in self.st.teams}
             eps.append(e)
         return eps
 
@@ -4553,7 +4550,7 @@ class Moments:
         """The numbers a stretch is told with (`_numbers`), in order: {"n": the count, team 1 first, "from": the second it begins, "readings": how many it has,
         "death": made by a death, "why": why the short side is short at that second (`_short_why`)}. Numbers are read fluidly (R-488): a count that lasts under
         JOIN_S because players come and go is not told ("the team that is up for 3 s doesn't have time to do anything with that player advantage anyway"); the
-        numbers before it stand through it, and the first count, with none before it, is left out with its start. A count made by a death is told however short
+        numbers before it stand through it, and the first count, with none before it, is left out with its second. A count made by a death is told however short
         it is ("Numbers from a kill are untouched", R-585): since the fight's reading before it, a player counted there, on a side whose number fell, has died.
         Sets e["clear"]: a count that held JOIN_S is in it (numbers that never did gave nobody anything to decide)."""
         runs, was, n0 = [], e["was"], None
@@ -4606,18 +4603,18 @@ class Moments:
                     "parts": {"size": n, "home": len(home), "split_has_monk": healer, "split": [self.m.roles[a] for a in ids], "way": g.get("way"), "grows": grow}}
         e, side = x["refs"][0], x["triggers"][0]
         short = tm if side == "down" else foe
-        fight_ids = e["ids"][short]
-        why, src = self._short_why(short, fight_ids, t)
-        told = e["counts"]                               # the numbers it starts with and each change after that, as they are told (`_counts_told`)
+        told = e["counts"]                               # the numbers it is told with and each change after that (`_counts_told`)
+        why, src = self._short_why(short, e["told_ids"][short], told[0]["from"])
         own = lambda c: c if tm == 1 else c[::-1]
         n = own(told[0]["n"])
+        first = f"{n[0]} v {n[1]}" + (f" from {int(told[0]['from']) // 60}:{int(told[0]['from']) % 60:02d}" if told[0]["from"] > e["start"] else "")      # its own second, where the difference began with a count that is not told
         then = "".join(f"; then {own(r['n'])[0]} v {own(r['n'])[1]} from {int(r['from']) // 60}:{int(r['from']) % 60:02d}" for r in told[1:])
         # why the side is short is read for each count told: the call and its job are made at the first (`source`), and the numbers are said to be from kills where
         # deaths inside the stretch became the reason (hook v hold 20:00: "it's not from players split elsewhere, it's a 5v6 fight where hook takes 5 deaths")
         src_told = src if src in ("kills", "wipe") or not any(r["death"] and r["why"] in ("kills", "wipe") for r in told[1:]) else "kills"
         words = {"kills": "kills", "runner away": "a runner away", "split elsewhere": "players split elsewhere", "wipe": "a wipe", "on the way": "players on their way to it (in neither fight)"}[src_told]
-        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight ({n[0]} v {n[1]}, {self.place_words(*e['place'])}{then}), from {words}",
-                "parts": {"side": side, "source": src, "numbers": f"{n[0]}v{n[1]}", "short_because": dict(why), "place": self.place_words(*e["place"]), "step": self._ladder(tm, *e["place"]), "clear": e["clear"],
+        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight ({first}, {self.place_words(*e['told_place'])}{then}), from {words}",
+                "parts": {"side": side, "source": src, "numbers": f"{n[0]}v{n[1]}", "short_because": dict(why), "place": self.place_words(*e["told_place"]), "step": self._ladder(tm, *e["told_place"]), "clear": e["clear"],
                           "source_told": src_told, "counts": [dict(r, n=list(own(r["n"]))) for r in told]}}
 
     # ---- 2.6 the call, read from the records in the window after the trigger (never from damage or deaths)

@@ -2280,7 +2280,7 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         # a numbers difference of JOIN_S or less that comes from players being elsewhere, and not from a kill, is not told (R-585: his "(a)" to "Stop telling every
         # numbers difference of 12 s or less that comes from players being elsewhere. Numbers from a kill are untouched"; none of the seventeen such rows he had
         # graded was Classic). A runner away is the flag decision's (R-431) and is left to it
-        if src in ("split elsewhere", "on the way") and e["last"] - e["since"] <= JOIN_S and not any(r["death"] for r in e["counts"]):      # (how long the difference itself lasted, a first count left out included; a count made by a death is a kill's)
+        if src in ("split elsewhere", "on the way") and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in e["counts"]):      # (a count made by a death is a kill's)
             x["merged"] = "a brief difference"
             continue
         if pinned_at(tm, t): continue
@@ -2313,7 +2313,7 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         bes = lambda b: {"deaths": [dA(b), dB(b)], "npcs": [K.npcs(tm, t, b), K.npcs(foe, t, b)], "flag_lead": [K.lead(tm, t), K.lead(tm, b)], "lasted_s": e["last"] - e["start"]}
         back, push = c in ("retreat down the ladder", "fall out"), c in ("push up", "push in", "push their flagger")
         monk = lambda a: backline_monk(M.m, a)
-        dmg_own, monks_their = sum(1 for a in e["ids"][tm] if not monk(a)) - carriers_out_over(M.m, st, e["ids"][tm], int(t), int(e["last"])), sum(1 for a in e["ids"][foe] if monk(a))      # R-1064 by the second (R-1077): out when he carries for the greater part of the play
+        dmg_own, monks_their = sum(1 for a in e["told_ids"][tm] if not monk(a)) - carriers_out_over(M.m, st, e["told_ids"][tm], int(t), int(e["last"])), sum(1 for a in e["told_ids"][foe] if monk(a))      # R-1064 by the second (R-1077): out when he carries for the greater part of the play
         kill_on = can_kill(dmg_own, monks_their)                          # R-457 in the main fight too (his marks, hdm v hook 4:12, 6:52: "2 damage v 2 monks again")
         kw = dict(source=src, numbers_side=side, call=c, numbers=x["scenario"]["parts"]["numbers"], numbers_end=int(e["last"]), source_told=x["scenario"]["parts"]["source_told"], counts=x["scenario"]["parts"]["counts"])
         kw.update(_numbers_at(M, tm, int(t), e))
