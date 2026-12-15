@@ -4300,6 +4300,15 @@ class Moments:
                 for q in idx:
                     if res[q] is not None: last, at = res[q], times[q]
                     elif last is not None and times[q] - at <= JOIN_S: res[q] = last
+                if "fight" in __import__("jobs").W12:      # scratch, round 12 job K: once he has stopped trading, the one he is moving to (R-519's own order), read over 4 s by TURN_CLOSE
+                    for q in idx:
+                        t = times[q]
+                        if t < 4 or any(sum(tr[k]) for k in idx if 0 <= times[k] - times[q] <= JOIN_S // 2) or not (self.AL[a][t - 4] and self.P[a][t - 4]): continue
+                        sp_ = [x for x in on_split(foe_a if kind == "defence" else tm_a, t) if x != a and self.AL[x][t - 4] and self.P[x][t - 4]]
+                        mt_ = [b for b in self.main_team(tm_a, t) if b != a and b not in sp_ and self.AL[b][t - 4] and self.P[b][t - 4]]
+                        to_ = lambda G: bool(G) and min(d(self.P[a][t - 4], self.P[b][t - 4]) for b in G) - min(d(self.P[a][t], self.P[b][t - 4]) for b in G) >= __import__("common").TURN_CLOSE
+                        g_s, g_m = to_(sp_), to_(mt_)
+                        if g_s != g_m: res[q] = "split" if g_s else "main"
                 ev[a, i] = res; trades[a, i] = tr
             for a, i, j, idx in runs[kind]:               # nothing either way: he goes with the players of his side he stands with, where they are trading; failing that the fight he is moving to; failing that he stays where his place puts him, on the split or its defence (R-512: a defender who stands in the way and hits nobody is defending)
                 res, tm_a, foe_a = dict(ev[a, i]), team_of(a), other(team_of(a))
