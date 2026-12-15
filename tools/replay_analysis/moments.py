@@ -3614,7 +3614,7 @@ class Moments:
             b, p = L["carries"][j + 1][:2]
             by.append((p, "the flag's next pickup, by " + ("himself" if b == a else self.m.roles[b])))
         if L["end"] is not None: by.append((L["end"], f"the end of the flag's life ({L['how']})"))
-        t, what = min(by, key=lambda x: x[0]) if by else (self.over, "the end of the match")
+        t, what = min(by, key=lambda x: x[0]) if by else (self.over if p0 <= self.over else self.T, "the end of the match")      # a flag taken up after the match was over: the end of the recording
         return t, f"no put-down recorded: over at the latest by {what}"
 
     def _held_carries(self, L):
