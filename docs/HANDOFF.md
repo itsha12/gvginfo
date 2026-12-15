@@ -8,7 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13-15 Dec: R-1151 to R-1208 (round 11's grid questions: R-1203 to R-1207; Crew v cope 3:41 is not a stay: R-1208; the older answers in the archive). Round 10 is on main; the plan after it is PLAN 8. Owed: the final Lord play is put to him before it is built (R-1194).
+Answered 13-15 Dec: R-1151 to R-1209 (round 11's grid questions: R-1203 to R-1207; Crew v cope 3:41 is not a stay: R-1208; Men v NwAy 11:00, the four defend the back, not firm: R-1209; the older answers in the archive). Round 10 is on main; the plan after it is PLAN 8. Owed: the final Lord play is put to him before it is built (R-1194).
 **Later, his own review (put off by him, 13 Dec; R-1162's note):** the tested results list (held, did not hold, wrong,
 not tested, too few to tell): "I'll have to review the wrong, not tested, and too few to tell again later." Remind him.
 
@@ -17,7 +17,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1208, SO THE NEXT RULING IS R-1209)
+## State (2026-12-15; rulings to R-1209, SO THE NEXT RULING IS R-1210)
 - **Round 10 is on main** (25a056c8: `round-10` f778032f in one piece, R-898, on his word, 15 Dec: "Yes, land it"; the page,
   the plays digest and the documents after it). Joined: a split's start, arrival and end; who comes to a split and who turned
   first; an answer read from its own split; giving ground; each fight's own state; a flag carried at home and a lone player

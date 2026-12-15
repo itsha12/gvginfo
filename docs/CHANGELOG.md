@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1209 filed)
+- R-1209 (Men v NwAy 11:00: NwAy's four are read as defending the back, not firm; the wording waits, R-1046): R-1159 and R-1190 marked, DEFINITIONS, PLAN 8 item 2, HANDOFF (next ruling R-1210); owed row g2-5061-missed-1 says it is met by the two-groups record (the owed list's text and documents only; the review key unchanged).
+
 ## 2026-12-15 (Opus, round 10 on main)
 - Round 10 into main in one piece (25a056c8) on his word; Development check 49456718667 against `round-10`: 0 of 7,034 plays changed, 11 Classic rows fail, all owed.
 - Trial 49445126344 read against round 9's trial play by play: 60,017 plays to 59,630 over 1,009 matches (e796707f read alone), 761 matches moved, each with its cause.

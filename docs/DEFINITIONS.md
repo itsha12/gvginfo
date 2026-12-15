@@ -422,10 +422,13 @@ energy, degen, execution; the last section says where every ruling no other page
   team is over, and the record of decisions closes on the same second as the play (round 10; hdm v Men 16:22, over by
   18:04; ENGINE_NOTES 13).
 - When a split starts, is told and arrives are three seconds (round 10; ENGINE_NOTES 14). It starts when its players
-  part from the main team, at home too (R-1172, R-1174; Men v NwAy, about 10:43); it is told when the enemy would see
+  part from the main team, at home too (R-1172, R-1174); it is told when the enemy would see
   it (R-510, R-562), and no play's time moves with the start; it arrives when its players first stand on the
   defenders' doors, footmen, pit or base (R-440) for good. "Never stood there" is an outcome. The arrival is stored and
   read by no play (R-496).
+- Players who stay at the back of their own base while the rest fight at the front door, the enemy's other players at
+  the stand, are read as defending the back, not as a split of their own team (R-1209, his "I think", not firm; Men v
+  NwAy 11:00). How it is said waits with the sentences.
 - A lone player is splitting only when he hits NPCs or trades damage with a defender (R-381). *As built:* asked of the
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the
