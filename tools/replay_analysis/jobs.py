@@ -1458,6 +1458,9 @@ def split_plays(M, K, runs=None):
         # second the name held its players and none of the rest of their team, with those players still in the enemy's base and nobody come to them (Crew v cope
         # 16:52, QenK v Fun 9:24, hdm v Men 10:06, push v True 22:36), and the numbers of "the main fight" were then told on the same players in the same place.
         # Taken out: a split ends when its players have left the enemy's ground, are dead, or are joined by the rest of their team (`joined`, R-560, R-1094)
+        if 'held' in W12:      # R-502's clause as it stands, held JOIN_S (R-350) from the second it begins, one missed reading allowed
+            w_j = joined
+            joined = lambda a, u, rest: w_j(a, u, rest) and (lambda f: not any(not f[i] and not f[i + 1] for i in range(len(f) - 1)))([w_j(a, q, rest) for q in range(u, min(u + JOIN_S - S_, T) + 1, S_)])
         if 'back' in W12: joined = lambda a, u, rest: _w12_back(M, a, u)(rest)
         end, gap, stopped, why_end = dict(to), dict.fromkeys(x["ids"], 0), set(), {}      # each player followed past his own end in the record, all of them second by second together
         v = min(to.values())
