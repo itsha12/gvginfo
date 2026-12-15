@@ -177,7 +177,7 @@ passes. Round 10 finishes and lands with the six two-group rows owed (R-1190).
    door is a reader fault (the door is read only from the pick-up, and Imperial's flags spawn outside the base); there
    the run is told as short way or long way, not a door (R-1196).
    The ways it reads are the inputs of round 14's door and flag-path hypotheses (item 13).
-4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them (R-995, R-1200), read from one swing
+4. **NPCs balled:** when a team with a Dervish is taking NPCs, did they ball them (R-995, R-1200; Dervishes only, R-1201), read from one swing
    landing on two or more NPCs. The count is in (`npc-ball-count.md`, notes folder). The build counts swings on two or
    more NPCs in stretches where a knight or footman was being fought, and leaves out archer-only swings and the Lord's
    room (the bodyguard with the Guild Lord), which cannot be balled. A small execution build.
@@ -293,7 +293,7 @@ price (R-1161); they join the round after the price is fitted (R-1171).
 | Split: target choice by attempt, NPCs among them | n/a | read (step 5) | the defenders' targets on it, the same way | NPCs, kills | round 2, built; footmen as a target put off (R-1193) | not set | n/a | n/a | n/a |
 | A split or a push: how fast NPCs fell against what its bars usually take (`npcpower`, R-433) | n/a | built and stored (round 8), read by nothing | the defender keeping them up | NPCs | still no, until a play needs it (R-1161) | not set | n/a | n/a | n/a |
 | Split: NPC damage taken against the job | n/a | read (step 5) | n/a | deaths, the job | round 2, built | not set | n/a | n/a | n/a |
-| Split: NPCs balled for a Dervish or warrior | n/a | not read | n/a | NPCs | round 11, item 4 (R-1191, R-1200): round 10's print, read from hits only (the replays hold no NPC positions); a ball is one swing on two or more NPCs, a knight or footman among them | not set | n/a | n/a | n/a |
+| Split: NPCs balled for a Dervish (Dervishes only, R-1201) | n/a | not read | n/a | NPCs | round 11, item 4 (R-1191, R-1200, R-1201): round 10's print, read from hits only (the replays hold no NPC positions); a ball is one swing on two or more NPCs, a knight or footman among them | not set | n/a | n/a | n/a |
 | Split: escapes (snare or Cripple stoppable; archers' Pin Down) | n/a | read (step 4) | the collapse: its snares landed (good play); a snare ready and unused while he got away | deaths | round 2, built; the collapse's missed snare step 13a; the split's speed and escape skills kept for the escape, round 3 (R-991) | not set | n/a | n/a | n/a |
 | Split: when it left (the seconds from the defenders turning for it to its leaving) | n/a | not read | defenders chasing a split that has left: their seconds away from their main fight | deaths, player-seconds | round 11, item 2, with two groups (R-1193) | not set | n/a | n/a | n/a |
 | Split: the escape's path (the space of a split); half-running back | n/a | not read | the defenders in reach: their walked seconds to it (R-1093) | deaths, NPCs | the space stored, judged by nothing: round 6, item 2b; half-running back put off (R-1193; R-909, R-924) | n/a | n/a | n/a | n/a |

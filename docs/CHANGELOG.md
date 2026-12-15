@@ -6,6 +6,7 @@ Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-15 (Opus, round 10's cold audit filed)
+- R-1201 (NPCs balled on Dervishes only, his 15 Dec answer): PLAN 12's row and item 4, DEFINITIONS, HANDOFF next ruling R-1202 (documents only).
 - Cold audit fixes: R-1170 marked (the Water Ele, his 13 Dec words); the Lord build round 12 in R-1180, DEFINITIONS, HANDOFF; owed g2 rows to round 11's two groups; WORKFLOW 1 the spare rule; HANDOFF Open his later review of the tested results; batch read 17 archived (documents and the owed list).
 
 ## 2026-12-15 (Opus, PLAN 12 rounds filed)
