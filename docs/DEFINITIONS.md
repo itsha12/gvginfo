@@ -546,10 +546,10 @@ energy, degen, execution; the last section says where every ruling no other page
   (Corrupted, Druid's, Isle of the Dead, Isle of Jade, and the rest) it stays the flag stand and the greater stand area
   (R-385). *Not built:* read only in the story's words (round 11, PLAN 8 item 3).
 - The halls' ways (R-1196): front door against back door matters on Corrupted, Meditation, Solitude, Druid's,
-  Uncharted, Jade, Weeping Stone, Nomad's, Imperial, Warrior's, Wurms, Frozen and Burning (Isle of the Dead: *Open*,
-  put to him). A flag run's front or back door is read but need not be told as a rule; on Imperial Isle the door a
+  Uncharted, Jade, Weeping Stone, Nomad's, Imperial, Warrior's, Wurms, Frozen and Burning (not on Isle of the Dead,
+  R-1198). A flag run's front or back door is read but need not be told as a rule; on Imperial Isle the door a
   runner leaves his base by is not told. The flag-run choices besides the door: Druid's (the vine seed or the front
-  door), Jade (the portal or the bridge), Imperial (the short way or the long way). *Not built:* round 11, PLAN 8 item 3.
+  door), Jade (the portal, R-312's coral way, or the bridge; R-1198), Imperial (the short way or the long way). *Not built:* round 11, PLAN 8 item 3.
 
 ## The Lord push
 - One Lord play only: the final one, the play for 28:00 (R-1184, with R-640; it replaces R-641's two kinds and R-646's

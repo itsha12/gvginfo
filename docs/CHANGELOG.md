@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, R-1198 filed)
+- R-1198: Jade's portal is R-312's coral way (R-312 marked); on Isle of the Dead front v back door does not really matter (R-1196's list stands without it). DEFINITIONS' halls' ways line and HANDOFF (the Dead question answered; next ruling R-1199) (documents only).
+
 ## 2026-12-15 (Fable, the talk on fights filed)
 - R-1197: fights are told as one account a fight, in his ten parts, each against the usual of the top third of players; data first, the report's form after; no build now. PLAN 8 item 6 rewritten; HANDOFF "Open for Denning" and the next ruling number (documents only).
 

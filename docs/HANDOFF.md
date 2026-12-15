@@ -8,8 +8,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-Answered 13-14 Dec: R-1151 to R-1197 (the Lord question before 21:00 is R-1185: no Lord play before the final one). Round 10 may land with the six owed (R-1190); the plan after it is PLAN 8 (R-1191 to R-1193, the put-off list with it). Fights are answered (R-1197: each fight one account in his ten parts against the top third's usual; no build now). Owed: the final Lord play is put to him before it is built (R-1194). The doors drawing check is answered (R-1195, R-1196: nothing for him to draw; the halls' ways for round 11's doors build).
-**Waits on him:** Isle of the Dead is the one hall not on his list of halls where front door against back door matters: does the door matter there (its back door is the one over the bridge, R-313)?
+Answered 13-14 Dec: R-1151 to R-1198 (R-1198: Jade's portal is the coral way; on Isle of the Dead the door does not really matter) (the Lord question before 21:00 is R-1185: no Lord play before the final one). Round 10 may land with the six owed (R-1190); the plan after it is PLAN 8 (R-1191 to R-1193, the put-off list with it). Fights are answered (R-1197: each fight one account in his ten parts against the top third's usual; no build now). Owed: the final Lord play is put to him before it is built (R-1194). The doors drawing check is answered (R-1195, R-1196: nothing for him to draw; the halls' ways for round 11's doors build).
 **Waits on him (batch read 17):** Book v hook 18:38 (https://tolkano.com/match/1790011054270814 at 18:38): (a) a double run from 18:38 as told, or (b, recommended: picked up 45 s after the cap, later than the capper could have walked it) a single run; if (b), what tells it from Dz v Team 6:08, which he marked a double (https://tolkano.com/match/1788982635129939 at 6:08)? In full: `batch-read-17.md` "For him" 1.
 **D-1: answered 14 Dec, R-1189 (c):** Dz v Team 3:24 to 3:46 (tolkano 1788982635129939) and RACK v chic 25:20 to 26:54
 (tolkano 1794025541817445) are both splits joined by the 7 Monk; the main team is the players at home (Prot, 8 Monk,
@@ -23,7 +22,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-14; rulings to R-1197, SO THE NEXT RULING IS R-1198)
+## State (2026-12-14; rulings to R-1198, SO THE NEXT RULING IS R-1199)
 - **Round 9 is on main** (b1c8aec1: `round-9` 7f9dd71c, R-898; what joined: CHANGELOG 13 Dec). Trial 49157416305: 0 of
   1,010 stopped; 322 Classic pass, 5 fail, all owed (g2's missed splits, R-1159, R-1163); read `r9-trial-land.md`.
 - **Checkpoint count** (PLAN 12): no play of either team 6.2% of seconds, no decision 2.0%; of team-seconds split 48.8%,
