@@ -2105,8 +2105,8 @@ class Moments:
         # b) the last second he stood with his main team: a monk of the main team's group within casting range of him (R-1094, the last second it held), or
         #    three team mates from outside this split near him (Dz v Team: Team's Ritualist, loose at the stand area 3:06 to 3:18, left at 3:18);
         # c) his res: dead, he went from the shrine to the split (the first second he stands again);
-        # d) the last second he was at home, except where he stands at home in a group of two or more of his team while the rest of his team stands in another
-        #    group (the team in two parts): then the walk goes on to a), b) or c), the second that part formed or the end of the fight it was in (R-1174).
+        # d) the last second he was at home, whether or not his team stands at home in two parts, and asked before the defence of a) (round 11, brief F: a
+        #    defence stood at home, or a part standing at home apart from the rest, is not the split setting off).
         # "The main team's group" is read from the engine's groups, never from the `main_team` label, which jumps between two parts at home (item 4): of his
         # team's groups (`fights`) at that reading, the one holding most of his living team mates who are not on this split; two parts of one size have none
         # (Men v hold 19:36 to 19:56: hold's 8 Monk and Prot with the two Eles, the 7 Monk and Water Ele apart; the label would make the first the main team).
@@ -2144,7 +2144,7 @@ class Moments:
             if kind != "split": return s0
             out = frozenset(b for b in span if span[b][0][0] <= max(s0, t_in))      # on the split when he goes: a later joiner is a team mate until he joins (R-511)
             grp = lambda w: parts(w - w % SPLIT_STEP, out)
-            _wm, _tp = {}, {}
+            _wm = {}
             def with_main(w):                             # b) at second w: three team mates not on the split near him, or a monk of the main team's group in casting range
                 if w not in _wm:
                     r = False
@@ -2153,13 +2153,6 @@ class Moments:
                         r = near >= 3 or any(b in H and b != a and b not in out and self.AL[b][w] and self.P[b][w] and self._reach(self.P[a][w], self.P[b][w]) < CAST_R for b in grp(w)[1])
                     _wm[w] = r
                 return _wm[w]
-            def two_parts(w):                             # d) at second w: his team in two parts at home (his part of two or more, another of two or more)
-                if w not in _tp:
-                    gs, mine = grp(w)[0], None
-                    if self.AL[a][w] and self.P[a][w] and self.at_home(a, w, tm) and not self._deep(a, w):
-                        mine = next((g_ for g_ in gs if a in g_), frozenset())
-                    _tp[w] = mine is not None and len(mine) >= 2 and any(len(g_) >= 2 for g_ in gs if g_ != mine)
-                return _tp[w]
             clear = False                                 # a defence he is still in as he crosses has not ended for him: it is the split's own way out
             for u in range(s0, -1, -1):
                 hit = [(e2, t2) for s2, e2, a2, t2 in held if a2 == a and s2 <= u <= e2]
@@ -2170,6 +2163,13 @@ class Moments:
                 if not self.P[a][u]: raise ValueError(f"moments: {m.roles[a]} of {m.tag[tm]} has no position at {u} on the walk back from his split at {s0} (R-460)")
                 if held_back(u, with_main):
                     self._walk_why[(tm, a, s0)] = "b) with his main team"; return u
+                # Round 11, brief F (fault 2 of round 10's marks): a second at home ends the walk, before the defence is asked and whether or not his team stands
+                # at home in two parts. A split starts no earlier than its players set off from where they stood with their team or defended: a defence stood
+                # at home is not walked through (Team v hook: the Mes/A defended hook's split at home 0:32 to 3:50 and the start was 0:35), nor is a part
+                # standing at home apart from the rest (hold v Dz: 9:23 for players who left home after 11:00). The defence walked through is the one fought
+                # on the way across (Men v NwAy 12:44 to 13:00, NwAy v SKT 17:44 to 17:50)
+                if self.at_home(a, u, tm) and not self._deep(a, u):
+                    self._walk_why[(tm, a, s0)] = "d) at home"; return u
                 v = u - u % SPLIT_STEP
                 gs, main, foes = grp(u)
                 mine = next((g_ for g_ in gs if a in g_), frozenset())
@@ -2178,9 +2178,6 @@ class Moments:
                 if u < s0 and mine and mine != main and n_held and n_held * 2 >= len(f_):      # a fight against an enemy split or push: half or more of its enemies on one (R-562)
                     if clear: self._walk_why[(tm, a, s0)] = "a) defence apart"; return u
                 elif u < s0: clear = True
-                if self.at_home(a, u, tm) and not self._deep(a, u):
-                    if any(two_parts(w) for w in range(max(u - JOIN_S + 1, 0), u + 1)): continue      # the team in two parts at home: his part has not left yet, through a one-part reading under JOIN_S (R-350)
-                    self._walk_why[(tm, a, s0)] = "d) at home"; return u
             self._walk_why[(tm, a, s0)] = "0:00"; return 0
         def set_out_at(a):                                # the told rule's straight-across leaving (R-510), not the split's start (R-1174): main's walk, read
             s0 = span[a][0][0]                            # over at most SPLIT_GAP_S before the crossing, by its b) and d); None where he does not go straight across

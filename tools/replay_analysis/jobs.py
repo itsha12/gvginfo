@@ -1098,14 +1098,10 @@ def split_plays(M, K):
         # row, "correct identification"), where the five were read as a split for 80 s more
         team_ = [b for b in st.players[tm]]
         joined = lambda a, u, rest: M.with_rest(a, rest, u) or (M.with_rest(a, rest, u, need=2) and M.with_rest(a, [b for b in team_ if b != a], u, need=MAIN_BIG - 1))
-        # Round 10, item 3 (R-560, R-487; one reading with the record, which ends "main team joined" at the same second): a split that has become its team's
-        # main team is over. The main team's name (`main_team`, his order of which part is the main team) holds him and none of the rest of his team: the
-        # part he is in is now the main team, pushing, and the part left is the other one (hdm v Men 16:22: Men's four at hdm's front door, named Men's main
-        # team from 18:06 with hdm's five on them, were told a split to 24:58; r9-6's count). A split whose main team is dead stays a split (R-392, inside
-        # `main_team`). Not the name's own groups apart: merged with the rest is `joined`, above (R-1093, R-1094)
-        def became_main(a, u, rest):
-            mt = set(M.main_team(tm, u) or ())
-            return a in mt and not any(b in mt for b in rest)
+        # Round 11, brief F (R-1134, R-1189; fault 1 of round 10's marks): the main team's name is a label and cuts no play. Round 10's item 3 ended a split the
+        # second the name held its players and none of the rest of their team, with those players still in the enemy's base and nobody come to them (Crew v cope
+        # 16:52, QenK v Fun 9:24, hdm v Men 10:06, push v True 22:36), and the numbers of "the main fight" were then told on the same players in the same place.
+        # Taken out: a split ends when its players have left the enemy's ground, are dead, or are joined by the rest of their team (`joined`, R-560, R-1094)
         end, gap, stopped, why_end = dict(to), dict.fromkeys(x["ids"], 0), set(), {}      # each player followed past his own end in the record, all of them second by second together
         v = min(to.values())
         while v + S_ <= T and any(a not in stopped for a in x["ids"]):
@@ -1113,7 +1109,6 @@ def split_plays(M, K):
             rest = [b for b in team_ if b not in frm or b in stopped or (_by_second() and v <= to[b] and not inspan(b, v))]      # those who never were on it and those who have left it; a player still to come to it is coming with it
             for a in [a for a in x["ids"] if a not in stopped and to[a] < v and end[a] == v - S_]:
                 if gap[a] > SPLIT_GAP_S or joined(a, v, rest): stopped.add(a); why_end[a] = "left" if gap[a] > SPLIT_GAP_S else "joined"; continue
-                if became_main(a, v, rest): stopped.add(a); why_end[a] = "main team"; continue
                 end[a] = v
                 gap[a] = 0 if deep(a, v) else gap[a] + S_
             stopped |= {a for a in x["ids"] if a not in stopped and to[a] < v and end[a] < v}
