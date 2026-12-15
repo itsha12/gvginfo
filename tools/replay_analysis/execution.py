@@ -4072,6 +4072,36 @@ def flag_saves(E, ATT=None):
     return sorted(out, key=lambda r: (r["t"], r["kind"]))
 
 
+def landed_on_runner(M, a, t0, t1):
+    """Every snare and knockdown of the other team that landed on the runner a from t0 to t1, in time order (round 11, item 5; R-1193: where each landed is stored, and
+    nothing else: no sign of what it hurt, R-288 is retired). Landed means it was on him: a Cripple or a slowing hex in the effects record from the second it
+    began (`_slows`, the skills `flag_saves` reads), a knockdown in the knockdown record. Checked against the raw record (R-707): every knockdown on a carrier
+    that the samples reach is there as the model knocked down, and a runner walking before a Cripple walks at less than half his pace under it.
+    Each: {t, what ("snare" / "knockdown"), skill, on, landed_by (the player; None for an NPC), landed_by_kind, lasted_s (a snare's length on him; None for a
+    knockdown or an end not recorded), place, side ("own" / "their" / None), at_stand (the stand or the greater stand area, as the hall is labelled),
+    to_stand (walked distance from there to the stand; None where it cannot be walked or he was not seen)}."""
+    m, tm = M.m, M.m.team(a)
+    out = []
+    def row(t, what, skill, by, lasted=None):
+        if by in m.PL and m.team(by) == tm: return                     # his own team's (a trap of his own, a skill's own cost) is not the other team's
+        u = min(max(int(t), 0), M.T)
+        pos = M.P[a][u]
+        k, s = M.place_at(a, u) if pos and M.hall is not None else (None, None)
+        w = M.hall.walk(pos, M.hall.stand) if pos and M.hall is not None else None
+        npc = m.A[by].get("npc") if isinstance(by, int) and by not in m.PL and by < len(m.A) else None
+        out.append({"t": round(t, 1), "what": what, "skill": skill, "on": a, "landed_by": by if by in m.PL else None,
+                    "landed_by_kind": "player" if by in m.PL else npc or "not named in the record", "lasted_s": lasted, "place": k,
+                    "side": None if s is None else "own" if s == M.st.side.get(tm) else "their", "at_stand": None if k is None else k in ("stand", "greater stand"), "to_stand": w})
+    name = lambda i: str(m.sk(i)).replace(" (PvP)", "").replace(" PvP", "") if i else None
+    for e in m.o.get("effects") or []:
+        if e[5] != a or e[0] is None or not (t0 <= e[0] / 10 <= t1): continue
+        if (e[2] == "c" and e[7] == "crippled") or (e[2] == "h" and e[3] and _slows(name(e[3]))):
+            row(e[0] / 10, "snare", name(e[3]) or "Crippled", e[4], round((e[1] - e[0]) / 10, 1) if e[1] is not None else None)
+    for k in m.o.get("knockdowns") or []:
+        if k[2] == a and k[0] is not None and t0 <= k[0] / 10 <= t1: row(k[0] / 10, "knockdown", name(k[3]), k[1])
+    return sorted(out, key=lambda r: (r["t"], r["what"]))
+
+
 ESCAPE_ANSWERS = ("collapsed on", "met by a full collapse")     # the answers of a split's own play that are a collapse on it (`jobs.split_plays`, R-428, R-429, R-508)
 
 

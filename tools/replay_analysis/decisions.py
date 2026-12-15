@@ -16,6 +16,7 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        (`set_off_to_pickup_s`: R-546's clock is not moved, the pickup is stored beside it, step L mend 2) (the run again after our cap is
                        this one record with both clocks, answer 2); the flag held in hand at the stand by the stand's holder (`held_at_stand`: seconds,
                        the carrier and his kind, R-1086; a field on the run, answer 3)
+                       (`landed`: every snare and knockdown of the other team that landed on its runners, where, who landed it and on whom, round 11 item 5, R-1193)
                        (`home_carries`: every serious carry the engine reads as a part-run, R-535, or held at home, R-576, with where it lies, round 10 8a)
   flag carried at home round 10 item 8a: a flag life whose every serious carry is read as a part-run (R-535) or held at home (R-576): no flag run, no
                        double run, no end to an "after our cap" wait; stored with its reason (`why`), carriers and seconds (R-460)
@@ -41,7 +42,12 @@ The kinds (Fable Analysis 27's four answers, section 5):
                        splits are named with item 10's three tells, and nothing is called
   flag in a fight      R-1085: a carrier whose flag is "carried" in a group that holds enemy players, to the cap, the hand-off, the drop, or his leaving.
                        Three branches, each a trade, none a fault: carried in, handed off, dropped; with the carrier's kind and the ratio the carry made.
-                       A put-down taken up by a team mate as the same run (`Moments.handed_on`) is handed off, however short the lie (step L mend 3)
+                       A put-down taken up by a team mate as the same run (`Moments.handed_on`) is handed off, however short the lie (step L mend 3).
+                       Round 11, item 5: whether he brought it in or took it up there (`brought`), the seconds a hand-off was open and to whom
+                       (`handoff_open`), and what became of a flag he put down (`put_down`)
+  flag dropped to answer a split
+                       round 11, item 5 (R-923; `_dropped_for_split`): whose drop, how long it lay, whether it was lost, and the split he goes to;
+                       ids after every other kind's. Identified only
   push on their runner, res in the field, collapse
                        round 9, R9-3c: taken as they are from the "push flagger" play, H33's res facts on the deaths and the defender's split play
                        called a collapse (`_joined`); ids after the other kinds', so no earlier id moves
@@ -61,8 +67,8 @@ terms of item 11's record over the window, each side: on the old groups); `elsew
 `overlaps` (every other decision of the same team whose window meets it, named: the whole window is carried, nothing is shared out, answer 1);
 `no_kill` (the job-stretch records over the window, the link only, R-1084). The usual kills on those terms are not stored here: they need item 11's
 table over the counted matches (read by folds); the seconds on each set of terms are stored so the table pass can price them."""
-import collections, statistics
-from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_RANGE
+import collections, math, statistics
+from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_RANGE, FIGHT_CLOSE, SPLIT_GAP_S, PUSHFLAG_GAP_S
 from energy import pool_band
 
 JOIN = 12            # R-350: a player counts in a fight after 12 s in it; a runner is back once with his main team that long
@@ -573,6 +579,8 @@ def record(M, rid, S, job_stretch=None):
             # Air Ele 2 in febccb6c, dead with the flag at 7:37, his run open to 10:56 before)
             ends = [back_at(a, min(max(M.carry_end(L, j)[0] for j, c in enumerate(L["carries"]) if c[0] == a), over)) for a in players]
             end = max(e for e, _ in ends)
+            # round 11, item 5: each runner's own seconds on this run, for what landed on him: the first from his set-off, any other from his first pickup
+            spans = [(a, start if a == runner else min(c[1] for c in L["carries"] if c[0] == a), e) for a, (e, _) in zip(players, ends)]
             cap_before = prev_cap[0] if prev_cap else None
             after = None
             if prev_cap is not None: after = "set off before our cap" if start < prev_cap[0] else "after our cap"
@@ -587,13 +595,24 @@ def record(M, rid, S, job_stretch=None):
             runs.append({"tm": tm, "start": start, "end": end, "players": players, "runner": runner, "life": L, "brought_up": bool(fl and fl.get("brought_up")),
                          "set_off_read": off is not None, "no_set_off": no_set_off(L, runner, so) if off is None else None,
                          "no_end": no_end(L) if L["how"] is None else None, "home": home_reading(L), "pickup": L["start"], "after": after, "double_form": double_form, "cap_before": cap_before,
-                         "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list})
+                         "capper_before": prev_cap[1] if prev_cap else None, "back_how": [h for _, h in ends], "held": held_list, "spans": spans})
             prev_cap = (L["end"], L.get("capper")) if L["how"] == "captured" else prev_cap
     for r in runs:
         nxt = [q for q in runs if q is not r and q["tm"] == r["tm"] and q["runner"] == r["runner"] and r["start"] < q["start"] < r["end"]]
         if nxt:                                                        # his next set-off ends it, a carry at home included (batch read 18, section 4: the
             q = min(nxt, key=lambda q: q["start"])                     # second he leaves his team again he is no longer on the run he capped), named for what it is
             r["end"] = q["start"]; r["back_how"] = r["back_how"] + ["left for a flag carried at home" if q["home"][0] else "ran again"]
+    def landed(r):
+        """Round 11, item 5 (R-1193): the snares and knockdowns that landed on each runner of this run (`execution.landed_on_runner`), each with what he
+        was doing: "going back for it" (before his first pickup), "carrying", or "after his carry" (between two carries of his, or on his way back)."""
+        import execution
+        out = []
+        for a, s0, e0 in r["spans"]:
+            cs = [(c[1], M.carry_end(r["life"], j)[0]) for j, c in enumerate(r["life"]["carries"]) if c[0] == a]
+            for x in execution.landed_on_runner(M, a, max(s0, 0), min(e0, r["end"], over)):
+                x["doing"] = "carrying" if any(p <= x["t"] <= q for p, q in cs) else "going back for it" if x["t"] < cs[0][0] else "after his carry"
+                out.append(x)
+        return sorted(out, key=lambda x: x["t"])
     for r in runs:
         if r["brought_up"]: continue                                   # a flag only brought up (R-505) is no run
         L = r["life"]
@@ -616,7 +635,7 @@ def record(M, rid, S, job_stretch=None):
             our_cap_before=round(r["cap_before"], 1) if r["cap_before"] is not None else None, after=r["after"],
             wait_from_our_cap_s=round(r["start"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
             pickup_from_our_cap_s=round(r["pickup"] - r["cap_before"], 1) if r["after"] == "after our cap" else None,
-            double={"by_form": r["double_form"], "by_set_off": r["after"] == "set off before our cap"}, back_how=r["back_how"], held_at_stand=r["held"])
+            double={"by_form": r["double_form"], "by_set_off": r["after"] == "set off before our cap"}, back_how=r["back_how"], held_at_stand=r["held"], landed=landed(r))
         if r["double_form"] or r["after"] == "set off before our cap":
             cap_t, capper = r["cap_before"], r["capper_before"]
             e2 = back_at(capper, cap_t)[0] if capper is not None and cap_t is not None else r["end"]
@@ -825,6 +844,28 @@ def record(M, rid, S, job_stretch=None):
                 if c1[0] == c and c1[2] is not None and t0 - 1 <= c1[2] <= t + 1 and cs[i + 1][0] != c and M.handed_on(c1, cs[i + 1]): return True
         return False
 
+    DR = [d for d in flagstate.drops(M) if d["t"] >= 0]
+
+    def into_fight(tm, c, t0, t):
+        """Round 11, item 5 (R-1085: carried in "where a hand-off (to a Mesmer, say) or a drop was open"; his three ways: drop it, hand it off, run it in):
+        `brought`: "brought in" where he had the flag before the fight had him (carrying it the second before), else "taken up in the fight".
+        `handoff_open`: the seconds of the window a hand-off was open, a living team mate who is no weapon character within an aggro bubble of him (R-630's
+        hand-off; `to`, each such team mate and his seconds), and `enemy_near_s` of them with a living enemy within an aggro bubble (R-623, R-626: the risk
+        of a return); `at_start` whether it was open as the window began. A drop is always open to a living carrier, so it is no field.
+        `put_down`: where he put it down inside the window, what became of it (`flagstate.drops`)."""
+        near = lambda b, u: M.AL[b][u] and M.P[b][u] and math.dist(M.P[b][u][:2], M.P[c][u][:2]) <= FIGHT_CLOSE
+        to, n, risk, first = collections.Counter(), 0, 0, None
+        for u in range(t0, max(t, t0 + 1)):
+            if u > M.T or not M.AL[c][u] or not M.P[c][u]: continue
+            who = [b for b in st.players[tm] if b != c and not weapon_character(m, b) and near(b, u)]
+            if u == t0: first = bool(who)
+            if not who: continue
+            n += 1; to.update(who); risk += any(near(b, u) for b in st.players[3 - tm])
+        d = next((d for d in DR if d["by"] == c and t0 - 1 <= d["t"] <= t + 1), None)
+        return {"brought": "brought in" if t0 > 0 and M.carrying(c, t0 - 1) else "taken up in the fight",
+                "handoff_open": {"s": n, "at_start": first, "enemy_near_s": risk, "to": [{"who": b, "s": k, "kind": monk_kind(m, b) or "other"} for b, k in to.most_common()]},
+                "put_down": None if d is None else {k: d[k] for k in ("t", "why", "then", "taken_by", "lay_s", "lost")}}
+
     cur = {}
     for t in range(0, over + 1):
         x = X[t]
@@ -856,11 +897,11 @@ def record(M, rid, S, job_stretch=None):
                 fate = {"how": life["how"], "end": round(life["end"], 1) if life["end"] is not None else None,
                         "s_to_cap": round(life["end"] - t0, 1) if life["how"] == "captured" and life["end"] is not None else None}
             add("flag in a fight", tm, t0, t, [c], carrier=c, carrier_kind="weapon character" if weapon_character(m, c) else monk_kind(m, c) or "other",
-                branch=branch, how=how, flag_fate=fate, groups=OLD_GROUPS)
+                branch=branch, how=how, flag_fate=fate, groups=OLD_GROUPS, **into_fight(tm, c, t0, t))
         if t == over:
             for (tm, c), t0 in cur.items():
                 add("flag in a fight", tm, t0, over, [c], carrier=c, carrier_kind="weapon character" if weapon_character(m, c) else monk_kind(m, c) or "other",
-                    branch="carried in", how="match over", flag_fate=None, groups=OLD_GROUPS)
+                    branch="carried in", how="match over", flag_fate=None, groups=OLD_GROUPS, **into_fight(tm, c, t0, over))
 
     # ---- R9-3b: what teams usually got, stored beside the decisions the record already finds (quoted from RESULTS.md, never recomputed)
     import tested
@@ -914,6 +955,11 @@ def record(M, rid, S, job_stretch=None):
     N.sort(key=lambda d: (d["t0"], d["tm"], d["kind"]))
     for i, d in enumerate(N): d["id"] = f"d{len(D) + i}"
     D += N
+
+    # ---- round 11, item 5: a flag dropped to answer a split (R-923). Its ids follow every other's, so every id the record held before is the same
+    Q = _dropped_for_split(M, X, sp, over)
+    for i, d in enumerate(Q): d["id"] = f"d{len(D) + i}"
+    D += Q
 
     # ---- R-1183 (round 10, item 12): five held results, stored beside every decision of their kind as facts only (sizes as filed; read by nothing, R-496)
     for d in D:
@@ -990,6 +1036,85 @@ def _joined(M, D):
             res_cast=first, up=up, base_res=base, s_to_base_res=round(base - up, 1), res_in_at_death=f["res_in"], call=f["call"], in_main=f["in_main"],
             from_reading="tested.res_facts (H33), on execution.deaths")
     return out
+
+
+def _dropped_for_split(M, X, sp, over):
+    """A flag dropped to answer a split (round 11, item 5; R-923: "a runner dropping the flag to answer a split (the Mes/A drops it and goes to defend against the
+    Ranger's split)", Men v RACK 3:53; his commentary on HC v Men, 7:17: the Mesmer "drops it to the dervish so that he can defend the ranger"). Identified
+    only: nothing says it was right. One record a put-down, from the put-down to the flag's take-up or return:
+      whose drop      a player alive who put his team's flag down after 0:00 (`flagstate.drops`), in a team mate's reach ("handed on") or alone ("dropped"):
+                      both of his examples have team mates by him
+      a split on      at that second, either a split of the other team on the record, its players by the stored "split" why; or players in the fight with him, or
+                      pushing him, as he put it down, who stay on his ground SPLIT_GAP_S after, or die there (R-530's test of a push against a split), from when
+                      they are away from their own main team (Men's Ranger and Hammer, 4:01: the rest of Men had left them; the push record had ended by then)
+      to answer it    the next thing he does is answer that split for R-350's 12 s: in one stored group with one of its players, begun with both on his own ground
+                      (the same fight followed out to the field is the same answer), or counted in its defence (the stored "defending" why). Dying, taking a
+                      flag up again, or 12 s back with his main team or on another errand without it comes first: not this
+    Stored: `dropped_by`, `how`, `place`, how long it lay (`lay_s`), `then`, `taken_by`, `lost` ("returned", "the other team capped"), `split_from`, `split_players`
+    (those he fights, or the split he defends against), `met` (whether he was in a fight with it or only counted in its defence), `split_t0`, `fights_it_from`, `to_it_s` (from the put-down), `on_him_at_drop` (he was fighting it as he put it down), and `part_run`: the
+    carry that ended there is one the engine reads as a part-run (R-535, R-536: the flag taken part of the way by a player who has to be back for a split).
+    Both hold for HC v Men's Mes/A at 7:12, so the two are kept side by side and neither is cut by the other."""
+    import flagstate
+    from moments import HOME_GROUND
+    m, st = M.m, M.st
+    out = []
+    for d in flagstate.drops(M):
+        a, tm, t = d["by"], d["tm"], d["t"]
+        if d["before_clock"] or d["why"] == "died" or t >= over: continue
+        foe, u0, own = 3 - tm, int(t), st.side.get(tm)
+        if own is None: continue
+        def home(b, u):
+            if not (0 <= u <= M.T and M.AL[b][u] and M.P[b][u]): return False
+            k, s = M.place_at(b, u)
+            return s == own and k in HOME_GROUND
+        def stays(b):
+            """R-530: does he stay on this ground SPLIT_GAP_S after the flag was put down, or die there?"""
+            u = u0
+            while u < u0 + SPLIT_GAP_S:
+                if not home(b, u): return u > u0 and u <= M.T and not M.AL[b][u]
+                u += 1
+            return True
+        splits = [s for s in sp if s["tm"] == foe and s["x"].get("solo") != "other" and s["t0"] <= t <= s["t1"]]
+        g0 = next((g["ids"][foe] for g in (X[u0] or {"groups": []})["groups"] if a in g["ids"][tm]), ())
+        on_him = set(g0) | {b for r in M.flag_pushes() if r["flagger"] == a and r["t"] <= t <= r["t1"] + PUSHFLAG_GAP_S for b in r["ids"]}
+        stayed = {b for b in on_him if monk_kind(m, b) != "backline" and stays(b)}
+        if not splits and not stayed: continue
+        def facing(u, met):
+            """The players of that split he is in a fight with at u: on his own ground, or (one of `met`, the fight already begun there) wherever it has gone."""
+            x = X[u]
+            g = next((g for g in x["groups"] if a in g["ids"][tm]), None) if x is not None else None
+            if g is None: return set()
+            A, at = x["away"], home(a, u)
+            return {b for b in g["ids"][foe] if (b in met and a in A) or (at and home(b, u) and ((b in stayed and b in A) or (
+                A.get(b, {}).get("why") == "split" and any(b in s["ids"] and u <= s["t1"] for s in splits))))}
+        def defended(u):
+            """The split's players while he is counted in a split's defence at u (`situation`'s "defending") with that split still on."""
+            A = X[u]["away"] if X[u] is not None else {}
+            return {b for s in splits if u <= s["t1"] for b in s["ids"] if A.get(b, {}).get("why") == "split"} if A.get(a, {}).get("why") == "defending" else set()
+        run, other, v, who, met = 0, 0, None, collections.Counter(), set()
+        for u in range(u0, over + 1):
+            if not M.AL[a][min(u, M.T)] or (u > t + 1 and M.carrying(a, u)): break
+            f = facing(u, met); F = f or defended(u)
+            if F:
+                if not run: who = collections.Counter()
+                run += 1; other = 0; who.update(F); met |= f
+                if run >= JOIN: v = u - JOIN + 1; break
+                continue
+            run = 0; met = set()
+            A = X[u]["away"] if X[u] is not None else None
+            w = None if A is None else A.get(a, {}).get("why", "with his main team")
+            other = other + 1 if w in ("with his main team", "running", "split") else 0
+            if other >= JOIN: break
+        if v is None: continue
+        s = next((s for s in splits if set(s["ids"]) & set(who)), None)
+        life = next((c for L in M.flag_lives() if L["team"] == tm for c in L["carries"] if c[0] == a and c[2] is not None and abs(c[2] - t) < 0.06), None)
+        out.append({"kind": "flag dropped to answer a split", "tm": tm, "t0": round(float(t), 1), "t1": round(float(min(t + d["lay_s"], over)), 1), "players": [a], "dropped_by": a,
+                    "dropper_kind": "weapon character" if weapon_character(m, a) else monk_kind(m, a) or "other", "how": d["why"], "place": d["place"],
+                    "carried_from": round(float(life[1]), 1) if life is not None else None, "lay_s": d["lay_s"], "then": d["then"], "taken_by": d["taken_by"], "lost": list(d["lost"]),
+                    "split_from": "a split on the record" if s is not None else "players on him who stayed (R-530)", "met": "in a fight with it" if met else "counted in its defence", "split_t0": round(s["t0"], 1) if s is not None else None,
+                    "split_players": [b for b, _ in who.most_common()], "fights_it_from": v, "to_it_s": max(v - u0, 0), "on_him_at_drop": bool(facing(u0, set())),
+                    "part_run": bool(life is not None and any(M.part_run_at(a, u) for u in range(max(int(life[1]), 0), u0 + 1)))})
+    return sorted(out, key=lambda x: (x["t0"], x["tm"]))
 
 
 # ---- the stay (R-1151, R-1162; round 9, R9-8): eight kept with the flag lead, a spare at the stand. A stored record only: no play, card, sentence or
@@ -1325,7 +1450,7 @@ def bodies(M, over, team_of, deaths, away, band, AW, LEFT):
 
 
 AGENT_KEYS = {"players", "parts_players", "runner", "capper", "second_runner", "carrier", "dropped_by", "split_players", "other_players", "who",
-              "monks_went", "helped", "resed_by", "met_by"}
+              "monks_went", "helped", "resed_by", "met_by", "on", "landed_by", "taken_by"}
 
 
 def named(D, nm):
