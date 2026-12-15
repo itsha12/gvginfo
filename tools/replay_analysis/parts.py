@@ -171,8 +171,8 @@ def _on_since(F, a, cond, t):
 def cleans(F):
     """Every condition and hex a team's removal took off one of its players. The removals are the casts of a skill tagged (or, untagged, whose skill data
     says) that it takes conditions or hexes off an ally or its caster, finished, or used where it is instant; what came off is what ended on that player in
-    the same tenth, no more of it than the skill takes (`_takes`). What a lasting effect takes off later (Spotless Soul, Recovery, Holy Veil's end) is not
-    read: gvg.report credits none either."""
+    the same tenth, no more of it than the skill takes (`_takes`). Spotless Soul and Spotless Mind take one off at every
+    tick of theirs (`TICKS`). What Recovery, Holy Veil's end and Pure Was Li Ming take off later is not read: gvg.report credits none either."""
     import execution as X
     m, pl, out = F.m, set(F.m.PL), []
     log = collections.defaultdict(list)                    # conditions: on and off him, and his deaths
@@ -200,8 +200,13 @@ def cleans(F):
         if on in pl and m.team(on) == m.team(a):
             for fam in ("c", "h"):
                 if k[fam]: by_on[(on, fam)].append((t, a, sid, k[fam]))
+    taken = collections.defaultdict(set)                   # (player, "c" or "h") -> the places in `off` a cast has taken
+    def row(on, fam, x, a, sid, tm):
+        since = x[2] if fam == "h" else _on_since(F, on, x[1], x[0])
+        good = matters(m, on, x[1]) if fam == "c" else x[1] is not None and _hex_kind(X.tname(F, x[1])) is not None
+        out.append(_row(m, x[0], a, on, sid, "clean" if good else "clean, other", None if since is None else x[0] - since, x[1], team=tm))
     for (on, fam), U in by_on.items():
-        took = set()
+        took = taken[(on, fam)]
         for t, a, sid, most in sorted(U, key=lambda u: (u[0], u[3])):
             two = [u for u in U if abs(u[0] - t) <= SAME_S + 1e-6]
             near = sorted((abs(x[0] - t), k) for k, x in enumerate(off.get((on, fam), ())) if k not in took and abs(x[0] - t) <= SAME_S + 1e-6)
@@ -211,11 +216,18 @@ def cleans(F):
                 if x[1] in seen: continue                  # the record may end one condition twice in a tenth
                 if len(seen) >= most: break
                 seen.add(x[1]); took.add(k)
-                since = x[2] if fam == "h" else _on_since(F, on, x[1], x[0])
-                good = matters(m, on, x[1]) if fam == "c" else _hex_kind(X.tname(F, x[1])) is not None if x[1] is not None else False
                 one = len(two) == 1
-                out.append(_row(m, x[0], a if one else None, on, sid if one else None, "clean" if good else "clean, other", None if since is None else x[0] - since, x[1],
-                                team=m.team(a)))
+                row(on, fam, x, a if one else None, sid if one else None, m.team(a))
+    for e in m.o.get("effects") or []:
+        if e[2] != "e" or e[0] is None or not e[3] or e[5] not in pl or e[4] not in pl: continue
+        fam, every = TICKS.get(X.tname(F, e[3]), (None, None))
+        if fam is None: continue
+        L, took = off.get((e[5], fam), ()), taken[(e[5], fam)]
+        for k in range(1, 6):
+            t = e[0] / 10 + k * every
+            if e[1] is not None and t > e[1] / 10 + TICK_OFF_S: break
+            near = sorted((abs(x[0] - t), q) for q, x in enumerate(L) if q not in took and abs(x[0] - t) <= TICK_OFF_S)
+            if near: took.add(near[0][1]); row(e[5], fam, L[near[0][1]], e[4], e[3], m.team(e[4]))
     return out
 
 
@@ -224,6 +236,8 @@ TAKES = {"Blessed Light": (1, 1), "Cure Hex": (0, 1), "Remove Hex": (0, 1), "Smi
          "Mend Ailment": (1, 0), "Smite Condition": (1, 0), "Mending Touch": (2, 0), "Life Sheath": (2, 0), "Deny Hexes": (0, 99), "Divert Hexes": (3, 3), "Harrier's Grasp": (2, 0),
          "Extinguish": (1, 0), "Mending Grip": (1, 0), "Remedy Signet": (1, 0), "Featherfoot Grace": (1, 0), "Enchanted Haste": (1, 0)}
 SELF_ONLY = {"Harrier's Grasp": ("c",), "Remedy Signet": ("c",)}       # untagged as a removal: his own text relieves its caster
+TICKS = {"Spotless Soul": ("c", 3), "Spotless Mind": ("h", 5)}         # one off him every so many seconds while it is up, by its own text
+TICK_OFF_S = 0.15       # a tick against its second: on 7 games with Spotless Soul 156 conditions ended within a tenth of one, under 10 in any tenth half way between
 LATER = {"Holy Veil", "Spotless Mind", "Spotless Soul", "Recovery", "Pure Was Li Ming", "Avatar of Dwayna"}      # these take nothing off as they are cast
 
 
