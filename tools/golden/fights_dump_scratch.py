@@ -1,5 +1,5 @@
 """Scratch (round 12's preparation, the count of fights): one match's raw facts for counting fights, read by nothing. python fights_dump.py <out dir> <jobs> [ids]"""
-import sys, os, json, gzip
+import sys, os, json, gzip, collections
 sys.path.insert(0, os.path.join(os.getcwd(), "tools", "replay_analysis"))
 def one(a):
     rid, out = a
@@ -17,6 +17,12 @@ def one(a):
              "pos": {str(x): [[round(p[0]), round(p[1])] if p else None for p in M.P[x]] for x in m.PL},
              "deaths": {str(x): list(M.st.death_times.get(x, [])) for x in m.PL}, "tele": [list(map(list, e)) for e in M._tele]}
         D["main"] = {str(tm): [sorted(M.MAIN[tm][t]) for t in R] for tm in M.st.teams}
+        clean = lambda v: {str(k): clean(x) for k, x in v.items()} if isinstance(v, dict) else [clean(x) for x in v] if isinstance(v, (list, tuple, set, frozenset)) else v
+        D["acts"] = [[t, sorted({(x, y) for x, y in M.acts.get(t, ())})] for t in R if M.acts.get(t)]
+        D["standoffs"] = clean(M.standoffs()); D["ground"] = clean(M.ground())
+        import facts3
+        D["giving"] = clean(facts3.giving_ground(M))
+        D["place"] = [[collections.Counter("%s|%s" % tuple(M.place_at(a, t)) for a in g).most_common(1)[0][0] for g in D["raw"][t]] for t in R]
         with gzip.open(os.path.join(out, rid + ".json.gz"), "wt") as f: json.dump(D, f, default=list)
         return rid, None
     except Exception as e:
