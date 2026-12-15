@@ -79,7 +79,8 @@ def play_ids(M, p, plays):
 
 
 def on_plays(M, plays):
-    """`lord_got` on every play (see the head of this file). Run after the last play is added. Returns {team: [damage in the match, on a play, on none]}."""
+    """`lord_got` on every play (see the head of this file). Run after the last play is added. Returns, by team, its Lord damage in the match, how much is on a play and on none,
+    and the kill: `kill_on_a_play` False says the Lord died with no hit on him in the LORD_GAP_S before (not seen, or the enemy gave up), or none a play holds (R-460)."""
     m, out = M.m, {}
     for p in plays: p["lord_got"] = None
     for tm in M.st.teams:
@@ -114,7 +115,8 @@ def on_plays(M, plays):
                              "after_its_end": round(sum(H[i][2] for i in I if i in late)), "shared": round(sum(H[i][2] for i in I if holds[i] > 1)), "killed": None if kill is None else round(kill, 1), "events": ev}
         tot = sum(h[2] for h in H)
         held = sum(H[i][2] for i in holds)
-        out[m.tag[tm]] = [round(tot), round(held), round(tot - held)]
+        out[m.tag[tm]] = {"damage": None if unseen else round(tot), "on_a_play": None if unseen else round(held), "on_none": None if unseen else round(tot - held), "unseen": unseen,
+                          "killed": None if dead is None else round(dead, 1), "kill_on_a_play": None if dead is None else last is not None}
     return out
 
 
@@ -355,7 +357,7 @@ if __name__ == "__main__":
     else:
         import jobs
         M = moments.Moments(*(lambda st: (st, Scoreboard(st)))(GameState(Match.from_branch(rid))))
-        P = jobs.plays(M); print("Lord damage [in the match, on a play, on none]:", on_plays(M, P))
+        P = jobs.plays(M); print("the match:", on_plays(M, P))
         for p in P:
             g = p["lord_got"]
             if g: print(clock(p["t0"]), clock(p["t1"]), p["team"], p["play"], p["side"], {k: v for k, v in g.items() if k != "events"}, len(g["events"]), "events")
