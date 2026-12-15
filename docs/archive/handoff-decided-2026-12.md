@@ -167,3 +167,27 @@ Batch read 18, section 8 (the doors and ways count):
   until his two Men v hold rows (5:18 through mid, 6:11 the front door) are printed on it.
 - Build 1 follows the set-off's step 1b; build 3 follows B13 and the defenders' record (one session a file).
 - `r11-doors-print` is deleted; its change is kept as `doors-count/doors-print.patch`.
+
+Round 11's start (Fable Analysis 80, 15 Dec), Decided by Claude, word for word:
+- The two-groups record takes R-1093's unit (a group apart until it merges), whichever ground it stands on; R-1134's
+  "on the other team's ground" stays for the plays already told. A group of two or more needs no hitting test; R-381
+  stays for one player.
+- "Nobody caps first" is stored as a state in three shapes; only "one flag at the stand, the other at home" is a
+  decision (R-1095).
+- Snares and knockdowns on a runner: where they land is stored; R-288's signs are not used (retired).
+- A teleporter is a way in on Jade and Nomad's as on Solitude (R-312, R-877), identified where the labels carry it.
+- The untold eight against eight stretches are not turned into a play in round 11; round 12's fights tell them.
+- Grid question 4 is put to him in one line, since the list is his own of 14 December.
+
+HANDOFF State, "Round 10 building", as it stood until 15 Dec (moved word for word):
+- **Round 10 building** (on GitHub): `r10-a` ba952774 (items 2b, 1; 1's arrival mend building); WIP `r10-a-4-wip`
+  de58fa11. Step 4b part 2 stopped (batch read 14), kept unmerged on `r10-a-4b2-wip` a0cc04c6 as the record; `r10-a` not
+  moved. Steps 4b, 4c and 4d are round 11's first piece: a print on all 82 games first (batch read 15 s4), runnable once
+  round 10's join exists; round 10 lands with the six owed at his word. Item 5 done: `r10-b4` ad729830 (builder B9; run
+  49327453689: 82 games, 0 errors, Classic 321 pass, 6 owed). Apes v cope 3:28 "4 v 8", a wrong count (counted by B10;
+  B11's mend withdrawn, round 11). Item 3's play half is B2's step 2, on `r10-b4`. Item 8c on `r10-a-8` edf1727d. Item 6 re-run on
+  `r10-e2` d4a1eb9b, nothing moved; owed again with item 4 in round 11. Running (batch read 17): builder A12 (`r10-a12`,
+  item 8a step 2), builder B12 (`r10-b12`: Team v Crew 3:59, then R-441's row, then item 10's play half);
+  `r10-b4-count` and `r10-psetoff` deleted (patches in the notes). 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes,
+  checks stand): said to him at the checkpoint with https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
+- **His word 14 Dec:** keep building round 10 as long as we can; a spare Fable may serve as an Opus builder.

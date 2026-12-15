@@ -23,7 +23,7 @@ Rewritten each session; under 80 lines below the starter block. Then `docs/WORKF
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-14; rulings to R-1202, SO THE NEXT RULING IS R-1203)
+## State (2026-12-15; rulings to R-1202, SO THE NEXT RULING IS R-1203)
 - **Round 9 is on main** (b1c8aec1: `round-9` 7f9dd71c, R-898; what joined: CHANGELOG 13 Dec). Trial 49157416305: 0 of
   1,010 stopped; 322 Classic pass, 5 fail, all owed (g2's missed splits, R-1159, R-1163); read `r9-trial-land.md`.
 - **Checkpoint count** (PLAN 12): no play of either team 6.2% of seconds, no decision 2.0%; of team-seconds split 48.8%,
@@ -41,20 +41,16 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   from setting out. R-1180's "from the second the later one turns" is not built as worded: a print of three candidate
   starts first (s2c). Held for round 12's list (R-1194), nothing waits on him now: L-1 Dz v Crew 21:52, final play or Crew's
   split (`batch-read-11.md`, "For him"); L-2 what starts the final play when one team keeps all home (same place).
-- **His word 14 Dec:** keep building round 10 as long as we can; a spare Fable may serve as an Opus builder.
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452; `docs/fable/`); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.
-- **Round 10 building** (on GitHub): `r10-a` ba952774 (items 2b, 1; 1's arrival mend building); WIP `r10-a-4-wip`
-  de58fa11. Step 4b part 2 stopped (batch read 14), kept unmerged on `r10-a-4b2-wip` a0cc04c6 as the record; `r10-a` not
-  moved. Steps 4b, 4c and 4d are round 11's first piece: a print on all 82 games first (batch read 15 s4), runnable once
-  round 10's join exists; round 10 lands with the six owed at his word. Item 5 done: `r10-b4` ad729830 (builder B9; run
-  49327453689: 82 games, 0 errors, Classic 321 pass, 6 owed). Apes v cope 3:28 "4 v 8", a wrong count (counted by B10;
-  B11's mend withdrawn, round 11). Item 3's play half is B2's step 2, on `r10-b4`. Item 8c on `r10-a-8` edf1727d. Item 6 re-run on
-  `r10-e2` d4a1eb9b, nothing moved; owed again with item 4 in round 11. Running (batch read 17): builder A12 (`r10-a12`,
-  item 8a step 2), builder B12 (`r10-b12`: Team v Crew 3:59, then R-441's row, then item 10's play half);
-  `r10-b4-count` and `r10-psetoff` deleted (patches in the notes). 옷옷옷옷 v RACK f1-a8ba-34 settled from the record ("2 v 1 from 15:04" goes,
-  checks stand): said to him at the checkpoint with https://tolkano.com/match/1792262302849712 at 14:59 (R-452).
+- **Round 10 is joined** on `round-10` 9c651163. Its trial (run 49445126344) read 1,008 of 1,009 matches and stopped on
+  e796707f (a TypeError), being mended on `r10-trial-mend`; no second trial unless the mend reaches further than that match
+  (he asked why one was needed, 15 Dec). It lands with the six owed, at his word. `r10-b12` (item 10's play half) is not in it.
+  Said to him at the checkpoint (R-452): 옷옷옷옷 v RACK f1-a8ba-34, "2 v 1 from 15:04" goes, checks stand
+  (https://tolkano.com/match/1792262302849712 at 14:59). Round 11 also takes Apes v cope 3:28 "4 v 8", a wrong count.
+- **Round 11 is building** on branches from 9c651163: `r11-setoff`, `r11-npcball`, `r11-doors-split`, `r11-extras-err` (on
+  GitHub) and `r11-defenders` (not on GitHub yet, 15 Dec). Briefs: `round-11-briefs.md`, `round-11-start.md` (notes). A spare Fable may build as an Opus (his word, 14 Dec).
 - **Said when round 10's landing is asked (`batch-read-15.md` "For him", in full):** when a team is on the enemy's side
   in two groups the engine tells the bigger fight, not the other group (his Men v hold: the 5 v 4 told from 14:20, the
   three in hold's base missed). The six owed rows: SKT v NwAy 12:54 (tolkano 1789675588805767), Men v hold 14:13
@@ -78,6 +74,11 @@ fault. R-472's "home anyway" told by the act, round 11; hdm v hook 6:38 and R-44
 shape holds, each way stored by player, no vote; the 187 at home are 181 full collapses (R-1102); "through mid" by share and
 end to end, no cut before Men v hold 5:18 and 6:11 print; build 1 after step 1b, build 3 after B13. Three print branches gone.
 Claude placed "a play's figures" and the aggressiveness wording at round 15, item 16 (PLAN 12).
+Round 11's start (FA80, `round-11-start.md`): two groups take R-1093's unit on whichever ground, no hitting test for two or
+more (R-1134's ground stays for plays already told; R-381 for one player). "Nobody caps first" is a state in three shapes,
+a decision only with one flag at the stand and the other at home (R-1095). Snares and knockdowns on a runner: where they
+land is stored, R-288's signs not used. A teleporter is a way in on Jade, Nomad's and Solitude where the labels carry it.
+Untold 8 v 8 stretches wait for round 12's fights. Grid question 4 goes to him in one line.
 
 ## Cautions
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
