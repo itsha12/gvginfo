@@ -4737,6 +4737,7 @@ class Moments:
             c["because_up"], c["left"] = av(1), av(2)
             if c["why"] == "wipe": c["reasons"] = ["wipe"]; continue
             tops = collections.Counter(tuple(k for k in order if r[2][k] and r[2][k] == max(r[2].values())) for r in R)
+            if tops[()] * 2 <= len(R): del tops[()]      # nothing but runners only where that is most of its readings, as a count is left to the flag run (`_runners_only`)
             top = max(tops, key=lambda q: (tops[q], "kills" in q, len(q)))
             if c["death"] and c["cut_own"]: top = ("kills",) + (tuple(k for k in top if k != "kills") if i == 0 else ())
             elif not top: top = ("runner away",) if any(r[0]["runner away"] for r in R) else (c["why"],)
