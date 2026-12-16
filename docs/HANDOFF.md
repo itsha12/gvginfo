@@ -10,8 +10,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **Who carries a res on today's teams, and who never does?** (each profession with the Signet, the backline monks, the runner). A check on a count for the price, not its figure
-  (`batch-read-31.md`, part A, given to him in full 16 Dec).
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only

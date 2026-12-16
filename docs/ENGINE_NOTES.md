@@ -3841,5 +3841,7 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   damage was never seen (the 46-point jump's cause).
 - **Not to be fitted as it stands: a res in hand** (`_res_in_hand`) reads bars seen over the whole match, so it knows the future: at 0:00 the team blank against an enemy with one won 95% of 456 matches.
   `no_res_dead_diff`, in the price of record, rests on the same bars (`_res_index`); its effect on the price is not measured. The other candidates gave no gain (run 49869584410).
+  **The way to know it without the future: his R-1232, held on 1,005 matches.** In teams with 12+ deaths a hard res is seen on 78% of front players with Ritualist second and 0% of the others, 88% of Mesmer/Ritualists,
+  82% of Mesmer/Monks (Resurrect), 0.3% of backline monks; of teams with two, 89% have one front and one mid.
 - **Known with it on:** four plays' "kill attempts by pressure" differ (NwAy v Men 4:32, https://tolkano.com/match/1788820552239359; RJT v RACK 11:08, https://tolkano.com/match/1793779842649488), put down to R-1076's 55% line, not held apart.
 - **Tools:** workflows "Price faults" (a price at each known fault; fits nothing), "Price unseen games" (names them; pricing is spent once), "Price candidates"; `tools/golden/price_faults.py`, `price_unseen.py`.
