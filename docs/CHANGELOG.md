@@ -5,6 +5,14 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, round 12's reading: numbers, the runner and the turn for a split)
+- His yes; Development check 49930220759 on `r12-landing`: 7,220 plays to 7,128, every change put to its job (ENGINE_NOTES 72 to 74).
+- Numbers: each count from its own second and with its own reason, which is what is left when both teams' men away are set against each other (R-1228); a death's count told however short; an advantage that is only a runner away, or walking back from his cap, has no row (R-1230, R-1231).
+- The flagger by the second, and when and from what a comer to a split left, are stored facts. A player turned for a split when he left his team for it (R-1199).
+- A Mesmer with Dash is known for a Mes/A again. f1-572c-4 turned round; f1-c19f-22 owed; p8-6 struck from the owed list.
+- A numbers row says "on their way" only of a man coming nearer, and always a kill that is left over (R-1228). Two known wrong wordings: a row that opens on a man already dead can drop "kills" once he is up (hdm v hook 9:44); one can say "kills" before the first death (hold v BcS 26:26).
+- The cut test (`tools/golden/price_cut.py`, `tools/lane_scripts/r13_cut/`): every price input read on the whole record and on the record cut at that second; a tool, the proof for the next price job.
+
 ## 2026-12-16 (Opus, the price fit's preparation on main, switched off)
 - His yes; Development check 49864895335: 7,220 plays the same, the gate passes. ENGINE_NOTES 71. No fit, no price changed. "Price faults" (49869527116) and "Price candidates" (49869584410) ran, reading only: no new input helps;
   "a res in hand" looked a large gain and is void, as it sees the future (ENGINE_NOTES 71).

@@ -76,6 +76,9 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 69. A flag in hand, a cap nobody answers, both flags up (round 12, item a; R-1207, R-1095; `flaghand.py`): stored, read by no play
 - 70. The added splits' ways, and two facts on every told split (round 12, items b, c, m; `addedsplits.py`): stored, read by no play
 - 71. The price fit's preparation (round 13, item 9; R-1049, R-1055; `common.FIT_BUILD`): on main, switched off
+- 72. The flagger by the second (round 12, M1; `Moments.flagger_seconds`, `flagger_stretches`): stored; read by the numbers
+- 73. The numbers' seconds and reasons, and the runner counted back (round 12, A, P, N2, N4, L13, L14; R-1228, R-1230, R-1231; `moments.py`)
+- 74. When a comer to a split turned, and what he left (round 12, S2, M2; R-1199; `jobs.left_team`, `jobs.set_out`)
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3845,3 +3848,41 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   82% of Mesmer/Monks (Resurrect), 0.3% of backline monks; of teams with two, 89% have one front and one mid.
 - **Known with it on:** four plays' "kill attempts by pressure" differ (NwAy v Men 4:32, https://tolkano.com/match/1788820552239359; RJT v RACK 11:08, https://tolkano.com/match/1793779842649488), put down to R-1076's 55% line, not held apart.
 - **Tools:** workflows "Price faults" (a price at each known fault; fits nothing), "Price unseen games" (names them; pricing is spent once), "Price candidates"; `tools/golden/price_faults.py`, `price_unseen.py`.
+
+### 72. The flagger by the second (round 12, job M1; R-1148, R-1156; `moments.py`)
+For each team and second, who its flagger is and what he is doing: carrying (pickup to put-down or capture, however short), going back
+(the whole walk home for a fresh flag, from the second the run record has him set off) or at the spawn (waiting for the flag he then
+takes; from the gates where he has waited in his base since). No test of its own and no figure: a player is no flagger for where he
+stands. Stored as `flagger`. Known misses, all late starts and none a wrong man: HC v Men 20:00 to 20:13; hold v BcS 0:00 and NwAy v
+Men 0:00 (the first part of the wait); Book v Apes 11:38. A player who went home for a flag and never took it has no pickup and is not
+seen. The push on a flagger still reads `_flagger`.
+
+### 73. The numbers' seconds and reasons, and the runner counted back (round 12, jobs A, P, N2, N4, L13, L14; R-431, R-488, R-585, R-1228, R-1230, R-1231; `moments.py`)
+Seconds (A): a count is told from the second it begins and the row keeps the second the difference begins; a death's count is told
+however short. Reasons (P, `_count_why`): each count says its own, read over its own seconds and where the numbers were that count; a
+death is one in the record; runners and splits are weighed in whole players over the count; a death beside a runner stays a kill's.
+Who is a runner (N2, `_running`): the flagger fact of section 72, on a pickup that was a run. The old figures for standing near the
+spawn and for the seconds after a pickup are gone.
+Runners counted back (N4, `_runners_only`, in `_numbers_in`): counts that are level with both teams' runners back are dropped from the
+front of a fight; all level, no row; what is left must pass the same tests as any fight. The walk back (`walk_backs`): from a cap until
+he is next counted in a fight with a team mate in it, his death, his next pickup or the end; `_split_candidates` ends it when he is
+counted on a split or a defence. A runner who lost his flag and walks back is not covered (settled 16 December, batch read 32).
+The reason told (L13, `_left_over`, `_reasons_told`; R-1228): dead against dead, split against split, on the way against on the way, then
+split against on the way; the most of what is left of the short side, both where two are left alike, as most of the count's readings have
+it; a death that opens the row is always among them, one inside it says kills alone. "A runner away" only where nothing else is left for
+most readings. Each count stores "reasons", "left" and "because_up" (the other side's men away). The words only: `_count_why` (the short
+side alone) still decides what is told and for how long it is judged (`source_cut`), as batch read 30 withdrew what is left as a cut.
+Twelve changed reasons read on the record: 8 right, 2 wrong, 2 either. A kill left is said even where more splits are (L14).
+"On their way" is said only of a man who is nearer to the fight's middle at the end of the count than at its start (`_coming`, L14); ten more read: 7, 1, 2.
+Tried and replaced: a walk back that ended at any fight, a duel of his own included.
+Numbers fights in the 82 games at the last step (N4): 829 to 714. Known limits: 144 s in the 82 games are under no play, the walk after a cap among them
+(owed next round: the run's record stores when its runner was back); Men v NwAy 10:14 starts 8 s late (owed). A runner who caps and stays at the stand: R-1233, job N5.
+Known wrong wordings, for the list: a row that opens on a man already dead can lose "kills" once he is up again (hdm v hook 9:44, https://tolkano.com/match/1791318826736662); one can say "kills" before the first death (hold v BcS
+26:26, https://tolkano.com/match/1792529290970243). Both come from reading a count by most of its seconds. Men v hold 4:08 is unclear.
+`common.RUN_SKILLS` reads Dash under the record's own name, "Dash PvP"; 30 games' Mesmers are named anew.
+
+### 74. When a comer to a split turned, and what he left (round 12, jobs S2, M2; R-1199, R-429, R-1202; `jobs.py`)
+He has turned when he leaves his team for the split, not when he first shifts that way among them (`left_team`): no team mate who does
+not come is within 1,000 of him, and still so 4 s on. It moved 76 split rows, 62 of them in words, almost all the second alone; two go
+from collapse to join (OG v cope 1:32, his mark on p8-6; RACK v chic 20:02). `set_out` stores when he left what he was doing and what
+that was (flag, base res, main, fight, home, other), and his next flag; no play reads it. Collapse or join is not decided from it.

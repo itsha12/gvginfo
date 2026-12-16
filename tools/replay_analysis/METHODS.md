@@ -62,6 +62,13 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
   on, or who act on him, else the one he is moving to. Joins and leaves are read from movement. A numbers reading that
   holds for only a few seconds is a flicker, not a change (ENGINE_NOTES section 12). The engine checks
   itself for a player in two fights at once for 12 s or more (the self-check, R-488).
+- **Numbers.** Each count of a fight is told from the second it begins, with its own reason read over its own seconds. A count made by a
+  death is told however short; any other must last (R-488, R-585). Both teams' flag runners are counted back first: a fight that is
+  level then is the flag run's and has no row, and one that opens on such a count starts where it ends (R-1230). Who is a runner is
+  read from the stored flagger fact, not from where he stands; from his cap he is still the runner until he is next counted in a fight
+  with a team mate in it, or is counted on a split or a defence (R-1231, R-360). The reason told is what is left when both teams' men
+  away are set against each other, like with like, runners apart; both are said where two are left alike, and a kill always (R-1228).
+  "On their way" is a man in neither fight who gets nearer to it over the count; one who does not is split elsewhere.
 - **The main team** of a divided team is usually the larger group (R-487); at 4v4 in two areas the non-flag side
   is the split.
 - **Departures** (R-296, R-325): a player leaves the main group, the res shrine or the base, and the leave is labelled

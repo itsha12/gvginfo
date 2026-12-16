@@ -851,6 +851,10 @@ energy, degen, execution; the last section says where every ruling no other page
 - One worked example for each kind of moment is approved by him before more of the model is built (R-950).
 
 ## The numbers advantage (not a decision family of its own: R-557)
+- Where it comes from: both teams' men away are set against each other, like with like, and what is left over gives the
+  reason, or both reasons (R-1228). Both teams' runners are counted back first: an advantage that is only a runner
+  away is the flag run's and has no row (R-1230), and so is his walk back from his cap (R-1231). A runner who has capped
+  and stays to hold the stand makes no disadvantage by the flag run (R-1233; not built yet).
 - A numbers advantage from kills is a state and a matter of execution, not a decision: the team up keeps trying to
   kill and follows the team down; the team down's choices (stay, footmen, the pit; how long to try for a res) are
   close to forced and of little weight in the data (R-557). The numbers that are decisions are those a team chose

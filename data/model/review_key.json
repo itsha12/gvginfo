@@ -6639,7 +6639,8 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [],
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): goes: hook's runner was away (R-1230)."
   },
   {
    "id": "w2-4629-2",
@@ -6719,7 +6720,8 @@
      "why": "hook v hold 0:38: hook is up in this fight; its call is not a retreat",
      "open": true
     }
-   ]
+   ],
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): goes: hold's runner walking back from his cap (R-1231)."
   },
   {
    "id": "w2-4629-4",
@@ -6770,7 +6772,8 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [],
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): goes: hold's runner was away (R-1230)."
   },
   {
    "id": "w2-4629-6",
@@ -7524,7 +7527,8 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [],
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): starts at 12:10 (5 v 8): until then only the runner was away (R-1230). Hook's call is now read at 12:10: retreat down the ladder, where it was push in."
   },
   {
    "id": "w2-4629-29",
@@ -19745,7 +19749,7 @@
    ],
    "checks": [
     {
-     "has": {
+     "none": {
       "play": "numbers",
       "team": "Men",
       "start": [
@@ -19753,13 +19757,11 @@
        54
       ]
      },
-     "want": {
-      "clear": null
-     },
-     "auto": true
+     "why": "Men v hold 0:52 (R-1230): only hold's runner was away, so it is hold's flag run and has no numbers row",
+     "was": "a numbers row starting 0:42 to 0:54"
     },
     {
-     "has": {
+     "none": {
       "play": "numbers",
       "team": "hold",
       "start": [
@@ -19767,13 +19769,11 @@
        54
       ]
      },
-     "want": {
-      "clear": null
-     },
-     "auto": true
+     "why": "Men v hold 0:52 (R-1230): only hold's runner was away, so it is hold's flag run and has no numbers row",
+     "was": "a numbers row starting 0:42 to 0:54"
     }
    ],
-   "note": "2026-12-16 (R-1230): hold's Earth Ele, gone back for the flag, is the whole difference, so it is part of hold's flag run and no numbers row; the row and its checks stay as they are until that is built, then they go."
+   "note": "2026-12-16: R-1230: hold's runner was away, so it is hold's flag run and has no numbers row. He had marked it correct and then ruled a). Built and on main (ENGINE_NOTES 73); its two checks turned round."
   },
   {
    "id": "f1-572c-5",
@@ -30258,7 +30258,8 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [],
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): goes: cope's runner was away (R-1230)."
   },
   {
    "id": "f1-3d0f-3",
@@ -36594,7 +36595,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): starts at 10:22, eight seconds late; a known fault by his yes, on data/model/owed_rows.json."
   },
   {
    "id": "f1-c19f-23",
@@ -39868,7 +39870,8 @@
      },
      "trimmed": "2026-12-13: to 4:43, what he watched (Fable Analysis 43's read 1, section 2: the Tolkano fix; he saw each card 11 s early, so its last 11 s unseen): Men's 7 Monk goes to NwAy's back door at 4:42 and the Ritualist at 4:51, and the two fights he confirmed become one. Was 4:32 to 4:54. Decided by Claude, his to overrule."
     }
-   ]
+   ],
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): the row at 4:32 goes: NwAy's Mes/A was gone for the flag (R-1230). A numbers row starts later in the same fight."
   },
   {
    "id": "p5-17",
@@ -40161,7 +40164,7 @@
    "mark": "not marked",
    "said": "I can't watch this one.",
    "checks": [],
-   "note": "He cannot watch this game (no observer view he can open): not marked, no check."
+   "note": "He cannot watch this game (no observer view he can open): not marked, no check. 2026-12-16 (built, ENGINE_NOTES 73): goes (R-1230)."
   },
   {
    "id": "p5-24",
@@ -41278,7 +41281,7 @@
      "want": {
       "who~": [
        "Dervish",
-       "Mesmer",
+       "Mes/A",
        "Prot"
       ],
       "who#": 3
@@ -41314,7 +41317,7 @@
      ],
      "main_excludes": [
       "Dervish",
-      "Mesmer",
+      "Mes/A",
       "Prot",
       "Air Ele"
      ],
@@ -41326,7 +41329,8 @@
      "open": true,
      "why": "BcS v hook, Isle of Weeping Stone 16:36 to 16:56 (set 6 card 10, his words: 'Mainteam (if there is one) is 7 monk and 8 monk'): none of the split or the flag runner in BcS's main team; if one is named, it is the 7 Monk and 8 Monk."
     }
-   ]
+   ],
+   "note": "2026-12-16: the Mesmer he names is now called Mes/A (the Mesmers' names, round 12); the checks ask for that name. The same man."
   },
   {
    "id": "g2-2c76-missed-1",
@@ -42238,7 +42242,7 @@
    "choice_text": "about 1:33",
    "link": "https://tolkano.com/match/1792268603691382 at 0:55",
    "grade": "classic",
-   "note": "Owed. Told today 'Mes/A collapses ... cope turned at 1:04, OG at 1:08'. Turned at about 1:33 he comes after OG's 8 Monk was sent (1:08), to 3 v 3: a join, not a collapse (R-441). Graded Classic by Claude so that the gate reads the row; he gave no grade. On data/model/owed_rows.json.",
+   "note": "Owed. Told today 'Mes/A collapses ... cope turned at 1:04, OG at 1:08'. Turned at about 1:33 he comes after OG's 8 Monk was sent (1:08), to 3 v 3: a join, not a collapse (R-441). Graded Classic by Claude so that the gate reads the row; he gave no grade. On data/model/owed_rows.json. 2026-12-16: passes since round 12's split build (ENGINE_NOTES 74); struck from the owed list.",
    "checks": [
     {
      "has": {
