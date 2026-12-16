@@ -2274,14 +2274,14 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         if x["family"] != 3: continue
         tm, foe, t, e = x["tm"], 3 - x["tm"], x["t"], g["refs"][0]
         side, src, c = x["scenario"]["parts"]["side"], x["scenario"]["parts"]["source"], x["call"]["key"]
-        if src == "runner away" and any(abs(u - t) <= READ_TO for u in f1[tm]):
+        if src == "runner away" and x["scenario"]["parts"]["runners"] and any(abs(u - t) <= READ_TO for u in f1[tm]):      # (only where its runners are the whole of it, over every count: RACK v chic 7:28 is short for three minutes with its runner counted back in)
             x["merged"] = "the flag decision"                             # R-431: the consequence of the flag decision, not a second one
             continue
         # a numbers difference of JOIN_S or less that comes from players being elsewhere, and not from a kill, is not told (R-585: his "(a)" to "Stop telling every
         # numbers difference of 12 s or less that comes from players being elsewhere. Numbers from a kill are untouched"; none of the seventeen such rows he had
         # graded was Classic). A runner away is the flag decision's (R-431) and is left to it
-        # (asked of the difference, so of its first second as of the count told: Book v Crew 5:08, R-583; and a count made by a death is a kill's, so it is told)
-        if {src, x["scenario"]["parts"]["source_first"]} & {"split elsewhere", "on the way"} and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in e["counts"]):
+        # (asked of the whole difference as of the first count told: Book v Crew 5:08, R-583; and a count made by a death is a kill's, so it is told)
+        if {src, x["scenario"]["parts"]["source_whole"]} & {"split elsewhere", "on the way"} and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in e["counts"]):
             x["merged"] = "a brief difference"
             continue
         if pinned_at(tm, t): continue
@@ -2316,7 +2316,7 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         monk = lambda a: backline_monk(M.m, a)
         dmg_own, monks_their = sum(1 for a in e["told_ids"][tm] if not monk(a)) - carriers_out_over(M.m, st, e["told_ids"][tm], int(t), int(e["last"])), sum(1 for a in e["told_ids"][foe] if monk(a))      # R-1064 by the second (R-1077): out when he carries for the greater part of the play
         kill_on = can_kill(dmg_own, monks_their)                          # R-457 in the main fight too (his marks, hdm v hook 4:12, 6:52: "2 damage v 2 monks again")
-        kw = dict(source=src, numbers_side=side, call=c, numbers=x["scenario"]["parts"]["numbers"], numbers_end=int(e["last"]), source_told=x["scenario"]["parts"]["source_told"], counts=x["scenario"]["parts"]["counts"])
+        kw = dict(source=src, numbers_side=side, call=c, numbers=x["scenario"]["parts"]["numbers"], numbers_end=int(e["last"]), counts=x["scenario"]["parts"]["counts"])
         kw.update(_numbers_at(M, tm, int(t), e))
         if _by_second():                                                  # step 7a: two fights may be read at once (`Moments._numbers`). Keys only, no word changed: a play of the second
             # fight says so, and a play whose seconds overlap a numbers stretch of the other fight by more than one reading carries that stretch beside it: its counts
