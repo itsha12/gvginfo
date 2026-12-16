@@ -239,7 +239,7 @@ Found on the way:
 *Round 14, what is missing.*
 12. **What a build wants** (a split build, an eight on eight build), measured from the line-up, with his corrections;
     with it the decision to split at all, advice on game plans and answering a turtle (Family 4).
-13. **Review of the coverage map and new hypotheses,** from the map's largest uncovered rows and from a new commentary
+13. (When round 14 begins, remind him: he reviews the tested results, wrong, not tested and too few to tell, R-1162's note, with the new hypotheses; not raised before, his word, 16 Dec.) **Review of the coverage map and new hypotheses,** from the map's largest uncovered rows and from a new commentary
     or blind set of his (the held-out test); the fifteen old figures dropped from the tactics page (R-896) as
     hypotheses; the three blind situations left of the flag proposals (when to send the first runner, no flag sent
     while their boosts land, a held team's flag) in the blind set. With them, hypotheses for doors and flag paths
