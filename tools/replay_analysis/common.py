@@ -193,7 +193,7 @@ PROT_SKILLS = {"Guardian", "Aegis PvP", "Shielding Hands", "Reversal of Fortune"
                "Shield of Absorption", "Protective Bond"}
 CRITICAL = PROT_SKILLS | {"Healing Burst", "Blessed Light", "Dismiss Condition", "Patient Spirit", "Word of Healing"}
 BLOCKS = {"Guardian", "Aegis PvP", "Shield Guardian PvP"}
-RUN_SKILLS = {"Enchanted Haste", "Illusion of Haste PvP", "Dash", "Sprint", "Storm Djinn's Haste", "Charging Strike"}
+RUN_SKILLS = {"Enchanted Haste", "Illusion of Haste PvP", "Dash PvP", "Sprint", "Storm Djinn's Haste", "Charging Strike"}
 GAP_CLOSERS = {"Death's Charge", "Sprint", "Rush", "Shadow of Haste", "Dash", "Death's Retreat", "Charging Strike", "Harrier's Haste"}
 SNARE_CONDITIONS = {"crippled", "dazed"}
 STRIP_SKILLS = ("Shatter", "Energy Surge", "Energy Burn", "Drain Enchantment", "Power Leak", "Signet of Disenchantment")
