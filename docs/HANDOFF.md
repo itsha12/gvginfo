@@ -11,8 +11,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
 
-- **May four of BACKUP CO-ORDINATOR 2's five Opus spares take round 12's next four jobs now?** The builders before them are past 200k tokens and no other Opus spare is free.
-  Recommended: yes. Usage is 91% of the week until Friday 18 Dec, 5 a.m. Eastern.
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -33,7 +31,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. Batch read 27 is in (notes); its three counts all stopped, nothing built:
   **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52 (R-1230)
-  (`r12-numbers-count-4.md`). Fable's read of the three is in (`batch-read-28.md`; PLAN 8): two stored facts (M1, M2) and two counts (A, N) are next, briefs `r12-build-briefs-8.md`, waiting on his yes to use four Opus spares of BACKUP CO-ORDINATOR 2. The price fit's tools and mends are done on `r13-fit-build` 3dcfdb43, switch off, both checks green (`r13-fit-build.md` s6); `r13-fit-switch-on-trial` never lands. Fights and the Lord push are as
+  (`r12-numbers-count-4.md`). Fable's read of the three is in (`batch-read-28.md`; PLAN 8): two stored facts (M1, M2) and two counts (A, N) are next, briefs `r12-build-briefs-8.md`, started 16 Dec; their four hand-ins go to Fable in one wake. The price fit's tools and mends are done on `r13-fit-build` 3dcfdb43, switch off, both checks green (`r13-fit-build.md` s6); `r13-fit-switch-on-trial` never lands. Fights and the Lord push are as
   settled (R-1212, R-1213). One piece at a time moves plays (R-1070); landing needs his yes.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
