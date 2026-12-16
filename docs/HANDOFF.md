@@ -27,7 +27,9 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   flag 34.3%, numbers 34.1%.
 - **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   A branch merges main before its next Development check, or those four show as failures.
-- **Round 12 goes ahead** (R-1214), round 11's leftovers included; none on main. Batch read 26 is filed: the order of what moves plays is in PLAN 8. Nothing runs. **Next build: the push on the flagger** (R-1219 to R-1221; notes, `push-flagger-build-brief.md`). Then
+- **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
+  verdicts changed, gate passes. It rebuilds the prepared data (`cache.py warm`).
+- **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. **Next: the push on the flagger** (R-1219 to R-1221), not built: 27 of 31 marks held (notes, `push-flagger-test.md`). Then
   **collapse or join** (R-1222, R-1224), counted on his marks first; S2 (`r12-turn-second`) is held for it. No main team rule is built. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
   first; then the price fit's four pieces. Fights and the Lord push are as
   his talk of 15 December settled them (R-1212, R-1213). The count of fights is done and read (batch read 25, PLAN 8 item 6): no fight is stored, the ten parts and the marks a cut could be made at are.
@@ -59,4 +61,4 @@ Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-deci
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
   back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
 - Pool-hang launcher under Python 3.14 (checklist 5). Review key: f1-5317-13 set aside (R-527). Fetch before every push.
-- Main's `data/model/plays_digest.json`: a Train batch holds the plays to it; made by round 11's trial 49544454678 (1,009 matches).
+- Main's `data/model/plays_digest.json`: a Train batch holds the plays to it; made by round 11's trial 49544454678 (1,009 matches), before the archer mend: the next trial makes it again.

@@ -289,7 +289,8 @@ Kept as a description beside the forensics; the micro answer is the execution le
 - **Process = code** in `tools/replay_analysis/` (the engine; every file there is in the measurement cache key) and
   `tools/golden/` (the tests and report tools; no cache key). Thresholds live in `common.py`.
 - **The hall**: `data/maps/labels/<map id>.json` (Denning's, saved by the site), `data/maps/outline/`, 
-  `data/maps/hall_features.json`, `data/benchmarks/footmen_reach.json`.
+  `data/maps/hall_features.json`, `data/benchmarks/footmen_reach.json`,
+  `data/benchmarks/archer_posts.json` (which labelled post each archer stands at, by the game's own number of him, R-1226).
 - **A full run's plays** (`moments.py all`): near a gigabyte, not kept; its digest is `data/model/plays_digest.json`.
 - **The reports of a full run** (`data/model/*_cases.json`, `flag_ladder.json`, `families_run.json`): on the engine
   branch until the merge, then main.

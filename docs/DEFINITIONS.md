@@ -404,7 +404,8 @@ energy, degen, execution; the last section says where every ruling no other page
   the situation (the deaths that made the numbers are its cause, not its result); a numbers difference is told once (a
   level spell or a reversal shorter than a numbers moment is no break in it); a player is in one fight at a time (a
   split player, or a defender, standing with three or more of the attackers' other players is at the main fight);
-  pit archers are the archers his hall labels place in the pit; a coming boost is timed from the stand's capture,
+  pit archers are the archers his hall labels place in the pit, each told by his own number in the hall (R-1226), and on
+  Isle of Solitude the archer by the bridge; a coming boost is timed from the stand's capture,
   never from another trigger of the same moment; a double run is the pair of runs, the second flag included.
 - Held in its base (pinned): a break-out meets the job only if no player and no pit NPC was lost before it (R-478).
   It is no decision family: "the only thing they can do is to try to kill and keep up NPCs"; what a team already
@@ -652,7 +653,8 @@ energy, degen, execution; the last section says where every ruling no other page
   base"); a living player who stops at their footmen or their door has not been sent (R-646, Crew v cope).
 - The attackers are the players in the enemy's base, not only those beside the Lord (R-446). They are counted against
   the pit NPCs alive: as many, more, or fewer. The pit NPCs are the Bodyguard, two knights and two archers, and on
-  Isle of Solitude the archer by the bridge in each base (R-435, R-140). Taking pit NPCs earlier means fewer players
+  Isle of Solitude the archer by the bridge in each base (R-435, R-140): a defence that loses him has lost a pit NPC, but
+  taking him does not turn a push into a split (R-1226, R-1217). Taking pit NPCs earlier means fewer players
   are needed at the end to break Entourage (R-148).
 - What is read beside it: one monk or two with the push (R-146); what a send plays for: killing the defenders,
   the kill, or Lord damage, from where its hits land and whether it kills (his marks on Crew v cope 24:44, ohno v
