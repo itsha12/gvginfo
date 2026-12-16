@@ -10,7 +10,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-
+- **A runner walking back from his cap: whose are those seconds?** hook v hold 0:38 to 0:54 (https://tolkano.com/match/1793562839928070; hold's Air Ele caps 0:44, back 0:56); NwAy v Men 22:34 to 22:52
+  (https://tolkano.com/match/1789804082744405; Men's Ritualist caps 22:37, back 22:54). a) part of the flag run, recommended (R-1230, R-360); b) a numbers advantage for the other team; c) something else. 59 of 753 fights.
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -29,10 +30,11 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.
-- **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. Batch read 27 is in (notes); its three counts all stopped, nothing built:
-  **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52 (R-1230)
-  (`r12-numbers-count-4.md`). Fable's read of the three is in (`batch-read-28.md`; PLAN 8): two stored facts (M1, M2) and two counts (A, N) are next, briefs `r12-build-briefs-8.md`, in 16 Dec; the collapse or join word counted on M2 meets its bar thinly (`r12-collapse-count-4.md`). Batch read 29 is in (PLAN 8): the push and that word are not built this round; N3 is in and N2, the runner test alone, is being built (`batch-read-30.md`). First to mend, his word: the two runner faults (PLAN 8). The price fit's tools and mends are done on `r13-fit-build` 3dcfdb43, switch off, both checks green (`r13-fit-build.md` s6); `r13-fit-switch-on-trial` never lands. Fights and the Lord push are as
-  settled (R-1212, R-1213). One piece at a time moves plays (R-1070); landing needs his yes.
+- **Round 12** (R-1214; PLAN 8 has the order and batch reads 28 to 30). Done on branches, stored facts: M1 `r12-flagger-second` 15a18114, M2 `r12-turn-second` a7166ee0. Being built: N2, the runner
+  test alone (`batch-read-30.md`), the round's one piece that moves plays (R-1070). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
+  (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
+- **The price fit's preparation** (`r13-fit-landing` f7d061f0): his yes to land it switched off once check 49864895335 is green; then Price faults and Price candidates on GitHub. The fit waits for the
+  Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
