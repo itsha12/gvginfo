@@ -227,6 +227,9 @@ Found on the way:
 *Round 13, the price.*
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches. First mend every input read off a bar seen over the whole match
    (a res in hand, `no_res_dead_diff`: they see the future; ENGINE_NOTES 71).
+   Batch read 31 (`batch-read-31.md`), before round 12 lands, no engine change: the cut test as a script on GitHub (an input at t read from the record cut at t is the same; every input);
+   three Sonnet counts (the share of `no_res_dead_diff` in the price of record; who carries a res, by profession, among those with the occasion; the price 30 s before the steps of 40+ points). Price faults' C1 is withdrawn.
+   After it lands: the res read by what is seen by t and that table; the three too-kind spots as candidates (the Lord's with the push); the candidates again; then the one fit.
 10. **Held results stored beside their decisions** (R-1183).
 11. **The win-rate coverage map:** where the win chance moves in an average match, by kind of spot; for each, whether
     a play names it, a tested hypothesis speaks to it, execution explains it. Not built before the fit.

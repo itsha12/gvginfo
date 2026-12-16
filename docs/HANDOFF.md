@@ -10,6 +10,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
+- **Who carries a res on today's teams, and who never does?** (each profession with the Signet, the backline monks, the runner). A check on a count for the price, not its figure
+  (`batch-read-31.md`, part A, given to him in full 16 Dec).
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -31,7 +33,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Round 12** (R-1214; PLAN 8 has the order and batch reads 28 to 30). Done on branches, stored facts: M1 `r12-flagger-second` 15a18114, M2 `r12-turn-second` a7166ee0. N2, the runner
   test, is built (`r12-numbers-build` 70cdbfdc) and never lands alone: N4, R-1230's rule, goes with it (`r12-build-briefs-9.md`; R-1231 answered; waits for a builder). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
-- **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`).
+- **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
