@@ -153,9 +153,12 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   N (Men v NwAy 10:14 starts 8 s late). His word on these issues alone, no standard for later builds: "let's not break the good to chase perfection"; the two big faults, mended first, are anyone near his own spawn read as a
   runner, and a player still a runner 60 s after his pickup though the flag has left his hand. The rest may stay as it is.
   **Batch read 29 (16 Dec; notes) sets what is left of the round:** the numbers rows ask M1's fact who is a runner, which closes both faults with no figure, and the cut between kills and players away reads
-  R-1228's leftover (N3, a count in memory, then N2, the round's one piece that moves plays); M1's fact starts from when he is home for his flag (M1b, R-1156). M2 lands as a stored fact. Not built this round:
+  R-1228's leftover (N3, a count in memory, then N2, the round's one piece that moves plays); M1b (an earlier start for a man home for his flag, R-1156) was counted and stopped: it breaks hold v RACK 10:52 (R-548) and makes flaggers of men defending at home, so M1's fact stays as it is, HC v Men 20:00 to 20:13 a listed miss. M2 lands as a stored fact. Not built this round:
   the push on the flagger (it would turn his four right rows at Men v hold 17:01) and the collapse or join word (its test is his marks on the next Situations set, comers to a split). A table of who really left a
-  fight is owed for that. The round lands in one piece on his yes: M1 with M1b, M2, N2.
+  fight is owed for that. The round lands in one piece on his yes: M1, M2, N2.
+  **Batch read 30 (16 Dec; notes):** N3 stopped (the cut on R-1228's leftover moved hold v RACK 16:18 and hook v hold 20:04), so N2 is the runner test on M1's fact alone, the cut untouched; Men v NwAy 10:14
+  then starts 10:22 (owed, said at landing). Later, count first: a stretch from kills opens only on a death of a man counted there (R-557, R-552). Asked of him: whose is a team short only by its runner
+  walking back from his cap. After N2, one count: main's pushes on a flagger who is defending at home.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the
