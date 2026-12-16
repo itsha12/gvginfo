@@ -10,8 +10,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **Join or collapse, two plays** (R-1222): push v True 22:46 (https://tolkano.com/match/1791877090887527) and Crew v cope 10:52 (https://tolkano.com/match/1792005815733364), marked joins from choices that
-  carried our "the split was already on its way". By his own description, are they collapses or joins, and what shows it?
 - **Situations set 8, "Round 11, what changed":** his fourteen marks, on the site's Situations page ("I will mark set 8", 15 Dec); our answers (notes, `r11-marks.md`) are
   told to him after he marks. Marks settle PLAN 8 round 12, items g and o.
 
@@ -20,7 +18,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1223, SO THE NEXT RULING IS R-1224)
+## State (2026-12-15; rulings to R-1224, SO THE NEXT RULING IS R-1225)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -30,7 +28,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   A branch merges main before its next Development check, or those four show as failures.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers included; none on main. Batch read 26 is filed: the order of what moves plays is in PLAN 8. Nothing runs. **Next build: the push on the flagger** (R-1219 to R-1221; notes, `push-flagger-build-brief.md`). Then
-  **collapse or join** (R-1222), counted on his marks first; S2 (`r12-turn-second`) is held for it. No main team rule is built. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
+  **collapse or join** (R-1222, R-1224), counted on his marks first; S2 (`r12-turn-second`) is held for it. No main team rule is built. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
   first; then the price fit's four pieces. Fights and the Lord push are as
   his talk of 15 December settled them (R-1212, R-1213). The count of fights is done and read (batch read 25, PLAN 8 item 6): no fight is stored, the ten parts and the marks a cut could be made at are.
   One piece at a time moves plays (R-1070); landing needs his yes.

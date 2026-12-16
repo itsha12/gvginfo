@@ -44197,10 +44197,10 @@
    "type": "split",
    "shown": "push v True, Uncharted Isle. https://tolkano.com/match/1791877090887527 Watch 22:46 to 23:48. | Five of push are in True's base: Dervish (1), Ritualist (3), Fire Ele (5), Prot (6) and 7 Monk (7). Against them are True's Fire Ele (5), Prot (6) and 7 Monk (7), and at first the Mesmer (2) and 8 Monk (8). True's Hammer (3) is dead. | push's Mesmer (4) and 8 Monk (8) leave True's front door at about 22:51 and 22:54. They are back at their own front footmen at 23:09 and 23:14, and in their pit at 23:23 and 23:28. | True's Air Ele (1) and WoC Monk (4) leave their own back door at about 22:57 and 22:55. They are at push's back door from 23:11 and 23:07. push's Air Ele (2) walks home from 22:46 and is at that back door from 22:59. | The WoC Monk is in push's pit from 23:24 to 23:33 and hits the Guild Lord. He then goes out again and picks up True's flag at 23:41. | True's Mesmer and 8 Monk leave their back door at about 23:31 and 23:34 and are at push's back door at 23:42 and 23:45. | True's Fire Ele dies at 23:39.",
    "mark": "in his words",
-   "said": "It you said 7 monk and prot that would be fine too.",
+   "said": "It you said 7 monk and prot that would be fine too.; These both look like joining the defense to me; push does briefly have more defenders but additional people were joining the split from True and they don't really make a kill attempt, they are just trying to hold pit and defend when someone was already there. Same with Crew, just trying hold pit when someone was already back defending, no attempt to kill or \"catch\" the split.",
    "choice_text": "push's Mesmer and 8 Monk go home. What is it? they join the defence: the split was already on its way | Where is True's main team at 23:45? there is no main team here",
    "link": "https://tolkano.com/match/1791877090887527 at 22:46",
-   "note": "Marked 15 Dec 2026. Not firm: the choice carried our own \"the split was already on its way\" (R-1222); asked of him again.",
+   "note": "Marked 15 Dec 2026, confirmed that evening (R-1224). The engine tells it wrongly as a collapse: the check is open until the collapse or join build.",
    "checks": [
     {
      "none": {
@@ -44509,10 +44509,10 @@
    "type": "split",
    "shown": "Crew v cope, Uncharted Isle. https://tolkano.com/match/1792005815733364 Watch 10:52 to 12:05. | Crew's Hammer (2), Ranger (3) and Mes/A (4) are at their own back footmen at 10:57. They set off across the open ground at about 11:01 to 11:06 and are at cope's back door from 11:12 to 11:18. They kill two footmen (11:31, 11:35) and leave at about 11:46. | cope's Dervish (3), Mes/A (4) and 8 Monk (8) are in Crew's pit at 10:57. They leave it at about 10:59 and go home by the front. They are at cope's front footmen at 11:08 to 11:10 and in cope's base from about 11:16 to 11:21. They do not hit Crew's three, and are not hit by them. | cope's AoB Derv (1), Hammer (2), Stand Mes (5), Prot (6) and 7 Monk (7) stay in Crew's pit and at Crew's front door. | Crew's AoB Derv (1), Stand Mes (5), Prot (6) and 7 Monk (7) are home against them. The 7 Monk dies at 11:37, the AoB Derv at 11:42 and the Stand Mes at 11:54. Crew's 8 Monk (8) is home until about 11:29, then in the open ground behind the bases. | Crew's AoB Derv has their flag from 11:03 to 11:39 and does not get it out. cope's Mes/A picks theirs up at 11:56.",
    "mark": "in his words",
-   "said": "",
+   "said": "These both look like joining the defense to me; push does briefly have more defenders but additional people were joining the split from True and they don't really make a kill attempt, they are just trying to hold pit and defend when someone was already there. Same with Crew, just trying hold pit when someone was already back defending, no attempt to kill or \"catch\" the split.",
    "choice_text": "cope's Dervish, Mes/A and 8 Monk go home. What is it? they join the defence: the split was already on its way | Where is Crew's main team from 11:12 to 11:42? the ones at home (AoB Derv, Stand Mes, Prot, 7 Monk)",
    "link": "https://tolkano.com/match/1792005815733364 at 10:52",
-   "note": "Marked 15 Dec 2026. Not firm: the choice carried our own \"the split was already on its way\" (R-1222); asked of him again.",
+   "note": "Marked 15 Dec 2026, confirmed that evening (R-1224). Told right (check 49606373230), so firm. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
    "checks": [
     {
      "none": {
@@ -44527,10 +44527,10 @@
        "scenario~": "collapse"
       }
      },
-     "why": "'they join the defence' (Situations set 11)",
-     "open": true
+     "why": "'they join the defence' (Situations set 11)"
     }
-   ]
+   ],
+   "grade": "classic"
   },
   {
    "id": "p12-17",
