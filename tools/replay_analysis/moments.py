@@ -4531,6 +4531,18 @@ class Moments:
             # makes it, and is told there (R-557; ohno v NwAy 12:00: 5 v 8 for the last 2 s, and 7 v 8 from kills from 12:12)
             nx = next((q for q in raw if q["start"] == e["last"] + S and q["adv"] == e["adv"] and q["held"]), None)
             if nx and not self._fallen(nx["was"], nx["at"][nx["start"]], nx["start"]): e["counts"] = self._counts_told(e, closes=False)
+            # R-1230 (R-431): an advantage that is only runners being away is the flag run's, with no numbers row of its own. The counts it opens with that are level
+            # with both teams' runners counted back are left to the flag run: where that is all of them it is not told (Men v hold 0:52), and otherwise it starts at the
+            # first that is not, if what is left is still a moment in its own right
+            k = next((i for i, c in enumerate(e["counts"]) if not self._runners_only(e, i)), None)
+            if k is None: continue
+            if k:
+                u0 = e["counts"][k]["from"]; i0 = (u0 - e["start"]) // S
+                e.update(start=u0, counts=e["counts"][k:], ns=e["ns"][i0:], was=next((e["at"][u] for u in sorted(e["at"], reverse=True) if u < u0), e["was"]), at={u: v for u, v in e["at"].items() if u >= u0})
+                f, _, _, now, _ = read(idx[u0])
+                e.update(place=(f["kind"], f["side"]), ids={tm: frozenset(a for a in f["ids"][tm] if a in now) for tm in self.st.teams}, all={a for u in e["at"] for tm in self.st.teams for a in F[u]["ids"][tm]},
+                         why=self._count_why(e, sorted(e["at"]))[0], clear=any(c["readings"] >= JOIN_S // S for c in e["counts"]))
+                if not good(e): continue
             f, _, _, now, _ = read(idx[e["counts"][0]["from"]])
             e["told_place"], e["told_ids"] = (f["kind"], f["side"]), {tm: frozenset(a for a in f["ids"][tm] if a in now) for tm in self.st.teams}
             eps.append(e)
@@ -4669,6 +4681,19 @@ class Moments:
         elif not rest or (runners and whole["runner away"] >= max(whole[k] for k in rest) and whole["runner away"] > whole.get("kills", 0)): src = "runner away"
         else: src = max(rest, key=lambda k: (tot[k], k == "kills", k == "split elsewhere"))
         return src, {k: v for k, v in whole.items() if v}, runners and not death
+
+    def _runners_only(self, e, i):
+        """Is count `i` of a numbers difference only runners being away (R-1230, R-431): with both teams' runners counted back the side up is up no more, for most
+        of the count's readings (the "most" of `_count_why`), read where the numbers were the count's own."""
+        c, end = e["counts"][i], e["counts"][i + 1]["from"] if i + 1 < len(e["counts"]) else e["last"] + 1
+        rows = []
+        for u, ids in e["at"].items():
+            if not c["from"] <= u < end: continue
+            n = {tm: sum(1 for a in ids if self.m.team(a) == tm) for tm in self.st.teams}
+            back = {tm: n[tm] + self._short_because(tm, ids, u)["runner away"] for tm in n}
+            rows.append(((n[1], n[2]) == tuple(c["n"]), back[e["adv"]] <= back[3 - e["adv"]]))
+        own = [lev for same, lev in rows if same] or [lev for _, lev in rows]
+        return sum(own) * 2 > len(own)
 
     def _fallen(self, was, now, u):
         """The sides whose number fell at reading `u`, from the players counted before (`was`) to those counted now, by the death of a player counted there."""
