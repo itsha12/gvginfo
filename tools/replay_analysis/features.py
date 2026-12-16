@@ -13,9 +13,71 @@ import sys
 from replaylib import Match
 from state import GameState, d
 from scoreboard import Scoreboard
+import common
 from common import PIT_R
 
 STEP = 5
+
+
+# ---- the fit's build (common.FIT_BUILD; off, every reading here is as before)
+DEAD_LAG_S = 9                # the track shows a player dead within this long of his death record (C4's corrected second, tested.UP_LAG_S)
+
+
+def dead_lags(st):
+    """The seconds each player is dead by his death record while the track still reads him alive: {player: [(death, the second the track first shows him
+    dead)]}. The record of a death comes a second or two before the track shows it, and until then every count of the living had him on his feet (A5 of
+    the fit's list; C4's corrected second, `tested._up`). A death before the clock is none (J1's 22), and where the track never shows him dead within
+    DEAD_LAG_S the track stands: both are counted in `st.mended`."""
+    out, n = {}, {"deaths": 0, "with a lag": 0, "before the clock": 0, "never shown dead": 0, "lag_s": 0.0}
+    for tm in st.teams:
+        for a in st.players[tm]:
+            T = st.m.TR.get(str(a)); L = []
+            for td in sorted(st.death_times.get(a, ())):
+                if td < 0: n["before the clock"] += 1; continue
+                n["deaths"] += 1
+                up = None
+                if T:
+                    import bisect
+                    for i in range(bisect.bisect_left(T["t"], round(td * 10)), len(T["t"])):
+                        if T["t"][i] / 10 - td > DEAD_LAG_S: break
+                        if T["st"][i] == "d" or T["hp"][i] <= 0: up = T["t"][i] / 10; break
+                if up is None: n["never shown dead"] += 1
+                elif up > td: L.append((td, up)); n["with a lag"] += 1; n["lag_s"] += up - td
+            if L: out[a] = L
+    st.mended = n
+    return out
+
+
+def mend_living(st):
+    """The players alive read at the mended second, on this game state alone (A5): from a player's death record until the track shows him dead he reads
+    dead, in every reading of who lives, where he is and who stands with whom. Only `common.FIT_BUILD` calls it (the win model's table and the deaths
+    model's rows); no other reading's game state is touched."""
+    if st.__dict__.get("mended") is not None: return st
+    lag, pos, groups = dead_lags(st), st.pos, st.groups
+    def in_lag(a, t): return a in lag and any(td <= t < up for td, up in lag[a])
+    def pos_(a, t):
+        p, s = pos(a, t)
+        return (p, dict(s, st="d", hp=0)) if s and in_lag(a, t) else (p, s)
+    def groups_(tm, t):
+        gone = {a for a in st.players[tm] if in_lag(a, t)}
+        if not gone: return groups(tm, t)
+        m, gs = st.m, []                                  # grouped again without him: he may have been the link between two parts (`Match.groups`)
+        from replaylib import FIGHT_RANGE
+        for a in [a for a in st.players[tm] if st.alive(a, t)]:
+            hit = [g for g in gs if any((m.dist(a, b, int(t * 10)) or 1e9) < FIGHT_RANGE for b in g)]
+            gs = [g for g in gs if g not in hit] + [[a] + [x for g in hit for x in g]]
+        return sorted(gs, key=len, reverse=True)
+    st.pos, st.groups = pos_, groups_
+    st.__dict__.pop("_mg", None)
+    return st
+
+
+def result_second(st, sb):
+    """The second the match is over (`Moments.over`, the replay's own record of the result): no reading from there on is a position of the game (A3)."""
+    if "_over" not in sb.__dict__:
+        from moments import Moments
+        sb._over = Moments(st, sb).over
+    return sb._over
 
 
 def _own(s, sb, tm): return s[sb.m.tag[tm]]
@@ -84,7 +146,7 @@ def _groups_no_healer(sb, tm, t):
     """Groups of 2+ live players of tm with no healer among them (OG comms: keep a healer with every group)."""
     from phases import healer
     m = sb.m
-    return sum(1 for g in m.groups(tm, int(t) * 10) if len(g) >= 2 and not any(healer(m, a) for a in g))
+    return sum(1 for g in (sb.st.groups(tm, int(t)) if common.FIT_BUILD else m.groups(tm, int(t) * 10)) if len(g) >= 2 and not any(healer(m, a) for a in g))
 
 
 def _solo_healers(sb, tm, t):
@@ -284,9 +346,19 @@ def _carrier_near(sb, tm, t):
 
 def _monk_energy_low(sb, tm, t):
     """The energy of tm's lowest living backline monk (energy.py's scale); None as `_monk_energy`."""
+    if common.FIT_BUILD: P = _monk_pools(sb, tm, t); return round(min(P), 1) if P else None
     E = sb.m.energy()
     g = E.group([a for a in _monks(sb, tm) if sb.st.alive(a, t)], t) if E.ok else None
     return g["low"] if g and g["n"] else None
+
+
+def _monk_pools(sb, tm, t):
+    """Every living backline monk's energy as the one pool of 62 (A6; R-1050, R-1075: `Energy.pool_sample`, the sample at or before second t); None where
+    the match has no energy, no monk of the team is alive, or any of them is not read or is hiding energy (a range): a blank, never a guess (R-460)."""
+    E = sb.m.energy()
+    if not E.ok: return None
+    R = [E.pool_sample(a, t) for a in _monks(sb, tm) if sb.st.alive(a, t)]
+    return [r["pool"] for r in R] if R and all(r is not None and r["pool"] is not None for r in R) else None
 
 
 def _monks_alive(sb, tm, t):
@@ -296,6 +368,7 @@ def _monks_alive(sb, tm, t):
 def _monk_energy(sb, tm, t):
     """The mean energy of tm's living backline monks on the scale of energy.py (what each would have on his double high set, the middle of gvg.report's
     least and most); None where the match has no energy or no monk of the team is alive and read."""
+    if common.FIT_BUILD: P = _monk_pools(sb, tm, t); return round(sum(P) / len(P), 1) if P else None
     E = sb.m.energy()
     g = E.group([a for a in _monks(sb, tm) if sb.st.alive(a, t)], t) if E.ok else None
     return g["mean"] if g and g["n"] else None
@@ -983,6 +1056,8 @@ def table(st, sb, strength=None, step=STEP):
     m = st.m
     win = (m.o["meta"].get("result") or {}).get("winning_team_id")
     rows = []
+    over = None
+    if common.FIT_BUILD: mend_living(st); over = result_second(st, sb)
     for tm in st.teams:
         gap = None
         if strength:
@@ -994,6 +1069,7 @@ def table(st, sb, strength=None, step=STEP):
         for t in range(0, st.end - 1, step):
             s = sb.at(t)
             r = {"match": m.o["meta"]["id"], "team": m.tag[tm], "t": t, "won": int(win == tm) if win in (1, 2) else None}
+            if over is not None: r["over"] = over
             for n, _, fn in VARIABLES + CANDIDATES + PRICE_CANDIDATES:
                 if fn is not None: r[n] = fn(s, sb, tm, t, x)
             rows.append(r)

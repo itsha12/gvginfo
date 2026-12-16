@@ -46,6 +46,7 @@ import numpy as np
 warnings.filterwarnings("ignore")
 if __import__("os").environ.get("GVG_SHOW_WARNINGS"):          # shown for a check run (the 3.14 trial): deprecations and future changes
     warnings.filterwarnings("default", category=DeprecationWarning); warnings.filterwarnings("default", category=FutureWarning)
+import common
 from common import REPO
 from features import VARIABLES, CANDIDATES, PRICE_CANDIDATES, DESCRIPTIONS, SMOOTHED
 
@@ -89,6 +90,13 @@ def terms_for(n_matches, names=NAMES):
 def sig(x): return 1 / (1 + math.exp(-x))
 
 
+def in_play(r):
+    """Whether a table's row is a position of the game: before the second of the result (A3 of the fit's list: after it the losing team lies dead on the
+    board and the price learned from it, 634 of 55,723 readings in 629 of 1,005 games). A table built with `common.FIT_BUILD` off holds no such second,
+    and every row stands, as before."""
+    return r.get("over") is None or r["t"] < r["over"]
+
+
 _TABLES = {}
 def match_table(rid, keep=True):
     """The match table for one replay (shared cache, cache.py: keyed by the engine code and by the fight-state
@@ -106,7 +114,11 @@ def match_table(rid, keep=True):
         from scoreboard import Scoreboard
         from features import table
         from strength import strength_gap
-        st = GameState(Match.from_branch(rid)); sb = Scoreboard(st)
+        st = GameState(Match.from_branch(rid))
+        if common.FIT_BUILD:
+            from features import mend_living
+            mend_living(st)                     # before the scoreboard reads who is alive (A5)
+        sb = Scoreboard(st)
         return table(st, sb, strength_gap)
     tab = cache.prepared("table", rid, build, sub=key)
     if keep: _TABLES[(rid, key)] = tab
@@ -166,7 +178,7 @@ def _frame(ids, step=TRAIN_STEP, extra=()):
     ids = usable(list(ids))
     rows = []
     for rid in ids:              # one table at a time and only the rows that train: the same rows, in the same order, as every table read whole
-        rows += [r for r in match_table(rid, keep=False) if r["won"] is not None and r["t"] % step == 0]
+        rows += [r for r in match_table(rid, keep=False) if r["won"] is not None and r["t"] % step == 0 and in_play(r)]
     df = pd.DataFrame(rows); del rows
     cols = _cols(RECORD)
     return df, df[cols + [n for n in extra if n not in cols]].astype(float), df["won"].astype(int), df["match"]
@@ -482,7 +494,7 @@ def calibrate(ids):
 def heldout_pass(ids, series_ids=None):
     """One pass for the held-out chances (speed change 1, docs/fable/price-call-1.md Part 2): the matches taken group by group (cache.FOLDS), each
     group's held-out model loaded once, each match's table read once and not held, every reading priced at once. Yields, match by match,
-    (rid, rows, series): rows = [(minute, raw chance, won)] at every TRAIN_STEP s with a result, the calibration's rows, priced as `WPModel.raw_chance`
+    (rid, rows, series): rows = [(minute, raw chance, won)] at every TRAIN_STEP s with a result known and the match not over (`in_play`), the calibration's rows, priced as `WPModel.raw_chance`
     prices one row (intercept + strength + the sum of the terms, in that order); series = {team: (seconds, minutes, raw chances)} at every reading for a
     match in series_ids (None otherwise), priced as `_predict` prices a table (the series' own sum). The calibration once read a row at a time and
     loaded the model for every match, and the series did the same walk again holding every table: about 16.6 of prepare's 30 minutes in batch 18."""
@@ -497,7 +509,7 @@ def heldout_pass(ids, series_ids=None):
         for rid in g:
             tab = match_table(rid, keep=False)
             X = pd.DataFrame(tab)[list(dict.fromkeys(wp.use + ["strength_gap"]))].astype(float)
-            sel = [i for i, r in enumerate(tab) if r["won"] is not None and not r["t"] % TRAIN_STEP]
+            sel = [i for i, r in enumerate(tab) if r["won"] is not None and not r["t"] % TRAIN_STEP and in_play(r)]
             rows = []
             if sel:
                 Xs = X.iloc[sel]
@@ -957,7 +969,7 @@ def review_tables(ids, tables=None):
         else: tab = match_table(rid, keep=False)
         by = collections.defaultdict(list)
         for r in tab:
-            if r["t"] < END_S: by[r["team"]].append(r)
+            if r["t"] < END_S and in_play(r): by[r["team"]].append(r)
         if len(by) != 2: left["not two teams"] += 1; continue
         if any(rows[0]["won"] is None for rows in by.values()): left["no winner recorded"] += 1; continue
         out[rid] = []
@@ -1369,6 +1381,10 @@ VARIANTS = (
     ("fight in a base", {"add": ["fight_base"], "pairs": [["fight_base", "res_in"], ["fight_base", "fight_state"]]}),
     ("the first five together", _FIVE),
 ) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH + _FIFTH + _SIXTH
+# The fit's own candidates (`common.FIT_BUILD`; off, the list is as it was). The first is the record still learning from the seconds after the result (A3),
+# set beside "as it is", which does not; both are scored on the same readings, those before it.
+_FIT = (("readings after the result left in", {"after_result": True}),)
+if common.FIT_BUILD: VARIANTS += _FIT
 
 
 def _cols(spec):
@@ -1459,15 +1475,19 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         ids = [r for r in ids if r in files]
     if first: ids = ids[:int(first)]
     allc = list(dict.fromkeys(NAMES + [n for n, _, _ in CANDIDATES + PRICE_CANDIDATES]))
-    X, meta, have = [], [], None                     # one row every 5 s for each team: the columns, then (match index, team, t, won or -1)
+    X, meta, have, play = [], [], None, []                     # one row every 5 s for each team: the columns, then (match index, team, t, won or -1)
     for k, rid in enumerate(ids):
         if tables:
             with gzip.open(files[rid], "rt") as fh: tab = json.load(fh)
         else: tab = match_table(rid, keep=False)
         if have is None: have = [c for c in allc if c in tab[0]]
         X.append(np.array([[np.nan if r.get(c) is None else float(r[c]) for c in have] for r in tab]))
+        play += [in_play(r) for r in tab]
         meta += [(k, r["team"], r["t"], -1 if r["won"] is None else int(r["won"])) for r in tab]
     X = np.vstack(X); mk = np.array([m[0] for m in meta]); mt = np.array([m[2] for m in meta]); mw = np.array([m[3] for m in meta])
+    # A3: no reading from the result on is fitted on, calibrated on or scored. One candidate ("after_result") still learns from them, as the price did, so the
+    # run can say what the cut does; it is calibrated and scored on the readings before the result like every other (Fable Analysis, batch read 26)
+    play = np.array(play)
     fold = np.array([cache.fold_of(r) for r in ids])[mk]
     corr, steady = corrections(record=False), steady_choice(record=False)
     todo = []
@@ -1481,7 +1501,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
     def make(i):
         name, spec, cols, cc, pairs = todo[i // len(folds)]; f = folds[i % len(folds)]
         ix = [have.index(c) for c in cols]
-        tr = (fold != f) & (mw >= 0) & (mt % TRAIN_STEP == 0) & ((mt < END_S) if spec.get("cut") else True)
+        tr = (fold != f) & (mw >= 0) & (mt % TRAIN_STEP == 0) & ((mt < END_S) if spec.get("cut") else True) & (True if spec.get("after_result") else play)
         te = fold == f
         return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs, bool(spec.get("strength")), spec.get("settings"), spec.get("cuts"))
     res = parallel.run_lazy(_variant_fold, make, len(todo) * len(folds))
@@ -1491,7 +1511,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         raw = np.full(len(mk), np.nan)
         for j, f in enumerate(folds): raw[fold == f] = res[v * len(folds) + j]
         cells = collections.defaultdict(lambda: {"n": 0, "raw": 0.0, "won": 0, "matches": set()})          # as `calibrate`: every 15 s, by minute band and chance
-        for i in np.nonzero((mw >= 0) & (mt % TRAIN_STEP == 0))[0]:
+        for i in np.nonzero((mw >= 0) & (mt % TRAIN_STEP == 0) & play)[0]:
             band = next(b for b, (lo, hi) in enumerate(CAL_BANDS) if lo <= mt[i] / 60 < hi)
             b = min(max(e for e, edge in enumerate(CAL_EDGES[:-1]) if raw[i] >= edge), len(CAL_EDGES) - 2)
             c = cells[(band, b)]; c["n"] += 1; c["raw"] += raw[i]; c["won"] += int(mw[i]) * 100; c["matches"].add(int(mk[i]))
@@ -1505,7 +1525,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
             for i in range(len(mk)):
                 v = (O.get(ids[mk[i]]) or {}).get(meta[i][1]); j = int(mt[i]) // STEP_S
                 if v is not None and j < len(v) and v[j] is not None: other[i] = v[j]
-            cal, weights = _blend(cal, other, mk, [m[1] for m in meta], mt, mw, fold)
+            cal, weights = _blend(cal, other, mk, [m[1] for m in meta], mt, np.where(play, mw, -1), fold)
             print(f"blended: {name}: the weight of {src} by group left out {weights}; {int(np.isfinite(other).sum()):,} of {len(mk):,} readings hold it")
         ms = collections.defaultdict(lambda: collections.defaultdict(dict))
         for i in range(len(mk)): ms[ids[mk[i]]][meta[i][1]][int(mt[i])] = round(float(cal[i]), 2)

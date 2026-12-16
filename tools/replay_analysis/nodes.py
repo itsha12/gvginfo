@@ -62,7 +62,7 @@ class Timeline:
         """The player's group (players within fight range of each other) at second t, cached per team and second."""
         tm = self.m.team(a); k = (tm, int(t))
         if not hasattr(self, "_groups"): self._groups = {}
-        if k not in self._groups: self._groups[k] = self.m.groups(tm, int(t) * 10)
+        if k not in self._groups: self._groups[k] = self.st.groups(tm, int(t)) if common.FIT_BUILD else self.m.groups(tm, int(t) * 10)
         return next((g for g in self._groups[k] if a in g), [a])
 
     def has_cond(self, a, t, names, own_source=None):
@@ -181,7 +181,11 @@ def _build_rows(node, rid):
     from state import GameState
     from scoreboard import Scoreboard
     from strength import strength_gap
-    st = GameState(Match.from_branch(rid)); sb = Scoreboard(st); m = st.m
+    st = GameState(Match.from_branch(rid))
+    if common.FIT_BUILD:
+        from features import mend_living
+        mend_living(st)                         # before the scoreboard reads who is alive: a player is dead from his death record (A5)
+    sb = Scoreboard(st); m = st.m
     over = None
     if node == "deaths" and common.FIT_BUILD:
         # the fifth round, F1 (R-1053, ENGINE_NOTES 47 head 9 (b)): the labels cut at the match's result (Moments.over), which leaves out the resigning
