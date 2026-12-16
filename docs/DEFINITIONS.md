@@ -445,12 +445,9 @@ energy, degen, execution; the last section says where every ruling no other page
   it (R-510, R-562), and no play's time moves with the start; it arrives when its players first stand on the
   defenders' doors, footmen, pit or base (R-440) for good. "Never stood there" is an outcome. The arrival is stored and
   read by no play (R-496).
-- Players who stay at the back of their own base while the rest fight at the front door, the enemy's other players at
-  the stand, are read as defending the back, not as a split of their own team (R-1209, his "I think", not firm; Men v
-  NwAy 11:00). How it is said waits with the sentences. *Set out, not settled:* R-1174 (earlier) has the same four a split
-  from their parting at about 10:43, told at 13:00. The two meet only if R-1209 holds until NwAy is one group again at
-  about 12:10 and the split told at 13:00 is a new one: as built, its stored start is 11:55,
-  and the stored record shows no such merge: it has two groups from 9:13 to 13:53.
+- Players who part from the rest at the back of their own base are a split from the parting (R-1174, R-1223: NwAy v Men 10:43;
+  R-1209 withdrawn). As built the split told at 13:00 starts 11:55. A chase, and players getting out of a lost fight, are no
+  split; a split ends when it is in casting range of its main team (R-1223).
 - A lone player is splitting only when he hits NPCs or trades damage with a defender (R-381). *As built:* asked of the
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the
@@ -559,6 +556,10 @@ energy, degen, execution; the last section says where every ruling no other page
 - Taken out: the race back when a split ends (R-448; it was item 6 of R-434).
 
 ## Collapse
+- **What a collapse is (R-1222, 15 December; it stands over the lines below).** An attempt to kill the split or push it out; a defender is
+  trying to save the NPCs, and even is enough for him. Usually more players than the split has; often, not always, by the
+  collapse route; often added to a defender already there, or overwhelming force when nobody defends. Who turned first is not
+  part of it: that was Claude's, is still in the engine, and goes with the build (PLAN 8).
 - A collapse is its own call, apart from defending: players leave the main fight to kill the split and go back, at the
   cost of flags (R-429). The defence must become at least one more than the split; a join that makes it even is a join
   (R-441). A player who comes and stays is "add one"; come and go is a collapse (R-429). *As built:* a visit of 45 s or

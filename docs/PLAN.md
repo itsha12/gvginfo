@@ -144,6 +144,9 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **A2, the numbers mend, lands first** (`r12-numbers-second` 6bcbc27f; not landed as it stands): each told count carries its own reason, read over
   that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
+- **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
+  collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split or stand with the
+  NPCs. S2 is held and read again against this. After the push on the flagger.
 - **A push or a split (R-1216), in place of S1a, S1b, K1 and K2 as they were set out.** S1a, the cut by place, failed and stopped (`r12-divide-count.md`): it was one more rule for a main
   team's name, tested on marks he says call some pushes splits. No further form of that rule is built. The next read starts from R-1216: what a group is doing (pushing along the flag path,
   or sent for NPCs or kills), with no main team needed. Fable first sorts his marked front-door rows against R-1216; only those it cannot sort go to him, on a page. He sees one

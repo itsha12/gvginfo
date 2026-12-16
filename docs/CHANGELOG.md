@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-15 (Opus, set 11 marked, R-1222, R-1223)
+- R-1222 (a collapse is told by its aim; "who turned first" was Claude's, withdrawn, still in the engine); R-1223 (set 11, key p12-1 to p12-20; five checks firm, five open; R-1174 stands, R-1209 withdrawn).
+- The `none` checks of sets 9 to 11 had their words outside the filter and failed wrongly: put right. DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
+
 ## 2026-12-15 (Opus, an archer read wrong)
 - BcS v hook 17:32 is an outer archer, not a pit archer (his catch; `state._by_labels` takes the nearest free label at any distance): R-1220, R-1221, key p11-8 and p10-12 corrected; the mend is in the push on the flagger job, PLAN 8 (documents and the review key only).
 
