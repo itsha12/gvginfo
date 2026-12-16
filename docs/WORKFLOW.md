@@ -5,16 +5,11 @@ whose a job is. The plan itself is `docs/PLAN.md`; the state is `docs/HANDOFF.md
 
 ## The build checklist (his word, 12 December: "We have forgotten some things recently")
 The coordinator runs down this list at every start and with every batch. Each line was missed at least once.
-1. **Hand over by size.** Read `get_usage` for every working session with each batch; past about 200k tokens a
-   session finishes its current step, writes a handover section in its hand-in, and takes nothing more. Spares are
-   kept ready (a few Opus, a few Fable already switched to Fable) so a handover never waits. Spares are taken only
-   from those not under the two back-up co-ordinators; if more are needed, ask him (his word, 14 December). The co-ordinator's own handover
-   goes to one of those spares too (an open Opus spare), never to a back-up co-ordinator kept for the next day (his word, 15 December).
-   **A light handover** (15 December: taking over cost 63k tokens on top of the 84k a session starts with): the old
-   co-ordinator writes one file of about a page (what runs and the ids, what he is owed, what comes next); the new one
-   reads that, this file and HANDOFF, and nothing else until a job needs it: not the event log, the running briefs or
-   a full list of sessions (14k alone; use a small `limit`). Spares are checked once, by their reply, not one by one. The plan's usage meter
-   is read with each batch and given in the **Running** line.
+1. **Clear, don't hand over (his word, 16 December; "The standing chats" below).** When a job ends, its hand-in is written and its
+   work is on GitHub, the coordinator clears that chat in place of archiving it and opening another. A chat is not cleared in the
+   middle of a job: past about 200k tokens it finishes the step and writes its hand-in first. The coordinator is compacted, not
+   replaced: it tells him when (a batch finished and filed) and gives him the line to paste. The plan's usage meter is read with each
+   batch and given in the **Running** line.
 2. **Opus builds by default; Fable only for steps that need it** (a deep GvG call, flagged by Fable Analysis with
    its reason written in HANDOFF, and proposed to the coordinator). Several Fable builders may run at once when that
    is more efficient (his word, 12 December); each is for its one named step, and the next step goes back to an Opus
@@ -111,10 +106,7 @@ runs and keeps the documents. A kind of build that keeps failing Fable's review 
   hypothesis, reads each batch of results (about every five, always before he sees them), and decides what becomes an
   engine reading; nothing changes the engine without that read. Situations are marked on the site (R-1040).
 - **The review gate gets results, not summaries:** the output on the test moments and on a sample of fresh ones.
-- **The daily back-ups (his word, 3 December).** When he asks for them: two backup co-ordinators, each with nested
-  spares of its own: 2 Fable Analysis, 2 Fable Builders, 5 Opus Builders. None on the live coordinator (he starts a
-  fresh one each day). Spares are named by kind, not lane, each in its own worktree with the remote tools off, and
-  renamed for their job when briefed. A backup starts its own spares only on a line from him at the desktop.
+- **No daily back-ups** (his word, 16 December, in place of 3 December's): the standing chats below replace them.
 - **Talking with him (R-1027).** He answers Fable directly in any Fable chat; the coordinator may just say "answer
   Fable in chat X". Otherwise it gives him Fable's own words, never a summary, and gives Fable his words whole, never
   a paraphrase. A read with nothing for him to answer or act on goes to him as a link to the file, with one line on
@@ -174,28 +166,31 @@ runs and keeps the documents. A kind of build that keeps failing Fable's review 
 ## Fresh sessions, state in the repository
 - Every session's whole history is re-read on each message, so sessions are kept short: nothing lives only in a
   session. The state is HANDOFF.md, OPUS.md and GitHub; a fresh session costs one read of them, not a re-clone.
-- The coordinator is started fresh for each sitting (or when it passes about 200k tokens, checklist 1; his yes,
-  14 December), with the message in HANDOFF's "Start a new chat" block. Before it is archived it writes anything new under HANDOFF's "Open for Denning".
+- The coordinator's chat is kept and compacted (checklist 1). Before that it writes anything new under HANDOFF's "Open for Denning".
+  If it has to be started fresh, HANDOFF's "Start a new chat" block is the message.
 - A lane session takes one job from its brief, ends it with a hand-in and its work pushed (no documents on an engine
-  branch, checklist 8; HANDOFF's State is kept on main, checklist 9), and is archived; the next job gets a fresh
-  session and a fresh brief (his yes, 14 December).
+  branch, checklist 8; HANDOFF's State is kept on main, checklist 9), and is cleared; the next job gets a fresh brief.
 - A worktree reads its own CLAUDE.md. A spare's or builder's worktree is made from origin/main, or brought up to it
   (`git merge origin/main`, documents only) before its brief, whenever CLAUDE.md or this file has changed since it
   was made.
-- **Spares and starting sessions.** A coordinator turn begun by Remote Control or by another session's report cannot
-  start a session, and after an app restart only open sessions keep Remote Control. So spares are kept open, started
-  at the desktop: a few Opus and a few Fable spares, kept by kind and not by lane (his word, 11 December; his yes, 14 December), each in
-  its own worktree with a do-nothing first turn, a Fable one switched to Fable before its brief, so the coordinator
-  can brief them when he is away from the desktop. When a Fable Analysis session grows large, the coordinator moves
-  to a fresh one, which reads the direction note. Fallback when away: `claude remote-control --spawn worktree` run in
-  a terminal in the clone (the terminal must stay open); sessions started that way are not linked to the
-  coordinator, which then writes the brief for him to paste.
+- **The standing chats (his word, 16 December).** Beside the coordinator: 4 Opus builders, 1 Sonnet for counts, 1 Fable analysis,
+  1 Fable builder, 1 Fable discussion. All on medium effort; no Opus on low, no Haiku.
+  - *Opus builders:* every build, as before. *Sonnet counts:* counts, tables and scripts whose brief says exactly what to do, reading
+    a run's results; never a change to a reading, never a judgement. Its first job is checked against what Opus would give.
+  - *Fable analysis:* the usual reads. *Fable builder:* only a step that needs Fable (checklist 2). *Fable discussion:* for him to talk
+    to; given his words and the project whole, and no batch is sent there.
+  - *Clearing:* the coordinator can clear only a chat it started itself, idle, not pinned or open on his screen, and not on Remote
+    Control; so it starts them all, at the desktop, and turns Remote Control off on the ones he does not talk to. Where a chat cannot be
+    cleared he types `/clear`, or a fresh chat is opened (the same cost). A cleared chat knows nothing: its next brief is written as for
+    a new one. Before a clear: hand-in written, work pushed, nothing running.
+  - A turn begun by Remote Control or by another session's report cannot start a session. A Fable chat is switched to Fable before its brief.
 
 ## Tokens and time (his word, 1 December)
 - Short sessions: the coordinator tells him, unasked, when a session (itself included) passes about 200k tokens or
-  has finished its one job, and restarts or archives it once its state is on GitHub. Finished lane sessions are
-  archived, not kept open.
-- The cheapest model that fits the job (checklist 2): mechanical runs, reads and pages on Opus or cheaper. A
+  has finished its one job, and clears it once its state is on GitHub (checklist 1).
+- What costs (measured 16 December, list prices): files and results read in 38%, the chat re-read 27%, thinking and writing 21%, chats
+  woken after an hour idle 9%, opening chats 5%. So: narrow briefs, one job a chat, and a full chat is not woken for small things.
+- The cheapest model that fits the job (checklist 2, "The standing chats"). A
   session's model is set when it starts, not switched after its first turn. The Opus coordinator cannot start a
   session on Fable: the app starts it on Opus. So a Fable session is started with a one-line first message ("Wait for
   the brief; do nothing else"), switched at once (`set_session_model`, which he approves), and sent its brief only
