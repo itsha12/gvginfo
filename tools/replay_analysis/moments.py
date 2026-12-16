@@ -4575,7 +4575,8 @@ class Moments:
         average reading, whether its runners are the whole difference). A count made by the death of one of its own is from kills (hook v hold 20:00: "it's a 5v6
         fight where hook takes 5 deaths"). Any other has the reason that kept the most of its players away for the longest, over every reading of the
         count. A runner's absence is the flag decision's (R-431): he is the reason only where the side's runners are the whole difference, that is where, counted
-        back in, it is not short for most of those readings (or where nobody else is away). A wipe is how a stretch opens (`opens`), not a count inside it."""
+        back in, it is not short for most of those readings (or where nobody else is away), and as many of its players run as are split or on their way; a
+        player dead beside him is a kill's. A wipe is how a stretch opens (`opens`), not a count inside it."""
         foe, tot, wiped, level = 3 - e["adv"], collections.Counter(), 0, 0
         for u in at:
             ids = frozenset(a for a in e["at"][u] if self.m.team(a) == foe)
@@ -4583,9 +4584,13 @@ class Moments:
             wiped += len(ids) <= 2 and why["kills"] >= 5
             level += len(e["at"][u]) - 2 * len(ids) <= why["runner away"]
         runners = level * 2 > len(at)
-        rest = [k for k in ("kills", "runner away", "split elsewhere", "on the way") if k != "runner away" or runners or tot[k] == sum(tot.values())]
-        src = "wipe" if opens and wiped * 2 > len(at) else "kills" if death else max(rest, key=lambda k: (tot[k], k == "kills", k == "runner away", k == "split elsewhere"))
-        return src, {k: round(v / len(at)) for k, v in tot.items() if round(v / len(at))}, runners and not death
+        whole = {k: int(v / len(at) + 0.5) for k, v in tot.items()}      # in players: one reading more or fewer of a man does not turn a runner and a split, one each, into the other
+        rest = [k for k in ("kills", "split elsewhere", "on the way") if tot[k]]
+        if opens and wiped * 2 > len(at): src = "wipe"
+        elif death: src = "kills"
+        elif not rest or (runners and whole["runner away"] >= max(whole[k] for k in rest) and whole["runner away"] > whole.get("kills", 0)): src = "runner away"
+        else: src = max(rest, key=lambda k: (tot[k], k == "kills", k == "split elsewhere"))
+        return src, {k: v for k, v in whole.items() if v}, runners and not death
 
     def _fallen(self, was, now, u):
         """The sides whose number fell at reading `u`, from the players counted before (`was`) to those counted now, by the death of a player counted there."""
