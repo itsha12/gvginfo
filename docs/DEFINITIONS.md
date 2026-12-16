@@ -561,6 +561,9 @@ energy, degen, execution; the last section says where every ruling no other page
   collapse route; often added to a defender already there, or overwhelming force when nobody defends. Who turned first is not
   part of it: that was Claude's, is still in the engine, and goes with the build (PLAN 8). **A join (R-1224):** they come to hold the pit
   and defend with someone already there, and make no attempt to kill or catch the split, even if they are briefly more than it.
+  **What tells them apart, in general (R-1225):** a collapse gives something up, usually a player advantage at the main team, to send one more than the
+  split has and try to kill it, often by a path between the split and where it would fall out; a join gives nothing up, only matches the split, often by
+  the safe way (the base, the front door and pit). Cutting it off is a sign, not a condition (NwAy v Men 11:48, a collapse). A Prot who follows and makes it even does not undo it.
 - A collapse is its own call, apart from defending: players leave the main fight to kill the split and go back, at the
   cost of flags (R-429). The defence must become at least one more than the split; a join that makes it even is a join
   (R-441). A player who comes and stays is "add one"; come and go is a collapse (R-429). *As built:* a visit of 45 s or

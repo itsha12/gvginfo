@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, R-1225 and R-1226 filed)
+- R-1225: a collapse gives something up to send one more than the split and kill it; NwAy v Men 11:48 is a collapse (key s1-21, s1-21-join; open until the build). R-441, R-1224 marked; DEFINITIONS, PLAN 8, HANDOFF.
+- R-1226: the archer mend has his yes (documents and the review key only).
+
 ## 2026-12-15 (Opus, set 11 marked, R-1222 to R-1224)
 - Situations set 8 dropped unmarked; a new set after the next engine build (HANDOFF, PLAN 8 items g and o).
 - R-1224: a join makes no attempt to kill or catch the split; push v True 22:46 and Crew v cope 10:52 are joins (key p12-6, p12-16).
