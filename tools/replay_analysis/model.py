@@ -48,7 +48,7 @@ if __import__("os").environ.get("GVG_SHOW_WARNINGS"):          # shown for a che
     warnings.filterwarnings("default", category=DeprecationWarning); warnings.filterwarnings("default", category=FutureWarning)
 import common
 from common import REPO
-from features import VARIABLES, CANDIDATES, PRICE_CANDIDATES, DESCRIPTIONS, SMOOTHED
+from features import VARIABLES, CANDIDATES, PRICE_CANDIDATES, FIT_CANDIDATES, DESCRIPTIONS, SMOOTHED
 
 MODEL_DIR = os.path.join(REPO, "data", "model")
 CORR = os.path.join(REPO, "data", "model_corrections.json")
@@ -76,13 +76,14 @@ def _rec(key): return RECORD.get(key)
 _JOB_SETTINGS = None         # a candidate of the price review fitted with other settings than SETTINGS (finer curves)
 _JOB_STRENGTH = False        # a candidate of the price review that lets the strength gap into pairs (never a curve of its own: `_variant_setup`)
 _JOB_CUTS = None             # a candidate of the price review that gives the fit the steps of some inputs ({input: [cuts]}; `_CUTS` says why)
+_JOB_QUIET = None            # a candidate of the fit: the inputs whose blank must not move a pair (`_quiet`)
 def _types(use):
     """The fit's steps for each input in hand: the cuts a candidate gives (`_JOB_CUTS`), None for the fit's own (16 steps of equal count)."""
     cuts = _JOB_CUTS if _JOB else _rec("cuts")
     return [(cuts or {}).get(n) for n in use] if cuts else None
 def terms_for(n_matches, names=NAMES):
     """The variables the model may use at this many matches (strength is the baseline, not a term)."""
-    out = [n for n in names if (n != "strength_gap" or (_JOB_STRENGTH if _JOB else _rec("strength"))) and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES})]
+    out = [n for n in names if (n != "strength_gap" or (_JOB_STRENGTH if _JOB else _rec("strength"))) and (n in NAMES or n in {c for c, _, _ in CANDIDATES + PRICE_CANDIDATES + FIT_CANDIDATES})]
     if n_matches < STAGES["build_variables"]: out = [n for n in out if n not in STATIC]
     return out
 
@@ -331,6 +332,20 @@ def _apply(ebm, corr):
         elif c["kind"] == "cap":
             lim = math.log((50 + c["max_points"]) / (50 - c["max_points"]))     # points at 50% -> log odds
             ebm.term_scores_[i] = np.clip(ebm.term_scores_[i], -lim, lim)
+    return _quiet(ebm, _JOB_QUIET if _JOB else _rec("quiet"))
+
+
+def _quiet(ebm, inputs):
+    """Every pair holding one of `inputs` does nothing while that input is blank (C7): the pair's scores in the input's missing cells are nought. The fit
+    gives a blank its own cells, and a pair of a certain boost with a Lord input learned some 46 points on the few readings in them (0.4%, in 56 games),
+    so the chance leapt as a boost became certain in a match where a Lord was not seen. The input's own curve keeps what it learned of the blank."""
+    if not inputs: return ebm
+    for i, fs in enumerate(ebm.term_features_):
+        if len(fs) != 2: continue
+        for axis, f in enumerate(fs):
+            if ebm.feature_names_in_[f] in inputs:
+                S = ebm.term_scores_[i].copy(); S[(0, slice(None)) if axis == 0 else (slice(None), 0)] = 0.0      # cell 0 of an input is its missing cell (interpret)
+                ebm.term_scores_[i] = S
     return ebm
 
 
@@ -542,10 +557,12 @@ def heldout_pass(ids, series_ids=None):
 # same for both teams, is in the level of the clock and strength part, so that part's level is not strength alone; it never moves a step.
 # The calibration's change with the minute is applied after the parts and belongs to no part (a ledger gives it to the clock, as measurement 6 did).
 PARTS = {
-    "flag": ["flag_lead", "stand", "boost_clock", "map_flag_run", "carrying_diff_smooth", "morale_certain_diff", "boost_near"],
+    "flag": ["flag_lead", "stand", "boost_clock", "map_flag_run", "carrying_diff_smooth", "morale_certain_diff", "boost_near", "spare_flag_diff", "boost_certain"],
     "kills": ["alive_diff", "down_diff_s", "spike_killable_diff", "health_diff", "dp_worst_diff", "monk_dp_diff", "no_res_dead_diff",
-              "monks_alive_diff", "alive_after_res_diff", "res_in", "morale_total", "alive_diff & res_in", "health_diff & alive_diff"],
-    "fight": ["fight_state", "fight_half", "monk_energy_diff", "monk_energy_low_diff", "monk_energy_diff & fight_state", "aggr_diff & morale_certain_diff"],
+              "monks_alive_diff", "alive_after_res_diff", "res_in", "morale_total", "alive_diff & res_in", "health_diff & alive_diff",
+              "res_ready_own", "res_ready_enemy", "no_res_monk_own", "no_res_monk_enemy", "heavy_in_reach_diff"],
+    "fight": ["fight_state", "fight_half", "monk_energy_diff", "monk_energy_low_diff", "monk_energy_diff & fight_state", "aggr_diff & morale_certain_diff",
+              "monk_band_own", "monk_band_enemy"],
     "npcs": ["knights_diff", "archers_diff", "bodyguard_diff", "footmen_lost_diff", "npcs_late_diff"],
     "lord": ["lord_damage_diff", "lord_health_diff", "lord_exposed_diff", "lord_dps_own", "lord_dps_enemy", "lord_reach", "lord_guard", "aggr_reach",
              "aggr_diff", "lord_hp_gr_diff", "lord_damage_diff & minute", "lord_reach & alive_diff", "lord_damage_diff & morale_certain_diff",
@@ -1300,6 +1317,8 @@ def _on(base, *more):
     add = list(base.get("add") or []) + [x for v in more for x in v.get("add") or []]
     cuts = dict({n: _CUTS[n] for n in add if n in _CUTS}, **{k: c for v in (base,) + more for k, c in (v.get("cuts") or {}).items()})
     out = dict(base, add=add, pairs=list(base.get("pairs") or []) + [p for v in more for p in v.get("pairs") or []], **({"cuts": cuts} if cuts else {}))
+    quiet = list(dict.fromkeys(x for v in (base,) + more for x in v.get("quiet") or []))
+    if quiet: out["quiet"] = quiet
     for k in ("as", "settings"):
         got = dict(base.get(k) or {}, **{a: b for v in more for a, b in (v.get(k) or {}).items()})
         if got: out[k] = got
@@ -1383,7 +1402,23 @@ VARIANTS = (
 ) + _AUDIT + (_FINER, ("all together", _ALL)) + _KEPT + _THIRD + _FOURTH + _FIFTH + _SIXTH
 # The fit's own candidates (`common.FIT_BUILD`; off, the list is as it was). The first is the record still learning from the seconds after the result (A3),
 # set beside "as it is", which does not; both are scored on the same readings, those before it.
-_FIT = (("readings after the result left in", {"after_result": True}),)
+# Then each new input alone on the record, in the order of the fit's list: the runs that try them, and keep or drop them, are the fit's, not this build's.
+# Each input is a count or a state with few values, so each is given its own step for every value (`_CUTS`: a rare state is else joined to its neighbour).
+# C7: the record's pairs of a certain boost with a Lord input do nothing while that input is blank (`quiet`), and, beside that, the certain boost given as an input of its own.
+_CUTS.update({"res_ready_own": [0.5], "res_ready_enemy": [0.5], "no_res_monk_own": [0.5, 1.5], "no_res_monk_enemy": [0.5, 1.5], "monk_band_own": [0.5, 1.5, 2.5], "monk_band_enemy": [0.5, 1.5, 2.5],
+              "spare_flag_diff": _mid(list(range(-2, 3))), "heavy_in_reach_diff": _mid(list(range(-3, 4))), "boost_certain": [-0.5, 0.5]})
+_LORD_BLANKS = ["lord_damage_diff", "lord_health_diff", "lord_reach", "lord_guard", "aggr_diff", "aggr_reach", "lord_hp_gr_diff"]      # the record's inputs that are blank in a match where either Lord's damage was not seen (a whole match, 6% of them)
+_BANDS = {"add": ["monk_band_own", "monk_band_enemy"], "pairs": [["monk_band_own", "fight_state"], ["monk_band_enemy", "fight_state"]]}
+_FIT = (
+    ("the record", RECORD),
+    ("readings after the result left in", dict(RECORD, after_result=True)),
+    ("his four energy bands for the low cut-off", _on(dict(RECORD, add=[n for n in RECORD["add"] if n != "monk_energy_low_diff"]), _BANDS)),
+    ("a certain boost quiet where a Lord was not seen", _on(RECORD, {"quiet": _LORD_BLANKS})),
+    ("a certain boost as a state of its own", _on(RECORD, {"quiet": _LORD_BLANKS, "add": ["boost_certain"]})),
+    ("a res in hand", _on(RECORD, {"add": ["res_ready_own", "res_ready_enemy", "no_res_monk_own", "no_res_monk_enemy"], "pairs": [["res_ready_own", "monks_alive_diff"], ["res_ready_enemy", "monks_alive_diff"]]})),
+    ("a spare flag", _on(RECORD, {"add": ["spare_flag_diff"], "pairs": [["spare_flag_diff", "stand"]]})),
+    ("a heavy player in their reach", _on(RECORD, {"add": ["heavy_in_reach_diff"], "pairs": [["heavy_in_reach_diff", "fight_state"]]})),
+)
 if common.FIT_BUILD: VARIANTS += _FIT
 
 
@@ -1420,13 +1455,13 @@ def _variant_setup(spec, corr, steady):
 def _variant_fold(job):
     """One held-out fit of one candidate, and its chance for every row of the group left out. Top level for parallel.py."""
     import pandas as pd
-    global _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS
-    cols, Xtr, ytr, Xte, corr, n_tr, pairs, strength, settings, cuts = job
-    _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = True, pairs, strength, settings, cuts
+    global _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS, _JOB_QUIET
+    cols, Xtr, ytr, Xte, corr, n_tr, pairs, strength, settings, cuts, quiet = job
+    _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS, _JOB_QUIET = True, pairs, strength, settings, cuts, quiet
     try:
         m, use = _fit(pd.DataFrame(Xtr, columns=cols), pd.Series(ytr), corr, n_tr)
         return 100 * _predict(m, use, pd.DataFrame(Xte, columns=cols))
-    finally: _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS = False, None, False, None, None
+    finally: _JOB, _JOB_PAIRS, _JOB_STRENGTH, _JOB_SETTINGS, _JOB_CUTS, _JOB_QUIET = False, None, False, None, None, None
 
 
 BLEND_STEP = 0.01            # the blend's weight is looked for on this grid, 0 (the candidate alone) to 1 (the other price alone)
@@ -1474,7 +1509,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         for f in glob.glob(os.path.join(tables, "**", "*.json.gz"), recursive=True): files[os.path.basename(f)[:-8].split("_", 1)[-1]] = f
         ids = [r for r in ids if r in files]
     if first: ids = ids[:int(first)]
-    allc = list(dict.fromkeys(NAMES + [n for n, _, _ in CANDIDATES + PRICE_CANDIDATES]))
+    allc = list(dict.fromkeys(NAMES + [n for n, _, _ in CANDIDATES + PRICE_CANDIDATES + FIT_CANDIDATES]))
     X, meta, have, play = [], [], None, []                     # one row every 5 s for each team: the columns, then (match index, team, t, won or -1)
     for k, rid in enumerate(ids):
         if tables:
@@ -1503,7 +1538,7 @@ def candidates(out, tables=None, only=None, first=None, prices=None):
         ix = [have.index(c) for c in cols]
         tr = (fold != f) & (mw >= 0) & (mt % TRAIN_STEP == 0) & ((mt < END_S) if spec.get("cut") else True) & (True if spec.get("after_result") else play)
         te = fold == f
-        return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs, bool(spec.get("strength")), spec.get("settings"), spec.get("cuts"))
+        return (cols, X[tr][:, ix], mw[tr], X[te][:, ix], cc, int(len(np.unique(mk[tr]))), pairs, bool(spec.get("strength")), spec.get("settings"), spec.get("cuts"), spec.get("quiet"))
     res = parallel.run_lazy(_variant_fold, make, len(todo) * len(folds))
     os.makedirs(out, exist_ok=True)
     series = dict(prices or {})
