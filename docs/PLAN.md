@@ -159,6 +159,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   **Batch read 30 (16 Dec; notes):** N3 stopped (the cut on R-1228's leftover moved hold v RACK 16:18 and hook v hold 20:04), so N2 is the runner test on M1's fact alone, the cut untouched; Men v NwAy 10:14
   then starts 10:22 (owed, said at landing). Later, count first: a stretch from kills opens only on a death of a man counted there (R-557, R-552). Asked of him: whose is a team short only by its runner
   walking back from his cap. After N2, one count: main's pushes on a flagger who is defending at home.
+  N2 is built (`r12-numbers-build` 70cdbfdc, with the Mesmers' names), and R-1230 was found built nowhere: of 18 new fights read, 10 are short only by a runner. N4 builds that rule and lands with it.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the
