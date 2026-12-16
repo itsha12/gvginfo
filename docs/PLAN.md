@@ -145,6 +145,10 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
   Batch read 27 (16 Dec): no part of it lands yet. Both teams' men away are set against each other and what is left over is the reason (R-1228); both teams' runners
   counted back is counted (notes, `r12-numbers-count-4.md`): a fight level then is the flag run's and no numbers row, the row he had marked correct included (R-1230). Anyone within 800 of his base spawn is read as a runner: a fault to mend first.
+- **Next, the two moments under all three (batch read 28, 16 December; notes `batch-read-28.md`), stored as facts no play reads:** M1, who is each team's flagger by the
+  second (`moments.py`, new branch); M2, when and from where a defender coming to a split set out, both teams by one reading, asked before "is he home" (`jobs.py`, on
+  `r12-turn-second`). Beside them two counts, no code: A, the push again with a run in past their players only dating a turn for the pit, a pit NPC or the back door, never making
+  a split itself; N, the runner fault and the numbers tables again. Then the collapse or join word is counted on M2; then the readers one at a time, all landing together on his yes.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the

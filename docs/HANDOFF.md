@@ -11,6 +11,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
 
+- **May four of BACKUP CO-ORDINATOR 2's five Opus spares take round 12's next four jobs now?** The builders before them are past 200k tokens and no other Opus spare is free.
+  Recommended: yes. Usage is 91% of the week until Friday 18 Dec, 5 a.m. Eastern.
+
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
@@ -29,8 +32,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them. A stored match is 20% larger.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. Batch read 27 is in (notes); its three counts all stopped, nothing built:
-  **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52 (answered, R-1230: the flag run's)
-  (`r12-numbers-count-4.md`). Fable reads the three now (`fable-brief-84.md`), then the builds. The price fit's tools and mends are on `r13-fit-build`, switch off. Fights and the Lord push are as
+  **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52 (R-1230)
+  (`r12-numbers-count-4.md`). Fable's read of the three is in (`batch-read-28.md`; PLAN 8): two stored facts (M1, M2) and two counts (A, N) are next, briefs `r12-build-briefs-8.md`, waiting on his yes to use four Opus spares of BACKUP CO-ORDINATOR 2. The price fit's tools and mends are on `r13-fit-build`, switch off. Fights and the Lord push are as
   settled (R-1212, R-1213; PLAN 8 items 6 and 7). One piece at a time moves plays (R-1070); landing needs his yes.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
@@ -58,5 +61,5 @@ Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-deci
 - Men v Apes (149fbdc6): Tolkano runs 12 s ahead of our clock (19 of 19 deaths line up); its times are given him in Tolkano's. Other games: ours is Tolkano's.
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
   back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
-- Pool-hang launcher under Python 3.14 (checklist 5). Review key: f1-5317-13 set aside (R-527). Fetch before every push.
+- Review key: f1-5317-13 set aside (R-527). Fetch before every push.
 - Main's `data/model/plays_digest.json`: a Train batch holds the plays to it; made by round 11's trial 49544454678 (1,009 matches), before the archer mend: the next trial makes it again.
