@@ -33,7 +33,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
-- **Running from 16 Dec** (briefs in the notes): N4; the cut test (`cut-test-brief.md`, branch `r13-cut-test`).
+- **Running from 16 Dec** (briefs in the notes): Fable's batch read 32 (`fable-brief-88.md`) on N4 (done, `r12-numbers-flagrun-4` 89381c55, `r12-numbers-build-2.md`) and the cut test (done, `r13-cut-test` 146ab78c, `r13-cut-test.md`: a pit's place is read from the whole match). Then Denning's yes on round 12's builds.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
