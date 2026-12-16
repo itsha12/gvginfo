@@ -3944,6 +3944,8 @@ class Moments:
                         "chain": min(max(int(ser[i0][1]), 0), self.T) if ser and i0 > 0 and ser[i0 - 1][2] is not None else None, "first_end": ser[i0 - 1][2] if ser and i0 > 0 else None,      # the flag lay on the ground and was taken up again: when, and until when it had been carried before
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd
+        self._wbk = None
+        self._nums = None      # numbers read while the part-runs were still being found did not know them (`_running`): they are read again
         return out
 
     def flagger_seconds(self):
@@ -3959,7 +3961,7 @@ class Moments:
         sent for a flag on the ground, who is one from his pickup. Every pickup at the spawn is read, not only the first of each flag (NwAy v Men 11:40: the Hammer
         has the flag for 5 s at the spawn at 12:09, and Monk 3, gone back for it since 11:40, takes the same flag up there at 12:15 and caps it). A player who
         went home for a flag and never took it has no pickup, and is not seen here.
-        A stored fact: no play reads it (R-496)."""
+        A stored fact; the numbers read it for who is a runner (`_running`)."""
         if getattr(self, "_fls", None) is not None: return self._fls
         out = {tm: collections.defaultdict(dict) for tm in self.st.teams}
         last = min(int(self.over), self.T)
@@ -3981,12 +3983,18 @@ class Moments:
         self._fls = {tm: dict(v) for tm, v in out.items()}
         return self._fls
 
+    def _no_run(self, a, p):
+        """Why the pickup of player a at second p was no run, or None where it was one: "brief pickup" (R-339), "part-run" (R-535) or "held at home" (R-576)."""
+        if getattr(self, "_brief", None) is None: self._brief = {(c[0], c[1]) for L in self.flag_lives() for c in L["carries"] if c[0] not in L["serious"]}
+        if (a, p) in self._brief: return "brief pickup"
+        if any(self.part_run_at(a, v) for v in (p, p + 1)): return "part-run"
+        return "held at home" if any(self.held_at(a, v) for v in (p, p + 1)) else None
+
     def flagger_stretches(self):
         """`flagger_seconds` as kept on the match: for each team, stretches of one player doing one thing, [{"team", "who", "doing", "t0", "t1", "pickup"}], both
-        seconds counted. A pickup that was no run says which, on the way to it too: "brief pickup" (R-339), "part-run" (R-535) or "held at home" (R-576). Read by
-        nothing (R-496)."""
+        seconds counted. A pickup that was no run says which, on the way to it too: "brief pickup" (R-339), "part-run" (R-535) or "held at home" (R-576). The
+        stretches themselves are read by nothing (R-496)."""
         rows = []
-        brief = {(c[0], c[1]) for L in self.flag_lives() for c in L["carries"] if c[0] not in L["serious"]}
         for tm, F in self.flagger_seconds().items():
             cur = {}
             for u in sorted(F):
@@ -3994,9 +4002,8 @@ class Moments:
                     x = cur.get(a)
                     if x is not None and x["t1"] == u - 1 and (x["doing"], x["pickup"]) == (doing, round(p, 1)): x["t1"] = u; continue
                     cur[a] = x = {"team": self.m.tag[tm], "who": self.m.roles[a], "doing": doing, "t0": u, "t1": u, "pickup": round(p, 1)}; rows.append(x)
-                    if (a, p) in brief: x["no_run"] = "brief pickup"
-                    elif any(self.part_run_at(a, v) for v in (p, p + 1)): x["no_run"] = "part-run"
-                    elif any(self.held_at(a, v) for v in (p, p + 1)): x["no_run"] = "held at home"
+                    no = self._no_run(a, p)
+                    if no: x["no_run"] = no
         return sorted(rows, key=lambda x: (x["t0"], x["team"], x["who"]))
 
     def handed_on(self, c1, c2):
@@ -4479,7 +4486,7 @@ class Moments:
             if adv and cur and cur["adv"] == adv and t - cur["last"] <= S and not turn: cur["last"] = t; cur["ns"].append((n[1], n[2])); cur["all"] |= set(f["ids"][1]) | set(f["ids"][2]); cur["at"][t] = now
             else:
                 if cur: raw.append(cur)
-                cur = {"adv": adv, "start": t, "last": t, "ns": [(n[1], n[2])], "place": (f["kind"], f["side"]), "ids": {tm: frozenset(a for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams}, "all": set(f["ids"][1]) | set(f["ids"][2]), "at": {t: now}, "src": src, "held": src == "kills" and from_kills(ti)} if adv else None      # ids: the players counted in it
+                cur = {"adv": adv, "start": t, "last": t, "ns": [(n[1], n[2])], "place": (f["kind"], f["side"]), "ids": {tm: frozenset(a for a in f["ids"][tm] if counted[a][ti]) for tm in self.st.teams}, "all": set(f["ids"][1]) | set(f["ids"][2]), "at": {t: now}, "src": src, "held": src == "kills" and from_kills(ti), "was": next((read(q)[3] for q in range(ti - 1, max(ti - 1 - JOIN_S // S, -1), -1) if read(q)[0] is not None), frozenset())} if adv else None      # ids: the players counted in it
         if cur: raw.append(cur)
         # a numbers difference is told once: stretches with the same side up and less than a moment's length (NUMBERS_MIN_S) between them are one situation (a player resurrected
         # and killed again; his marks, cope v Team 5:18 and 13:52: "same situation, a continuation"). It runs from the first to the last stretch that is a moment in its own right
@@ -4518,6 +4525,27 @@ class Moments:
             for x in g[1:]:
                 e["at"].update(x["at"])
                 e["ns"] += [None] * ((x["start"] - e["last"]) // S - 1) + x["ns"]; e["last"] = x["last"]; e["all"] |= x["all"]
+            # a count is told from the second it begins (R-488 leaves a short count out; it moves no start): the situation starts where the difference does, and
+            # where its first count is not told, the numbers, the players counted, the place and the reason are those of the first that is, with its own second
+            e["counts"] = self._counts_told(e)
+            # a death is told once: where the difference goes on at once as a stretch from kills, and no new death opens it, the death that closes this one is the one that
+            # makes it, and is told there (R-557; ohno v NwAy 12:00: 5 v 8 for the last 2 s, and 7 v 8 from kills from 12:12)
+            nx = next((q for q in raw if q["start"] == e["last"] + S and q["adv"] == e["adv"] and q["held"]), None)
+            if nx and not self._fallen(nx["was"], nx["at"][nx["start"]], nx["start"]): e["counts"] = self._counts_told(e, closes=False)
+            # R-1230 (R-431): an advantage that is only runners being away is the flag run's, with no numbers row of its own. The counts it opens with that are level
+            # with both teams' runners counted back are left to the flag run: where that is all of them it is not told (Men v hold 0:52), and otherwise it starts at the
+            # first that is not, if what is left is still a moment in its own right
+            k = next((i for i, c in enumerate(e["counts"]) if not self._runners_only(e, i)), None)
+            if k is None: continue
+            if k:
+                u0 = e["counts"][k]["from"]; i0 = (u0 - e["start"]) // S
+                e.update(start=u0, counts=e["counts"][k:], ns=e["ns"][i0:], was=next((e["at"][u] for u in sorted(e["at"], reverse=True) if u < u0), e["was"]), at={u: v for u, v in e["at"].items() if u >= u0})
+                f, _, _, now, _ = read(idx[u0])
+                e.update(place=(f["kind"], f["side"]), ids={tm: frozenset(a for a in f["ids"][tm] if a in now) for tm in self.st.teams}, all={a for u in e["at"] for tm in self.st.teams for a in F[u]["ids"][tm]},
+                         why=self._count_why(e, sorted(e["at"]))[0], clear=any(c["readings"] >= JOIN_S // S for c in e["counts"]))
+                if not good(e): continue
+            f, _, _, now, _ = read(idx[e["counts"][0]["from"]])
+            e["told_place"], e["told_ids"] = (f["kind"], f["side"]), {tm: frozenset(a for a in f["ids"][tm] if a in now) for tm in self.st.teams}
             eps.append(e)
         return eps
 
@@ -4589,19 +4617,159 @@ class Moments:
         k = {"pit": 4, "base": 3, "front door": 2, "back door": 2, "front footies": 1, "back footies": 1}.get(kind, 0)
         return k if side == own else -k
 
-    def _short_why(self, short, fight_ids, t):
+    def _dead(self, a, t):
+        """Dead at second t by the record: not alive there, and a death of his is recorded in that spell (or up to 2 s before it, the readings being a second
+        apart). A player who reads 0% health for a moment and lives has not died. After the result the record's deaths are the end's and are not kept, so
+        a player who is down then is dead."""
+        if getattr(self, "_down", None) is None: self._down = {}
+        if a not in self._down:
+            AL, v, on = self.AL[a], 0, set()
+            while v < len(AL):
+                if AL[v]: v += 1; continue
+                w = v
+                while w < len(AL) and not AL[w]: w += 1
+                if w > self.over or self.P[a][v] is None or any(v - 2 <= td < w for td in self.st.death_times.get(a, [])): on.update(range(v, w))
+                v = w
+            self._down[a] = on
+        return t in self._down[a]
+
+    def _running(self, a, tm, t):
+        """Is he his team's runner at second t: its flagger there by the stored fact (`flagger_seconds`: carrying, going back for a flag, or waiting for it at the
+        spawn), on a pickup that was a run; or walking back to his team from his cap (`walk_backs`, R-1231). Where he stands is not asked (a man who defends his pit
+        beside the flag spawn is no runner). One who goes off to a split or a defence after his cap is walking back no more, from the first reading that the
+        split's own reading counts him there (`_split_candidates`). Two at once may be."""
+        x = self.flagger_seconds()[tm].get(int(t), {}).get(a)
+        if x is not None: return self._no_run(a, x[1]) is None
+        w = next((w for w in self.walk_backs() if w["who"] == a and w["t0"] < t < w["t1"]), None)
+        return w is not None and not any((a, u) in (self._cands or {}) for u in range(w["t0"] + w["t0"] % SPLIT_STEP, int(t) + 1, SPLIT_STEP))
+
+    def walk_backs(self):
+        """The walk back of every runner from his cap (R-1231): [{"team", "who", "t0": the second the flag left his hand, "t1": the second he is back}]. He is back
+        when he is next counted in a fight (R-360, "seconds away from the fight"; counted as in the numbers, `visits`) with a team mate in it: a duel of his own is not being back (Book v Crew 21:34). It ends
+        too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`)."""
+        if getattr(self, "_wbk", None) is not None: return self._wbk
+        out, last = [], min(int(self.over), self.T)
+        times, inn = list(range(0, self.T + 1, SPLIT_STEP)), {}
+        def counted(a):
+            if a not in inn:
+                tm = self.m.team(a)
+                at = [next((g for g in self.fights(t) if g["n"][tm] > 1 and g["n"][3 - tm] and a in g["ids"][tm]), None) for t in times]      # with a team mate in it: a duel of his own is not his team's fight
+                inn[a] = self.visits(times, [g is not None for g in at], [g is not None and self.engaged_in(a, g["ids"][1] | g["ids"][2], t) for g, t in zip(at, times)], self.st.death_times.get(a, []))
+            return inn[a]
+        for L in self.flag_lives():
+            if L["how"] != "captured": continue
+            c = L["carries"][-1]; a, t0 = c[0], int(self.carry_to(c, [L]))
+            if t0 < 0 or t0 >= last or self._no_run(a, c[1]) is not None: continue
+            ends = [last] + [int(td) for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [int(p) for p in self.pick.get(a, ()) if p > t0] + [t for t, v in zip(times, counted(a)) if v and t > t0][:1]
+            if min(ends) > t0: out.append({"team": L["team"], "who": a, "t0": t0, "t1": min(ends)})
+        self._wbk = out
+        return out
+
+    def _short_because(self, short, fight_ids, t):
         """Why the side that is down on numbers in a fight is short at second t: its players not counted in the fight, by where they are (dead, running
-        a flag, on their way, split elsewhere), and the reason the difference is told with (the most of them, kills first). One reading for the
-        scenario of a numbers play and for where a stretch from kills starts (`_numbers`)."""
+        a flag, on their way, split elsewhere)."""
         why = collections.Counter()
         for a in self.st.players[short]:
             if a in fight_ids: continue
-            if not self.AL[a][t]: why["kills"] += 1
-            elif self.carrying(a, t) or any(r["a"] == a and self._went_to_run(r) - 5 <= t <= r["pickup"] + 60 for r in self.run_starts()) or d(self.P[a][t], self.spawn[short]) < SPAWN_R: why["runner away"] += 1
+            if self._dead(a, t): why["kills"] += 1
+            elif self._running(a, short, t): why["runner away"] += 1
             elif self._deep(a, t - t % SPLIT_STEP) is None and self.moving(a, t): why["on the way"] += 1                 # R-488: in neither fight, changing position (walking back from the base res, crossing the map)
             else: why["split elsewhere"] += 1
-        src = "wipe" if len(fight_ids) <= 2 and why["kills"] >= 5 else max(("kills", "runner away", "split elsewhere", "on the way"), key=lambda k: (why[k], k == "kills", k == "runner away", k == "split elsewhere"))
-        return why, src
+        return why
+
+    def _short_why(self, short, fight_ids, t):
+        """`_short_because` at one second, with the reason that is the most of them, kills first: where a stretch from kills starts (`_numbers`). What a row is told
+        with is read over each count's seconds instead (`_count_why`)."""
+        why = self._short_because(short, fight_ids, t)
+        return why, "wipe" if len(fight_ids) <= 2 and why["kills"] >= 5 else max(("kills", "runner away", "split elsewhere", "on the way"), key=lambda k: (why[k], k == "kills", k == "runner away", k == "split elsewhere"))
+
+    def _count_why(self, e, at, n=None, death=False, opens=False):
+        """Why the short side is short over one count of a numbers difference, told with the numbers `n` and standing for the seconds `at`: (the reason, the
+        players away for each reason on an average reading, whether its runners are the whole difference). The reason is read where the numbers were `n`: a short
+        count that is not told, and that this one stands through, says nothing of why this one was (Dz v Team 6:28, "from kills": 7 v 6 a player dead, then 7 v 5
+        and 7 v 4 as others left). A count made by the death of one of its own is from kills (hook v hold 20:00: "it's a 5v6
+        fight where hook takes 5 deaths"). Any other has the reason that kept the most of its players away for the longest, over every one of
+        those readings. A runner's absence is the flag decision's (R-431): he is the reason only where the side's runners are the whole difference, that is where, counted
+        back in, it is not short for most of those readings (or where nobody else is away), and as many of its players run as are split or on their way; a
+        player dead beside him is a kill's. A wipe is how a stretch opens (`opens`), not a count inside it."""
+        foe, tot, wiped, level, own = 3 - e["adv"], collections.Counter(), 0, 0, 0
+        for u in at:
+            ids = frozenset(a for a in e["at"][u] if self.m.team(a) == foe)
+            why = self._short_because(foe, ids, u)
+            if n is None or n[foe - 1] == len(ids) and sum(n) == len(e["at"][u]): tot.update(why); own += 1
+            wiped += len(ids) <= 2 and why["kills"] >= 5
+            level += len(e["at"][u]) - 2 * len(ids) <= why["runner away"]
+        runners = level * 2 > len(at)
+        whole = {k: int(v / own + 0.5) for k, v in tot.items()}      # in players: one reading more or fewer of a man does not turn a runner and a split, one each, into the other
+        rest = [k for k in ("kills", "split elsewhere", "on the way") if tot[k]]
+        if opens and wiped * 2 > len(at): src = "wipe"
+        elif death: src = "kills"
+        elif not rest or (runners and whole["runner away"] >= max(whole[k] for k in rest) and whole["runner away"] > whole.get("kills", 0)): src = "runner away"
+        else: src = max(rest, key=lambda k: (tot[k], k == "kills", k == "split elsewhere"))
+        return src, {k: v for k, v in whole.items() if v}, runners and not death
+
+    def _runners_only(self, e, i):
+        """Is count `i` of a numbers difference only runners being away (R-1230, R-431): with both teams' runners counted back the side up is up no more, for most
+        of the count's readings (the "most" of `_count_why`), read where the numbers were the count's own."""
+        c, end = e["counts"][i], e["counts"][i + 1]["from"] if i + 1 < len(e["counts"]) else e["last"] + 1
+        rows = []
+        for u, ids in e["at"].items():
+            if not c["from"] <= u < end: continue
+            n = {tm: sum(1 for a in ids if self.m.team(a) == tm) for tm in self.st.teams}
+            back = {tm: n[tm] + self._short_because(tm, ids, u)["runner away"] for tm in n}
+            rows.append(((n[1], n[2]) == tuple(c["n"]), back[e["adv"]] <= back[3 - e["adv"]]))
+        own = [lev for same, lev in rows if same] or [lev for _, lev in rows]
+        return sum(own) * 2 > len(own)
+
+    def _fallen(self, was, now, u):
+        """The sides whose number fell at reading `u`, from the players counted before (`was`) to those counted now, by the death of a player counted there."""
+        size = lambda ids, tm: sum(1 for a in ids if self.m.team(a) == tm)
+        return {self.m.team(a) for a in was - now if self._dead(a, u) and size(now, self.m.team(a)) < size(was, self.m.team(a))}
+
+    def _counts_told(self, e, closes=True):
+        """The numbers a stretch is told with (`_numbers`), in order: {"n": the count, team 1 first, "from": the second it begins, "readings": how many it has,
+        "death": made by a death, "why": why the short side is short over its seconds, "because" and "runners": `_count_why`}. Numbers are read fluidly (R-488): a
+        count that lasts under JOIN_S because players come and go is not told ("the team that is up for 3 s doesn't have time to do anything with that player
+        advantage anyway"); the numbers before it stand through it, and the first count, with none before it, is left out with its second. A count made by a death
+        is told however short it is ("Numbers from a kill are untouched", R-585): since the fight's reading before it, a player counted there, on a side whose
+        number fell, has died (by the record, `_dead`). A stretch that opens on a wipe opens with the wipe's count, the one it had for longest while the side was
+        wiped: the players up who come and go over a wiped team are no other numbers.
+        With `closes` off, a death that makes the last count is told by the stretch after this one, and not here.
+        Sets e["clear"]: a count that held JOIN_S is in it (numbers that never did gave nobody anything to decide)."""
+        runs, was, foe = [], e["was"], 3 - e["adv"]
+        for i, c in enumerate(e["ns"]):
+            if c is None: continue                       # a level reading inside the stretch (shorter than a moment)
+            u = e["start"] + i * SPLIT_STEP; now = e["at"][u]
+            if runs and runs[-1]["n"] == c: runs[-1]["at"].append(u)
+            else:
+                fell = self._fallen(was, now, u)
+                runs.append({"n": c, "from": u, "at": [u], "death": bool(fell), "own": foe in fell})
+            was = now
+        lasting = JOIN_S // SPLIT_STEP
+        if not closes and len(runs[-1]["at"]) < lasting: runs[-1].update(death=False, own=False)
+        e["clear"] = any(len(r["at"]) >= lasting for r in runs)
+        opens = 0                                        # the counts the stretch opens with while the short side is wiped
+        while opens < len(runs) and self._count_why(e, runs[opens]["at"], opens=True)[0] == "wipe": opens += 1
+        if opens:
+            k = max(range(opens), key=lambda i: len(runs[i]["at"]))
+            runs[:opens] = [dict(runs[k], at=[u for r in runs[k:opens] for u in r["at"]], wipe=True)]
+        while len(runs) > 1:
+            short = [i for i, r in enumerate(runs) if len(r["at"]) < lasting and not r["death"] and not r.get("wipe")]
+            if not short: break
+            i = min(short, key=lambda i: len(runs[i]["at"]))
+            if i: runs[i - 1]["at"] += runs[i]["at"]
+            del runs[i]
+            k = 0
+            while k + 1 < len(runs):
+                if runs[k]["n"] == runs[k + 1]["n"]: runs[k]["at"] += runs[k + 1]["at"]; del runs[k + 1]
+                else: k += 1
+        out = []
+        for r in runs:
+            src, because, runners = self._count_why(e, r["at"], r["n"], r["own"], bool(r.get("wipe")))
+            if src == "kills" and not r["own"] and out and out[-1]["why"] == "wipe": src = "wipe"      # no new death made it: the same wipe
+            out.append({"n": r["n"], "from": r["from"], "readings": len(r["at"]), "death": r["death"], "why": src, "because": because, "runners": runners})
+        e["why"] = self._count_why(e, sorted(e["at"]))[0]      # ... and over the whole difference
+        return out
 
     def scenario(self, x, s):
         fam, tm, t, foe = x["family"], x["tm"], x["t"], 3 - x["tm"]
@@ -4628,38 +4796,19 @@ class Moments:
                     "label": head + "; " + ({"home": f"{len(home)} at home", "empty": "nobody is home"}[hk]),
                     "parts": {"size": n, "home": len(home), "split_has_monk": healer, "split": [self.m.roles[a] for a in ids], "way": g.get("way"), "grows": grow}}
         e, side = x["refs"][0], x["triggers"][0]
-        short = tm if side == "down" else foe
-        fight_ids = e["ids"][short]
-        why, src = self._short_why(short, fight_ids, t)
-        runs = []                                        # the numbers it starts with (the first held two readings or more), and each change after that (R-446: numbers that change are told)
-        for i_, c in enumerate(e["ns"]):
-            if c is None: continue                       # a level reading inside the stretch (shorter than a moment)
-            if runs and runs[-1][0] == c: runs[-1][2] += 1
-            else: runs.append([c, e["start"] + i_ * SPLIT_STEP, 1])
-        # numbers are read fluidly (R-488): the numbers a stretch is told with are the first that lasted JOIN_S (else those it had for longest), and a change is told
-        # only if it lasted JOIN_S too ("the team that is up for 3 s doesn't have time to do anything with that player advantage anyway"), and not when the
-        # numbers come back to what was last told
-        lasting = JOIN_S // SPLIT_STEP
-        clear = any(r[2] >= lasting for r in runs)                         # numbers that never held JOIN_S gave nobody anything to decide
-        while len(runs) > 1:                                               # a stretch shorter than that is not told: the numbers before it stand through it (a 3 s dip inside a 4 v 4 is a 4 v 4)
-            i = min(range(len(runs)), key=lambda i: runs[i][2])
-            if runs[i][2] >= lasting: break
-            if i: runs[i - 1][2] += runs[i][2]; del runs[i]
-            else: runs[1][1], runs[1][2] = runs[0][1], runs[1][2] + runs[0][2]; del runs[0]
-            k_ = 0
-            while k_ + 1 < len(runs):
-                if runs[k_][0] == runs[k_ + 1][0]: runs[k_][2] += runs[k_ + 1][2]; del runs[k_ + 1]
-                else: k_ += 1
-        held = runs
+        told = e["counts"]                               # the numbers it is told with and each change after that, each with its own second and its own reason (`_counts_told`)
+        src = told[0]["why"]                             # the call and its job are made at the first
         own = lambda c: c if tm == 1 else c[::-1]
-        n = own(held[0][0])
-        told = [held[0]]
-        for r_ in held[1:]:
-            if r_[0] != told[-1][0]: told.append(r_)
-        then = "".join(f"; then {own(c)[0]} v {own(c)[1]} from {int(u) // 60}:{int(u) % 60:02d}" for c, u, k_ in told[1:])
-        words = {"kills": "kills", "runner away": "a runner away", "split elsewhere": "players split elsewhere", "wipe": "a wipe", "on the way": "players on their way to it (in neither fight)"}[src]
-        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight ({n[0]} v {n[1]}, {self.place_words(*e['place'])}{then}), from {words}",
-                "parts": {"side": side, "source": src, "numbers": f"{n[0]}v{n[1]}", "short_because": dict(why), "place": self.place_words(*e["place"]), "step": self._ladder(tm, *e["place"]), "clear": clear}}
+        n = own(told[0]["n"])
+        since = (f", from {int(told[0]['from']) // 60}:{int(told[0]['from']) % 60:02d}" if told[0]["from"] > e["start"] else "")      # the first count's own second, where the difference began with a count that is not told
+        words = {"kills": "kills", "runner away": "a runner away", "split elsewhere": "players split elsewhere", "wipe": "a wipe", "on the way": "players on their way to it (in neither fight)"}
+        say = f"({n[0]} v {n[1]}, {self.place_words(*e['told_place'])}{since}"
+        for i, r in enumerate(told[1:]):                 # the reason is said once for the counts in a row that share it (hold v Men 6:28: two minutes short with players away, then two deaths)
+            then = f"{own(r['n'])[0]} v {own(r['n'])[1]} from {int(r['from']) // 60}:{int(r['from']) % 60:02d}"
+            say += f"; then {then}" if r["why"] == told[i]["why"] else f"), from {words[told[i]['why']]}; then ({then}"
+        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight {say}), from {words[told[-1]['why']]}",
+                "parts": {"side": side, "source": src, "numbers": f"{n[0]}v{n[1]}", "short_because": told[0]["because"], "place": self.place_words(*e["told_place"]), "step": self._ladder(tm, *e["told_place"]), "clear": e["clear"],
+                          "runners": all(r["runners"] for r in told), "source_whole": e["why"], "counts": [dict(r, n=list(own(r["n"]))) for r in told]}}
 
     # ---- 2.6 the call, read from the records in the window after the trigger (never from damage or deaths)
     def _runners(self, tm, t):
@@ -5345,7 +5494,7 @@ def match_records(rid):
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
     EXTRA[rid]["npc_balls"] = execution.npc_balls(EX_)       # round 11, item 4 (R-1200): every stretch of a Dervish's swings on knights and footmen in the match, once each, those on no play among them (a play's record holds its own, clipped to it); nothing reads it
     EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
-    EXTRA[rid]["flagger"] = M.flagger_stretches()   # round 12, job M1: who each team's flagger is, by the second; a stored fact, nothing reads it
+    EXTRA[rid]["flagger"] = M.flagger_stretches()   # round 12, job M1: who each team's flagger is, by the second; a stored fact (the numbers read its seconds: `_running`)
     EXTRA[rid]["split_left"] = jobs.split_left(M)   # round 11 (R-1193, R-1092): when each told split left, how it ended, and who was still after it; nothing reads it
     EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
     EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
