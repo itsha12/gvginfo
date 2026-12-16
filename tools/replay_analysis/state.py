@@ -45,11 +45,13 @@ class MapGeo:
 
     def _by_labels(self):
         """Which archers are pit archers, from Denning's hall labels where the hall has them: every archer he has placed
-        is a point, and the pit is an area he drew, so an archer seen in the replay is the nearest archer he placed on
-        its side (each label taken once, nearest pairs first), and it is a pit archer when that label lies in the pit.
+        is a point, and the pit is an area he drew, and it is a pit archer when its label lies in the pit. Which label is
+        whose is the game's own number of the archer, the same in every match on a hall (`Hall.archer_posts`), so an outer
+        archer never takes an unseen pit archer's label (BcS v hook 17:21: hit 5,700 from the Lord, told a pit archer). An
+        archer whose number has not been met on the hall is the nearest label left (nearest pairs first).
         A position estimated from where its attackers stood can be a bow shot out, which put base archers inside the
         3,000 of the Lord (his marks, cope v Team 7:56 and hook v hold 16:28: K2 A2 B1 where this read A1 and A0)."""
-        from hallmap import Hall, in_poly
+        from hallmap import Hall, in_poly, npc_number
         hall = Hall.get(self.map_id)
         sides = hall.team_sides(self.base) if hall else {}
         for tm, side in sides.items():
@@ -57,13 +59,18 @@ class MapGeo:
             labs = [(p, any(in_poly(p[0], p[1], q) for q in pits)) for p in hall.npc[side]["Archer"]]
             if not pits or not any(pit for _, pit in labs): continue           # no pit drawn, or no archer placed in it: the estimate stands
             seen = [a for a, v in self.npcs.items() if v["team"] == tm and v["kind"] == "archer" and v["pos"] is not None]
+            posts, took_a, took_i = hall.archer_posts(side), set(), set()
+            for a, v in self.npcs.items():
+                n = npc_number(self.m.A[a]) if v["team"] == tm and v["kind"] == "archer" else None
+                if n not in posts: continue
+                i = next((i for i, (p, _) in enumerate(labs) if p == posts[n]), None)      # None: he has no label on the hall (an outer archer more than was placed)
+                took_a.add(a); took_i.add(i); v["pit"] = i is not None and labs[i][1]; v["label"] = posts[n]
             # how far an archer is from a label is read from where its attackers stood at each hit (the middle of those distances), not from the one estimated position:
             # that position is pulled a quarter of the way to the base, which put an archer killed at RACK's front door on Nomad's Isle nearer a label it was never hit
             # from, left its own label to another archer, and so made it a pit archer 2,700 from anyone who hit it (his marks, Men v RACK 6:00 to 8:24: "both archers
             # are alive")
             far = lambda a, p: statistics.median(d(q, p) for q in self.npcs[a]["hits"]) if self.npcs[a].get("hits") else d(self.npcs[a]["pos"], p)
             pairs = sorted((far(a, p), a, i) for a in seen for i, (p, _) in enumerate(labs))
-            took_a, took_i = set(), set()
             for dist, a, i in pairs:
                 if a in took_a or i in took_i: continue
                 took_a.add(a); took_i.add(i)
