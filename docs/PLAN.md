@@ -111,17 +111,20 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
    solo split and its defender. A new one when it changes: a split of several leaves, a collapse, a wipe and base res, the Lord
    push. Small split fights are stored and shown only where something happened. With it the terms it was fought on, the dying player's
    own play and all three kinds of kill attempt. In stages:
-   - *A count first, before any build*, no play moved: these fights on the 82 games, read from the plays already told with no new
-     threshold (R-465): how many a game, how long, how many with no death. His tests (R-1204) hold or fail by name and by end:
-     옷옷옷옷 v cope 0:20 until cope falls back, one fight (https://tolkano.com/match/1792002004584965); cope v hold 0:28
-     (https://tolkano.com/match/1792529820170126; cope falls back about 3:04, hold engages the footmen about 3:34); NwAy v Men 20:48
-     (https://tolkano.com/match/1789804082744405; until Men's Ritualist runs the flag); Crew v cope 3:41
-     (https://tolkano.com/match/1792005815733364; not a stay, R-1208); each an 8 v 8. If it fails them, it is said, not tuned.
-   - *The ten parts stored as events* with their second and player, one session a file, so any stretch is a sum. A part with too
+   - *The count is done* (15 December, batch read 25; notes `r12-fights-count-3.md`): his stated test, a death answered by a res does not
+     end a fight (R-1204), holds. It failed on ends he never gave (the four stretches are the engine's own even rows, so they cannot
+     test a fight's edge) and on two cuts not on his list (the flag game starting, a base res with no wipe). So no fight is stored and
+     no fourth reading of its edge is built. Stored instead: the ten parts; who stands with whom each second and why the others are
+     away; and the marks a cut could be made at, his four (a split of several leaves, a collapse, a wipe and base res, the Lord push).
+     Falling back is a mark, not a cut: "keeps falling back, but other than that, it's a straight up 8v8". The default cut is his four
+     only, untested; it is tested when the report opens, on about twenty stretches he has never been asked about, put to him with no cut shown.
+   - *To count, then build:* a wipe as a stored fact (nobody of a team alive; today 4 of 5 are missed); the seconds a runner is truly
+     away, in place of the flag run's window, wherever a reading asks whether somebody is out running.
+   - *The ten parts stored as events* with their second, their player and the linked group he is in that second, one session a file, so any stretch is a sum. A part with too
      little in a short fight is told as events, not a rate. Where a fight is cut is the report's setting.
    - *Damage prevented by the second* (he needs it over each fight): first whether gvg.report gives it by event or time; if not, our
      estimate from the replay (the prot on the target, the hit that landed), checked against gvg.report's match totals and its
-     recaps (R-707).
+     recaps (R-707). A blocked attack counts as what that player's attack usually hits for, its 36 kept beside it (R-1215).
    - *The usual of the top third of players* by bar, by category of build faced where that matters, after every part is stored.
    Out: the runner's half of positioning. Left for now: R-1197's list.
 7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181). It replaces the last minutes' view and the 50 Lord lines in 31 games.
@@ -136,6 +139,32 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
      p4-10, p4-11 and p4-12 to the play for 28:00; f1-d492-63, p4-4 and p4-8 get new checks from R-1187.
 8. **The price fit's preparation**, so round 13 is the fit itself: DIRECTION's "for the next fit" lists (the faults,
    the inputs to try, the price's parts by rule), each row's Usual and Faults joining after the fit (R-1171).
+
+*Round 12, the order of what moves plays* (batch read 26, 15 December; one piece at a time, R-1070; items g, h and o below sit under it):
+- **A2, the numbers mend, lands first** (`r12-numbers-second` 6bcbc27f; not landed as it stands): each told count carries its own reason, read over
+  that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
+- **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
+- **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
+  collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the
+  NPCs to hold the pit (R-1224: that is what tells them apart). S2 is held and read again against this. After the push on the flagger.
+- **A push or a split (R-1216), in place of S1a, S1b, K1 and K2 as they were set out.** S1a, the cut by place, failed and stopped (`r12-divide-count.md`): it was one more rule for a main
+  team's name, tested on marks he says call some pushes splits. No further form of that rule is built. The next read starts from R-1216: what a group is doing (pushing along the flag path,
+  or sent for NPCs or kills), with no main team needed. Fable first sorts his marked front-door rows against R-1216; only those it cannot sort go to him, on a page. He sees one
+  table against his marks, set 7 and his rulings before any build. The table (15 Dec) failed as
+  two one-second triggers: one back-door control row of 20 read as a push, and NwAy v hook 0:16 turned in both. No form of it is tuned. The unit is a whole visit, read
+  by its way in, where it stood and what it threatens (the run, the pit, the players in front of it). His marks on Situations set 9 decide: **they confirm it** (marked
+  15 Dec, R-1219): what is built is a push on the flagger against the rest (split or main team pushing for NPCs, not told apart further), over each visit. Set 9 holds only two pure
+  pushes on a flagger in 18, so calling everything a split would pass 15. The engine today tells all 14 plain splits as splits
+  (firm Classic rows now) and fails only the pushes on a flagger, which it calls splits; the build is that one mend and moves nothing else: thirteen more plays near a flagger are marked (set 10, R-1220): the engine has 3 right,
+  5 in part, 5 wrong, nearly all a push told as a split. The build's test is first on all 31 marks: front door, their flag in play, until it goes for the pit NPCs, from inside or at range (R-1221). With it goes an engine
+  fault he found (BcS v hook 17:32): some outer archers are read as pit archers and the other way round, as each archer takes the nearest free label however far off it is (notes, `push-flagger-build-brief.md`). Who is on a split and who defends it come after. What the defence owes each kind is R-1218: none sent back for the pit NPCs against a push on the flagger. hold v Dz 18:04 (Dz's five by the back door, untold) stays its test.
+- **Stored facts, joined on `r12-join-facts`, moving no play:** damage prevented; interrupts, cleans, reses; spikes, damage, healing, energy; Lord push facts; the
+  added splits' ways; a flag in hand. Changes first: Weakness goes to "clean, other" (R-1197's list is the list); a flag in hand is cut where its reason changes and
+  gains "in his team's fight"; Lord damage in the 30 s after a play is kept apart and never added; the team's turn is the clock (R-508; answers item n).
+- **The Mesmers' names:** the naming looks for "Dash" and the record says "Dash PvP", so two Mesmers are swapped in 10 of the 82 games; the mend renames 45 players
+  in 30 games and goes with the next piece that moves plays.
+- **The price fit's preparation** runs beside it and moves no play (`r13-fit-build` bf7cb4f6; the read's section 7): a plain error is mended even where the score is only
+  "no better", both fits scored on the same readings, those before the result.
 
 *Round 12, left from round 11* (counted or found, not built; notes `r12-from-r11.md`). Each is counted on the 82 first. Parts of
 round 11 not done:
@@ -159,7 +188,7 @@ Found on the way:
   fight a player is in once he stops trading (R-519); the tests are in `batch-read-23.md` s3. Same game 4:56: the collapse he marked is told with
   nobody named, since R-488's 12 s has the Prot already there: on his marking page. With it Men v Apes 1:52
   (https://tolkano.com/match/1793999153370610), four of Apes he marked as a collapse: told as a collapse by three (Mesmer, Prot, 7 Monk), the
-  Dervish as joining because he was home a few seconds before them ("a player already home joins" is Claude's reading). Both are in Situations set 8.
+  Dervish as joining because he was home a few seconds before them ("a player already home joins" is Claude's reading). Both wait for the collapse or join build (R-1222, R-1224); set 8 was dropped unmarked.
 - **h. 49 rows he marked right had drifted before round 11** (`r11-unchecked-rows.md` s7): sorted, then mended. The 245 rows he
   marked right that carry no check get one, in his words, never by a script.
 - **i. Two pushes told wrong:** Book v hdm 3:18 "pushed by 8" (R-401, https://tolkano.com/match/1795208410997439); chic v meow 5:46 to
@@ -172,7 +201,9 @@ Found on the way:
   teleporter step missed (옷옷옷옷 v RACK 8:15, https://tolkano.com/match/1792262302849712); 22 stored split starts at the players' own door.
 - **n. When a split left:** whose turn starts the clock (the last defender's, as built, or the team's) is settled before anything
   reads it.
-- **o. RJT v RACK 7:26 and 11:54:** he marked both the split and the player-down play right; only the split is told now. Asked on his marking page.
+- **o. RJT v RACK 7:26 and 11:54:** he marked both the split and the player-down play right; only the split is told now. Set 8, which asked it, was dropped
+  unmarked (his word, 15 December: "do it again after the next engine build"). The new set then asks this, and one fight or two (OG v Dz 2:30, Men v Apes 5:10),
+  if still unclear, beside what the build changed.
 
 *Round 13, the price.*
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.
@@ -189,7 +220,8 @@ Found on the way:
     while their boosts land, a held team's flag) in the blind set. With them, hypotheses for doors and flag paths
     (which door or way a run, a split or a collapse takes, and Druid's, Jade's and Imperial's flag-run choices, R-1196,
     R-1198), tested on the held-out set (his word, 14 Dec: "when it comes to hypotheses, we need some for doors and
-    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207). With them, his own review
+    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207). With them, pushes and splits by what the other team does about them (R-1218):
+    sending players back against a push on the flagger; a back-door split that pulls back when a flagger comes home. With them, his own review
     of the tested results: the wrong, the not tested and the too few to tell (R-1162's note; his word, 15 Dec: "I will
     review the tested results with the new hypotheses").
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
