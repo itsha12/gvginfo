@@ -1,7 +1,8 @@
 """Which way a player went between the middle and a base, and a split's way in and back (round 11, item 3, build 2). A stored record only: no play reads
 it (R-496). It identifies ways; whether one way is better than another is round 14's (PLAN 8 item 13).
 
-    split_ways(M, x) -> the `ways` field of a "split" decision (`decisions.record`), x a split record of `Moments.attempts`
+    split_ways(M, x) -> the `ways` field of a "split" decision (`decisions.record`), x a split record of `Moments.attempts` (or of a split told from the
+                             two-groups record, `addedsplits.record`, with the team's other splits given in `others`)
     walk(M, a, t0, t1) -> what one player's walk between two seconds went by: used for both directions and testable on any walk
     run_ways(M, tm, legs, taken_by, taken_at, capper, end, back_at) -> the `ways` field of a "flag run" decision (item 3, build 1): the door out and back, and the
                              way on the three halls with a choice
@@ -25,8 +26,9 @@ How a walk is read (Claude, batch read 18 section 8; no cut is set, R-465):
                         door" distance, is "along it"). Not the length walked: a player pacing between his front door and the stand walks most of a
                         route's length and goes nowhere by it. One who turns round on it has not passed it (Men v hold 6:11, the Dervish: on the route to
                         0.6 of it, back, and in by the front door; 5:18, the Hammer: end to end). The share of the route he came along is stored for every walk
-  a teleporter          one second's step of more than GROUND_JUMP that lands at a drawn teleporter's way out (HOP_END) from within a second's reach
-                        of its way in (GROUND_JUMP: he is read a second before he steps on it);
+  a teleporter          one second's step of more than GROUND_JUMP that lands at a drawn teleporter's way out (HOP_END), from nearer its way in than its way
+                        out (`_hop`): a player who lands at a way out by a jump no walk could make has used it, wherever the reading before put him (batch
+                        read 23 s5; 옷옷옷옷 v RACK 8:15, read 1,395 short of it). A track catching up on a player walking to the way out comes from its own side;
                         a step the other way through a one-way one is not a teleporter, and stays in `jumps_not_read`. On Isle of Solitude it only takes a player
                         out of a base (R-309): his own as he splits, or theirs as he goes back
   the stand areas       he stood at the flag stand or in the greater stand area on the walk
@@ -75,6 +77,14 @@ def _opposite(g, h):
     return d(gi, ho) < d(gi, hi) and d(go, hi) < d(go, ho)
 
 
+def _hop(M, a, v, p, q):
+    """The drawn teleporter that took player a from p to q in the second before v, or None: he lands at its way out, and was nearer its way in than its way out.
+    One read farther from its way in than a second's reach went by Shadow of Haste where that took him there (R-456; Men's Monk 4, 옷옷옷옷 v Men 5:03)."""
+    if d(p, q) <= GROUND_JUMP: return None
+    L = [h for h in M.hall.hops if d(q, mid(h[1])) <= HOP_END and (d(p, mid(h[0])) <= GROUND_JUMP or d(p, mid(h[0])) < d(p, mid(h[1])) and _step(M, a, v) != HASTE)]
+    return min(L, key=lambda h: d(p, mid(h[0])), default=None)
+
+
 def walk(M, a, t0, t1):
     """Player a's walk from second t0 to t1: {"routes": each collapse route he came along at all, its share covered and whether he passed it, with the
     seconds at its two ends each time; "teleporters": each hop, `way` False where he came straight back; "stand_areas": the first second there, else None; "jumps_not_read": steps over GROUND_JUMP at no teleporter}."""
@@ -103,7 +113,7 @@ def walk(M, a, t0, t1):
     tele, lost = [], []
     for (u, p), (v, q) in zip(S, S[1:]):
         if v - u != 1 or d(p, q) <= GROUND_JUMP: continue
-        hop = next((h for h in H.hops if d(p, mid(h[0])) <= GROUND_JUMP and d(q, mid(h[1])) <= HOP_END), None)
+        hop = _hop(M, a, v, p, q)
         if hop is None: lost.append(v)
         else: tele.append((v, hop))
     stand = next((u for u in range(t0, t1 + 1) if u % SPLIT_STEP == 0 and M.AL[a][u] and M.P[a][u] and M.place_at(a, u)[0] in ("stand", "greater stand")), None)
@@ -211,7 +221,7 @@ def _way_back(M, x, a, y, nxt, own_side):
     return dict(out, t1=int(end), how=how, on_their_ground=M.AL[a][end] and M._deep(a, end) is not None, own_door=door, out_by=foe_door, way=_words(([f"out by their {foe_door}"] if foe_door else []) + _by(M, w), "own " + door if door else None), **w)
 
 
-def split_ways(M, x):
+def split_ways(M, x, others=None):
     """A split's ways: {"way_in": the one way of the players who set out on it, None where they differ (`way_in_why`), "door_in" the same for the door;
     "in": every player on it, each his own (`founder` False: he came later, to add to the split, R-1195); "back": each player's way back to his main team;
     "way_back": the one way of those who walked back to it, None where they differ or nobody did; "door_matters"}."""
@@ -221,8 +231,11 @@ def split_ways(M, x):
     inn, back = [], []
     for a, y in zip(x["ids"], x["members"]):
         inn.append(dict(_way_in(M, a, y, x["t1"], foe), founder=y["from"] <= x["t_in"] + JOIN_S))      # the players who set out on it, as `attempts` reads its door
-        nxt = min((int(z["start"]) for o in M.attempts() if o["kind"] == "split" and o["tm"] == tm and o is not x and a in o["ids"] and o["t_in"] > x["t_in"]
+        nxt = min((int(z["start"]) for o in (M.attempts() if others is None else others) if o["kind"] == "split" and o["tm"] == tm and o is not x and a in o["ids"] and o["t_in"] > x["t_in"]
                    for b, z in zip(o["ids"], o["members"]) if b == a and z["from"] > y["to"]), default=None)
+        if others is not None:                            # he may go on to a split of his team that was already running: from the second after this one that it has him
+            on = [y["to"] + 1 for o in others if o["kind"] == "split" and o["tm"] == tm and o is not x for b, z in zip(o["ids"], o["members"]) if b == a and z["from"] <= y["to"] < z["to"]]
+            nxt = min(on + ([nxt] if nxt is not None else []), default=None)
         back.append(_way_back(M, x, a, y, nxt, own))
     F = [r for r in inn if r["founder"]]
     if not F:                                             # `attempts`' own fallback: a split nobody is on at its told second is all its players'
@@ -335,8 +348,7 @@ def _jumps(M, S):
     out = {}
     for x, y in zip(S, S[1:]):
         if x[1] != y[1] or y[0] - x[0] != 1 or d(x[2], y[2]) <= GROUND_JUMP: continue
-        tele = any(d(x[2], mid(h[0])) <= GROUND_JUMP and d(y[2], mid(h[1])) <= HOP_END for h in M.hall.hops)
-        out[y[0]] = "by a teleporter" if tele else _step(M, y[1], y[0])
+        out[y[0]] = "by a teleporter" if _hop(M, y[1], y[0], x[2], y[2]) else _step(M, y[1], y[0])
     return out
 
 
@@ -369,7 +381,7 @@ def _crossings(M, S):
             i = k + 1
     for x, y in zip(S, S[1:]):
         if x[1] == y[1] and y[0] - x[0] == 1 and d(x[2], y[2]) > GROUND_JUMP:
-            if any(d(x[2], mid(h[0])) <= GROUND_JUMP and d(y[2], mid(h[1])) <= HOP_END for h in H.hops): out.append((y[0], 1 if d(y[2], H.stand) < d(x[2], H.stand) else -1, "portal"))
+            if _hop(M, y[1], y[0], x[2], y[2]): out.append((y[0], 1 if d(y[2], H.stand) < d(x[2], H.stand) else -1, "portal"))
     return sorted(out)
 
 
@@ -478,6 +490,27 @@ def _run_home(M, tm, a, t0):
         if why: out["way_why"] = why
     if hid in NO_DOOR: out.update(door=None, door_why=NO_DOOR[hid])
     return out
+
+
+def taken_out(M, tm, carries):
+    """Who took the flag out of his own base and pit while neither part-running nor holding it at home, and when (R-535): (player, second), or (None, None).
+    `carries`: [(carrier, from, to)], the flag's serious carries in their order, each to its end (`Moments.carry_end`)."""
+    own, S = M.st.side.get(tm), SPLIT_STEP
+    for a, t0, t1 in carries:
+        for v in range(max(int(t0), 0) // S * S, min(int(t1), M.T) + 1, S):
+            if not (M.AL[a][v] and M.P[a][v]): continue
+            k, s = M.place_at(a, v)
+            if not (s == own and k in INSIDE) and not M.part_run_at(a, v) and not M.held_at(a, v): return a, v
+    return None, None
+
+
+def run_door(M, L):
+    """The own door a flag went out by, for a reader that holds the flag's life and no record of decisions (`story.py`): `run_ways`' own reading, from the
+    same legs. None where no door is read."""
+    C = sorted(((j, c) for j, c in enumerate(L["carries"]) if c[0] in L["serious"]), key=lambda x: x[1][1])
+    legs = [{"carrier": c[0], "from": round(c[1], 1), "to": round(M.carry_end(L, j)[0], 1)} for j, c in C]
+    by, at = taken_out(M, L["team"], [(c[0], c[1], g["to"]) for (_, c), g in zip(C, legs)])
+    return _run_out(M, L["team"], legs, by, at, L["end"])["door"]
 
 
 def run_ways(M, tm, legs, taken_by, taken_at, capper, end, back_at):

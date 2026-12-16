@@ -152,6 +152,11 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
 - **Monk casting efficiency** (`casting.py`, R-689): useful healing and prevention per energy spent, against the same
   monk role; a backline monk is told by his bar (`common.monk_kind`, R-698).
 - **NPC damage by bar** (`npcpower.py`, R-433): how fast a group of given classes of bar kills each kind of NPC.
+- **A fight's parts, stored as events and read by no play** (R-1197, R-1213, R-496; ENGINE_NOTES 65 to 67): damage prevented hit by hit
+  (`prevented.py`; a block at what that attack usually hits for times its odds of being a block, R-1215); interrupts, shutdown, cleans and reses
+  (`parts.py`); spikes and their catch, damage, healing landed and monk energy (`parts2.py`). Each event has its second, player, target, skill and the
+  linked group it happened in.
+- **Lord damage on a play** (`lordfacts.py`, R-1185; ENGINE_NOTES 68): what its players did to the enemy Lord while it ran, and in the 30 s after, kept apart.
 - `python3 execution.py deaths <report id>` says every death with the checked chances his team missed; `attempts`,
   `pressure`, `even` and `positions` the rest.
 

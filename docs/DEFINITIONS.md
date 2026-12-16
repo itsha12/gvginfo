@@ -564,7 +564,7 @@ energy, degen, execution; the last section says where every ruling no other page
   and defend with someone already there, and make no attempt to kill or catch the split, even if they are briefly more than it.
   **What tells them apart, in general (R-1225):** a collapse gives something up, usually a player advantage at the main team, to send one more than the
   split has and try to kill it, often by a path between the split and where it would fall out; a join gives nothing up, only matches the split, often by
-  the safe way (the base, the front door and pit). Cutting it off is a sign, not a condition (NwAy v Men 11:48, a collapse). A Prot who follows and makes it even does not undo it.
+  the safe way (the base, the front door and pit). Cutting it off is a sign, not a condition (NwAy v Men 11:48, a collapse to him, either answer passes, R-1229). A Prot who follows and makes it even does not undo it.
 - A collapse is its own call, apart from defending: players leave the main fight to kill the split and go back, at the
   cost of flags (R-429). The defence must become at least one more than the split; a join that makes it even is a join
   (R-441). A player who comes and stays is "add one"; come and go is a collapse (R-429). *As built:* a visit of 45 s or
@@ -729,7 +729,7 @@ energy, degen, execution; the last section says where every ruling no other page
   is said on the card (his words on Men v hold 2:07, 2026-11-20). A team that sends nobody while its next flag is
   already up is deciding with a flag in hand, not staying (R-553). A flag in hand and a double run are
   identified, never judged; whether either was right is tested as a hypothesis (R-1207). *As built* (round 11): the
-  double run is read (ENGINE_NOTES 59); a flag in hand is counted only (PLAN 8 round 12, item a).
+  double run is read (ENGINE_NOTES 59); a flag in hand is stored, read by no play (ENGINE_NOTES 69).
 - Who ran first is read on the same clock: the runner who turned for home first. A run is the answer to theirs only
   when its runner turned for home no earlier than theirs did (R-546, R-498; his words on hold v RACK 11:00,
   2026-11-19: hold sending an Earth Ele and RACK responding 11 s later, not hold deciding whether to run).
