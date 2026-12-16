@@ -10,6 +10,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
+- **Round 12's numbers builds go live?** (`r12-landing`, with Men v NwAy 10:14 as a known miss.)
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -33,7 +34,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
-- **Running, 16 Dec:** round 12's merged piece, `r12-landing` (Opus builder 1; 6944a8df, check 49924859875 as expected; now Job L14 in `r12-build-briefs-9.md`, two wordings of the reason (R-1228); hand-in `r12-landing.md`). Clean: ask Denning's yes (`batch-read-32.md`, "For Denning"). Then Job N5: a runner who stays to hold the stand (R-1233, `batch-read-33.md`).
+- **Round 12's merged piece waits on Denning's yes:** `r12-landing` 8abc429d, check 49930220759 (the two allowed rows only); `r12-landing.md` section 4 has the key, owed list and document texts. Then Job N5 (R-1233, `batch-read-33.md`).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
