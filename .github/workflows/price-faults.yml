@@ -1,0 +1,106 @@
+name: Price faults
+
+# A price read at each of its known faults over every counted match (list C of the next fit's preparation; R-1049: in each spot, a team said to be at 80%
+# should win about 80% of the time). Runs tools/golden/price_faults.py of the branch `ref`:
+#   spots  the second each team stands in each spot: the engine's own readings, no price in them (about 6 s a match, shared among the machine's cores);
+#   read   every price named below at those spots: what it said, how often the team won, the gap and its range, by what it said and by month.
+# The prices: `prices`, files kept on a branch; and, with `candidates_run`, every candidate of a finished "Price candidates" run (its artifact, kept 90 days).
+# It fits nothing. By hand only, and it only reads: nothing is committed, no batch is added (counted.json is never written), the cache is never pushed.
+# The tables are in the run's summary; the files (spots.json, faults.json, table.md) are the artifact "price-faults" (90 days):
+#   gh run download <run id> -n price-faults
+# Another price can be read on the same spots from those files, without a run: price_faults.py read spots.json --price "<name>=<series.json.gz>".
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The branch (or commit) that holds tools/golden/price_faults.py and the engine to read with"
+        default: "r13-fit-build"
+      prices:
+        description: "Prices kept on a branch: <name>=<branch>:<file>, several parted by ;"
+        default: "the price of record=winmodel-series:winmodel_series_run47206431538.json.gz"
+      candidates_run:
+        description: "A finished Price candidates run, by its id: its candidates are read too (blank = none)"
+        default: ""
+      first:
+        description: "Only about this many matches, spread over the counted ones (a try; blank = every counted match)"
+        default: ""
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: price-faults
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+defaults:
+  run:
+    shell: bash          # with pipefail: a tool that stops fails its step, though its words go through tee (R-460)
+
+jobs:
+  faults:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.inputs.ref }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      # first, so that a price that is not there stops the run before the long step
+      - name: The prices to read
+        env:
+          PRICES: ${{ github.event.inputs.prices }}
+          CANDIDATES_RUN: ${{ github.event.inputs.candidates_run }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p /tmp/prices /tmp/faults
+          : > /tmp/prices/list.txt
+          k=0
+          IFS=';' read -ra each <<< "$PRICES"
+          for x in "${each[@]}"; do
+            x=$(sed 's/^ *//; s/ *$//' <<< "$x"); [ -n "$x" ] || continue
+            [[ "$x" == *=*:* ]] || { echo "not <name>=<branch>:<file>: $x"; exit 1; }
+            name=${x%%=*}; at=${x#*=}; k=$((k + 1))
+            git fetch -q --depth 1 origin "+${at%%:*}:refs/remotes/origin/${at%%:*}"
+            git show "origin/${at%%:*}:${at#*:}" > "/tmp/prices/kept-$k.json.gz"
+            echo "$name=/tmp/prices/kept-$k.json.gz" >> /tmp/prices/list.txt
+          done
+          if [ -n "$CANDIDATES_RUN" ]; then
+            gh run download "$CANDIDATES_RUN" -R "$GITHUB_REPOSITORY" -n price-candidates -D /tmp/prices/candidates
+            for f in /tmp/prices/candidates/*.json.gz; do
+              name=$(basename "$f" .json.gz); echo "run $CANDIDATES_RUN, ${name//_/ }=$f" >> /tmp/prices/list.txt
+            done
+          fi
+          [ -s /tmp/prices/list.txt ] || { echo "no price to read (R-460)"; exit 1; }
+          cat /tmp/prices/list.txt
+      - name: The replays
+        run: git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+      - name: The spots, every counted match
+        env:
+          FIRST: ${{ github.event.inputs.first }}
+        run: |
+          source tools/golden/memwatch.sh
+          echo "Engine: $(git log -1 --format='%h %s' | cut -c1-120)" | tee /tmp/faults/engine.txt
+          python3 tools/golden/price_faults.py spots /tmp/faults/spots.json --jobs "$(nproc)" ${FIRST:+--first "$FIRST"} 2>&1 | tee /tmp/faults/spots.txt
+      - name: Every price at the spots
+        run: |
+          args=(); while IFS= read -r p; do args+=(--price "$p"); done < /tmp/prices/list.txt
+          python3 tools/golden/price_faults.py read /tmp/faults/spots.json "${args[@]}" --json /tmp/faults/faults.json | tee /tmp/faults/table.md
+          { cat /tmp/faults/engine.txt; echo; cat /tmp/faults/table.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: Nothing in the repository's files was changed
+        run: git status --short && [ -z "$(git status --porcelain)" ]
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: price-faults
+          path: /tmp/faults
+          retention-days: 90

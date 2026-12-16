@@ -1,0 +1,224 @@
+name: Price unseen games
+
+# The games the price has not seen, priced once (R-1059: direction only), by tools/golden/price_unseen.py of the branch `ref`.
+# WHEN: after the fit's choice is frozen on that branch (model.RECORD, common.FIT_BUILD) and before a Train batch takes the fetched games in. Reading them
+# earlier spends the only unseen games there are, and it is a fit: it waits for the fit's go-ahead (R-1052, R-1055). So it does one of two things:
+#   what = list   (the default) only names the games it would price and those it leaves out. Reads no result, prices nothing.
+#   what = price  and frozen = yes: list -> shard (16) -> tables (6), as "Price candidates" does -> price (the fits, the unseen games, the test).
+# The pairs of inputs the fit may use are kept in data/model/cap_choices.json, and the fit of record reads them. `pairs` says which:
+#   chosen again  `cache.py warm` first, as the prepare job of "Price candidates" and of a Train batch does: the pairs chosen on these tables, so the model
+#                 tested is the one those two fit; its held-out fits run side by side.
+#   as kept       the pairs the branch holds (batch 18's, until a batch writes others): price_unseen.py alone.
+# By hand only, and it only reads: nothing is committed, no batch is added (counted.json is never written), the cache is never pushed; what `warm` writes is
+# thrown away with the machine. The result is the artifact "price-unseen" (unseen.json.gz, the price every 5 s; unseen.json, the test; table.md; 90 days):
+#   gh run download <run id> -n price-unseen
+on:
+  workflow_dispatch:
+    inputs:
+      ref:
+        description: "The branch (or commit) that holds the frozen choice"
+        default: "r13-fit-build"
+      what:
+        description: "list = name the games only; price = fit and price them (spends the unseen games)"
+        type: choice
+        options: ["list", "price"]
+        default: "list"
+      frozen:
+        description: "For price: the fit's choice is frozen on that branch and the fit has its go-ahead"
+        type: choice
+        options: ["no", "yes"]
+        default: "no"
+      pairs:
+        description: "The pairs of inputs the fit may use: chosen again on these tables, or as kept on the branch"
+        type: choice
+        options: ["chosen again", "as kept"]
+        default: "chosen again"
+
+permissions:
+  contents: read
+
+concurrency:
+  group: price-unseen
+  cancel-in-progress: false
+
+env:
+  PYTHONDONTWRITEBYTECODE: "1"
+
+defaults:
+  run:
+    shell: bash          # with pipefail: a tool that stops fails its step, though its words go through tee (R-460)
+
+jobs:
+  list:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      sha: ${{ steps.sha.outputs.sha }}
+    steps:
+      - name: Price only a frozen choice
+        if: ${{ inputs.what == 'price' && inputs.frozen != 'yes' }}
+        run: echo "what = price needs frozen = yes (the choice frozen, the fit's go-ahead given; R-1052). Nothing was read." && exit 1
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ inputs.ref }}
+      - name: The commit every job reads
+        id: sha
+        run: |
+          echo "sha=$(git rev-parse HEAD)" >> "$GITHUB_OUTPUT"
+          echo "Engine: $(git log -1 --format='%h %s' | cut -c1-120); $(grep -m1 '^FIT_BUILD' tools/replay_analysis/common.py | cut -d'#' -f1)" | tee -a "$GITHUB_STEP_SUMMARY"
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: pip install -r .github/workflows/train-requirements.txt
+      - name: The games it would price, and those it leaves out
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          python3 tools/golden/price_unseen.py list | tee /tmp/list.txt
+          { echo '```'; cat /tmp/list.txt; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          ! grep -q '^0 unseen games' /tmp/list.txt || { echo "no unseen game to price (R-460)"; exit 1; }
+
+  shard:
+    needs: list
+    if: ${{ inputs.what == 'price' && inputs.frozen == 'yes' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      matrix:
+        k: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.list.outputs.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && pip install -r .github/workflows/train-requirements.txt
+      - name: The replays
+        run: git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+      - name: Load saved prepared data
+        working-directory: tools/replay_analysis
+        run: python3 cache.py sync pull
+      - name: Build this shard's matches
+        working-directory: tools/replay_analysis
+        run: |
+          touch /tmp/marker && sleep 1
+          python3 cache.py shard ${{ matrix.k }} 16
+      - name: Pack this shard
+        run: |
+          mkdir -p /tmp/shard
+          cd / && find "${HOME#/}/.cache/gvginfo" -type f -newer /tmp/marker > /tmp/newfiles.txt
+          wc -l /tmp/newfiles.txt
+          tar -czf /tmp/shard/shard-${{ matrix.k }}.tgz -C / -T /tmp/newfiles.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: shard-${{ matrix.k }}
+          path: /tmp/shard
+          retention-days: 1
+          compression-level: 0
+
+  # the fight state and the tables of each group of counted games (the group "extra" of "Price candidates" is not needed: the price job builds the unseen games' own)
+  tables:
+    needs: [list, shard]
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    strategy:
+      fail-fast: true
+      matrix:
+        k: ["0", "1", "2", "3", "4", "5"]
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.list.outputs.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: /tmp/shards
+          merge-multiple: true
+      - name: Restore the replays and the shards
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          ( cd tools/replay_analysis && python3 cache.py sync pull )
+          for t in /tmp/shards/*.tgz; do tar -xzf "$t" -C /; done
+          touch /tmp/marker && sleep 1
+      - name: Build this group's fight state and tables
+        working-directory: tools/replay_analysis
+        run: python3 cache.py shard_tables ${{ matrix.k }}
+      - name: Pack this group
+        run: |
+          mkdir -p /tmp/tables
+          cd / && find "${HOME#/}/.cache/gvginfo" -type f -newer /tmp/marker > /tmp/newfiles.txt
+          wc -l /tmp/newfiles.txt
+          tar -czf /tmp/tables/tables-${{ matrix.k }}.tgz -C / -T /tmp/newfiles.txt
+      - uses: actions/upload-artifact@v7
+        with:
+          name: tables-${{ matrix.k }}
+          path: /tmp/tables
+          retention-days: 1
+          compression-level: 0
+
+  price:
+    needs: [list, tables]
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.list.outputs.sha }}
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.14"
+          cache: pip
+          cache-dependency-path: .github/workflows/train-requirements.txt
+      - name: Install the model libraries
+        run: nproc && free -g && pip install -r .github/workflows/train-requirements.txt
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: shard-*
+          path: /tmp/shards
+          merge-multiple: true
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: tables-*
+          path: /tmp/tables
+          merge-multiple: true
+      - name: Restore the replays, the saved prepared data, the shards and the tables
+        run: |
+          git fetch --depth 1 origin +replays:refs/remotes/origin/replays
+          ( cd tools/replay_analysis && python3 cache.py sync pull )
+          for t in /tmp/shards/*.tgz /tmp/tables/*.tgz; do tar -xzf "$t" -C /; done
+      - name: The pairs chosen again and the held-out fits
+        if: ${{ inputs.pairs == 'chosen again' }}
+        working-directory: tools/replay_analysis
+        run: |
+          source ../golden/memwatch.sh
+          python3 cache.py warm
+      - name: The fit on every counted game, the unseen games priced, the test
+        env:
+          PAIRS: ${{ inputs.pairs }}
+        run: |
+          source tools/golden/memwatch.sh
+          mkdir -p /tmp/unseen
+          python3 tools/golden/price_unseen.py price /tmp/unseen/unseen.json.gz --fit --json /tmp/unseen/unseen.json | tee /tmp/unseen/table.md
+          { echo "Engine: $(git log -1 --format='%h %s' | cut -c1-120). Pairs: $PAIRS."; echo; cat /tmp/unseen/table.md; } >> "$GITHUB_STEP_SUMMARY"
+      - name: The list of counted games is as it was (R-901)
+        run: git status --short && git diff --exit-code --stat -- data/model/counted.json
+      - uses: actions/upload-artifact@v7
+        if: ${{ !cancelled() }}
+        with:
+          name: price-unseen
+          path: /tmp/unseen
+          retention-days: 90
