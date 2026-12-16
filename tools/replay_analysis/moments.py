@@ -3755,6 +3755,109 @@ class Moments:
     def on_leg(self, a, t, purposes):
         return next((g for g in self.by_player.get(a, ()) if g["t"] <= t <= g["end"] and g["purpose"] in purposes), None)
 
+    def _walk_home(self, L, c, lives):
+        """The walk home of the player who takes the flag life L up at his own spawn in the carry c: (the player, the pickup's second, when he set off, where the
+        walk itself starts, when he left his team by it, since when he stood at the spawn, his walked distance to the spawn at a second, is he in his own pit or
+        base at a second). The one reading of it: the run record asks it of each flag's first pickup (`run_starts`), the flagger by the second of every pickup
+        at the spawn (`flagger_seconds`)."""
+        tm = L["team"]
+        a, tp = c[0], min(max(int(c[1]), 0), self.T)
+        dist = lambda u: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[a][u]), 1e9) if self.AL[a][u] else None
+        u = tp
+        while u >= 2 and dist(u - 2) is not None and dist(u - 2) < SPAWN_R: u -= 2
+        waited = u
+        # he walks back for it: nearer the spawn than 4 s before, reading by reading. A reading at which he was nearer 4 s before is the measure jumping (the walked
+        # distance at a ledge or a corner of the base), not the player: it is passed over while the walk holds just before it (RJT v RACK 1:20: RACK's Mes/A walks back
+        # from the stand for 30 s, with two such readings at 1:44, and was read as not having set off at all). A pause is no jump: a player who stood, or fell back
+        # with his team, before he went has not set off yet
+        nearer = lambda v: v >= 4 and dist(v - 4) is not None and dist(v) is not None and dist(v - 4) > dist(v) + 40
+        jump = lambda v: v >= 8 and dist(v - 4) is not None and dist(v) is not None and dist(v - 4) + 40 < dist(v) and (nearer(v - 2) or nearer(v - 4))
+        # ... and a runner who turns for home, comes back to the fight and then goes has set off when he goes for good, not at his first turn (R-548; hold v RACK
+        # 10:52: the Earth Ele turns for home from his cap, is a quarter of the way there at 10:59, back at the stand at 11:04 and gone at 11:05). Most readings
+        # passed over as the measure jumping are the player really moving (2026-11-20), so a passed-over reading is asked what he did. He came back when he had
+        # left, an aggro bubble or more nearer home than where he turned (FIGHT_CLOSE, the leaving of R-464), and then gave up more than half of that ground,
+        # standing nearer the place he first turned from than the nearest he had got to his spawn. A step of a few hundred toward home and back is a player
+        # shuffling where he stands and no leaving (HC v Team 11:18, a Classic row: Team's Monk 5, waiting part of the way home, steps 400 nearer and back before
+        # he goes; hold v RACK 3:58); a runner a little farther for a reading or two on a long walk home is still on his way (RJT v RACK 1:44)
+        def for_good(u):
+            while True:
+                while nearer(u): u -= 2
+                if not jump(u): return u
+                u0 = u - 2
+                while nearer(u0) or jump(u0): u0 -= 2                 # where the walk would be read from if this reading were passed over
+                ds = [x for x in (dist(w) for w in range(max(u0, 0), u + 1)) if x is not None]
+                peak = max(x for x in (dist(w) for w in range(u - 4, u + 1)) if x is not None)
+                if dist(u0) is not None and dist(u0) - min(ds) >= FIGHT_CLOSE and peak - min(ds) > 0.5 * (dist(u0) - min(ds)): return u
+                u -= 2
+        u = for_good(u)
+        # ... and a runner who stopped short of his spawn on his way home, alone, was still on his way: the walk before the stop is the same going back (his
+        # amended Classic row, Men v RACK 0:51, 2026-11-30: RACK's Mes/A turns for home at 0:32 as Men's flag goes in, is met by Men's Ranger 2,000 from his
+        # spawn at 0:42, fights him there for 8 s and takes the flag up at 0:57; read from the last leg alone he had walked under 1,500 and had not waited,
+        # so he had "neither set off nor waited", and the run was told from its pickup as a single run sent after RACK's own cap, a double run by his word
+        # and by the flag's own record). Asked only of a runner whom the last leg leaves with neither: a walk that is a set-off by itself is told as it
+        # was (read through every stop, twelve of his Classic flag rows start elsewhere: tried and taken out, 2026-12-01). The stop is passed over while
+        # he stands apart from his team's main group (a player who stood with his team, or fell back with it, before he went has not set off yet: that
+        # reading stays) and gives up less than an aggro bubble of the ground he had made (FIGHT_CLOSE, the leaving of R-464 as above); the walk that
+        # brought him there is then read as every walk is (`for_good`). That walk has to be a leaving of the field: he turned for home from outside his
+        # own base and pit. A player at home with his team who moves about in his own pit before the new flag is there has gone back for nothing (Men v
+        # hold 10:12, a Classic row: hold's Earth Ele, in his pit while Men fights there, walks across it to the spawn at 9:44, steps away and takes
+        # the flag at 10:02; read through his stop that was a runner sent at 9:44, and Men's run of 10:12 the answer to it)
+        home = lambda v: self.place_at(a, v)[1] == self.st.side.get(tm) and self.place_at(a, v)[0] in ("pit", "base")
+        stop = lambda v, u0: v >= 4 and dist(v) is not None and dist(u0) is not None and a not in self.st.main_group(tm, v) and dist(v) < dist(u0) + FIGHT_CLOSE
+        short = lambda v: c[1] >= 2 and tp - waited < 10 and dist(v) is not None and dist(v) - SPAWN_R <= 1500      # neither a set-off nor a wait, as both are read below
+        while short(u) and stop(u, u):
+            v = u - 2
+            while stop(v, u) and not nearer(v): v -= 2
+            if not (stop(v, u) and nearer(v)): break
+            w = for_good(v)
+            if home(w): break
+            u = w
+        # ... and no earlier than he let go of the flag before: a runner who caps and goes straight back has not set off while he still carried it (hold v RACK
+        # 10:49, 2026-11-19: the Earth Ele was read turning for home 2 s before his own cap at 10:51, which made one player's two single runs, R-485, look like a
+        # second player gone back before the cap)
+        let_go = [e_ for s_, e_ in self.carry.get(a, ()) if s_ < tp - 1 and e_ <= tp]
+        # ... nor before a capture of his own that the observer recorded on no carry (he had put the flag down and took it up again unseen: the flag's life
+        # closes that carry at the capture, `flag_lives`, and `self.carry` does not hold it). hold v RACK 2:16 (2026-11-28): the Earth Ele puts his first
+        # flag down at 0:33 and caps it at 2:16; his walk to the stand to cap was read as setting off for the next flag at 2:11, 5 s before his own cap,
+        # so that his two single runs (R-472: "a runner who caps and goes back himself is a single run") stood as a runner gone before the cap
+        let_go += [c2[2] for L2 in lives if L2["team"] == tm and L2 is not L for c2 in L2["carries"] if c2[0] == a and c2[2] is not None and c2[1] < tp - 1 and c2[2] <= tp]
+        if let_go and u < max(let_go): u = min(tp, int(-(-max(let_go) // 1)))
+        # ... and he has set off when he leaves his team for home, not when he first shifts homeward among them (R-1199, 2026-12-14: HC v Team 10:24, Team's
+        # Warrior drifts homeward among three team mates from 10:23, a second before Monk 5's cap, and leaves them at 10:41: "That is a single run"; Book v
+        # Crew 12:18, Crew's Hammer fights at the greater stand until 12:36; ohno v Fun 2:41, ohno's Dervish falls back with his group to his front door,
+        # stands there until 3:19 and leaves alone: "Single run", each told a double run while the walk was read from his first shift). The walk read
+        # above stays as it is (every ruling in it: R-548, R-960); on it he has not left while a team mate within an aggro bubble (FIGHT_CLOSE, the
+        # joining and leaving of R-464) is still within it 4 s on and they stand together or make ground home together (a team mate he walks past is not with him), or an enemy is and he makes no ground home (he fights; an
+        # enemy chasing a runner who walks does not hold him: Dz v Team 6:08, his Classic row, the 8 Monk turns for home at the cap with Team's player
+        # on him the whole way and is a second runner from 6:08). And only while he stands within a bubble's ground of where he was last so held: a
+        # team that falls back to him afterwards, or a team mate at home, does not undo a leaving (R-960; Dz v Team 6:18 to 6:30, his team back at
+        # its front door around him). The set-off is the last second he was so held; the walk's own start is kept beside it (`walk_from`)
+        walk_from = u
+        if c[1] >= 2 and dist(u) is not None:
+            seen = lambda b, v: self.AL[b][v] and self.P[b][v]
+            by = lambda b, v: seen(b, v) and d(self.P[a][v], self.P[b][v]) <= FIGHT_CLOSE
+            mates = [b for b in self.m.roles if b != a and self.m.team(b) == tm]
+            dist_of = lambda b, v: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[b][v]), 1e9)
+            foes = [b for b in self.m.roles if self.m.team(b) != tm]
+            ref = dist(u)
+            for v in range(u + 2, tp + 1, 2):
+                w = min(v + 4, tp)
+                if dist(v) is None or dist(w) is None: continue
+                going = dist(v) > dist(w) + 40                   # he makes ground home over these seconds (`nearer`'s measure)
+                with_him = lambda b: not going or dist_of(b, v) > dist_of(b, w) + 40      # ... and so does the team mate: they fall back together. A team mate he walks past, who stays where he is, is not with him
+                held = any(by(b, v) and by(b, w) and with_him(b) for b in mates) or (not going and any(by(b, v) for b in foes) and any(by(b, w) for b in foes))
+                if held and dist(v) > ref - FIGHT_CLOSE: u, ref = v, dist(v)
+        # ... asked where R-1199 asks it, and nowhere else (the first build read it on every run: nine Classic rows of his failed, checks 49450935199
+        # and 49451942521, each on a run that is no second runner's or on a double told a few seconds later that then passed the other team's
+        # runner): of a player other than the capper of his team's flag before, whose walk starts by that cap and who by the act had not left his
+        # team by it. He is then no second runner (R-472, R-854: gone back by the cap) and his set-off is his leaving. Every other run keeps the
+        # walk's start, as told until now (R-1191: the rows already told are left untouched); the leaving is stored beside it (`left_team`)
+        left = u
+        u = walk_from
+        before = [L2["end"] for L2 in lives if L2["team"] == tm and L2["how"] == "captured" and L2["end"] <= tp and L2.get("capper") != a]
+        if before and walk_from <= max(before) + SPLIT_STEP < left: u = left
+        return a, tp, u, walk_from, left, waited, dist, home
+
     # ---- 2.4 to 2.7, rebuilt on the records (R-351, R-362: the record is the work; Denning's golden game 1 note: when people go to run, not only when they pick up)
     def run_starts(self):
         """When each fresh flag's runner set off for his spawn, and since when he waited there. One record a fresh
@@ -3769,101 +3872,7 @@ class Moments:
             at_sp = [c for c in L["carries"] if d(self.P[c[0]][min(max(int(c[1]), 0), self.T)], self.spawn[tm]) < SPAWN_R or c[1] < 2]      # a flag picked up before the gates counts (golden hold v Apes: the WoC holds it from the start)
             c = next((c for c in at_sp if c[0] in L["serious"]), at_sp[0] if at_sp else None)          # the first serious carrier to pick it up there; a brief pickup (R-339) only if nobody serious did
             if not c or not L["serious"]: continue
-            a, tp = c[0], min(max(int(c[1]), 0), self.T)
-            dist = lambda u: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[a][u]), 1e9) if self.AL[a][u] else None
-            u = tp
-            while u >= 2 and dist(u - 2) is not None and dist(u - 2) < SPAWN_R: u -= 2
-            waited = u
-            # he walks back for it: nearer the spawn than 4 s before, reading by reading. A reading at which he was nearer 4 s before is the measure jumping (the walked
-            # distance at a ledge or a corner of the base), not the player: it is passed over while the walk holds just before it (RJT v RACK 1:20: RACK's Mes/A walks back
-            # from the stand for 30 s, with two such readings at 1:44, and was read as not having set off at all). A pause is no jump: a player who stood, or fell back
-            # with his team, before he went has not set off yet
-            nearer = lambda v: v >= 4 and dist(v - 4) is not None and dist(v) is not None and dist(v - 4) > dist(v) + 40
-            jump = lambda v: v >= 8 and dist(v - 4) is not None and dist(v) is not None and dist(v - 4) + 40 < dist(v) and (nearer(v - 2) or nearer(v - 4))
-            # ... and a runner who turns for home, comes back to the fight and then goes has set off when he goes for good, not at his first turn (R-548; hold v RACK
-            # 10:52: the Earth Ele turns for home from his cap, is a quarter of the way there at 10:59, back at the stand at 11:04 and gone at 11:05). Most readings
-            # passed over as the measure jumping are the player really moving (2026-11-20), so a passed-over reading is asked what he did. He came back when he had
-            # left, an aggro bubble or more nearer home than where he turned (FIGHT_CLOSE, the leaving of R-464), and then gave up more than half of that ground,
-            # standing nearer the place he first turned from than the nearest he had got to his spawn. A step of a few hundred toward home and back is a player
-            # shuffling where he stands and no leaving (HC v Team 11:18, a Classic row: Team's Monk 5, waiting part of the way home, steps 400 nearer and back before
-            # he goes; hold v RACK 3:58); a runner a little farther for a reading or two on a long walk home is still on his way (RJT v RACK 1:44)
-            def for_good(u):
-                while True:
-                    while nearer(u): u -= 2
-                    if not jump(u): return u
-                    u0 = u - 2
-                    while nearer(u0) or jump(u0): u0 -= 2                 # where the walk would be read from if this reading were passed over
-                    ds = [x for x in (dist(w) for w in range(max(u0, 0), u + 1)) if x is not None]
-                    peak = max(x for x in (dist(w) for w in range(u - 4, u + 1)) if x is not None)
-                    if dist(u0) is not None and dist(u0) - min(ds) >= FIGHT_CLOSE and peak - min(ds) > 0.5 * (dist(u0) - min(ds)): return u
-                    u -= 2
-            u = for_good(u)
-            # ... and a runner who stopped short of his spawn on his way home, alone, was still on his way: the walk before the stop is the same going back (his
-            # amended Classic row, Men v RACK 0:51, 2026-11-30: RACK's Mes/A turns for home at 0:32 as Men's flag goes in, is met by Men's Ranger 2,000 from his
-            # spawn at 0:42, fights him there for 8 s and takes the flag up at 0:57; read from the last leg alone he had walked under 1,500 and had not waited,
-            # so he had "neither set off nor waited", and the run was told from its pickup as a single run sent after RACK's own cap, a double run by his word
-            # and by the flag's own record). Asked only of a runner whom the last leg leaves with neither: a walk that is a set-off by itself is told as it
-            # was (read through every stop, twelve of his Classic flag rows start elsewhere: tried and taken out, 2026-12-01). The stop is passed over while
-            # he stands apart from his team's main group (a player who stood with his team, or fell back with it, before he went has not set off yet: that
-            # reading stays) and gives up less than an aggro bubble of the ground he had made (FIGHT_CLOSE, the leaving of R-464 as above); the walk that
-            # brought him there is then read as every walk is (`for_good`). That walk has to be a leaving of the field: he turned for home from outside his
-            # own base and pit. A player at home with his team who moves about in his own pit before the new flag is there has gone back for nothing (Men v
-            # hold 10:12, a Classic row: hold's Earth Ele, in his pit while Men fights there, walks across it to the spawn at 9:44, steps away and takes
-            # the flag at 10:02; read through his stop that was a runner sent at 9:44, and Men's run of 10:12 the answer to it)
-            home = lambda v: self.place_at(a, v)[1] == self.st.side.get(tm) and self.place_at(a, v)[0] in ("pit", "base")
-            stop = lambda v, u0: v >= 4 and dist(v) is not None and dist(u0) is not None and a not in self.st.main_group(tm, v) and dist(v) < dist(u0) + FIGHT_CLOSE
-            short = lambda v: c[1] >= 2 and tp - waited < 10 and dist(v) is not None and dist(v) - SPAWN_R <= 1500      # neither a set-off nor a wait, as both are read below
-            while short(u) and stop(u, u):
-                v = u - 2
-                while stop(v, u) and not nearer(v): v -= 2
-                if not (stop(v, u) and nearer(v)): break
-                w = for_good(v)
-                if home(w): break
-                u = w
-            # ... and no earlier than he let go of the flag before: a runner who caps and goes straight back has not set off while he still carried it (hold v RACK
-            # 10:49, 2026-11-19: the Earth Ele was read turning for home 2 s before his own cap at 10:51, which made one player's two single runs, R-485, look like a
-            # second player gone back before the cap)
-            let_go = [e_ for s_, e_ in self.carry.get(a, ()) if s_ < tp - 1 and e_ <= tp]
-            # ... nor before a capture of his own that the observer recorded on no carry (he had put the flag down and took it up again unseen: the flag's life
-            # closes that carry at the capture, `flag_lives`, and `self.carry` does not hold it). hold v RACK 2:16 (2026-11-28): the Earth Ele puts his first
-            # flag down at 0:33 and caps it at 2:16; his walk to the stand to cap was read as setting off for the next flag at 2:11, 5 s before his own cap,
-            # so that his two single runs (R-472: "a runner who caps and goes back himself is a single run") stood as a runner gone before the cap
-            let_go += [c2[2] for L2 in lives if L2["team"] == tm and L2 is not L for c2 in L2["carries"] if c2[0] == a and c2[2] is not None and c2[1] < tp - 1 and c2[2] <= tp]
-            if let_go and u < max(let_go): u = min(tp, int(-(-max(let_go) // 1)))
-            # ... and he has set off when he leaves his team for home, not when he first shifts homeward among them (R-1199, 2026-12-14: HC v Team 10:24, Team's
-            # Warrior drifts homeward among three team mates from 10:23, a second before Monk 5's cap, and leaves them at 10:41: "That is a single run"; Book v
-            # Crew 12:18, Crew's Hammer fights at the greater stand until 12:36; ohno v Fun 2:41, ohno's Dervish falls back with his group to his front door,
-            # stands there until 3:19 and leaves alone: "Single run", each told a double run while the walk was read from his first shift). The walk read
-            # above stays as it is (every ruling in it: R-548, R-960); on it he has not left while a team mate within an aggro bubble (FIGHT_CLOSE, the
-            # joining and leaving of R-464) is still within it 4 s on and they stand together or make ground home together (a team mate he walks past is not with him), or an enemy is and he makes no ground home (he fights; an
-            # enemy chasing a runner who walks does not hold him: Dz v Team 6:08, his Classic row, the 8 Monk turns for home at the cap with Team's player
-            # on him the whole way and is a second runner from 6:08). And only while he stands within a bubble's ground of where he was last so held: a
-            # team that falls back to him afterwards, or a team mate at home, does not undo a leaving (R-960; Dz v Team 6:18 to 6:30, his team back at
-            # its front door around him). The set-off is the last second he was so held; the walk's own start is kept beside it (`walk_from`)
-            walk_from = u
-            if c[1] >= 2 and dist(u) is not None:
-                seen = lambda b, v: self.AL[b][v] and self.P[b][v]
-                by = lambda b, v: seen(b, v) and d(self.P[a][v], self.P[b][v]) <= FIGHT_CLOSE
-                mates = [b for b in self.m.roles if b != a and self.m.team(b) == tm]
-                dist_of = lambda b, v: self.hall.to(self.spawn[tm]).get(self.hall.snap(self.P[b][v]), 1e9)
-                foes = [b for b in self.m.roles if self.m.team(b) != tm]
-                ref = dist(u)
-                for v in range(u + 2, tp + 1, 2):
-                    w = min(v + 4, tp)
-                    if dist(v) is None or dist(w) is None: continue
-                    going = dist(v) > dist(w) + 40                   # he makes ground home over these seconds (`nearer`'s measure)
-                    with_him = lambda b: not going or dist_of(b, v) > dist_of(b, w) + 40      # ... and so does the team mate: they fall back together. A team mate he walks past, who stays where he is, is not with him
-                    held = any(by(b, v) and by(b, w) and with_him(b) for b in mates) or (not going and any(by(b, v) for b in foes) and any(by(b, w) for b in foes))
-                    if held and dist(v) > ref - FIGHT_CLOSE: u, ref = v, dist(v)
-            # ... asked where R-1199 asks it, and nowhere else (the first build read it on every run: nine Classic rows of his failed, checks 49450935199
-            # and 49451942521, each on a run that is no second runner's or on a double told a few seconds later that then passed the other team's
-            # runner): of a player other than the capper of his team's flag before, whose walk starts by that cap and who by the act had not left his
-            # team by it. He is then no second runner (R-472, R-854: gone back by the cap) and his set-off is his leaving. Every other run keeps the
-            # walk's start, as told until now (R-1191: the rows already told are left untouched); the leaving is stored beside it (`left_team`)
-            left = u
-            u = walk_from
-            before = [L2["end"] for L2 in lives if L2["team"] == tm and L2["how"] == "captured" and L2["end"] <= tp and L2.get("capper") != a]
-            if before and walk_from <= max(before) + SPLIT_STEP < left: u = left
+            a, tp, u, walk_from, left, waited, dist, home = self._walk_home(L, c, lives)
             runner = L["capper"] if L.get("capper") in L["serious"] else L["serious"][-1]     # who ran it in: the capper, else the last serious carrier (a brief pickup handed on is not a runner: golden hdm v One 17:24)
             # when the flag is under way: it first stands off its own base and pit in the carry that takes it in, counting the carries before that one from which it was
             # handed on (put down and taken up by a team mate within HANDOFF_GAP_S). Read from the flag, not from who capped it: a flag carried out at once and handed on
@@ -3936,6 +3945,56 @@ class Moments:
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd
         return out
+
+    def flagger_seconds(self):
+        """Who each team's flagger is, by the second (round 12, job M1; batch read 28 section 4, "Moment 1"), from the records the engine has (`flag_lives`,
+        `_walk_home`) and no other test: {team: {second: {player: (what he is doing, the second he picks up or picked up)}}}. A second with nobody is not in it.
+          "carrying"       from a pickup to its put-down or capture (`carry_to`), whoever has the flag in hand, however short the carry;
+          "going back"     a player on his way home for a fresh flag at his own spawn, from the second he set off as the run record reads it
+                           (`_walk_home`), the whole walk, however short;
+          "at the spawn"   the same player from when he stands at the spawn to wait (`waited`) until he picks the flag up.
+        So a player is no flagger for where he stands: a monk who defends his pit beside the flag spawn and takes no flag is none. Before he has the flag a
+        player is the flagger only on his way home for a flag at his own spawn (R-1148; waiting there, R-1156): not a player waiting to be handed it, nor one
+        sent for a flag on the ground, who is one from his pickup. Every pickup at the spawn is read, not only the first of each flag (NwAy v Men 11:40: the Hammer
+        has the flag for 5 s at the spawn at 12:09, and Monk 3, gone back for it since 11:40, takes the same flag up there at 12:15 and caps it). A player who
+        went home for a flag and never took it has no pickup, and is not seen here.
+        A stored fact: no play reads it (R-496)."""
+        if getattr(self, "_fls", None) is not None: return self._fls
+        out = {tm: collections.defaultdict(dict) for tm in self.st.teams}
+        last = min(int(self.over), self.T)
+        for L in self.flag_lives():
+            for c in L["carries"]:
+                for u in range(max(math.ceil(c[1]), 0), min(int(self.carry_to(c, [L])), last) + 1): out[L["team"]][u][c[0]] = ("carrying", c[1])
+        lives = self.flag_lives()
+        for L in lives:
+            tm, sp = L["team"], self.spawn[L["team"]]
+            for c in L["carries"]:
+                u0 = min(max(int(c[1]), 0), self.T)
+                if c[1] < 2 or c[1] > last or not self.P[c[0]][u0] or d(self.P[c[0]][u0], sp) >= SPAWN_R: continue      # in hand from before the gates, or taken up out on the map
+                a, tp, t0, _, _, waited, _, _ = self._walk_home(L, c, lives)
+                wait = waited if tp - waited >= 10 else None      # he stood there to wait (the run record's 10 s)
+                for u in range(int(t0), min(math.ceil(c[1]) - 1, last) + 1):
+                    out[tm][u].setdefault(a, ("at the spawn" if wait is not None and u >= wait else "going back", c[1]))
+        self._fls = {tm: dict(v) for tm, v in out.items()}
+        return self._fls
+
+    def flagger_stretches(self):
+        """`flagger_seconds` as kept on the match: for each team, stretches of one player doing one thing, [{"team", "who", "doing", "t0", "t1", "pickup"}], both
+        seconds counted. A pickup that was no run says which, on the way to it too: "brief pickup" (R-339), "part-run" (R-535) or "held at home" (R-576). Read by
+        nothing (R-496)."""
+        rows = []
+        brief = {(c[0], c[1]) for L in self.flag_lives() for c in L["carries"] if c[0] not in L["serious"]}
+        for tm, F in self.flagger_seconds().items():
+            cur = {}
+            for u in sorted(F):
+                for a, (doing, p) in F[u].items():
+                    x = cur.get(a)
+                    if x is not None and x["t1"] == u - 1 and (x["doing"], x["pickup"]) == (doing, round(p, 1)): x["t1"] = u; continue
+                    cur[a] = x = {"team": self.m.tag[tm], "who": self.m.roles[a], "doing": doing, "t0": u, "t1": u, "pickup": round(p, 1)}; rows.append(x)
+                    if (a, p) in brief: x["no_run"] = "brief pickup"
+                    elif any(self.part_run_at(a, v) for v in (p, p + 1)): x["no_run"] = "part-run"
+                    elif any(self.held_at(a, v) for v in (p, p + 1)): x["no_run"] = "held at home"
+        return sorted(rows, key=lambda x: (x["t0"], x["team"], x["who"]))
 
     def handed_on(self, c1, c2):
         """Is the carry c2 the same run as c1 going on in other hands (the one reading of it, asked by `run_starts` and `_held_carries`): the flag put down
@@ -5283,6 +5342,7 @@ def match_records(rid):
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
     EXTRA[rid]["npc_balls"] = execution.npc_balls(EX_)       # round 11, item 4 (R-1200): every stretch of a Dervish's swings on knights and footmen in the match, once each, those on no play among them (a play's record holds its own, clipped to it); nothing reads it
     EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
+    EXTRA[rid]["flagger"] = M.flagger_stretches()   # round 12, job M1: who each team's flagger is, by the second; a stored fact, nothing reads it
     EXTRA[rid]["split_left"] = jobs.split_left(M)   # round 11 (R-1193, R-1092): when each told split left, how it ended, and who was still after it; nothing reads it
     EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
     EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
