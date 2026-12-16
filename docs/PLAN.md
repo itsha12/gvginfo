@@ -140,12 +140,46 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 8. **The price fit's preparation**, so round 13 is the fit itself: DIRECTION's "for the next fit" lists (the faults,
    the inputs to try, the price's parts by rule), each row's Usual and Faults joining after the fit (R-1171).
 
+*Round 12, the order of what moves plays* (batch read 26, 15 December; one piece at a time, R-1070; items g, h and o below sit under it):
+- **A2, the numbers mend, lands first** (`r12-numbers-second` 6bcbc27f; not landed as it stands): each told count carries its own reason, read over
+  that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
+  Batch read 27 (16 Dec): no part of it lands yet. Both teams' men away are set against each other and what is left over is the reason (R-1228); both teams' runners
+  counted back is counted (notes, `r12-numbers-count-4.md`): a fight level then is the flag run's and no numbers row, the row he had marked correct included (R-1230). Anyone within 800 of his base spawn is read as a runner: a fault to mend first.
+- **Next, the two moments under all three (batch read 28, 16 December; notes `batch-read-28.md`), stored as facts no play reads:** M1, who is each team's flagger by the
+  second (`moments.py`, new branch); M2, when and from where a defender coming to a split set out, both teams by one reading, asked before "is he home" (`jobs.py`, on
+  `r12-turn-second`). Beside them two counts, no code: A, the push again with a run in past their players only dating a turn for the pit, a pit NPC or the back door, never making
+  a split itself; N, the runner fault and the numbers tables again. Then the collapse or join word is counted on M2; then the readers one at a time, all landing together on his yes.
+- **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
+- **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
+  collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the
+  NPCs to hold the pit (R-1224: that is what tells them apart). The count is done (16 Dec; notes `r12-collapse-aim.md`): no measure alone tells his marks apart, but what was given up at the main team and whether the way
+  taken cuts the split off were not measured as he now says them (R-1225): next, before any build. S2 is held and read again against this. After the push on the flagger.
+- **A push or a split (R-1216), in place of S1a, S1b, K1 and K2 as they were set out.** S1a, the cut by place, failed and stopped (`r12-divide-count.md`): it was one more rule for a main
+  team's name, tested on marks he says call some pushes splits. No further form of that rule is built. The next read starts from R-1216: what a group is doing (pushing along the flag path,
+  or sent for NPCs or kills), with no main team needed. Fable first sorts his marked front-door rows against R-1216; only those it cannot sort go to him, on a page. He sees one
+  table against his marks, set 7 and his rulings before any build. The table (15 Dec) failed as
+  two one-second triggers: one back-door control row of 20 read as a push, and NwAy v hook 0:16 turned in both. No form of it is tuned. The unit is a whole visit, read
+  by its way in, where it stood and what it threatens (the run, the pit, the players in front of it). His marks on Situations set 9 decide: **they confirm it** (marked
+  15 Dec, R-1219): what is built is a push on the flagger against the rest (split or main team pushing for NPCs, not told apart further), over each visit. Set 9 holds only two pure
+  pushes on a flagger in 18, so calling everything a split would pass 15. The engine today tells all 14 plain splits as splits
+  (firm Classic rows now) and fails only the pushes on a flagger, which it calls splits; the build is that one mend and moves nothing else: thirteen more plays near a flagger are marked (set 10, R-1220): the engine has 3 right,
+  5 in part, 5 wrong, nearly all a push told as a split. The build's test is first on all 31 marks: front door, their flag in play, until it goes for the pit NPCs, from inside or at range (R-1221). Step 0, the archers read
+  pit or outer by their own number, is done and on main (16 Dec, R-1226; ENGINE_NOTES 39). The push on the flagger itself still waits: its test on the 31 marks held 27, missed HC v cope 4:25, Men v RACK 3:10 and NwAy v Men 13:17,
+  and had HC v cope 1:40 in part (notes, `push-flagger-test.md`), so nothing of it is built; the two HC v cope plays are answered by R-1227, which the next design starts from. Who is on a split and who defends it come after. What the defence owes each kind is R-1218: none sent back for the pit NPCs against a push on the flagger. hold v Dz 18:04 (Dz's five by the back door, untold) stays its test.
+- **Stored facts: on main, moving no play** (16 December, his yes; Development check 49828507058; ENGINE_NOTES 65 to 70): damage prevented; interrupts, cleans, reses; spikes,
+  damage, healing, energy; the Lord damage and kill on each play; the added splits' ways (item b); a flag in hand (item a). Nothing reads them (R-496). Lord damage in the 30 s after a play
+  is kept apart and never added; the team's turn is the clock (R-508; answers item n). The facts of a Lord push are a function nothing calls until the push is found (item 7).
+- **The Mesmers' names:** the naming looks for "Dash" and the record says "Dash PvP", so two Mesmers are swapped in 10 of the 82 games; the mend renames 45 players
+  in 30 games and goes with the next piece that moves plays.
+- **The price fit's preparation** runs beside it and moves no play (`r13-fit-build` bf7cb4f6; the read's section 7): a plain error is mended even where the score is only
+  "no better", both fits scored on the same readings, those before the result.
+
 *Round 12, left from round 11* (counted or found, not built; notes `r12-from-r11.md`). Each is counted on the 82 first. Parts of
 round 11 not done:
-- **a. A flag in hand, nobody answering a cap, both flags up and nobody capping** (R-1207, R-1095): counted on the 82 only (414
+- **a. A flag in hand, nobody answering a cap, both flags up and nobody capping** (R-1207, R-1095): **done, stored** (ENGINE_NOTES 69). As first counted (414
   stretches of 10 s or more in 73 games; 78 caps unanswered; 81 stretches with both flags up). A record must tell a carrier held up by enemies
   from a team choosing to wait.
-- **b. The added splits** (489 in 283 games): no way in or back, no "when it left", no judged job; 41 share a player with a split
+- **b. The added splits** (489 in 283 games): their way in and back and when they left are **stored** (ENGINE_NOTES 70); no judged job yet; 41 share a player with a split
   told at the same time. `cases.py` sets them aside (`_two_groups_split`) until then.
 - **c. The door a run is told to leave by** is still the old field, wrong on 144 of 989 runs; the new record (`ways.run_ways`) is right.
   The ways on Wurms, Frozen, Warrior's and Burning have never been read on a counted game.
@@ -162,7 +196,7 @@ Found on the way:
   fight a player is in once he stops trading (R-519); the tests are in `batch-read-23.md` s3. Same game 4:56: the collapse he marked is told with
   nobody named, since R-488's 12 s has the Prot already there: on his marking page. With it Men v Apes 1:52
   (https://tolkano.com/match/1793999153370610), four of Apes he marked as a collapse: told as a collapse by three (Mesmer, Prot, 7 Monk), the
-  Dervish as joining because he was home a few seconds before them ("a player already home joins" is Claude's reading). Both are in Situations set 8.
+  Dervish as joining because he was home a few seconds before them ("a player already home joins" is Claude's reading). Both wait for the collapse or join build (R-1222, R-1224); set 8 was dropped unmarked.
 - **h. 49 rows he marked right had drifted before round 11** (`r11-unchecked-rows.md` s7): sorted, then mended. The 245 rows he
   marked right that carry no check get one, in his words, never by a script.
 - **i. Two pushes told wrong:** Book v hdm 3:18 "pushed by 8" (R-401, https://tolkano.com/match/1795208410997439); chic v meow 5:46 to
@@ -175,7 +209,9 @@ Found on the way:
   teleporter step missed (옷옷옷옷 v RACK 8:15, https://tolkano.com/match/1792262302849712); 22 stored split starts at the players' own door.
 - **n. When a split left:** whose turn starts the clock (the last defender's, as built, or the team's) is settled before anything
   reads it.
-- **o. RJT v RACK 7:26 and 11:54:** he marked both the split and the player-down play right; only the split is told now. Asked on his marking page.
+- **o. RJT v RACK 7:26 and 11:54:** he marked both the split and the player-down play right; only the split is told now. Set 8, which asked it, was dropped
+  unmarked (his word, 15 December: "do it again after the next engine build"). The new set then asks this, and one fight or two (OG v Dz 2:30, Men v Apes 5:10),
+  if still unclear, beside what the build changed.
 
 *Round 13, the price.*
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.
@@ -192,7 +228,8 @@ Found on the way:
     while their boosts land, a held team's flag) in the blind set. With them, hypotheses for doors and flag paths
     (which door or way a run, a split or a collapse takes, and Druid's, Jade's and Imperial's flag-run choices, R-1196,
     R-1198), tested on the held-out set (his word, 14 Dec: "when it comes to hypotheses, we need some for doors and
-    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207). With them, his own review
+    flag paths"), and for a flag in hand and double runs: were they the right decision (R-1207). With them, pushes and splits by what the other team does about them (R-1218):
+    sending players back against a push on the flagger; a back-door split that pulls back when a flagger comes home. With them, his own review
     of the tested results: the wrong, the not tested and the too few to tell (R-1162's note; his word, 15 Dec: "I will
     review the tested results with the new hypotheses").
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
@@ -250,14 +287,14 @@ price (R-1161); they join the round after the price is fitted (R-1171).
 | The opening: the errands of Warrior's Isle and Burning Isle (R-878, R-879); what killing the Burning Isle sentinels is for (R-1143) | not read | n/a | the same errand | flags, NPCs | round 14, item 14 (R-1191): the matches fetched (R-901), a print when a Train batch has taken them in, then the build | n/a | no | no | no |
 | The opening: the errands of Frozen Isle and Isle of Wurms (R-878, R-879) | not read | n/a | the same errand | flags, NPCs | put off (R-1192): not played until February or March 2027 (his word, 12 Dec). **Reminder: a Train batch run in February or March 2027 brings this row back** (What waits 6; R-924) | n/a | n/a | n/a | n/a |
 | Flag runs: their run, run again | read; cards | deaths; saving a run (step 1) | the answer is their decision | flag seconds, flags | in the report; read at the end of its exchange (R-986); the set-off and the last second anybody could still set off read (round 11, ENGINE_NOTES 59; R-1199, R-1193) | his | yes | waits gate | built; waits R-947 |
-| Flag runs: in hand, double run | the double run read; a flag in hand counted only; identified, not judged (R-1207) | as above | as above | flags | the double run read (ENGINE_NOTES 59; R-1210, R-1211); a flag in hand, round 12, item a; whether it was right is a hypothesis, no card (R-1207, amending R-554) | his (overcap 90 s) | no | no | no |
+| Flag runs: in hand, double run | the double run read; a flag in hand stored, read by no play; identified, not judged (R-1207) | as above | as above | flags | the double run read (ENGINE_NOTES 59; R-1210, R-1211); a flag in hand (ENGINE_NOTES 69); whether it was right is a hypothesis, no card (R-1207, amending R-554) | his (overcap 90 s) | no | no | no |
 | Saving a flag run: a snare, a knockdown or a spell at the runner interrupted, by a team mate or by the runner himself (a player's Pin Down among them); snare or Cripple removed, and which condition the removal took; knockdown prevented | n/a | read (step 1) | the snare or knockdown landed: their good play | flag seconds | read; where each snare or knockdown on a runner landed, stored only (round 11, ENGINE_NOTES 64; R-1193) | not set | n/a | n/a | n/a |
 | The runner pushed: his own defence on the pusher, each time it is ready over the push; his team's help (a team mate on the pusher, a hex or Energy Surge on the pushers: good play; none: a fault); his speed skills | n/a | read (step 3) | the pusher: a snare ready and unused while the runner got away; his time away from his team | flag seconds, deaths | round 2, built; the pusher's snare round 2, step 13a; his time away round 4 | not set | n/a | n/a | n/a |
 | Positioning to play defensively: a runner or a monk who could have stood in range and did not | n/a | the monk's half: round 9, item 2 (deaths with no monk in reach); the runner's half not read | n/a | flag seconds, deaths | the monk's half read; the runner's half out (R-1197, R-1192; R-1182): a player out of his own casting range of the enemy his defensive skills were needed on (Men v RACK 3:37) | n/a | n/a | n/a | n/a |
 | The way the flag is run; the route of a run (W7) | n/a (R-879, R-882); the door the run leaves its own base by is read on three halls (Jade, Meditation, Druid's); compared, too few (batch read 8) | route recorded, not judged | n/a | deaths, flag seconds | the halls' ways stored, read by no play (round 11, ENGINE_NOTES 62; R-1195, R-1196, R-1198); the door the plays tell, round 12, item c; their hypotheses, round 14, item 13 | n/a | n/a | n/a | n/a |
 | A flag handed on, dropped or left lying; a flag returned; a runner dropping it to answer a split (R-923) | read (notes 17 to 19); the drop to answer a split stored | not read: whose drop, the seconds it lay, the flag lost | who came for it | flag seconds, a flag | the drop to answer a split stored, read by no play (round 11, ENGINE_NOTES 64; R-923) | not set | no | no | no |
 | A push on a flagger | read; account (round 1) | deaths; the runner pushed (step 3) | the two rows above | flag seconds, deaths | in the report | Claude's (60 s) | no | waits gate | built; waits R-947 |
-| Splits and their answer | read; account and trade line (round 1) | deaths; target choice (step 5); escapes (step 4) | the answer and the collapse: read as decisions | NPCs, kills, flags | in the report; two groups told (round 11, ENGINE_NOTES 60, 61; R-1190); the added splits' ways, leaving and job, round 12, item b | his (60 s) | yes | waits gate | built; waits R-947 |
+| Splits and their answer | read; account and trade line (round 1) | deaths; target choice (step 5); escapes (step 4) | the answer and the collapse: read as decisions | NPCs, kills, flags | in the report; two groups told (round 11, ENGINE_NOTES 60, 61; R-1190); the added splits' ways and leaving stored (ENGINE_NOTES 70), their job round 12, item b | his (60 s) | yes | waits gate | built; waits R-947 |
 | Split: target choice by attempt, NPCs among them | n/a | read (step 5) | the defenders' targets on it, the same way | NPCs, kills | read; footmen as a target put off (R-1193) | not set | n/a | n/a | n/a |
 | A split or a push: how fast NPCs fell against what its bars usually take (`npcpower`, R-433) | n/a | built and stored (round 8), read by nothing | the defender keeping them up | NPCs | still no, until a play needs it (R-1161) | not set | n/a | n/a | n/a |
 | Split: NPC damage taken against the job | n/a | read (step 5) | n/a | deaths, the job | read | not set | n/a | n/a | n/a |
@@ -268,19 +305,19 @@ price (R-1161); they join the round after the price is fitted (R-1171).
 | Healing NPCs and the team | n/a | one figure a team | their heals on an NPC stopped | NPCs, Lord health | read; healing on pit NPCs by which NPC put off (R-1193) | not set | n/a | n/a | n/a |
 | The main fight while a split is out | read | read at 6 v 6 or fewer (step 2, R-914) | the one row reads both teams | kills | round 2, built; its sentences round 2 | his (60 to 90 s) | yes | waits gate | built; waits R-947 |
 | Giving ground: the main team falls back by choice (R-1169, R-1173) | stored as fields, no call (R-1169) | n/a | whether the other team follows | ground, NPCs, flag seconds, deaths | put off, with H19 (R-1192, R-1173) | not set | no | no | no |
-| Kill attempts: timing, strips, Deep Wound, pressure on monks | n/a | read | the defence's side is the death's | kills, deaths | in the report; round 12, item 6, the fights (R-1197, parts 1 and 2) | not set | n/a | n/a | n/a |
+| Kill attempts: timing, strips, Deep Wound, pressure on monks | n/a | read | the defence's side is the death's | kills, deaths | in the report; stored as events, read by no play (ENGINE_NOTES 67); round 12, item 6, the fights (R-1197, parts 1 and 2) | not set | n/a | n/a | n/a |
 | Kill attempts: the setups of the spike's skills (tier 1), on the target or on the caster himself | n/a | read (round 8; R-1141) | n/a | kills | read (R-1161, R-1141) | not set | n/a | n/a | n/a |
 | A play's figures: setups, Spell Breaker, interrupts (tier 3) | n/a | not read | each team's own | energy, kills | round 12, item 6, the fights (R-1197, parts 1 and 3; R-1193) | n/a | n/a | n/a | n/a |
 | A play's figures the engine keeps already (some fifty measures a side, `execution.MEASURES`, worded in `cases.py`) | n/a | read; in no report | each team's own | by measure | the fights' parts, round 12, item 6 (R-1197); their wording round 15, item 16 (R-1191) | n/a | n/a | n/a | n/a |
-| Spikes saved: caught of thrown, how soon the prot landed (tactics `X4`, `X5`) | n/a | read on every attempt; told only at a death | their spikes that did not kill | deaths not taken | round 12, item 6, the fights (R-1197, part 2, with the prot by name and Infuse Health; R-1193) | not set | n/a | n/a | n/a |
+| Spikes saved: caught of thrown, how soon the prot landed (tactics `X4`, `X5`) | n/a | read on every attempt; told only at a death | their spikes that did not kill | deaths not taken | stored as events, read by no play (ENGINE_NOTES 65, 67); round 12, item 6, the fights (R-1197, part 2, with the prot by name and Infuse Health; R-1193) | not set | n/a | n/a | n/a |
 | Deaths: why, missed prot, heal, interrupt | n/a | read | the attack's good play | deaths | in the report; the dying player's own play, round 12, item 6, the fights (R-1197) | 20 s (R-985) | yes | n/a | read |
-| What became of a death: ressed when and by whom, the res stopped, or the seconds dead to the base res | n/a | read (step 13b) | their interrupt on the res | player-seconds dead | read; the res cast in detail, round 12, item 6, the fights (R-1197, part 7) | not set | n/a | n/a | n/a |
-| Energy over a fight: taken, the monks' lowest | in the price: the monks' energy (R-974, R-981) | an excuse at a death only (R-666, 2) | the energy they took | energy | round 12, item 6, the fights (R-1197, part 10; R-1193) | n/a | n/a | n/a | n/a |
+| What became of a death: ressed when and by whom, the res stopped, or the seconds dead to the base res | n/a | read (step 13b) | their interrupt on the res | player-seconds dead | read; the res cast in detail stored, read by no play (ENGINE_NOTES 66); round 12, item 6, the fights (R-1197, part 7) | not set | n/a | n/a | n/a |
+| Energy over a fight: taken, the monks' lowest | in the price: the monks' energy (R-974, R-981) | an excuse at a death only (R-666, 2) | the energy they took | energy | the monks' energy stored every 2 s, read by no play (ENGINE_NOTES 67); round 12, item 6, the fights (R-1197, part 10; R-1193) | n/a | n/a | n/a | n/a |
 | A numbers advantage from kills (no family, R-557) | n/a | read (question 3, R-732) | holding a player down | kills, NPCs, ground | one line in the report; an execution event with its own time (R-957); the terms a fight is fought on, round 12, item 6 (R-1197) | not set | no | n/a | no |
 | A team held in its base (R-621; tactics `P20`); breaking out of it | no decision; the break-out not read | read (the hold and its first 20 s) | the team holding it in | players, NPCs | one line in the report; an execution event with its own time (R-957); breaking out put off, looked at again once the fetched matches are trained (R-1193) | not set | no | n/a | no |
 | The morale boost (taken, or given up) | read (the boost plays) | n/a | the team that denies it or takes its own | morale, kills | one line in the report; its own execution event dropped (R-1192) | his (their boost 30 s) | yes | waits gate | built; waits R-947 |
 | Base res in the danger zone; who waits at the shrine | read; who waits not read | at its own second (step 12, R-907) | the team that bases: its kill attempts; whether it comes out together or one at a time (tactics `P2`) | deaths, flags | read; who waits at the shrine put off, how the basing team comes out dropped (R-1192) | his (leaving before it 30 s) | no | waits gate | built; waits R-947 |
-| The Lord push, the play for 28:00 | read | Lord damage, NPC healing one figure | the defence, in the same units | aggressiveness at 28:00 (R-632, R-635); Lord health for a Lord kill | round 12, item 7: one Lord play, the final one (R-1184 to R-1187, R-1180, R-1181), its contents settled (R-1212); anything earlier on a Lord is the result of the play its players are in, whose record carries the Lord damage and the kill (R-1185); the build's tests in HANDOFF State | not set | no | no | no |
+| The Lord push, the play for 28:00 | read | Lord damage, NPC healing one figure | the defence, in the same units | aggressiveness at 28:00 (R-632, R-635); Lord health for a Lord kill | round 12, item 7: one Lord play, the final one (R-1184 to R-1187, R-1180, R-1181), its contents settled (R-1212); anything earlier on a Lord is the result of the play its players are in, whose record carries the Lord damage and the kill (R-1185; stored, ENGINE_NOTES 68); the build's tests in HANDOFF State | not set | no | no | no |
 | Aggressiveness: enchantments and weapon spells on a team's own Lord (50 each, 300 under Entourage, R-634); Blind or Blurred Vision on the players attacking a Lord (a miss counts 30; R-917) | n/a | in the score; said nowhere | the defence that Blinds a Lord's attackers; the team that leaves it on them | aggressiveness | round 15, item 16, the report wording (R-1191; R-916) | n/a | n/a | n/a | n/a |
 | The game plan | not read; its first piece is what a build wants | n/a | each team's own plan | win points | round 14, item 12, what a build wants with the decision to split, advice on game plans and answering a turtle (R-1191; R-955) | n/a | n/a | n/a | n/a |
 | Each team's decisions and execution together | n/a | n/a | n/a | | round 2: the team report (R-912) | n/a | n/a | n/a | n/a |

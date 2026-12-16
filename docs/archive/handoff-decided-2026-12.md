@@ -314,3 +314,21 @@ The patches for a run's start (`run_starts`) are left to round 12.
 placing of six records in `tools/golden/coverage.py` went in with the round. What can move a play goes in before the trial.
 **To show him:** OG v Dz 2:30 to 3:40 (https://tolkano.com/match/1792254371440225), Men v Apes 5:10 to 5:55
 (https://tolkano.com/match/1793999153370610), hdm v Men 16:22 to 24:58 (https://tolkano.com/match/1792268622438647).
+
+## Round 12: decided by Claude (batch read 26, Fable Analysis 82, 15 Dec; his to overrule, R-899)
+
+**What set 7 showed.** Of 1,022 splits told after round 9, 964 are told today with the same start and end, 45 have one moved, 13 are gone, 74 are new. The engine
+agrees with him on 1, 2, 3, 5, 8, 9 and 10. Right and the engine wrong: 4 (hold v Dz 18:04 to 19:28, https://tolkano.com/match/1791663966877101: Dz's five untold),
+6 (OG v cope 1:04 for 1:33, https://tolkano.com/match/1792268603691382), 7 (NwAy v hook 0:16 to 1:56, https://tolkano.com/match/1789839560627151) and 11 (hdm v Men 9:10
+to 11:35, https://tolkano.com/match/1792268622438647). 12 (Crew v hook 7:35) is right as told, by his word of the same day.
+**What is taken from answers 7 and 11.** A main team that pushes onto the other team's ground is never told as a split; players who walk up to it are not joining a
+split; the other team's players who fall back to face it are not collapsing. The name is not built a tenth time: what changes is the sides his order is asked of.
+**The turn of one player** is read from the second he leaves his team's fight, never from closing on the split alone.
+**K's choice B is not built** (it breaks his row at RJT v RACK 12:26). R-1094 against that mark is not settled: traced first. A player at home, apart from his main
+team, between the split and what it came for, defends it (R-512); a main team standing at its own front door has answered nothing until it turns or engages (R-508).
+**Numbers (A2).** The job follows the reason of the count it is judged at. The 50 rows told as context though a death made a count stay as on main. How a row with ten
+counts reads is wording and waits (R-1046).
+**Stored facts.** Every sum of damage prevented goes through its total, a block at its amount times its odds; a sum over a fight counts each cast once, not once an
+attempt; healing by regeneration is not read, said beside any healing figure; Distortion, Draw Conditions, Purge Signet and Deny Hexes are traced before any figure by
+them; the 11 of 13 teams whose count of players sent differs are read before the Lord play is built.
+**The price.** To put to him when the fit is due: 67 of the 102 usable fetched games are on Warrior's Isle and Burning Isle, halls the price has never seen.

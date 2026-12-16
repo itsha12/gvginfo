@@ -22,6 +22,7 @@ Report layer: reads the measurement layers (moments.py, hallmap.py) and writes t
 Usage:  python3 story.py <report id> [from m:ss] [to m:ss]
 In code: story(Moments(st)) -> [(second, text)], in time order."""
 import collections, re, sys
+import ways
 from common import backline_roles
 from common import (JOIN_S, OVERCAP_S, RES_EVERY, BOOST_EVERY, ON_TIME_S, LATE_S, PRESSURE_HP, PRESSURE_DEATH_S, PRESSURE_MIN, GROUND_MIN, GROUND_MOVE,
                     SPAWN_R, FIGHT_LINK, STANDOFF_HITS)
@@ -293,7 +294,7 @@ def _flag_events(M):
         if not ser: continue
         nxt = L.get("next_runner")
         fr0 = next((x for x in M.flags_record() if x["tm"] == L["team"] and x["pickup"] == ser[0][1]), None)
-        way = (f" and runs it the {fr0['route']}" if fr0 and fr0["route"] else "") + (" by the back door" if fr0 and fr0["door"] == "back door" else "")
+        way = (f" and runs it the {fr0['route']}" if fr0 and fr0["route"] else "") + (" by the back door" if fr0 and ways.run_door(M, L) == "back door" else "")      # the door by `ways`' reading, not the flag record's old field (PLAN 8 round 12, c)
         out.append((ser[0][1], f"{tag}'s {role(ser[0][0])} picks up the flag at the spawn{way}"))
         for i, c in enumerate(ser):
             b = ser[i + 1] if i + 1 < len(ser) else None

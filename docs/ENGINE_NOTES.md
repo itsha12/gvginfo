@@ -44,7 +44,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 36. The decision tier rebuild (REDESIGN.md) (archived: `docs/engine_notes/archive.md`)
 - 37. Bundle 4 on its branch: story, records, line-up, gates, stage D, jobs (archived)
 - 38. The Train batch: the read check, memory, henchman games (R-398's list archived)
-- 39. Guild hall maps
+- 39. Guild hall maps, and which archer is which (R-1226; `state._by_labels`, `hallmap.measure_posts`)
 - 40. The TQs (retired, R-894)
 - 41. The causal map and the old node models (retired, R-894; the deaths model stays)
 - 42. A backline monk, told by his bar (R-698)
@@ -69,6 +69,12 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 62. Doors and ways of runs, splits and collapses (round 11, item 3; R-1195, R-1196, R-1198; `ways.py`): stored, read by no play
 - 63. NPCs balled by a Dervish (round 11, item 4; R-1200, R-1201; `execution.npc_balls`): stored, read by no play
 - 64. Flag records (round 11, item 5; R-923, R-1085, R-1193): a flag dropped to answer a split, brought into a fight, what landed on a runner; stored
+- 65. Damage prevented, hit by hit (round 12, item 6; R-1213, R-1215; `prevented.py`): stored, read by no play
+- 66. Interrupts, shutdown, cleans and reses as events (round 12, item 6; R-1197; `parts.py`): stored, read by no play
+- 67. Spikes and their catch, damage, healing landed, monk energy, who stands with whom (round 12, item 6; R-1197, R-1213; `parts2.py`): stored, read by no play
+- 68. Lord damage and the kill on the plays that got them, and the facts of a Lord push (round 12, item 7; R-1185, R-1212; `lordfacts.py`)
+- 69. A flag in hand, a cap nobody answers, both flags up (round 12, item a; R-1207, R-1095; `flaghand.py`): stored, read by no play
+- 70. The added splits' ways, and two facts on every told split (round 12, items b, c, m; `addedsplits.py`): stored, read by no play
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -2328,6 +2334,25 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   -5000..-4000)), Nomad's (1500, -3500..-2500), Solitude (2500 to 3000, 3500 to 4000). Not mended this round. Walked over
   straight line: median 1.06 to 1.13 by hall; detours over twice on pairs 1,000+ apart are real walls and water (Isle of
   the Dead 6.3%, Meditation 4.1%, Burning 3.5%), so any distance put to him is walked, never straight-line.
+- **Which archer is which (round 12, 16 December; R-1226; commits 8c97c61c, ede98293).** `state.MapGeo._by_labels` tells a pit archer from an
+  outer one. *What is read:* the game numbers a hall's NPCs the same way in every match, so an archer's number (`hallmap.npc_number`) gives the
+  Archer label he stands at (`Hall.archer_posts`), and he is a pit archer when that label lies in the drawn pit. Only an archer whose number has
+  not been met on the hall falls back to the old way, the nearest label left. *Why:* an archer is seen only once he is hit, so a pit archer nobody
+  had touched left his label free and an outer archer took it, at any distance (BcS v hook 17:32, his catch, R-1220).
+  *The table:* `data/benchmarks/archer_posts.json`, made by `hallmap.py posts --write` from every replay that counts (1,006; the 10 labelled halls
+  played): each number's distance to each label from where his attackers stood, the middle of a match's hits and then of the matches, paired one to
+  one at the least distance in all. No figure is chosen. Measure it again when a hall's Archer labels change. It is in the cache key (`DATA_DEPS`).
+  *Isle of Solitude:* the archer by the bridge (`Hall.bridge_post`: the Archer label nearest a Bridge area, number 35 on side A, 38 on side B) is
+  outside the drawn pit and is one of the pit's three (R-140, R-435), so `pit` is true of him and he is dead when he dies; before, a third archer
+  who could not die was added for him. `by_bridge` marks him apart, since taking him does not turn a push into a split (R-1217); nothing reads it yet,
+  and the push on the flagger must.
+  *Tested:* on the 82 games 40 of 522 archers in 25 games change (20 to pit, 20 to outer); the pit count was traced in all 13 games where it moved;
+  the bridge archer's 14 deaths each take one from the count (main took 2 of the 14). Development check 49813267554 against main 5da689b6: 7,220 plays
+  on both, none gone, new or moved, 447 with a changed NPC fact; every mark reads as before. Eleven verdicts change, all a split's defence: BcS v hook
+  17:16 and hdm v HC 14:22 to done (the archer lost was an outer one), nine in four Solitude games to not done (Men v OG 0:04, cope v One 10:32,
+  ohno v One 0:16, Dz v Crew 0:04: the bridge archer fell to the split).
+  *Known:* Imperial Isle and Isle of Meditation have an archer more each side with no label; he is read as outer. The win model counts pit archers
+  from the same list and was not refitted: the next fit sees the mended counts.
 
 
 ### 42. A backline monk, told by his bar (R-698)
@@ -3720,8 +3745,8 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   No cut was set.
 - **Counted on the development set:** 450 splits and 1,235 runs. No counted game was played on Wurms, Frozen, Warrior's or Burning: their ways
   are unread.
-- **Known:** the door the plays tell is still the old field, wrong on 144 of 989 runs where this record is right; a teleporter step missed at 옷옷옷옷
-  v RACK 8:15 (https://tolkano.com/match/1792262302849712) (PLAN 8 round 12, items c and m).
+- **Known:** the door the plays tell is still the old field, wrong on 144 of 989 runs where this record is right; the teleporter step
+  once missed at 옷옷옷옷 v RACK 8:15 (https://tolkano.com/match/1792262302849712) is read since section 70 (PLAN 8 round 12, items c and m).
 
 ### 63. NPCs balled by a Dervish (round 11, item 4; R-995, R-1200, R-1201; `execution.npc_balls`): stored, read by no play
 
@@ -3742,4 +3767,66 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
 - **The flag in a fight** gains who brought it (`brought`), whether a hand-off was open (`handoff_open`) and where it was put down (`put_down`).
 - **Landed on a runner** (`landed`, on each flag run): every snare and knockdown that landed on him, by whom and how long. No verdict, and R-288's
   signs are not used.
-- **Not built:** a flag in hand, nobody answering a cap, and both flags up with nobody capping: counted only (PLAN 8 round 12, item a).
+- A flag in hand, nobody answering a cap, and both flags up with nobody capping: section 69.
+
+### 65. Damage prevented, hit by hit (round 12, item 6; R-1213, R-1215, R-496; `prevented.py`, `facts3.prevented`): stored, read by no play
+
+- **Report part / grid row:** the fights, round 12, item 6. Sections 65 to 70 landed together: Development check 49828507058, no play gone, new or moved.
+- **The shape, shared by 65 to 67 and 69:** `t`, `team`, `who`, `on`, `skill`, `what`, `n`, and (65 to 67) `grp`, the linked group of that second, whose
+  rosters are in `parts2.groups`. Players are agent numbers. Each module's opening text gives every `what`.
+- **The reading:** every hit a prot made smaller, took to nothing or blocked: its second, who cast the prot, who was saved, and who swung where the replay
+  shows it. A blocked attack counts as what that attacker's attack usually hits for (R-1215); `flat` keeps gvg.report's 36.
+- **A sum counts a block at `n` x `odds`** (`prevented.total`): an attack with no damage may be an ordinary miss, so `n` alone counts misses as blocks.
+- **Beside gvg.report** (25 games built on, 25 fresh): Shield Guardian exact (1,025 of 1,028; 827 of 829); Guardian within 18% for half of the fresh
+  teams; Shielding Hands 53,391 against 62,625, as gvg.report also holds the prot on a team's own knights, archers and footmen, which no replay stores.
+- **His example:** cope v Men (https://tolkano.com/match/1790719612804763) 13:38 to 13:41, cope's Prot: 175.5 prevented, gvg.report's own figure.
+
+### 66. Interrupts, shutdown, cleans and reses as events (round 12, item 6; R-1197, R-1213, R-496; `parts.py`, `facts3.parts`): stored, read by no play
+
+- **Interrupts:** every one thrown, landed, missed or not made, by whom, at whom, on what cast and how far in. Landed ones equal gvg.report's for every
+  skill but two, each one short. A cast stopped by something else (a knockdown, Shame) is kept apart. A Ranger's shot at somebody casting nothing has `of` empty.
+- **Cleans:** `clean` holds only what he counts (R-1197: Cripple and Blind on those they hurt, Daze, hexes that shut down); everything else, Weakness among
+  it, is `clean, other` (2,353 and 20,302 on the 82 games). Weakness put on an enemy is still under shutdown.
+- **Reses:** begun, done, interrupted, faked, given up, stopped as he was up, or broken by the caster's death.
+- **Examples:** hdm v Men (https://tolkano.com/match/1792268622438647) 9:18.5, Men's Ranger's Savage Shot lands; cope v hold (https://tolkano.com/match/1792529820170126) 18:24.7, cope's
+  Mesmer's res of the Warrior interrupted.
+
+### 67. Spikes and their catch, damage, healing landed, monk energy, who stands with whom (round 12, item 6; R-1197, R-1213, R-496; `parts2.py`, `facts3.parts2`): stored, read by no play
+
+- **Spikes** are `execution.attempts`, `pressure` and `thrown` as they are, no new definition: who landed first, who joined and for how much, each prot,
+  heal and interrupt for the target, and how it ended. `of` is the attempt's number.
+- **Healing** is what landed, the overhealing apart (`over`): worked out from the target's health between readings. Shield Guardian's heal as it blocks is added
+  by rule, `mark`ed. Regeneration is not in the replay as healing, so a Shield of Regeneration 8 Monk reads up to half low.
+- **Beside gvg.report:** damage, half of the players exact and four in five within 4%; healing, half of the backline monks within 3%, four in five within 8%.
+- **Summing:** `heal for him` and `prot for him` repeat `heal`, and `joined` repeats `damage`; one death can end a spike and a pressure both, so deaths are counted from the deaths.
+- **Monk energy:** gvg.report's least and most every 2 s, with its bounds. `parts2.with_groups` puts `grp` on any list in the shared shape.
+- **Size:** 65 to 70 make a stored match 20% larger (5,372 to 6,431 KB), most of it these events; about 1 s more a match to read.
+
+### 68. Lord damage and the kill on the plays that got them, and the facts of a Lord push (round 12, item 7; R-1185, R-1212, R-1181, R-1187, R-632, R-496; `lordfacts.py`)
+
+- **On every ordinary play, `lord_got`:** the Lord damage its players did, and the Lord kill it won; None where they did none. A hit within 30 s (`LORD_GAP_S`) after the
+  play, by players who stay on him, is its result, kept apart as `after_its_end` and never added to another count. A hit under two plays is on both, `shared`: never add it
+  across plays. No play reads it. On the 82 games 98% of Lord damage is on a play; where the observer did not see the Lord it says `unseen`, never a nought.
+- **Examples:** chic v DUM (https://tolkano.com/match/1794971825434860) 17:30 and 19:16, chic's split: 2,015 and 1,458 with the kill at 19:28. Fun v hold
+  (https://tolkano.com/match/1792258899531919), hold's 10:12 to 11:30 numbers play: 1,586, of it 997 after its end, the kill at 11:37.
+- **`push_facts(M, EX, t0, t1)`, for any stretch, called and stored by nothing yet** (finding the push moves plays and is not built): the sends from setting out, whom each team
+  sent and kept, what both had then, Lord damage against trying to kill, when a team came off the Lord, and how it ended. His seven R-1187 and R-1212 games hold.
+- **The archers (R-1226):** its pit NPC counts read the pit by the archer's own number. Nothing stored changed by it; in the facts of a push only the NPCs up move (ohno v One
+  (https://tolkano.com/match/1789837325566566) 21:00: One has 3 up, not 4). Hits on Solitude's archer by the bridge count there as on a pit NPC.
+
+### 69. A flag in hand, a cap nobody answers, both flags up (round 12, item a; R-1207, R-1095, R-553, R-1085, R-486, R-496; `flaghand.py`, `facts3.flag_hand`): stored, read by no play
+
+- **Four kinds:** a flag in hand 10 s or more, a flag lying up the field, a cap nobody answers, both flags up and nobody capping. No verdict: whether it was right is a hypothesis (R-1207).
+- **The reason, second by second:** he waits, is held up, is in his team's fight, or it cannot be told. A stretch is cut where its reason changes; `whole` holds the stretch it was cut
+  from, so **stretches are counted by `whole`, never by row** (534 flags in hand are 1,271 rows).
+- **On the 82 games,** by carried seconds: waits 64%, in his team's fight 22%, held up 10%, cannot tell 5%.
+- **Examples:** One v ohno (https://tolkano.com/match/1789648094522826) 0:39 to 0:53, One's Mesmer waits, his to cap; RJT v RACK (https://tolkano.com/match/1793779842649488) 2:31 to 2:57,
+  RACK's Stand Mes stays for the extra time.
+- **Known:** 43 carries in 20 games have no recorded end and are run on to the end of the flag's life.
+
+### 70. The added splits' ways, and two facts on every told split (round 12, items b, c, m; R-1190, R-1195, R-496; `addedsplits.py`, `ways.py`): stored, read by no play
+
+- **`added_splits`:** each split added by section 60 gets its set-off, way in, way back, when it left and how it ended, with the told splits that share a player with it (69 in 34 of the 82 games).
+- **`told_split_facts`:** who set out before the told start, and the door each player used. **`carried`:** the told door is one no player of that stretch used, kept from an earlier stretch (OG v cope
+  (https://tolkano.com/match/1792268603691382) 23:30, told back door, OG's Hammer at the front 34 s). 44 plays of 24 splits; the play's words are not mended, as that moves them.
+- **A teleporter** is read by where the player lands: 옷옷옷옷 v RACK (https://tolkano.com/match/1792262302849712) 8:15, Monk 5 is out of RACK's base by it.

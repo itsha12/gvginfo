@@ -1264,9 +1264,11 @@ def split_defenders(M):
 CHASE_ACTS = ("range", "trading", "coming")      # the acts of `split_acts` by which a defender is after a split that is leaving (standing in its way is not)
 
 
-def split_left(M):
+def split_left(M, added=None):
     """When a split left (round 11, batch read 21 section 4; R-1193, R-1092): one row a told split, from the fights as `split_plays` told them, read on past the
     told end until each of its players is gone. A stored record: no play reads it (R-496).
+    `added`: the splits told from the two-groups record, in the same form as `M._split_fights` (`addedsplits.record`, round 12): their rows alone are returned,
+    a told split, one already running included, or another added one being the next split of a player who goes on to it. With none given the told splits' rows are as before.
 
     A player is gone when he is home, back with the rest of his team (`joined`, as the plays end a split), dead, or on his team's next told split. Each player:
       off       his last second on the enemy's ground, where he went off it alive
@@ -1295,13 +1297,14 @@ def split_left(M):
     last of it was off their ground, `stood_s` those inside a run of `stood`, and `main_s` those left out of it as a main fight that follows on: he stands with three or more of his own team who are
     not after it, or with three or more of the split's, or trades in the main fight (`fight_side`)."""
     st, T, S_, role, rows, by = M.st, M.T, SPLIT_STEP, M.m.roles, [], {}
-    for F in getattr(M, "_split_fights", None) or []: by.setdefault((F["tm"], F["id"]), F)
+    for F in (getattr(M, "_split_fights", None) or []) + (added or []): by.setdefault((F["tm"], F["id"]), F)
     up = lambda a, u: 0 <= u <= T and bool(M.AL[a][u]) and bool(M.P[a][u])
     for (tm, id_), F in by.items():
+        if added is not None and not any(F is G for G in added): continue
         foe, own, times, mates = 3 - tm, st.side.get(tm), F["times"], F["mates"]
         on = {u: list(s_) for u, s_ in zip(times, F["Ss"])}
         ids = sorted({a for s_ in on.values() for a in s_})
-        later = [G for k, G in by.items() if k[0] == tm and G["times"][0] > times[0]]
+        later = [G for k, G in by.items() if k[0] == tm and G is not F and (added is not None or G["times"][0] > times[0])]      # from an added split he may go on to a told one that was already running
         ground = lambda a, u: M._deep(a, u) is not None or M.held_out(tm, a, u)
         home = lambda a, u: M.place_at(a, u)[1] == own and M.place_at(a, u)[0] in HOMEG
         team, pit_f = st.players[tm], M.hall.to(M.hall.lord[st.side.get(foe)])

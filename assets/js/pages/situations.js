@@ -94,9 +94,9 @@ function draw(view, set) {
         ${o?.free ? `<label class="sit-f sit-f-on">${esc(o.text.replace(/[:\s]+$/, ""))}<input class="sit-free" type="text" data-k="q${i}_text" placeholder="${esc(o.free)}" value="${esc(m[`q${i}_text`] || "")}"></label>` : ""}`;
     }).join("");
     return `${qs}
-      ${tickBlock(s, m, "gains", "What do you expect your choice to gain? Tick any.")}
+      ${ticks.length ? `${tickBlock(s, m, "gains", "What do you expect your choice to gain? Tick any.")}
       ${tickBlock(s, m, "gives_up", "What does it give up? Tick any.")}
-      <label class="sit-f">What happens if they do the other thing?<input class="sit-free" type="text" data-k="other_choice" placeholder="one line" value="${esc(m.other_choice || "")}"></label>
+      <label class="sit-f">What happens if they do the other thing?<input class="sit-free" type="text" data-k="other_choice" placeholder="one line" value="${esc(m.other_choice || "")}"></label>` : ""}
       <label class="sit-f${dep ? " sit-f-on" : ""}">Depends on${dep ? "" : " (if it does)"}<textarea data-k="depends" rows="2" placeholder="what it depends on">${esc(m.depends || "")}</textarea></label>`;
   };
 
