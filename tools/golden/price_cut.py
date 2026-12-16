@@ -425,6 +425,19 @@ def _pull(rows):
     return max(T, key=lambda r: abs(r[2] - r[3]), default=None)
 
 
+def _vote(up):
+    """[(match, +1 where the whole record gives the team more, won, strength gap)]: the teams it gives more, each match one vote: won less strength, the 99% range, matches, the word."""
+    per = collections.defaultdict(list)
+    for r, s_, w, g in up:
+        if s_ > 0: per[r].append(100 * w - _said(g))
+    e = [sum(v) / len(v) for v in per.values()]; mean = sum(e) / len(e) if e else None
+    wide = 2.576 * (sum((v - mean) ** 2 for v in e) / (len(e) - 1) / len(e)) ** 0.5 if len(e) >= THIN else None
+    return mean, wide, len(e), "" if mean is None else "thin" if wide is None else "yes" if abs(mean) > wide else "no"
+
+
+def _shown(v): return "" if v[0] is None else f"{v[0]:+.0f}" + (f" (±{v[1]:.0f})" if v[1] is not None else "") + f" ({v[2]}) {v[3]}"
+
+
 def read(paths, out_json=None):
     D = {}
     for p in paths:
@@ -440,7 +453,7 @@ def read(paths, out_json=None):
     for mode in MODES:
         cuts = sum(len(v["modes"][mode]["cuts"]) for v in G.values()); R = {}
         N = collections.defaultdict(lambda: {"n": 0, "games": set(), "why": collections.Counter(), "amt": [], "blank": 0, "by": collections.Counter(), "up": [], "near": 0, "players": 0, "soon": 0})
-        stage = collections.Counter(); val = {t: collections.defaultdict(list) for t in FIXED}; cval = {t: collections.defaultdict(list) for t in FIXED}; unread = collections.Counter(); ahead = []; pl = 0
+        stage = collections.Counter(); val = {t: collections.defaultdict(list) for t in FIXED}; cval = {t: collections.defaultdict(list) for t in FIXED}; at = {t: collections.defaultdict(list) for t in FIXED}; unread = collections.Counter(); ahead = []; pl = 0
         names = []
         for r, v in G.items():
             for c in v["modes"][mode]["cuts"]:
@@ -462,6 +475,7 @@ def read(paths, out_json=None):
                         for i in (0, 1):
                             g = (v["gap"] or 0) * (1 if i == 0 else -1); won = v["won"] == i + 1
                             val[c["t"]][n].append((q[0][i], won, g)); cval[c["t"]][n].append((q[1][i], won, g))
+                            if None not in (q[0][i], q[1][i]) and q[0][i] != q[1][i]: at[c["t"]][n].append((r, 1 if q[0][i] > q[1][i] else -1, won, g))
         ahead.sort()
         print(f"\n# The switch {mode}: " + ("the price of record's inputs as they are read today" if mode == "off" else "the same inputs on the fit's build, and the fit's own candidates") +
               f"\n{cuts:,} cuts, {cuts / len(G):.0f} a match; by five minutes: " + ", ".join(f"{s * 5} to {s * 5 + 5} min {n:,}" for s, n in sorted(stage.items())) +
@@ -471,22 +485,17 @@ def read(paths, out_json=None):
         print(f"At {len(un)} cuts the bar seen so far of {sum(un)} Monks told neither a backline nor a smite monk; the engine would stop there, and here he is neither.")
         print(f"\n{sum(1 for n in names if N[n]['n'])} of {len(names)} inputs differ (the deaths model's inputs among them, each summed over a team's living players). Told by later seconds = the difference is still "
               f"there on the record cut {SOON} s later. Where it reads higher = the cuts at which the whole record gives a team more than the cut does: each match one vote, the share of those "
-              "teams that won less what strength says, with its 99% range; a range that leaves out nought says the later record tells who won.\n\n"
-              "| Input | Differs, share of cuts | Told by later seconds | Matches | Usual amount (9 in 10 under) | Blank on one side only | By 5 minutes: share of cuts | Where it reads higher: won less strength, points (matches) | Tells the winner | The reading it comes from | Moved by the track's nearest reading alone |\n|" + "---|" * 11)
+              "teams that won less what strength says, with its 99% range; a range that leaves out nought says the later record tells who won, or goes with who is ahead at that second. At 0:00 nobody is ahead, so there it can only be the first.\n\n"
+              "| Input | Differs, share of cuts | Told by later seconds | Matches | Usual amount (9 in 10 under) | Blank on one side only | By 5 minutes: share of cuts | Where it reads higher: won less strength, points (matches) | Tells the winner | The same at 0:00 alone | At 5:00 alone | The reading it comes from | Moved by the track's nearest reading alone |\n|" + "---|" * 13)
         for n in sorted(names, key=lambda n: -N[n]["n"]):
             x = N[n]
             if not x["n"]: continue
-            a = sorted(x["amt"]); per = collections.defaultdict(list)
-            for r, s_, w, g in x["up"]:
-                if s_ > 0: per[r].append(100 * w - _said(g))
-            e = [sum(v) / len(v) for v in per.values()]; mean = sum(e) / len(e) if e else None
-            wide = 2.576 * (sum((v - mean) ** 2 for v in e) / (len(e) - 1) / len(e)) ** 0.5 if len(e) >= THIN else None
-            told = "" if mean is None else "thin" if wide is None else "yes" if abs(mean) > wide else "no"
+            a = sorted(x["amt"]); mean, wide, e, told = _vote(x["up"]); first = {t: _vote(at[t][n]) for t in FIXED}
             tot = sum(x["why"].values()); why = "; ".join(f"{k} {100 * q / tot:.0f}%" for k, q in x["why"].most_common(4)) if tot else f"the deaths model's own input: {100 * x['players'] / pl:.1f}% of living players"
             R[n] = {"cuts": x["n"], "share": x["n"] / cuts, "later": 1 - x["soon"] / x["n"], "matches": len(x["games"]), "median": a[len(a) // 2] if a else None, "p90": a[len(a) * 9 // 10] if a else None, "blank": x["blank"],
-                    "by_stage": {s: x["by"][s] / stage[s] for s in sorted(stage)}, "higher": {"points": mean, "range": wide, "matches": len(e), "tells": told}, "why": dict(x["why"]), "near": x["near"]}
+                    "by_stage": {s: x["by"][s] / stage[s] for s in sorted(stage)}, "higher": {"points": mean, "range": wide, "matches": e, "tells": told}, "at": first, "why": dict(x["why"]), "near": x["near"]}
             print(f"| {n} | {100 * x['n'] / cuts:.1f}% | {100 - 100 * x['soon'] / x['n']:.0f}% | {len(x['games']):,} | " + (f"{a[len(a) // 2]:.3g} ({a[len(a) * 9 // 10]:.3g})" if a else "") + f" | {x['blank']:,} | " + ", ".join(f"{100 * x['by'][s] / stage[s]:.0f}%" for s in sorted(stage)) +
-                  " | " + ("" if mean is None else f"{mean:+.0f}" + (f" (±{wide:.0f})" if wide is not None else "") + f" ({len(e)})") + f" | {told} | {why} | {100 * x['near'] / cuts:.1f}% |")
+                  " | " + ("" if mean is None else f"{mean:+.0f}" + (f" (±{wide:.0f})" if wide is not None else "") + f" ({e})") + f" | {told} | {_shown(first[0])} | {_shown(first[300])} | {why} | {100 * x['near'] / cuts:.1f}% |")
         print("\nThe same at every cut: " + ", ".join(silent) + ".")
         only = [n for n in silent if N[n]["near"]]
         if only: print("Of these, moved by the track's nearest reading: " + ", ".join(f"{n} {100 * N[n]['near'] / cuts:.1f}%" for n in only) + ".")
