@@ -33,7 +33,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
-- **Running, 16 Dec:** round 12's merged piece, `r12-landing` (Opus builder 1; Job L12 in `r12-build-briefs-9.md`; hand-in `r12-landing.md`). Clean: ask Denning's yes (`batch-read-32.md`, "For Denning"). Then Job N5: a runner who stays to hold the stand (R-1233, `batch-read-33.md`).
+- **Running, 16 Dec:** round 12's merged piece, `r12-landing` (Opus builder 1; 4b611645, check 49907095713 as expected; now Job L13 in `r12-build-briefs-9.md`, the reason by R-1228: two marked rows told it wrongly; hand-in `r12-landing.md`). Clean: ask Denning's yes (`batch-read-32.md`, "For Denning"). Then Job N5: a runner who stays to hold the stand (R-1233, `batch-read-33.md`).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
