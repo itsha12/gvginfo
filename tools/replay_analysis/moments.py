@@ -4666,15 +4666,15 @@ class Moments:
         self._wbk = out
         return out
 
-    def _short_because(self, short, fight_ids, t):
+    def _short_because(self, short, fight_ids, t, coming=None):
         """Why the side that is down on numbers in a fight is short at second t: its players not counted in the fight, by where they are (dead, running
-        a flag, on their way, split elsewhere)."""
+        a flag, on their way, split elsewhere). With `coming`, on their way are those of them alone (`_coming`)."""
         why = collections.Counter()
         for a in self.st.players[short]:
             if a in fight_ids: continue
             if self._dead(a, t): why["kills"] += 1
             elif self._running(a, short, t): why["runner away"] += 1
-            elif self._deep(a, t - t % SPLIT_STEP) is None and self.moving(a, t): why["on the way"] += 1                 # R-488: in neither fight, changing position (walking back from the base res, crossing the map)
+            elif self._deep(a, t - t % SPLIT_STEP) is None and self.moving(a, t) and (coming is None or a in coming): why["on the way"] += 1                 # R-488: in neither fight, changing position (walking back from the base res, crossing the map)
             else: why["split elsewhere"] += 1
         return why
 
@@ -4709,12 +4709,28 @@ class Moments:
         else: src = max(rest, key=lambda k: (tot[k], k == "kills", k == "split elsewhere"))
         return src, {k: v for k, v in whole.items() if v}, runners and not death
 
-    def _left_over(self, e, u):
+    def _coming(self, e, U):
+        """Who comes to this fight over the readings `U` of a count: the players away from it and alive who are nearer to its middle at the reading after their last one away
+        than at their first. "On their way to it" is said of them alone: a man in neither fight who moves and gets no nearer is split elsewhere (Men v hold 2:34, Men's
+        Prot; TFS v 옷옷옷옷 11:00, TFS's 8 Monk). Nearer or not, with no distance or speed as a figure; asked for the words alone."""
+        out = set()
+        for a in (a for tm in (1, 2) for a in self.st.players[tm]):
+            V = [u for u in U if a not in e["at"][u] and self.AL[a][u] and self.P[a][u]]
+            if not V: continue
+            def far(u, ids):                             # how far he stands from the middle of those counted in the fight
+                q = [self.P[b][u] for b in ids if self.P[b][u]]
+                return d(self.P[a][u], (sum(x[0] for x in q) / len(q), sum(x[1] for x in q) / len(q))) if q and self.P[a][u] else None
+            w = min(V[-1] + SPLIT_STEP, self.T)
+            x, y = far(V[0], e["at"][V[0]]), far(w, [b for b in e["at"].get(w, e["at"][V[-1]]) if b != a])
+            if x is not None and y is not None and y < x: out.add(a)
+        return out
+
+    def _left_over(self, e, u, coming):
         """(The short side's men away, the other side's, what is left of the short side's) at reading `u`, each by reason (`_short_because`). R-1228: "both teams' men away
         are set against each other, and what is left over gives the reason". Both teams' runners are set apart first (R-431, R-1230), then dead against dead, split
-        against split, on the way against on the way, and last split against on the way."""
+        against split, on the way against on the way, and last split against on the way. One on the way who does not come (`coming`, `_coming`) is split elsewhere."""
         foe, ids = 3 - e["adv"], e["at"][u]
-        a, b = (self._short_because(tm, frozenset(q for q in ids if self.m.team(q) == tm), u) for tm in (foe, e["adv"]))
+        a, b = (self._short_because(tm, frozenset(q for q in ids if self.m.team(q) == tm), u, coming) for tm in (foe, e["adv"]))
         A, B = (collections.Counter({k: v for k, v in q.items() if k != "runner away"}) for q in (a, b))
         for x, y in (("kills", "kills"), ("split elsewhere", "split elsewhere"), ("on the way", "on the way"), ("split elsewhere", "on the way"), ("on the way", "split elsewhere")):
             k = min(A[x], B[y]); A[x] -= k; B[y] -= k
@@ -4722,7 +4738,7 @@ class Moments:
 
     def _reasons_told(self, e):
         """The reason each count of a numbers difference is told with, by R-1228: what is left when both teams' men away are set against each other (`_left_over`), the most
-        of it, and both where two are left alike (Men v NwAy 4:36: one from the split and one from the kill), as most of the count's readings have it, read where the
+        of it, and both where two are left alike (Men v NwAy 4:36: one from the split and one from the kill); a kill that is left is said even where more others are, as most of the count's readings have it, read where the
         numbers were the count's own. A death that opens the row is among its reasons, and one inside the row says kills alone (hook v hold 20:04). Where nothing but runners
         is left, a runner away. A wipe stays a wipe. Sets each count's "reasons", "why" (the first of them: the job is its), "because_up" (the other side's men away) and
         "left" (both on an average reading), and e["cut_why"]: the first count's reason as `_count_why` reads it, from the short side alone, which what is told, and for
@@ -4732,11 +4748,12 @@ class Moments:
         for i, c in enumerate(C):
             end = C[i + 1]["from"] if i + 1 < len(C) else e["last"] + 1
             U = [u for u in sorted(e["at"]) if c["from"] <= u < end]
-            R = [self._left_over(e, u) for u in [u for u in U if tuple(sum(1 for a in e["at"][u] if self.m.team(a) == tm) for tm in (1, 2)) == tuple(c["n"])] or U]
+            near = self._coming(e, U)
+            R = [self._left_over(e, u, near) for u in [u for u in U if tuple(sum(1 for a in e["at"][u] if self.m.team(a) == tm) for tm in (1, 2)) == tuple(c["n"])] or U]
             av = lambda j: {k: int(v / len(R) + 0.5) for k, v in sum((r[j] for r in R), collections.Counter()).items() if int(v / len(R) + 0.5)}
             c["because_up"], c["left"] = av(1), av(2)
             if c["why"] == "wipe": c["reasons"] = ["wipe"]; continue
-            tops = collections.Counter(tuple(k for k in order if r[2][k] and r[2][k] == max(r[2].values())) for r in R)
+            tops = collections.Counter(tuple(k for k in order if r[2][k] and (k == "kills" or r[2][k] == max(r[2].values()))) for r in R)
             if tops[()] * 2 <= len(R): del tops[()]      # nothing but runners only where that is most of its readings, as a count is left to the flag run (`_runners_only`)
             top = max(tops, key=lambda q: (tops[q], "kills" in q, len(q)))
             if c["death"] and c["cut_own"]: top = ("kills",) + (tuple(k for k in top if k != "kills") if i == 0 else ())
