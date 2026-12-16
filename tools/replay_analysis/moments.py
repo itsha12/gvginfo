@@ -4711,8 +4711,8 @@ class Moments:
 
     def _coming(self, e, U):
         """Who comes to this fight over the readings `U` of a count: the players away from it and alive who are nearer to its middle at the reading after their last one away
-        than at their first. "On their way to it" is said of them alone: a man in neither fight who moves and gets no nearer is split elsewhere (Men v hold 2:34, Men's
-        Prot; TFS v 옷옷옷옷 11:00, TFS's 8 Monk). Nearer or not, with no distance or speed as a figure; asked for the words alone."""
+        than at their first. "On their way to it" is said of them alone: a man in neither fight who moves and gets no nearer is split elsewhere (hold v Men 6:38,
+        hold's Ranger; TFS v 옷옷옷옷 0:20, TFS's AoB Derv and Ritualist). Nearer or not, with no distance or speed as a figure; asked for the words alone."""
         out = set()
         for a in (a for tm in (1, 2) for a in self.st.players[tm]):
             V = [u for u in U if a not in e["at"][u] and self.AL[a][u] and self.P[a][u]]
