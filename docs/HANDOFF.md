@@ -29,10 +29,11 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.
 - **Round 12** (R-1214; PLAN 8 has the order and batch reads 28 to 30). Done on branches, stored facts: M1 `r12-flagger-second` 15a18114, M2 `r12-turn-second` a7166ee0. N2, the runner
-  test, is built (`r12-numbers-build` 70cdbfdc) and never lands alone: N4, R-1230's rule, goes with it (`r12-build-briefs-9.md`; R-1231 answered; waits for a builder). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
+  test, is built (`r12-numbers-build` 70cdbfdc) and never lands alone: N4, R-1230's rule, goes with it (`r12-build-briefs-9.md`; building, `r12-numbers-flagrun`). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
+- **Running from 16 Dec** (briefs in the notes): N4; the Sonnet counts (`sonnet-counts-1.md`, hand-in `counts-1.md`); the cut test (`cut-test-brief.md`, branch `r13-cut-test`).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
