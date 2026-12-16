@@ -7,6 +7,7 @@ the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-16 (Opus, R-1225 and R-1226 filed)
 - R-1225: a collapse gives something up to send one more than the split and kill it; NwAy v Men 11:48 is a collapse (key s1-21, s1-21-join; open until the build). R-441, R-1224 marked; DEFINITIONS, PLAN 8, HANDOFF.
+- R-1227: after their flag has gone back, waiting on the flagger is a push, going straight for the pit a split (key p10-3, p10-18); Men v hold 14:18 a collapse or a join, either accepted.
 - R-1226: the archer mend has his yes (documents and the review key only).
 
 ## 2026-12-15 (Opus, set 11 marked, R-1222 to R-1224)
