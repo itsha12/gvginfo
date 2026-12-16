@@ -31,7 +31,8 @@ def game(rid):
                 brief = a not in L["serious"]
                 r = runs.get((a, tp)); rs = r is not None and any(x[0] == a and x[1] == c[1] for x in r["carries"])
                 n["pickups at the spawn: " + ("in the run record" if rs else "brief, not in the run record" if brief else "serious, not in the run record")] += 1
-                s = M._walk_home(L, c, lives0)[2]
+                wh = M._walk_home(L, c, lives0); s = wh[2]
+                if tp - wh[5] >= 10: s = min(s, wh[5])
                 if rs:                                    # the run record's own second, read here apart from the fact
                     want = r["set_off"] if r["set_off"] is not None else r["waited"] if r["waited"] is not None else r["walk_from"]
                     n["   run record: " + ("set off" if r["set_off"] is not None else "waited" if r["waited"] is not None else "a short walk, neither set off nor waited")] += 1
@@ -51,6 +52,15 @@ def game(rid):
                 how = "nobody carrying, both going for it" if not C else (lambda L: L["form"] if L["how"] == "captured" else L["how"] or "the flag's life open")(C[0][0])
                 n["two at once: " + how] += 1; n["two at once, seconds: " + how] += u - t0
                 if len(st[0]) > 2: n["three at once"] += 1
+                if not how.startswith("double"):           # why two, off a double run: what the one who goes is going for, and how the flag in hand ended
+                    v0 = [(a, F[tm][u - 1][a]) for a in st[0] if a in F[tm].get(u - 1, {})]
+                    go = [(a, p) for a, (k, p) in v0 if k != "carrying"]
+                    for a, p in go[:1]:
+                        L2 = next(L for L in lives if any(x[1] == p for x in L["carries"])); L1 = C[0][0] if C else None
+                        why = ("the same flag, two players there for it" if L2 is L1 else "a brief pickup" if a not in L2["serious"] else "the next flag, gone back before their own cap" if L1 is not None and L1["how"] == "captured"
+                               else "the next flag, gone back before theirs was returned" if L1 is not None and L1["how"] == "returned" else "other")
+                        n["two off a double run: " + why] += 1; n["two off a double run, seconds: " + why] += u - t0
+                        say("why two: " + why, tm, m.roles[a], t0, f"to {f(u - 1)}, pickup {f(p)}")
                 if not how.startswith("double"): say("two at once: " + how, tm, ", ".join(sorted(m.roles[a] for a in st[0])), t0, f"to {f(u - 1)}")
             st = (w, u) if w else None
         for u, v in F[tm].items():
