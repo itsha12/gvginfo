@@ -146,7 +146,8 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the
-  NPCs to hold the pit (R-1224: that is what tells them apart). S2 is held and read again against this. After the push on the flagger.
+  NPCs to hold the pit (R-1224: that is what tells them apart). The count is done (16 Dec; notes `r12-collapse-aim.md`): no measure alone tells his marks apart, but what was given up at the main team and whether the way
+  taken cuts the split off were not measured as he now says them (R-1225): next, before any build. S2 is held and read again against this. After the push on the flagger.
 - **A push or a split (R-1216), in place of S1a, S1b, K1 and K2 as they were set out.** S1a, the cut by place, failed and stopped (`r12-divide-count.md`): it was one more rule for a main
   team's name, tested on marks he says call some pushes splits. No further form of that rule is built. The next read starts from R-1216: what a group is doing (pushing along the flag path,
   or sent for NPCs or kills), with no main team needed. Fable first sorts his marked front-door rows against R-1216; only those it cannot sort go to him, on a page. He sees one
@@ -156,8 +157,9 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   15 Dec, R-1219): what is built is a push on the flagger against the rest (split or main team pushing for NPCs, not told apart further), over each visit. Set 9 holds only two pure
   pushes on a flagger in 18, so calling everything a split would pass 15. The engine today tells all 14 plain splits as splits
   (firm Classic rows now) and fails only the pushes on a flagger, which it calls splits; the build is that one mend and moves nothing else: thirteen more plays near a flagger are marked (set 10, R-1220): the engine has 3 right,
-  5 in part, 5 wrong, nearly all a push told as a split. The build's test is first on all 31 marks: front door, their flag in play, until it goes for the pit NPCs, from inside or at range (R-1221). With it goes an engine
-  fault he found (BcS v hook 17:32): some outer archers are read as pit archers and the other way round, as each archer takes the nearest free label however far off it is (notes, `push-flagger-build-brief.md`). Who is on a split and who defends it come after. What the defence owes each kind is R-1218: none sent back for the pit NPCs against a push on the flagger. hold v Dz 18:04 (Dz's five by the back door, untold) stays its test.
+  5 in part, 5 wrong, nearly all a push told as a split. The build's test is first on all 31 marks: front door, their flag in play, until it goes for the pit NPCs, from inside or at range (R-1221). Step 0, the archers read
+  pit or outer by their own number, is done and on main (16 Dec, R-1226; ENGINE_NOTES 39). The push on the flagger itself still waits: its test on the 31 marks held 27, missed HC v cope 4:25, Men v RACK 3:10 and NwAy v Men 13:17,
+  and had HC v cope 1:40 in part (notes, `push-flagger-test.md`), so nothing of it is built; the two HC v cope plays are answered by R-1227, which the next design starts from. Who is on a split and who defends it come after. What the defence owes each kind is R-1218: none sent back for the pit NPCs against a push on the flagger. hold v Dz 18:04 (Dz's five by the back door, untold) stays its test.
 - **Stored facts, joined on `r12-join-facts`, moving no play:** damage prevented; interrupts, cleans, reses; spikes, damage, healing, energy; Lord push facts; the
   added splits' ways; a flag in hand. Changes first: Weakness goes to "clean, other" (R-1197's list is the list); a flag in hand is cut where its reason changes and
   gains "in his team's fight"; Lord damage in the 30 s after a play is kept apart and never added; the team's turn is the clock (R-508; answers item n).

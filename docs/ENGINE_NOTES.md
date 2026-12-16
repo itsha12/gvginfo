@@ -44,7 +44,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 36. The decision tier rebuild (REDESIGN.md) (archived: `docs/engine_notes/archive.md`)
 - 37. Bundle 4 on its branch: story, records, line-up, gates, stage D, jobs (archived)
 - 38. The Train batch: the read check, memory, henchman games (R-398's list archived)
-- 39. Guild hall maps
+- 39. Guild hall maps, and which archer is which (R-1226; `state._by_labels`, `hallmap.measure_posts`)
 - 40. The TQs (retired, R-894)
 - 41. The causal map and the old node models (retired, R-894; the deaths model stays)
 - 42. A backline monk, told by his bar (R-698)
@@ -2328,6 +2328,25 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   -5000..-4000)), Nomad's (1500, -3500..-2500), Solitude (2500 to 3000, 3500 to 4000). Not mended this round. Walked over
   straight line: median 1.06 to 1.13 by hall; detours over twice on pairs 1,000+ apart are real walls and water (Isle of
   the Dead 6.3%, Meditation 4.1%, Burning 3.5%), so any distance put to him is walked, never straight-line.
+- **Which archer is which (round 12, 16 December; R-1226; commits 8c97c61c, ede98293).** `state.MapGeo._by_labels` tells a pit archer from an
+  outer one. *What is read:* the game numbers a hall's NPCs the same way in every match, so an archer's number (`hallmap.npc_number`) gives the
+  Archer label he stands at (`Hall.archer_posts`), and he is a pit archer when that label lies in the drawn pit. Only an archer whose number has
+  not been met on the hall falls back to the old way, the nearest label left. *Why:* an archer is seen only once he is hit, so a pit archer nobody
+  had touched left his label free and an outer archer took it, at any distance (BcS v hook 17:32, his catch, R-1220).
+  *The table:* `data/benchmarks/archer_posts.json`, made by `hallmap.py posts --write` from every replay that counts (1,006; the 10 labelled halls
+  played): each number's distance to each label from where his attackers stood, the middle of a match's hits and then of the matches, paired one to
+  one at the least distance in all. No figure is chosen. Measure it again when a hall's Archer labels change. It is in the cache key (`DATA_DEPS`).
+  *Isle of Solitude:* the archer by the bridge (`Hall.bridge_post`: the Archer label nearest a Bridge area, number 35 on side A, 38 on side B) is
+  outside the drawn pit and is one of the pit's three (R-140, R-435), so `pit` is true of him and he is dead when he dies; before, a third archer
+  who could not die was added for him. `by_bridge` marks him apart, since taking him does not turn a push into a split (R-1217); nothing reads it yet,
+  and the push on the flagger must.
+  *Tested:* on the 82 games 40 of 522 archers in 25 games change (20 to pit, 20 to outer); the pit count was traced in all 13 games where it moved;
+  the bridge archer's 14 deaths each take one from the count (main took 2 of the 14). Development check 49813267554 against main 5da689b6: 7,220 plays
+  on both, none gone, new or moved, 447 with a changed NPC fact; every mark reads as before. Eleven verdicts change, all a split's defence: BcS v hook
+  17:16 and hdm v HC 14:22 to done (the archer lost was an outer one), nine in four Solitude games to not done (Men v OG 0:04, cope v One 10:32,
+  ohno v One 0:16, Dz v Crew 0:04: the bridge archer fell to the split).
+  *Known:* Imperial Isle and Isle of Meditation have an archer more each side with no label; he is read as outer. The win model counts pit archers
+  from the same list and was not refitted: the next fit sees the mended counts.
 
 
 ### 42. A backline monk, told by his bar (R-698)

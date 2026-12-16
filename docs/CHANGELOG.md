@@ -5,6 +5,16 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, the archer mend on main, R-1226)
+- An archer is told pit or outer by his own number in the hall (`data/benchmarks/archer_posts.json`, `hallmap.py posts`; `state._by_labels`); Isle of Solitude's archer by the bridge is the third of its pit's count and is dead when he dies.
+- Development check 49813267554: 7,220 plays, none gone, new or moved; 447 with a changed NPC fact; 11 split defence verdicts change; the gate passes, also on R-1225's key. Prepared data is rebuilt; no trial, no fit.
+- ENGINE_NOTES 39, METHODS, DEFINITIONS, PLAN 8, HANDOFF. The push on the flagger is not built (27 of its 31 marks held).
+
+## 2026-12-16 (Opus, R-1225 and R-1226 filed)
+- R-1225: a collapse gives something up to send one more than the split and kill it; NwAy v Men 11:48 is a collapse (key s1-21, s1-21-join; open until the build). R-441, R-1224 marked; DEFINITIONS, PLAN 8, HANDOFF.
+- R-1227: after their flag has gone back, waiting on the flagger is a push, going straight for the pit a split (key p10-3, p10-18); Men v hold 14:18 a collapse or a join, either accepted.
+- R-1226: the archer mend has his yes (documents and the review key only).
+
 ## 2026-12-15 (Opus, set 11 marked, R-1222 to R-1224)
 - Situations set 8 dropped unmarked; a new set after the next engine build (HANDOFF, PLAN 8 items g and o).
 - R-1224: a join makes no attempt to kill or catch the split; push v True 22:46 and Crew v cope 10:52 are joins (key p12-6, p12-16).
