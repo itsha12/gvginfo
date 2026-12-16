@@ -1302,6 +1302,102 @@
     ],
     "why": "a bit of a weird play. I assume they were defending and then just followed the split out of the base through backdoor.",
     "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "15": {
+    "answers": [
+     {
+      "question": "What are Dz's Hammer, Dervish, Prot and 8 Monk?",
+      "choice": "b",
+      "choice_text": "a chase after hold's four, who were going home"
+     },
+     {
+      "question": "Where is Dz's main team here?",
+      "choice": "a",
+      "choice_text": "the ones at the front (AoB Derv, Stand Mes, 7 Monk, then the Mes/A)"
+     }
+    ],
+    "why": "messy, if you said split that would be okay too. but I think it's just defenders chasing.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "16": {
+    "answers": [
+     {
+      "question": "cope's Dervish, Mes/A and 8 Monk go home. What is it?",
+      "choice": "b",
+      "choice_text": "they join the defence: the split was already on its way"
+     },
+     {
+      "question": "Where is Crew's main team from 11:12 to 11:42?",
+      "choice": "a",
+      "choice_text": "the ones at home (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "17": {
+    "answers": [
+     {
+      "question": "Team's four at hook's back door: one split or two?",
+      "choice": "b",
+      "choice_text": "two: it ends when they walk out at about 14:37, and a new one starts at about 15:12"
+     },
+     {
+      "question": "Where is Team's main team from 14:42 to 15:12?",
+      "choice": "a",
+      "choice_text": "the three at the stand (AoB Derv, Mes/A, Prot)"
+     }
+    ],
+    "depends": "one would be fine too.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "18": {
+    "answers": [
+     {
+      "question": "When does the split of RACK's Hammer (2), Ranger and 7 Monk end?",
+      "choice": "e",
+      "choice_text": "none of these, or it depends:",
+      "text": "I think it's around 21:51 when they merge with mainteam (they are now in casting range of the prot)."
+     },
+     {
+      "question": "Where is RACK's main team from 21:20 to 21:40?",
+      "choice": "a",
+      "choice_text": "the five at the stand (Hammer 1, Mes/A, Stand Mes, Prot, 8 Monk)"
+     }
+    ],
+    "why": "again, monk positioning is sometimes weird in november.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "19": {
+    "answers": [
+     {
+      "question": "What is meow's Hammer doing when he goes to the back door?",
+      "choice": "a",
+      "choice_text": "a collapse: he turns for the split first"
+     },
+     {
+      "question": "Where is meow's main team from 9:02 to 9:30?",
+      "choice": "a",
+      "choice_text": "the four at One's front door (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "why": "this is a classic collapse.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "20": {
+    "answers": [
+     {
+      "question": "What is hold's Hammer doing from 13:21 to 13:41?",
+      "choice": "c",
+      "choice_text": "both"
+     },
+     {
+      "question": "Where is hold's main team here?",
+      "choice": "a",
+      "choice_text": "the ones at the front door (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "why": "this is a classic part run.",
+    "saved": "2026-12-16T00:45:00.849Z"
    }
   }
  },
