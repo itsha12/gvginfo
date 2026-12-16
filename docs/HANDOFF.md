@@ -33,7 +33,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
-- **Running from 16 Dec** (briefs in the notes): N4; the Sonnet counts (`sonnet-counts-1.md`, hand-in `counts-1.md`); the cut test (`cut-test-brief.md`, branch `r13-cut-test`).
+- **Running from 16 Dec** (briefs in the notes): N4; the cut test (`cut-test-brief.md`, branch `r13-cut-test`).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
