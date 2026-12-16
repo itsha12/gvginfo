@@ -106,6 +106,12 @@ jobs:
           mkdir -p /tmp/dc
           set -o pipefail
           python3 tools/replay_analysis/moments.py all /tmp/dc/plays.json --dev --jobs "$(nproc)" 2>&1 | tee /tmp/dc/moments.txt
+      - name: The price's inputs and the deaths rows with the switch on (throwaway branch only)
+        if: ${{ matrix.side == 'head' }}
+        shell: bash
+        run: |
+          mkdir -p /tmp/out
+          python3 tools/golden/switch_on_trial.py /tmp/out/switch_on.json --jobs "$(nproc)" 2>&1 | tee /tmp/out/switch_on.txt
       - name: Pack the plays file and its words
         if: ${{ !cancelled() }}
         run: |
