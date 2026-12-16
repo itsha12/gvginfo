@@ -34,8 +34,13 @@ def game(rid):
                 wh = M._walk_home(L, c, lives0); s = wh[2]
                 if tp - wh[5] >= 10: s = min(s, wh[5])
                 if rs:                                    # the run record's own second, read here apart from the fact
-                    want = r["set_off"] if r["set_off"] is not None else r["waited"] if r["waited"] is not None else r["walk_from"]
+                    want = r["set_off"] if r["set_off"] is not None else r["waited"] if r["waited"] is not None else s      # neither: the run record holds no start, and the walk reading's own stands
                     n["   run record: " + ("set off" if r["set_off"] is not None else "waited" if r["waited"] is not None else "a short walk, neither set off nor waited")] += 1
+                    if r["waited_back"]: n["   waited back since the gates"] += 1; say("waited back since the gates", tm, m.roles[a], tp, f"fact from {f(min(u for u, v in F[tm].items() if a in v))}")
+                    after = [u for u in range(e + 1, min(tp + 60, last) + 1) if a not in F[tm].get(u, {})]      # the numbers' reading keeps him a runner for 60 s after the pickup; the fact has him no flagger once the flag has left his hand
+                    n["seconds within 60 of a pickup, the flag out of his hand, no flagger in the fact"] += len(after)
+                    bad = [u for u in range(e + 1, min(tp + 60, last) + 1) if F[tm].get(u, {}).get(a, ("", 0))[1] == c[1] and a in F[tm].get(u, {})]
+                    n["seconds the fact still has him on a pickup whose carry has ended"] += len(bad)
                     if s > want: say("LATER than the run record", tm, m.roles[a], tp); n["LATER than the run record"] += 1
                     s = min(s, want)
                 elif not brief: say("serious, not in the run record", tm, m.roles[a], tp, f"from {f(s)}")
