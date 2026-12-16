@@ -2377,14 +2377,15 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         if x["family"] != 3: continue
         tm, foe, t, e = x["tm"], 3 - x["tm"], x["t"], g["refs"][0]
         side, src, c = x["scenario"]["parts"]["side"], x["scenario"]["parts"]["source"], x["call"]["key"]
-        if src == "runner away" and x["scenario"]["parts"]["runners"] and any(abs(u - t) <= READ_TO for u in f1[tm]):      # (only where its runners are the whole of it, over every count: RACK v chic 7:28 is short for three minutes with its runner counted back in)
+        cut = x["scenario"]["parts"]["source_cut"]                        # what is told and for how long it is judged asks the short side's own reason; the words and the job have R-1228's (`Moments._reasons_told`)
+        if cut == "runner away" and x["scenario"]["parts"]["runners"] and any(abs(u - t) <= READ_TO for u in f1[tm]):      # (only where its runners are the whole of it, over every count: RACK v chic 7:28 is short for three minutes with its runner counted back in)
             x["merged"] = "the flag decision"                             # R-431: the consequence of the flag decision, not a second one
             continue
         # a numbers difference of JOIN_S or less that comes from players being elsewhere, and not from a kill, is not told (R-585: his "(a)" to "Stop telling every
         # numbers difference of 12 s or less that comes from players being elsewhere. Numbers from a kill are untouched"; none of the seventeen such rows he had
         # graded was Classic). A runner away is the flag decision's (R-431) and is left to it
         # (asked of the whole difference as of the first count told: Book v Crew 5:08, R-583; and a count made by a death is a kill's, so it is told)
-        if {src, x["scenario"]["parts"]["source_whole"]} & {"split elsewhere", "on the way"} and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in e["counts"]):
+        if {cut, x["scenario"]["parts"]["source_whole"]} & {"split elsewhere", "on the way"} and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in e["counts"]):
             x["merged"] = "a brief difference"
             continue
         if pinned_at(tm, t): continue
@@ -2434,7 +2435,7 @@ def numbers_plays(M, K, trig, recs, pinned_at):
                 kw["other_fight"] = {"numbers": f"{n_[tm - 1]}v{n_[foe - 1]}", "place": M.place_words(*q["place"]), "from": int(q["start"]), "to": int(q["last"])}
         if not x["scenario"]["parts"].get("clear", True): kw.update(clear=False, unclear="the numbers never held for 12 s")
         elif twice: kw.update(clear=False, unclear=f"{', '.join(twice)} also counted on a split in the same seconds")
-        if src == "wipe" or (src == "kills" and side == "up" and x["scenario"]["parts"].get("step", 0) <= -2 and x["scenario"]["parts"]["short_because"].get("kills", 0) >= 3):
+        if cut == "wipe" or (cut == "kills" and side == "up" and x["scenario"]["parts"].get("step", 0) <= -2 and x["scenario"]["parts"]["short_because"].get("kills", 0) >= 3):
             if side != "up": continue                                     # gap 4: after a wipe, or kills at their base
             res = min(st.next_res(t) + 5, T)
             c = M.centre([a for a in M.main_team(tm, t - t % SPLIT_STEP) if M.AL[a][t]], t)
@@ -2459,7 +2460,7 @@ def numbers_plays(M, K, trig, recs, pinned_at):
                                                         any_of={"one of their NPCs dies": K.npcs(foe, t, end) > 0, "more of theirs die than of ours": dB(end) > dA(end)}, beside=bes(end), ruled=False, **kw))
             else: out.append(_play(M, "numbers", "up", tm, t, end, [], scen, "Turn the extra player into a kill before the numbers are level", {"more of theirs die than of ours": dB(end) > dA(end)}, beside=bes(end), **kw))
         else:
-            if src == "kills": end = min(end, st.next_res(t) + NUMBERS_TAIL_S, T)        # gap 5: a team with dead players waits for the res
+            if cut == "kills": end = min(end, st.next_res(t) + NUMBERS_TAIL_S, T)        # gap 5: a team with dead players waits for the res
             if back: out.append(_play(M, "numbers", "down", tm, t, end, [], scen, "Reach cover a player down without losing another", {"nobody of ours dies": dA(end) == 0, "no NPC lost": K.npcs(tm, t, end) == 0}, beside=bes(end), ruled=False, **kw))
             elif push or c == "split": out.append(_play(M, "numbers", "down", tm, t, end, [], scen, "Trade a player down: take something on their ground for it", {},
                                                         any_of={"one of their NPCs dies": K.npcs(foe, t, end) > 0, "more of theirs die than of ours": dB(end) > dA(end)}, beside=bes(end), ruled=False, **kw))

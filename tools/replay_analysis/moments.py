@@ -4545,6 +4545,7 @@ class Moments:
                          why=self._count_why(e, sorted(e["at"]))[0], clear=any(c["readings"] >= JOIN_S // S for c in e["counts"]))
                 if not good(e): continue
             f, _, _, now, _ = read(idx[e["counts"][0]["from"]])
+            self._reasons_told(e)
             e["told_place"], e["told_ids"] = (f["kind"], f["side"]), {tm: frozenset(a for a in f["ids"][tm] if a in now) for tm in self.st.teams}
             eps.append(e)
         return eps
@@ -4708,6 +4709,39 @@ class Moments:
         else: src = max(rest, key=lambda k: (tot[k], k == "kills", k == "split elsewhere"))
         return src, {k: v for k, v in whole.items() if v}, runners and not death
 
+    def _left_over(self, e, u):
+        """(The short side's men away, the other side's, what is left of the short side's) at reading `u`, each by reason (`_short_because`). R-1228: "both teams' men away
+        are set against each other, and what is left over gives the reason". Both teams' runners are set apart first (R-431, R-1230), then dead against dead, split
+        against split, on the way against on the way, and last split against on the way."""
+        foe, ids = 3 - e["adv"], e["at"][u]
+        a, b = (self._short_because(tm, frozenset(q for q in ids if self.m.team(q) == tm), u) for tm in (foe, e["adv"]))
+        A, B = (collections.Counter({k: v for k, v in q.items() if k != "runner away"}) for q in (a, b))
+        for x, y in (("kills", "kills"), ("split elsewhere", "split elsewhere"), ("on the way", "on the way"), ("split elsewhere", "on the way"), ("on the way", "split elsewhere")):
+            k = min(A[x], B[y]); A[x] -= k; B[y] -= k
+        return a, b, +A
+
+    def _reasons_told(self, e):
+        """The reason each count of a numbers difference is told with, by R-1228: what is left when both teams' men away are set against each other (`_left_over`), the most
+        of it, and both where two are left alike (Men v NwAy 4:36: one from the split and one from the kill), as most of the count's readings have it, read where the
+        numbers were the count's own. A death that opens the row is among its reasons, and one inside the row says kills alone (hook v hold 20:04). Where nothing but runners
+        is left, a runner away. A wipe stays a wipe. Sets each count's "reasons", "why" (the first of them: the job is its), "because_up" (the other side's men away) and
+        "left" (both on an average reading), and e["cut_why"]: the first count's reason as `_count_why` reads it, from the short side alone, which what is told, and for
+        how long it is judged, goes on asking (`jobs.numbers_plays`): the words move no start, end or count (batch read 30)."""
+        C, order = e["counts"], ("kills", "split elsewhere", "on the way")
+        e["cut_why"] = C[0]["why"]
+        for i, c in enumerate(C):
+            end = C[i + 1]["from"] if i + 1 < len(C) else e["last"] + 1
+            U = [u for u in sorted(e["at"]) if c["from"] <= u < end]
+            R = [self._left_over(e, u) for u in [u for u in U if tuple(sum(1 for a in e["at"][u] if self.m.team(a) == tm) for tm in (1, 2)) == tuple(c["n"])] or U]
+            av = lambda j: {k: int(v / len(R) + 0.5) for k, v in sum((r[j] for r in R), collections.Counter()).items() if int(v / len(R) + 0.5)}
+            c["because_up"], c["left"] = av(1), av(2)
+            if c["why"] == "wipe": c["reasons"] = ["wipe"]; continue
+            tops = collections.Counter(tuple(k for k in order if r[2][k] and r[2][k] == max(r[2].values())) for r in R)
+            top = max(tops, key=lambda q: (tops[q], "kills" in q, len(q)))
+            if c["death"] and c["cut_own"]: top = ("kills",) + (tuple(k for k in top if k != "kills") if i == 0 else ())
+            elif not top: top = ("runner away",) if any(r[0]["runner away"] for r in R) else (c["why"],)
+            c["reasons"], c["why"] = list(top), top[0]
+
     def _runners_only(self, e, i):
         """Is count `i` of a numbers difference only runners being away (R-1230, R-431): with both teams' runners counted back the side up is up no more, for most
         of the count's readings (the "most" of `_count_why`), read where the numbers were the count's own."""
@@ -4767,7 +4801,7 @@ class Moments:
         for r in runs:
             src, because, runners = self._count_why(e, r["at"], r["n"], r["own"], bool(r.get("wipe")))
             if src == "kills" and not r["own"] and out and out[-1]["why"] == "wipe": src = "wipe"      # no new death made it: the same wipe
-            out.append({"n": r["n"], "from": r["from"], "readings": len(r["at"]), "death": r["death"], "why": src, "because": because, "runners": runners})
+            out.append({"n": r["n"], "from": r["from"], "readings": len(r["at"]), "death": r["death"], "why": src, "because": because, "runners": runners, "cut_own": r["own"]})
         e["why"] = self._count_why(e, sorted(e["at"]))[0]      # ... and over the whole difference
         return out
 
@@ -4797,18 +4831,19 @@ class Moments:
                     "parts": {"size": n, "home": len(home), "split_has_monk": healer, "split": [self.m.roles[a] for a in ids], "way": g.get("way"), "grows": grow}}
         e, side = x["refs"][0], x["triggers"][0]
         told = e["counts"]                               # the numbers it is told with and each change after that, each with its own second and its own reason (`_counts_told`)
-        src = told[0]["why"]                             # the call and its job are made at the first
+        src = told[0]["why"]                             # the call and its job are made at the first, by the first of its reasons (`_reasons_told`)
         own = lambda c: c if tm == 1 else c[::-1]
         n = own(told[0]["n"])
         since = (f", from {int(told[0]['from']) // 60}:{int(told[0]['from']) % 60:02d}" if told[0]["from"] > e["start"] else "")      # the first count's own second, where the difference began with a count that is not told
         words = {"kills": "kills", "runner away": "a runner away", "split elsewhere": "players split elsewhere", "wipe": "a wipe", "on the way": "players on their way to it (in neither fight)"}
+        from_ = lambda r: " and ".join(words[k] for k in r["reasons"])      # both, where two are left alike (R-1228)
         say = f"({n[0]} v {n[1]}, {self.place_words(*e['told_place'])}{since}"
         for i, r in enumerate(told[1:]):                 # the reason is said once for the counts in a row that share it (hold v Men 6:28: two minutes short with players away, then two deaths)
             then = f"{own(r['n'])[0]} v {own(r['n'])[1]} from {int(r['from']) // 60}:{int(r['from']) % 60:02d}"
-            say += f"; then {then}" if r["why"] == told[i]["why"] else f"), from {words[told[i]['why']]}; then ({then}"
-        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight {say}), from {words[told[-1]['why']]}",
+            say += f"; then {then}" if r["reasons"] == told[i]["reasons"] else f"), from {from_(told[i])}; then ({then}"
+        return {"key": f"{side}|{src}", "label": f"{self.m.tag[tm]} {'up' if side == 'up' else 'down'} on numbers in the main fight {say}), from {from_(told[-1])}",
                 "parts": {"side": side, "source": src, "numbers": f"{n[0]}v{n[1]}", "short_because": told[0]["because"], "place": self.place_words(*e["told_place"]), "step": self._ladder(tm, *e["told_place"]), "clear": e["clear"],
-                          "runners": all(r["runners"] for r in told), "source_whole": e["why"], "counts": [dict(r, n=list(own(r["n"]))) for r in told]}}
+                          "runners": all(r["runners"] for r in told), "source_whole": e["why"], "source_cut": e["cut_why"], "counts": [dict({k: v for k, v in r.items() if k != "cut_own"}, n=list(own(r["n"]))) for r in told]}}
 
     # ---- 2.6 the call, read from the records in the window after the trigger (never from damage or deaths)
     def _runners(self, tm, t):
