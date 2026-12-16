@@ -144,7 +144,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **A2, the numbers mend, lands first** (`r12-numbers-second` 6bcbc27f; not landed as it stands): each told count carries its own reason, read over
   that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
   Batch read 27 (16 Dec): no part of it lands yet. Both teams' men away are set against each other and what is left over is the reason (R-1228); both teams' runners
-  counted back is counted, and stopped on one marked row (notes, `r12-numbers-count-4.md`). Anyone within 800 of his base spawn is read as a runner: a fault to mend first.
+  counted back is counted (notes, `r12-numbers-count-4.md`): a fight level then is the flag run's and no numbers row, the row he had marked correct included (R-1230). Anyone within 800 of his base spawn is read as a runner: a fault to mend first.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the

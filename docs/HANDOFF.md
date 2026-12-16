@@ -10,15 +10,13 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **Men v hold 0:52** (https://tolkano.com/match/1793564937212998), Men up 5 v 4, three of each team split, hold's Earth Ele gone for the flag: a) part of hold's flag run, no numbers row
-  (R-431; recommended), b) a numbers advantage for Men (his mark on f1-572c-4: correct), c) something else. About 107 of main's 772 numbers fights are of this kind.
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-16; rulings to R-1229, SO THE NEXT RULING IS R-1230)
+## State (2026-12-16; rulings to R-1230, SO THE NEXT RULING IS R-1231)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -31,8 +29,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them. A stored match is 20% larger.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. Batch read 27 is in (notes); its three counts all stopped, nothing built:
-  **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52
-  (`r12-numbers-count-4.md`). Next: one Fable read of the three (`fable-brief-84.md`), then the builds. The price fit's tools and mends are on `r13-fit-build`, switch off. Fights and the Lord push are as
+  **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52 (answered, R-1230: the flag run's)
+  (`r12-numbers-count-4.md`). Fable reads the three now (`fable-brief-84.md`), then the builds. The price fit's tools and mends are on `r13-fit-build`, switch off. Fights and the Lord push are as
   settled (R-1212, R-1213; PLAN 8 items 6 and 7). One piece at a time moves plays (R-1070); landing needs his yes.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
