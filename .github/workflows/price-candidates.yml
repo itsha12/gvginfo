@@ -31,6 +31,10 @@ concurrency:
 env:
   PYTHONDONTWRITEBYTECODE: "1"
 
+defaults:
+  run:
+    shell: bash          # with pipefail: a tool that stops fails its step, though its words go through tee (R-460)
+
 jobs:
   shard:
     runs-on: ubuntu-latest

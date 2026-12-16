@@ -159,6 +159,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   **Batch read 30 (16 Dec; notes):** N3 stopped (the cut on R-1228's leftover moved hold v RACK 16:18 and hook v hold 20:04), so N2 is the runner test on M1's fact alone, the cut untouched; Men v NwAy 10:14
   then starts 10:22 (owed, said at landing). Later, count first: a stretch from kills opens only on a death of a man counted there (R-557, R-552). Asked of him: whose is a team short only by its runner
   walking back from his cap. After N2, one count: main's pushes on a flagger who is defending at home.
+  N2 is built (`r12-numbers-build` 70cdbfdc, with the Mesmers' names), and R-1230 was found built nowhere: of 18 new fights read, 10 are short only by a runner. N4 builds that rule and lands with it.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the
@@ -224,7 +225,11 @@ Found on the way:
   if still unclear, beside what the build changed.
 
 *Round 13, the price.*
-9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.
+9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches. First mend every input read off a bar seen over the whole match
+   (a res in hand, `no_res_dead_diff`: they see the future; ENGINE_NOTES 71).
+   Batch read 31 (`batch-read-31.md`), before round 12 lands, no engine change: the cut test as a script on GitHub (an input at t read from the record cut at t is the same; every input);
+   three Sonnet counts (the share of `no_res_dead_diff` in the price of record; who carries a res, by line and second profession (R-1232, `res-carriers.md`), among those with the occasion; the price 30 s before the steps of 40+ points). Price faults' C1 is withdrawn.
+   After it lands: the res read by what is seen by t and that table; the three too-kind spots as candidates (the Lord's with the push); the candidates again; then the one fit.
 10. **Held results stored beside their decisions** (R-1183).
 11. **The win-rate coverage map:** where the win chance moves in an average match, by kind of spot; for each, whether
     a play names it, a tested hypothesis speaks to it, execution explains it. Not built before the fit.

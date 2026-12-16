@@ -401,7 +401,7 @@ class Exec:
 ATT_BEFORE_S = 3            # a strip, pressure on his monks or a prot this long before the spike's first big hit belongs to the attempt (Claude's draft: the window
                             # in which each part counts as "together" is measured in stage X3 from these records, R-708; this only bounds what is kept)
 ATT_AFTER_S = 8             # an attempt is read to the target's death, or this long after its first hit where he lives (the old spike reading's 8 s)
-from forensics import CHANCE_S, PRESSED, REACT_S, DEEP_WOUND_SHARE, DEEP_WOUND_MAX, DANGER_HP, SPIKE_DMG, SPIKE_S, _act, cast_s, outcome   # a monk's chance to prot or heal, when he is busy (R-711) and the time to react (R-716): one reading, in forensics.py
+from forensics import CHANCE_S, PRESSED, REACT_S, DEEP_WOUND_SHARE, DEEP_WOUND_MAX, DANGER_HP, SPIKE_DMG, SPIKE_S, _act, cast_s, outcome, danger_line_words   # a monk's chance to prot or heal, when he is busy (R-711) and the time to react (R-716): one reading, in forensics.py
 MISSED_KINDS = (            # each kind of missed chance (R-713), the side that missed it, and its words; stage X3 checks each on unseen matches
     ("prot", "defence", "a prot ready on a monk in reach who was not busy, not cast on the target"),
     ("heal", "defence", "a heal ready on a monk in reach with energy, who was not busy, not cast on the target before the outcome"),
@@ -1500,7 +1500,7 @@ def pressure(E, atts):
     as it starts at the first big hit of a spike, R-748), and who landed what. `spikes`: the seconds of that team's spikes on him inside it (a spike that
     took him under the line, or one that tried to finish him: both records stand, the spike read as a spike). `after_spike`: it began inside a spike's
     own reading, so it is that attempt going on and is no second attempt in any count. A record: no play reads it."""
-    from forensics import is_prot, is_heal, DANGER_FIRE
+    from forensics import is_prot, is_heal, DANGER_FIRE, fit_line
     F, m = E.F, E.m
     F.casts()
     out = []
@@ -1532,17 +1532,18 @@ def pressure(E, atts):
                         "missed": missed, "ledger": led,
                         "good": monks_stopped(E, F.players(tm), [c for c in on_tgt if is_prot(F.sdata(c[1])) or is_heal(F.sdata(c[1]))], t0, t1 - t0),      # R-836, as on a spike: read to its end
                         "set": target_set(E, tgt, t0), "shroud": shroud_on(E, tgt, t0, min(t1, t0 + CHANCE_S)), "shroud_by": shroud_by(E, tgt, t0, min(t1, t0 + CHANCE_S)), "monks": monks_at(E, monks, tgt, t0),
-                        "landed": landed_casts(E, on_tgt, tgt, t0, t1, bool(ep["died"]))})
+                        "landed": landed_casts(E, on_tgt, tgt, t0, t1, bool(ep["died"])),
+                        **({"target_dp": float(E.M.st.morale(tgt, t0))} if fit_line() else {})})      # the fifth round, F2: his morale as a figure at its start, as `tested_dp` on spikes
     return sorted(out, key=lambda r: r["t"])
 
 
 def say_pressure(r, trig=None):
     """A pressure attempt in sentences (R-329): what it was, the sum, the chances his monks missed with the amount beside each (R-734), nothing ranked."""
-    from forensics import DANGER_HP, DANGER_KEPT_S
+    from forensics import DANGER_KEPT_S, danger_line_words
     clk = lambda t: f"{int(t // 60)}:{int(t % 60):02d}"
     nm = lambda s_: s_.replace(" PvP", "")
-    how = {"died": "he died", "escaped": f"his health came back above {DANGER_HP}", "left alone": "they left him alone", "the match ended": "the match ended"}[r["how"]]
-    L = [f"{clk(r['t'])} {r['team']} keep the {r['target']} in danger (at or under {DANGER_HP} health for {DANGER_KEPT_S} s or longer, with damage landing on him) for {r['s']} s: {how}"
+    how = {"died": "he died", "escaped": f"his health came back above {danger_line_words()}", "left alone": "they left him alone", "the match ended": "the match ended"}[r["how"]]
+    L = [f"{clk(r['t'])} {r['team']} keep the {r['target']} in danger (at or under {danger_line_words()} for {DANGER_KEPT_S} s or longer, with damage landing on him) for {r['s']} s: {how}"
          + (f" ({', '.join(r['attackers'][:5])})." if r["attackers"] else " (degen and NPCs only).")]
     if r.get("pact"): L.append(f"He died as the {r['pact']}, whom he had resurrected with Death Pact Signet, died: a pact kill (R-783).")
     if r.get("after_spike") is not None: L.append(f"It follows their spike on him at {clk(r['after_spike'])}: one attempt going on, not a second.")
@@ -3344,7 +3345,7 @@ def death_lines(d, trig=None):
     head = f"{clk(d['t'])} {d['team']}'s {d['who']} dies "
     if spike: L = [head + f"to a spike: {sp['dmg']} in {sp['s']} s; {d['dmg']} inside 3 s.{tail}"]
     elif burst: L = [head + f"to a burst on a hurt player: {sp['dmg']} in {sp['s']} s, {_of_health(sp['dmg'], d['hurt'])}; {d['dmg']} inside 3 s.{tail}"]
-    elif d.get("kept"): L = [head + f"with no spike on him, kept at or under {DANGER_HP} health from {clk(d['first'])}: {d['dmg']} landed in those {sp['s']} s.{tail}"]
+    elif d.get("kept"): L = [head + f"with no spike on him, kept at or under {danger_line_words()} from {clk(d['first'])}: {d['dmg']} landed in those {sp['s']} s.{tail}"]
     else: L = [head + f"with no spike on him: {d['dmg']} landed between {clk(d['first'])} and his death.{tail}"]
     if d.get("ledger"): L.append(say_sum(d["ledger"]))
     n20 = d.get("npc_20")                                # round 8, item A4: NPC damage over the death's own 20 s (R-985) beside the sum's, where either has any
