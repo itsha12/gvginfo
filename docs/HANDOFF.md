@@ -10,14 +10,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- Nothing else. Set 8 is dropped unmarked (15 Dec); a new set is made after the next engine build (PLAN 8, item o).
+- **HC v cope 1:40 a push, 4:25 a split** (https://tolkano.com/match/1793739866203515): what makes them different; and **Men v hold 14:18** (https://tolkano.com/match/1793564937212998), hold's Water Ele: join or collapse.
+- Set 8 is dropped unmarked (15 Dec); a new set is made after the next engine build (PLAN 8, item o).
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1224, SO THE NEXT RULING IS R-1225)
+## State (2026-12-16; rulings to R-1226, SO THE NEXT RULING IS R-1227)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
