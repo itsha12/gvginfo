@@ -188,7 +188,7 @@ Found on the way:
   fight a player is in once he stops trading (R-519); the tests are in `batch-read-23.md` s3. Same game 4:56: the collapse he marked is told with
   nobody named, since R-488's 12 s has the Prot already there: on his marking page. With it Men v Apes 1:52
   (https://tolkano.com/match/1793999153370610), four of Apes he marked as a collapse: told as a collapse by three (Mesmer, Prot, 7 Monk), the
-  Dervish as joining because he was home a few seconds before them ("a player already home joins" is Claude's reading). Both are in Situations set 8.
+  Dervish as joining because he was home a few seconds before them ("a player already home joins" is Claude's reading). Both wait for the collapse or join build (R-1222, R-1224); set 8 was dropped unmarked.
 - **h. 49 rows he marked right had drifted before round 11** (`r11-unchecked-rows.md` s7): sorted, then mended. The 245 rows he
   marked right that carry no check get one, in his words, never by a script.
 - **i. Two pushes told wrong:** Book v hdm 3:18 "pushed by 8" (R-401, https://tolkano.com/match/1795208410997439); chic v meow 5:46 to
@@ -201,7 +201,9 @@ Found on the way:
   teleporter step missed (옷옷옷옷 v RACK 8:15, https://tolkano.com/match/1792262302849712); 22 stored split starts at the players' own door.
 - **n. When a split left:** whose turn starts the clock (the last defender's, as built, or the team's) is settled before anything
   reads it.
-- **o. RJT v RACK 7:26 and 11:54:** he marked both the split and the player-down play right; only the split is told now. Asked on his marking page.
+- **o. RJT v RACK 7:26 and 11:54:** he marked both the split and the player-down play right; only the split is told now. Set 8, which asked it, was dropped
+  unmarked (his word, 15 December: "do it again after the next engine build"). The new set then asks this, and one fight or two (OG v Dz 2:30, Men v Apes 5:10),
+  if still unclear, beside what the build changed.
 
 *Round 13, the price.*
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.

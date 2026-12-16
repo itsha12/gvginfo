@@ -10,8 +10,7 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **Situations set 8, "Round 11, what changed":** his fourteen marks, on the site's Situations page ("I will mark set 8", 15 Dec); our answers (notes, `r11-marks.md`) are
-  told to him after he marks. Marks settle PLAN 8 round 12, items g and o.
+- Nothing else. Set 8 is dropped unmarked (15 Dec); a new set is made after the next engine build (PLAN 8, item o).
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only

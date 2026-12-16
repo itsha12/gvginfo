@@ -6,6 +6,7 @@ Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-15 (Opus, set 11 marked, R-1222 to R-1224)
+- Situations set 8 dropped unmarked; a new set after the next engine build (HANDOFF, PLAN 8 items g and o).
 - R-1224: a join makes no attempt to kill or catch the split; push v True 22:46 and Crew v cope 10:52 are joins (key p12-6, p12-16).
 - R-1222 (a collapse is told by its aim; "who turned first" was Claude's, withdrawn, still in the engine); R-1223 (set 11, key p12-1 to p12-20; five checks firm, five open; R-1174 stands, R-1209 withdrawn).
 - The `none` checks of sets 9 to 11 had their words outside the filter and failed wrongly: put right. DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
