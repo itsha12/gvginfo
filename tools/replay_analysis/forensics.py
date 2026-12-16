@@ -70,7 +70,21 @@ DEEP_WOUND_SHARE, DEEP_WOUND_MAX, DEEP_WOUND_LONGEST = 0.2, 100, 20    # knowled
 DANGER_HP = 225             # at or under this many points of health (R-779) ...
 DANGER_KEPT_S = 1           # ... for this long or longer (two samples running) ...
 DANGER_FIRE = (90, 3)       # ... with this much landed on him by the enemy, hits and degen, inside this many seconds
+DANGER_SHARE = 0.55         # the fifth round, F2 (R-1076, amending R-1065's 60% and R-779's figure): with `common.FIT_BUILD` on, the line is 55% of his own maximum
+                            # health at that sample (`max_health`: his weapon set, morale or death penalty, Deep Wound) in place of DANGER_HP, in `danger` and in
+                            # `death_start`'s fallback alike (one line for "low")
 DANGER_QUIET_S = 6          # nothing landed on him for this long ends it; two stretches on a player nearer than this are one (as `events._spikes` holds two spikes on a player 6 s apart)
+
+
+def fit_line():
+    """True where the pressure line is a share of his own maximum health (the fifth round, F2: `common.FIT_BUILD` on), else DANGER_HP points."""
+    import common
+    return bool(getattr(common, "FIT_BUILD", False))
+
+
+def danger_line_words():
+    """The pressure line as it is read, in words for the rows."""
+    return f"{round(DANGER_SHARE * 100)}% of his maximum health" if fit_line() else f"{DANGER_HP} health"
 
 
 def cast_s(sd):
@@ -269,16 +283,20 @@ class Forensics:
         `fire[1]` seconds up to one of those samples. A stretch starts at the first sample that finds him at or under the line and is told at the sample
         where both hold; it ends at his death, at the first sample that finds him above the line again, or DANGER_QUIET_S after the last thing landed on
         him where nothing follows (left alone, he is in no attempt). Stretches on him less than DANGER_QUIET_S apart are one (as two spikes on one player are).
-        The cut-offs (DANGER_HP, DANGER_KEPT_S, DANGER_FIRE) are set from the data (R-741; `cases.py pressure` prints the table they are read from).
+        The cut-offs (DANGER_HP, DANGER_KEPT_S, DANGER_FIRE) are set from the data (R-741; `cases.py pressure` prints the table they are read from); with
+        `common.FIT_BUILD` on, the line is DANGER_SHARE of his own maximum health at each sample (R-1076).
         [{"t0", "told", "t1", "died", "how": died | escaped | left alone | the match ended}], in time order."""
+        share = DANGER_SHARE if hp is None and fit_line() else None        # R-1076: a share of his own maximum at each sample (an explicit hp stays in points)
         hp = DANGER_HP if hp is None else hp; kept = DANGER_KEPT_S if kept is None else kept; fire = DANGER_FIRE if fire is None else fire
-        ts, _, st, _ = self._track(a)
+        ts, HP, st, _ = self._track(a)
         if not ts: return []
         self._taken_index()
         deaths = [e[0] / 10 for e in self.ev if e[1] == "dt" and e[2] == a and e[0] is not None]
         if a not in self._hl: self._hl[a] = [self.health(a, u) for u in ts]
         H = self._hl[a]
-        low = [h is not None and st[i] != "d" and 0 < h <= hp for i, h in enumerate(H)]
+        if share is None: low = [h is not None and st[i] != "d" and 0 < h <= hp for i, h in enumerate(H)]
+        else:     # h is the sample's share of max_health then (`health`), so at or under the share of his maximum is the sample's own figure at or under it
+            low = [h is not None and st[i] != "d" and 0 < h and HP[i] <= share * 100 for i, h in enumerate(H)]
         landed = lambda u0, u1: sum(r[1] for r in self.taken(a, u0, u1)[1])
         out, i, n = [], 0, len(ts)
         while i < n:
@@ -314,18 +332,20 @@ class Forensics:
     def death_start(self, a, td):
         """Where the reading of a death with no spike begins (R-749: the pressure attempt, in place of the heaviest 2 s on him): the start of the stretch
         that kept him in danger until he died (`danger`); where he was not kept there (he fell from above the line and died inside DANGER_KEPT_S, or with
-        too little landing on him), the first thing the enemy landed on him after the last sample that found him above the line; and where nothing of the
+        too little landing on him), the first thing the enemy landed on him after the last sample that found him above the line (DANGER_HP, or with `common.FIT_BUILD`
+        on DANGER_SHARE of his own maximum, R-1076); and where nothing of the
         enemy's is recorded on him in the WINDOW before the death (life stolen, his own sacrifice), 2 s before it. Returns (second, kept in danger or not)."""
         if a not in self._dng: self._dng[a] = self.danger(a)
         ep = next((e for e in self._dng[a] if e["died"] and abs(e["t1"] - td) <= .3), None)
         if ep is not None: return ep["t0"], True
-        ts, _, st, _ = self._track(a)
+        ts, HP, st, _ = self._track(a)
+        share = DANGER_SHARE * 100 if fit_line() else None     # the fifth round, F2 (R-1076): the same line as `danger`, a share of his own maximum at that sample
         i = self.sample(a, td - .05)
         j, known = i, False
         while j is not None and j >= 0 and td - ts[j] <= WINDOW:
             h = self.health(a, ts[j])
             known = known or h is not None
-            if st[j] != "d" and h is not None and h > DANGER_HP: break
+            if st[j] != "d" and h is not None and (h > DANGER_HP if share is None else HP[j] > share): break
             j -= 1
         if not known: safe = td - SPIKE_S                  # his health is not in the replay (no figure for his weapon sets): the line cannot be found, so the seconds a spike is read on
         else: safe = ts[j] if j is not None and j >= 0 and td - ts[j] <= WINDOW else td - WINDOW

@@ -6,6 +6,7 @@ benchmarks."""
 import collections, json, os
 
 REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+FIT_BUILD = False         # the fifth round (R-1071): the price fit's build behind a switch; off, the engine reads as before (F1 owns this line; F2, F3 read getattr(common, "FIT_BUILD", False))
 
 
 # ---- the Python and libraries a run uses (the switch to 3.14, 7 December 2026): hashed into every cache key (cache.code_key,
