@@ -10,7 +10,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **A runner who stays at the stand after his cap** (Men v OG 1:08, NwAy v Men 1:38, OG v cope 9:44): a) the flag run's, as built, or b) a numbers advantage. Holds nothing.
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -34,7 +33,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
-- **Running, 16 Dec:** round 12's merged piece, `r12-landing` (Opus builder 1; Job L12 in `r12-build-briefs-9.md`; hand-in `r12-landing.md`). Clean: ask Denning's yes (`batch-read-32.md`, "For Denning").
+- **Running, 16 Dec:** round 12's merged piece, `r12-landing` (Opus builder 1; Job L12 in `r12-build-briefs-9.md`; hand-in `r12-landing.md`). Clean: ask Denning's yes (`batch-read-32.md`, "For Denning"). With Fable, at his word: a runner who stays at the stand after his cap (`fable-brief-89.md`).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
