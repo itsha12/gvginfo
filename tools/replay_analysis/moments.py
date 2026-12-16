@@ -4635,7 +4635,7 @@ class Moments:
 
     def _running(self, a, tm, t):
         """Is he his team's runner at second t: its flagger there by the stored fact (`flagger_seconds`: carrying, going back for a flag, or waiting for it at the
-        spawn), on a pickup that was a run; or walking back to his team from his cap (`walk_backs`, R-1231). Where he stands is not asked (a man who defends his pit
+        spawn), on a pickup that was a run; or walking back to his team from his cap or a lost flag (`walk_backs`, R-1231, R-360). Where he stands is not asked (a man who defends his pit
         beside the flag spawn is no runner). One who goes off to a split or a defence after his cap is walking back no more, from the first reading that the
         split's own reading counts him there (`_split_candidates`). Two at once may be."""
         x = self.flagger_seconds()[tm].get(int(t), {}).get(a)
@@ -4644,7 +4644,7 @@ class Moments:
         return w is not None and not any((a, u) in (self._cands or {}) for u in range(w["t0"] + w["t0"] % SPLIT_STEP, int(t) + 1, SPLIT_STEP))
 
     def walk_backs(self):
-        """The walk back of every runner from his cap (R-1231): [{"team", "who", "t0": the second the flag left his hand, "t1": the second he is back}]. He is back
+        """The walk back of every runner from his cap (R-1231), or from where he lost his flag (R-360 counts his time away per flag, however it ended): [{"team", "who", "t0": the second the flag left his hand, "t1": the second he is back}]. He is back
         when he is next counted in a fight (R-360, "seconds away from the fight"; counted as in the numbers, `visits`), whichever fight of the map it is. It ends
         too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`)."""
         if getattr(self, "_wbk", None) is not None: return self._wbk
@@ -4657,7 +4657,6 @@ class Moments:
                 inn[a] = self.visits(times, [g is not None for g in at], [g is not None and self.engaged_in(a, g["ids"][1] | g["ids"][2], t) for g, t in zip(at, times)], self.st.death_times.get(a, []))
             return inn[a]
         for L in self.flag_lives():
-            if L["how"] != "captured": continue
             c = L["carries"][-1]; a, t0 = c[0], int(self.carry_to(c, [L]))
             if t0 < 0 or t0 >= last or self._no_run(a, c[1]) is not None: continue
             ends = [last] + [int(td) for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [int(p) for p in self.pick.get(a, ()) if p > t0] + [t for t, v in zip(times, counted(a)) if v and t > t0][:1]
