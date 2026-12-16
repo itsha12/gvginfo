@@ -150,7 +150,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   `r12-turn-second`). Beside them two counts, no code: A, the push again with a run in past their players only dating a turn for the pit, a pit NPC or the back door, never making
   a split itself; N, the runner fault and the numbers tables again. Then the collapse or join word is counted on M2; then the readers one at a time, all landing together on his yes.
   In (16 Dec): M1 `r12-flagger-second` 31add0d4 (HC v Men 20:00 starts 13 s late, R-1156), M2 `r12-turn-second` a7166ee0 (every example holds), A (against his split at Men v hold 17:01),
-  N (Men v NwAy 10:14 starts 8 s late). His word on them: "let's not break the good to chase perfection"; the two big faults, mended first, are anyone near his own spawn read as a
+  N (Men v NwAy 10:14 starts 8 s late). His word on these issues alone, no standard for later builds: "let's not break the good to chase perfection"; the two big faults, mended first, are anyone near his own spawn read as a
   runner, and a player still a runner 60 s after his pickup though the flag has left his hand. The rest may stay as it is.
 - **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
