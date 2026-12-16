@@ -10,30 +10,30 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- Set 8 is dropped unmarked (15 Dec); a new set is made after the next engine build (PLAN 8, item o).
+- **Men v hold 0:52** (https://tolkano.com/match/1793564937212998), Men up 5 v 4, three of each team split, hold's Earth Ele gone for the flag: a) part of hold's flag run, no numbers row
+  (R-431; recommended), b) a numbers advantage for Men (his mark on f1-572c-4: correct), c) something else. About 107 of main's 772 numbers fights are of this kind.
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-16; rulings to R-1227, SO THE NEXT RULING IS R-1228)
+## State (2026-12-16; rulings to R-1229, SO THE NEXT RULING IS R-1230)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
 - **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: green over 1,009 matches, 60,937 plays.
   No Train batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%,
   flag 34.3%, numbers 34.1%.
-- **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
+- **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes.
   A branch merges main before its next Development check, or those four show as failures.
 - **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them. A stored match is 20% larger.
-- **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. **Next: the push on the flagger** (R-1219 to R-1221), not built: 27 of 31 marks held (notes, `push-flagger-test.md`). Then
-  **collapse or join** (R-1222, R-1224), counted on his marks first; S2 (`r12-turn-second`) is held for it. No main team rule is built. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
-  first; then the price fit's four pieces. Fights and the Lord push are as
-  his talk of 15 December settled them (R-1212, R-1213). The count of fights is done and read (batch read 25, PLAN 8 item 6): no fight is stored, the ten parts and the marks a cut could be made at are.
-  One piece at a time moves plays (R-1070); landing needs his yes.
+- **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. Batch read 27 is in (notes); its three counts all stopped, nothing built:
+  **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52
+  (`r12-numbers-count-4.md`). Next: one Fable read of the three (`fable-brief-84.md`), then the builds. The price fit's tools and mends are on `r13-fit-build`, switch off. Fights and the Lord push are as
+  settled (R-1212, R-1213; PLAN 8 items 6 and 7). One piece at a time moves plays (R-1070); landing needs his yes.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.

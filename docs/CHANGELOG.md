@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, R-1228 and R-1229 filed)
+- R-1228: when a numbers advantage opens, both teams' men away are set against each other and what is left over is where it comes from (key f1-d06e-6, f1-c19f-11). R-1229: NwAy v Men 11:48 passes either way (key s1-21, s1-21-join: the check that asked for a collapse taken out). R-431, R-441, R-1225 marked; DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
+
 ## 2026-12-16 (Opus, round 12's stored facts on main)
 - Stored on every match, read by no play (R-496): damage prevented (`prevented.py`), interrupts, shutdown, cleans and reses (`parts.py`), spikes, damage, healing, monk energy (`parts2.py`), a flag in hand (`flaghand.py`), the added splits' ways (`addedsplits.py`), and `lord_got` on every play (`lordfacts.py`, R-1185).
 - Development check 49828507058 against 1ab3955a: 82 games, 0 errors, 7,220 plays, none gone, new or moved; the gate passes (four rows owed). One old row differs: 옷옷옷옷 v RACK 8:15, Monk 5 out by the teleporter.
