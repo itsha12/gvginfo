@@ -4570,21 +4570,24 @@ class Moments:
         why = self._short_because(short, fight_ids, t)
         return why, "wipe" if len(fight_ids) <= 2 and why["kills"] >= 5 else max(("kills", "runner away", "split elsewhere", "on the way"), key=lambda k: (why[k], k == "kills", k == "runner away", k == "split elsewhere"))
 
-    def _count_why(self, e, at, death, opens=False):
-        """Why the short side is short over the seconds `at` of one count of a numbers difference: (the reason, the players away for each reason on an
-        average reading, whether its runners are the whole difference). A count made by the death of one of its own is from kills (hook v hold 20:00: "it's a 5v6
-        fight where hook takes 5 deaths"). Any other has the reason that kept the most of its players away for the longest, over every reading of the
-        count. A runner's absence is the flag decision's (R-431): he is the reason only where the side's runners are the whole difference, that is where, counted
+    def _count_why(self, e, at, n=None, death=False, opens=False):
+        """Why the short side is short over one count of a numbers difference, told with the numbers `n` and standing for the seconds `at`: (the reason, the
+        players away for each reason on an average reading, whether its runners are the whole difference). The reason is read where the numbers were `n`: a short
+        count that is not told, and that this one stands through, says nothing of why this one was (Dz v Team 6:28, "from kills": 7 v 6 a player dead, then 7 v 5
+        and 7 v 4 as others left). A count made by the death of one of its own is from kills (hook v hold 20:00: "it's a 5v6
+        fight where hook takes 5 deaths"). Any other has the reason that kept the most of its players away for the longest, over every one of
+        those readings. A runner's absence is the flag decision's (R-431): he is the reason only where the side's runners are the whole difference, that is where, counted
         back in, it is not short for most of those readings (or where nobody else is away), and as many of its players run as are split or on their way; a
         player dead beside him is a kill's. A wipe is how a stretch opens (`opens`), not a count inside it."""
-        foe, tot, wiped, level = 3 - e["adv"], collections.Counter(), 0, 0
+        foe, tot, wiped, level, own = 3 - e["adv"], collections.Counter(), 0, 0, 0
         for u in at:
             ids = frozenset(a for a in e["at"][u] if self.m.team(a) == foe)
-            why = self._short_because(foe, ids, u); tot.update(why)
+            why = self._short_because(foe, ids, u)
+            if n is None or n[foe - 1] == len(ids) and sum(n) == len(e["at"][u]): tot.update(why); own += 1
             wiped += len(ids) <= 2 and why["kills"] >= 5
             level += len(e["at"][u]) - 2 * len(ids) <= why["runner away"]
         runners = level * 2 > len(at)
-        whole = {k: int(v / len(at) + 0.5) for k, v in tot.items()}      # in players: one reading more or fewer of a man does not turn a runner and a split, one each, into the other
+        whole = {k: int(v / own + 0.5) for k, v in tot.items()}      # in players: one reading more or fewer of a man does not turn a runner and a split, one each, into the other
         rest = [k for k in ("kills", "split elsewhere", "on the way") if tot[k]]
         if opens and wiped * 2 > len(at): src = "wipe"
         elif death: src = "kills"
@@ -4620,7 +4623,7 @@ class Moments:
         if not closes and len(runs[-1]["at"]) < lasting: runs[-1].update(death=False, own=False)
         e["clear"] = any(len(r["at"]) >= lasting for r in runs)
         opens = 0                                        # the counts the stretch opens with while the short side is wiped
-        while opens < len(runs) and self._count_why(e, runs[opens]["at"], False, True)[0] == "wipe": opens += 1
+        while opens < len(runs) and self._count_why(e, runs[opens]["at"], opens=True)[0] == "wipe": opens += 1
         if opens:
             k = max(range(opens), key=lambda i: len(runs[i]["at"]))
             runs[:opens] = [dict(runs[k], at=[u for r in runs[k:opens] for u in r["at"]], wipe=True)]
@@ -4636,10 +4639,10 @@ class Moments:
                 else: k += 1
         out = []
         for r in runs:
-            src, because, runners = self._count_why(e, r["at"], r["own"], bool(r.get("wipe")))
+            src, because, runners = self._count_why(e, r["at"], r["n"], r["own"], bool(r.get("wipe")))
             if src == "kills" and not r["own"] and out and out[-1]["why"] == "wipe": src = "wipe"      # no new death made it: the same wipe
             out.append({"n": r["n"], "from": r["from"], "readings": len(r["at"]), "death": r["death"], "why": src, "because": because, "runners": runners})
-        e["why"] = self._count_why(e, sorted(e["at"]), False)[0]      # ... and over the whole difference
+        e["why"] = self._count_why(e, sorted(e["at"]))[0]      # ... and over the whole difference
         return out
 
     def scenario(self, x, s):
