@@ -27,7 +27,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   A branch merges main before its next Development check, or those four show as failures.
 - **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
-  verdicts changed, gate passes. It rebuilds the prepared data (`cache.py warm`).
+  verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
+- **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them. A stored match is 20% larger.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. **Next: the push on the flagger** (R-1219 to R-1221), not built: 27 of 31 marks held (notes, `push-flagger-test.md`). Then
   **collapse or join** (R-1222, R-1224), counted on his marks first; S2 (`r12-turn-second`) is held for it. No main team rule is built. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
   first; then the price fit's four pieces. Fights and the Lord push are as
