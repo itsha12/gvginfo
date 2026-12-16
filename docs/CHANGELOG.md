@@ -5,6 +5,52 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, the archer mend on main, R-1226)
+- An archer is told pit or outer by his own number in the hall (`data/benchmarks/archer_posts.json`, `hallmap.py posts`; `state._by_labels`); Isle of Solitude's archer by the bridge is the third of its pit's count and is dead when he dies.
+- Development check 49813267554: 7,220 plays, none gone, new or moved; 447 with a changed NPC fact; 11 split defence verdicts change; the gate passes, also on R-1225's key. Prepared data is rebuilt; no trial, no fit.
+- ENGINE_NOTES 39, METHODS, DEFINITIONS, PLAN 8, HANDOFF. The push on the flagger is not built (27 of its 31 marks held).
+
+## 2026-12-16 (Opus, R-1225 and R-1226 filed)
+- R-1225: a collapse gives something up to send one more than the split and kill it; NwAy v Men 11:48 is a collapse (key s1-21, s1-21-join; open until the build). R-441, R-1224 marked; DEFINITIONS, PLAN 8, HANDOFF.
+- R-1227: after their flag has gone back, waiting on the flagger is a push, going straight for the pit a split (key p10-3, p10-18); Men v hold 14:18 a collapse or a join, either accepted.
+- R-1226: the archer mend has his yes (documents and the review key only).
+
+## 2026-12-15 (Opus, set 11 marked, R-1222 to R-1224)
+- Situations set 8 dropped unmarked; a new set after the next engine build (HANDOFF, PLAN 8 items g and o).
+- R-1224: a join makes no attempt to kill or catch the split; push v True 22:46 and Crew v cope 10:52 are joins (key p12-6, p12-16).
+- R-1222 (a collapse is told by its aim; "who turned first" was Claude's, withdrawn, still in the engine); R-1223 (set 11, key p12-1 to p12-20; five checks firm, five open; R-1174 stands, R-1209 withdrawn).
+- The `none` checks of sets 9 to 11 had their words outside the filter and failed wrongly: put right. DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
+
+## 2026-12-15 (Opus, an archer read wrong)
+- BcS v hook 17:32 is an outer archer, not a pit archer (his catch; `state._by_labels` takes the nearest free label at any distance): R-1220, R-1221, key p11-8 and p10-12 corrected; the mend is in the push on the flagger job, PLAN 8 (documents and the review key only).
+
+## 2026-12-15 (Opus, R-1221 filed)
+- R-1221 (a push turns when it goes for the pit NPCs, from inside the pit or at range; it generally hits the flagger); R-1220 marked, DEFINITIONS, PLAN 8, HANDOFF (documents only).
+
+## 2026-12-15 (Opus, set 10 marked, R-1220)
+- His 13 marks of set 10 in the review key (p11-1 to p11-13; three told right are firm, the rest open until the build); R-1220; DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
+
+## 2026-12-15 (Opus, Situations set 11 up)
+- Situations set 11, "Where we were confused" (20 moments, two questions each: main team in parts, untold splits, when a split ended, collapse or join, a flag in hand), checked against the replays; HANDOFF (no engine file).
+
+## 2026-12-15 (Opus, Situations set 10 up)
+- Situations set 10, "A push on the flagger, or not" (13 moments, two questions each, checked against the replays); the page shows the gain and give-up prompts only for a set that has them; HANDOFF (no engine file).
+
+## 2026-12-15 (Opus, set 9 marked, R-1219)
+- His 18 marks of set 9 in the review key (p10-1 to p10-18, the 14 plain splits firm, as the engine tells them right today; the pushes open until the build; six older front-door rows noted); R-1219 (a push on the flagger against the rest is what has to be right); R-530, R-1216, R-1218 marked; DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
+
+## 2026-12-15 (Opus, Situations set 9 up)
+- Situations set 9, "A push or a split" (18 moments, every line checked against the replay, clocks measured by the deaths); PLAN 8 (the first table failed, what his marks decide); R-1205's clock corrected; HANDOFF (documents and data/situations only).
+
+## 2026-12-15 (Opus, R-1218 filed)
+- R-1218 (why a push and a split are told apart: what each can do and what the defence owes it): R-1202 marked, DEFINITIONS, PLAN 8 (the split piece; hypotheses, item 13), HANDOFF (next ruling R-1219) (documents only).
+
+## 2026-12-15 (Opus, R-1217 filed)
+- R-1217 (the NPCs that turn a push into a split are the pit NPCs; footmen and the outside archer are part of a push): R-1216 marked, DEFINITIONS, HANDOFF (next ruling R-1218) (documents only).
+
+## 2026-12-15 (Opus, R-1216 filed)
+- R-1216 (a push side is not a split; a split is a deliberate play; there need not be a main team), his own words: R-487, R-1131, R-1134 and R-1138 marked, DEFINITIONS, HANDOFF (next ruling R-1217). PLAN 8: the cut by place (S1a) failed and no further form of the main team rule is built; the next read starts from R-1216 (documents only).
+
 ## 2026-12-15 (Opus, batch read 26 filed)
 - His set 7 answers read: the splits' progress stands (964 of 1,022 told the same); two faults found, a main team's push told as a split, and one player's turn read too early. PLAN 8 gains round 12's order of what moves plays; DEFINITIONS, HANDOFF, the archive, WRONG-TURNS rows 90 to 92, WORKFLOW checklist 11 (a marking page is checked against that day's plays).
 - Review key p8-12 (Crew v hook 7:35) follows his word: right as told, carrying the flag while defending; only the Mesmer's name is open (documents and the review key).

@@ -10,18 +10,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **Situations set 8, "Round 11, what changed":** his fourteen marks, on the site's Situations page ("I will mark set 8", 15 Dec); our answers (notes, `r11-marks.md`) are
-  told to him after he marks. Marks settle PLAN 8 round 12, items g and o.
-- **Set 7, answers 7 and 11, he may correct our reading:** a main team that pushes onto the other team's ground is never told as a split, and nobody
-  joins it or collapses on it (NwAy v hook 0:16 to 1:56, https://tolkano.com/match/1789839560627151; hdm v Men 9:10 to 11:35,
-  https://tolkano.com/match/1792268622438647).
+- Set 8 is dropped unmarked (15 Dec); a new set is made after the next engine build (PLAN 8, item o).
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-15; rulings to R-1215, SO THE NEXT RULING IS R-1216)
+## State (2026-12-16; rulings to R-1227, SO THE NEXT RULING IS R-1228)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -30,12 +26,13 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   flag 34.3%, numbers 34.1%.
 - **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes. Men v NwAy 11:00 (g2-5061-missed-1) is now checked against the two-groups record.
   A branch merges main before its next Development check, or those four show as failures.
-- **Round 12 goes ahead** (R-1214), round 11's leftovers included; none on main. Batch read 26 is filed: the order of what moves plays is in PLAN 8. Running: S1a (the
-  main team or a split, count only), S2 (`r12-turn-second`), the stored facts (`r12-join-facts`). Waiting for a fresh Opus builder: A2, the numbers mend, which lands
-  first; then the price fit's four pieces. Waiting for a fresh Fable: S1a's read, before S1b is built. Fights and the Lord push are as
+- **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
+  verdicts changed, gate passes. It rebuilds the prepared data (`cache.py warm`).
+- **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. **Next: the push on the flagger** (R-1219 to R-1221), not built: 27 of 31 marks held (notes, `push-flagger-test.md`). Then
+  **collapse or join** (R-1222, R-1224), counted on his marks first; S2 (`r12-turn-second`) is held for it. No main team rule is built. Waiting for a fresh Opus builder: A2, the numbers mend, which lands
+  first; then the price fit's four pieces. Fights and the Lord push are as
   his talk of 15 December settled them (R-1212, R-1213). The count of fights is done and read (batch read 25, PLAN 8 item 6): no fight is stored, the ten parts and the marks a cut could be made at are.
   One piece at a time moves plays (R-1070); landing needs his yes.
-- **R-1174 against R-1209** (when Men v NwAy's split starts, 10:43 or after 12:10): set out in DEFINITIONS, not settled.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
@@ -63,4 +60,4 @@ Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-deci
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
   back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
 - Pool-hang launcher under Python 3.14 (checklist 5). Review key: f1-5317-13 set aside (R-527). Fetch before every push.
-- Main's `data/model/plays_digest.json`: a Train batch holds the plays to it; made by round 11's trial 49544454678 (1,009 matches).
+- Main's `data/model/plays_digest.json`: a Train batch holds the plays to it; made by round 11's trial 49544454678 (1,009 matches), before the archer mend: the next trial makes it again.
