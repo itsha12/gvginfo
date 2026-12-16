@@ -24,6 +24,7 @@ SOON = 10                               # a second cut this many seconds later, 
 STEP, SEED = 5, 20261216
 HELD = 21                               # tenths after the cut's second at which each player's last reading is said once more (beyond the 20 the engine looks for a reading)
 FIXED = (0, 300)
+LEAST = 120                             # a cut match runs on to this second at least: the engine finds an event of the prep by counting back from the match's end, and a shorter match has no such place
 THIN = 30                               # fewer matches than this say nothing (as price_faults.py)
 MUST_CATCH = {"off": ("no_res_dead_diff",), "on": ("no_res_dead_diff", "res_ready_own", "res_ready_enemy")}
 MUST_BE_SILENT = {"off": ("alive_diff",)}
@@ -63,20 +64,20 @@ def cut(o, x, t, uses):
     """(record, the file beside it) as they stood at second t, from the stored ones, which are not changed. `t` None: only copied (the harness's own check).
     Events, flags, objectives, interrupts, knock-downs, effects and recaps begun later are gone, and an effect still up has no end; a player's track runs to
     the reading the engine takes as second t's (the nearest: `Match.snap`); a bar holds the skills seen by then; an NPC nothing had touched is not in the
-    record (a Guild Lord always is); the totals of the match (damage, captures, Lord damage, outcomes, the result) are gone. The match runs on to t + 2."""
+    record (a Guild Lord always is); the totals of the match (damage, captures, Lord damage, outcomes, the result) are gone. The match runs on to t + 2, or to LEAST."""
     o, x = dict(o), dict(x)
     o["meta"] = dict(o["meta"]); o["agents"] = [dict(a) for a in o["agents"]]
     if t is None: return o, x
-    T = int(t * 10)
+    T, end = int(t * 10), max(t + 2, LEAST)
     upto = lambda L, i=0: [r for r in L or [] if r[i] is not None and r[i] <= T]
-    o["meta"].update(match_length_s=t + 2, result=None, teams=[{k: v for k, v in q.items() if k not in ("deaths", "captures", "dmg", "heal")} for q in o["meta"]["teams"]])
+    o["meta"].update(match_length_s=end, result=None, teams=[{k: v for k, v in q.items() if k not in ("deaths", "captures", "dmg", "heal")} for q in o["meta"]["teams"]])
     o["ev"] = upto(o["ev"])
     for k in ("flags", "interrupts", "knockdowns", "saves"):
         if o.get(k) is not None: o[k] = upto(o[k])
     if o.get("effects") is not None: o["effects"] = [list(r[:1]) + [r[1] if r[1] is not None and r[1] <= T else None] + list(r[2:]) for r in upto(o["effects"])]
     o["deaths"] = [r for r in o.get("deaths") or [] if r["t"] <= T]
     o["objectives"] = {k: [r for r in v if r.get("t") is not None and r["t"] <= T] if isinstance(v, list) else v for k, v in (o.get("objectives") or {}).items()}
-    o["objectives"]["match_results"] = [{"t": T + 20}]             # the match is still on: without it the engine would look for its end in the deaths
+    o["objectives"]["match_results"] = [{"t": end * 10}]             # the match is still on: without it the engine would look for its end in the deaths
     o["lords"] = [{k: q.get(k) for k in ("a", "team", "max_hp")} for q in o.get("lords") or []]
     o["outcomes"] = {}; o["quality"] = {"joined_mid_match": (o.get("quality") or {}).get("joined_mid_match")}
     tr = {}
@@ -85,9 +86,10 @@ def cut(o, x, t, uses):
         if i > 0 and abs(ts[i - 1] - T) < abs(ts[i] - T): i -= 1
         if i < 0 or ts[i] > T + 20: continue
         tr[a] = {k: v[:i + 1] if isinstance(v, list) else v for k, v in q.items()}
-        if ts[i] >= T - 20:                                        # he stands where he stood to the cut match's last second (t + 2), or the engine's walk over every second finds nobody there
+        if ts[i] >= T - 20:                                        # he stands where he stood to the cut match's last second, or the engine's walk over every second finds nobody there
             for k, v in tr[a].items():
-                if isinstance(v, list): v.append(T + HELD if k == "t" else v[-1])
+                held = range(T + HELD, end * 10 + HELD, 10)
+                if isinstance(v, list): v += list(held) if k == "t" else [v[-1]] * len(held)
     o["tracks"] = tr
     seen = set()
     for e in o["ev"]:
@@ -351,7 +353,7 @@ def match(rid, idx):
             row["dm_players"] = len(both)
             if t in FIXED: row["dmv"] = {n: [team(dw[n]), team(dc.get(n, {}))] for n in dw}
             # the nearest reading of the track can lie a little after the second: the cut read again with nothing after it
-            T = int(t * 10); ahead = [u - T for q in C.m.TR.values() for u in q["t"][-2:] if T < u < T + HELD]
+            T = int(t * 10); ahead = [u - T for q in C.m.TR.values() for u in q["t"][bisect.bisect_right(q["t"], T):][:1] if T < u < T + HELD]
             for q in C.m.TR.values():
                 n = bisect.bisect_right(q["t"], T)
                 for k, L in q.items():
