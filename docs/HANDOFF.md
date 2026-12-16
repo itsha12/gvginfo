@@ -10,15 +10,13 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 ## Open for Denning
 - **Round 14, his own review of the tested results** (wrong, not tested, too few to tell; R-1162's note), with the new hypotheses,
   PLAN 8 item 13 (his word, 15 Dec: "I will review the tested results with the new hypotheses").
-- **A runner walking back from his cap: whose are those seconds?** hook v hold 0:38 to 0:54 (https://tolkano.com/match/1793562839928070; hold's Air Ele caps 0:44, back 0:56); NwAy v Men 22:34 to 22:52
-  (https://tolkano.com/match/1789804082744405; Men's Ritualist caps 22:37, back 22:54). a) part of the flag run, recommended (R-1230, R-360); b) a numbers advantage for the other team; c) something else.
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-16; rulings to R-1230, SO THE NEXT RULING IS R-1231)
+## State (2026-12-16; rulings to R-1231, SO THE NEXT RULING IS R-1231)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -31,7 +29,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.
 - **Round 12** (R-1214; PLAN 8 has the order and batch reads 28 to 30). Done on branches, stored facts: M1 `r12-flagger-second` 15a18114, M2 `r12-turn-second` a7166ee0. N2, the runner
-  test, is built (`r12-numbers-build` 70cdbfdc) and never lands alone: N4, R-1230's rule, goes with it (`r12-build-briefs-9.md`; waits for the walk-back answer and a builder). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
+  test, is built (`r12-numbers-build` 70cdbfdc) and never lands alone: N4, R-1230's rule, goes with it (`r12-build-briefs-9.md`; R-1231 answered; waits for a builder). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
