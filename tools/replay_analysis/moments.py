@@ -3973,6 +3973,7 @@ class Moments:
                 if c[1] < 2 or c[1] > last or not self.P[c[0]][u0] or d(self.P[c[0]][u0], sp) >= SPAWN_R: continue      # in hand from before the gates, or taken up out on the map
                 a, tp, t0, _, _, waited, _, _ = self._walk_home(L, c, lives)
                 wait = waited if tp - waited >= 10 else None      # he stood there to wait (the run record's 10 s)
+                if wait is not None: t0 = min(t0, wait)         # ... and is there for it from then, though his walk is read from later (a second runner who stands at the spawn among his team, meow v One 6:49)
                 for u in range(int(t0), min(math.ceil(c[1]) - 1, last) + 1):
                     out[tm][u].setdefault(a, ("at the spawn" if wait is not None and u >= wait else "going back", c[1]))
         self._fls = {tm: dict(v) for tm, v in out.items()}
