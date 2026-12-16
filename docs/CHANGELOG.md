@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, the price fit's preparation on main, switched off)
+- His yes; Development check 49864895335: 7,220 plays the same, the gate passes. ENGINE_NOTES 71. No fit, no price changed. "Price faults" and "Price candidates" run next, reading only.
+
 ## 2026-12-16 (Opus, batch read 28 in the plan)
 - "Update matches" added 35 matches, the three missing results of 13 December among them. Batch read 28: round 12's next build is two stored facts (the flagger by the second; where a comer set out from), with two counts beside them; PLAN 8, HANDOFF (documents only).
 

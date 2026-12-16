@@ -75,6 +75,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 68. Lord damage and the kill on the plays that got them, and the facts of a Lord push (round 12, item 7; R-1185, R-1212; `lordfacts.py`)
 - 69. A flag in hand, a cap nobody answers, both flags up (round 12, item a; R-1207, R-1095; `flaghand.py`): stored, read by no play
 - 70. The added splits' ways, and two facts on every told split (round 12, items b, c, m; `addedsplits.py`): stored, read by no play
+- 71. The price fit's preparation (round 13, item 9; R-1049, R-1055; `common.FIT_BUILD`): on main, switched off
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3830,3 +3831,13 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
 - **`told_split_facts`:** who set out before the told start, and the door each player used. **`carried`:** the told door is one no player of that stretch used, kept from an earlier stretch (OG v cope
   (https://tolkano.com/match/1792268603691382) 23:30, told back door, OG's Hammer at the front 34 s). 44 plays of 24 splits; the play's words are not mended, as that moves them.
 - **A teleporter** is read by where the player lands: 옷옷옷옷 v RACK (https://tolkano.com/match/1792262302849712) 8:15, Monk 5 is out of RACK's base by it.
+
+### 71. The price fit's preparation (round 13, item 9; R-1049, R-1055; `common.FIT_BUILD`, `features.py`, `nodes.py`, `model.py`): on main 16 December 2026, switched off
+
+- **Off, nothing changes:** Development check 49864895335, 82 games, 7,220 plays the same. The switch goes on only for the one fit (R-1055), never on main before it.
+- **On, the mends:** no reading from the result on is fitted or scored; a player is dead from his death's second; a player read at 0% health with no death recorded is alive (70 stretches in 37 of the 82 games;
+  hold v BcS 4:24, BcS's Monk 2, https://tolkano.com/match/1792529290970243); monk energy is one pool of 62.
+- **On, inputs to try, each a candidate alone:** a res in hand, his four energy bands, a spare flag while the stand is not ours, a player at -16% or worse in their reach, a certain boost quiet where a Lord's
+  damage was never seen (the 46-point jump's cause).
+- **Known with it on:** four plays' "kill attempts by pressure" differ (NwAy v Men 4:32, https://tolkano.com/match/1788820552239359; RJT v RACK 11:08, https://tolkano.com/match/1793779842649488), put down to R-1076's 55% line, not held apart.
+- **Tools:** workflows "Price faults" (a price at each known fault; fits nothing), "Price unseen games" (names them; pricing is spent once), "Price candidates"; `tools/golden/price_faults.py`, `price_unseen.py`.

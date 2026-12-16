@@ -33,8 +33,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Round 12** (R-1214; PLAN 8 has the order and batch reads 28 to 30). Done on branches, stored facts: M1 `r12-flagger-second` 15a18114, M2 `r12-turn-second` a7166ee0. Being built: N2, the runner
   test alone (`batch-read-30.md`), the round's one piece that moves plays (R-1070). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
   (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
-- **The price fit's preparation** (`r13-fit-landing` f7d061f0): his yes to land it switched off once check 49864895335 is green; then Price faults and Price candidates on GitHub. The fit waits for the
-  Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
+- **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). "Price faults" and "Price candidates" run on GitHub, reading only.
+  The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
