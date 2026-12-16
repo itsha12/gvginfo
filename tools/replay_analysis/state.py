@@ -49,14 +49,19 @@ class MapGeo:
         whose is the game's own number of the archer, the same in every match on a hall (`Hall.archer_posts`), so an outer
         archer never takes an unseen pit archer's label (BcS v hook 17:21: hit 5,700 from the Lord, told a pit archer). An
         archer whose number has not been met on the hall is the nearest label left (nearest pairs first).
+        Isle of Solitude's archer by the bridge stands outside the drawn pit and is the third archer of its count (R-140, R-435): `pit` is true of him, so he
+        is counted alive until he dies. `by_bridge` marks him, because the other question has another answer: taking him is not going for the pit, he is the
+        outside archer a push takes on its way (R-1217).
         A position estimated from where its attackers stood can be a bow shot out, which put base archers inside the
         3,000 of the Lord (his marks, cope v Team 7:56 and hook v hold 16:28: K2 A2 B1 where this read A1 and A0)."""
         from hallmap import Hall, in_poly, npc_number
+        from integrity import EXTRA_ARCHER_MAPS
         hall = Hall.get(self.map_id)
         sides = hall.team_sides(self.base) if hall else {}
         for tm, side in sides.items():
             pits = [a["pts"] for a in hall.areas if a["type"] == "Pit" and a["side"] == side]
-            labs = [(p, any(in_poly(p[0], p[1], q) for q in pits)) for p in hall.npc[side]["Archer"]]
+            bridge = hall.bridge_post(side) if self.map_id in EXTRA_ARCHER_MAPS else None
+            labs = [(p, p == bridge or any(in_poly(p[0], p[1], q) for q in pits)) for p in hall.npc[side]["Archer"]]
             if not pits or not any(pit for _, pit in labs): continue           # no pit drawn, or no archer placed in it: the estimate stands
             seen = [a for a, v in self.npcs.items() if v["team"] == tm and v["kind"] == "archer" and v["pos"] is not None]
             posts, took_a, took_i = hall.archer_posts(side), set(), set()
@@ -77,6 +82,8 @@ class MapGeo:
                 self.npcs[a]["pit"] = labs[i][1]; self.npcs[a]["label"] = labs[i][0]
             for a in seen:
                 if a not in took_a: self.npcs[a]["pit"] = False               # more archers seen than he placed: not one of the pit's
+            for v in self.npcs.values():
+                if bridge is not None and v["team"] == tm and v.get("label") == bridge: v["by_bridge"] = True
 
     def _fill_roster(self):
         """Pit NPCs only appear in a replay once something touches them, so an untouched pit looked empty. Every pit

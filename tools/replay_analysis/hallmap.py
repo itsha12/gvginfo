@@ -423,6 +423,12 @@ class Hall:
         L = self.npc[side]["Archer"]
         return {int(n): (min(L, key=lambda q: math.dist(q, x["post"])) if x["post"] and L else None) for n, x in ((_POSTS.get(self.id) or {}).get(side) or {}).items()}
 
+    def bridge_post(self, side):
+        """The labelled post of the archer by the bridge: the Archer label of this side nearest a labelled Bridge area, or None without one. On Isle of
+        Solitude he is the third archer of the pit's count (R-140, R-435; `state.MapGeo._by_labels`)."""
+        B = [l["pts"] for l in self.labels if l["kind"] == "area" and l["type"] == "Bridge"]
+        return min(self.npc[side]["Archer"], key=lambda p: min(_seg_dist(p, u, v) for q in B for u, v in zip(q, q[1:] + q[:1])), default=None) if B else None
+
     def at_footmen(self, pts, side):
         """The share of these points within the footmen's reach of a labelled Footman of `side`; None on a hall
         without footmen (R-311) or before the reach is measured."""
