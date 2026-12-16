@@ -1,4 +1,9 @@
 {
  "about": "The owed list (Fable Analysis 47, read 1, section 2; step J): Classic rows of the review key known to fail, each with the step that owes it and the date it was put on the list. Read by `tools/golden/review.py score`: a failing Classic row on this list does not fail the gate; one not on it does. The list is printed in every run. A row on it that starts passing is said ('OWED ROW NOW PASSES') and is struck from this file in the same step. The review key itself is not changed: his words stay firm checks, and the score still counts these rows as failing.",
- "rows": []
+ "rows": [
+  {"id": "p8-4", "owed_by": "round 12's split work (PLAN 8 round 12, items g and o; leftover C2)", "since": "2026-12-15", "what": "hold v Dz 18:04 to 18:30 and from 18:52: Dz's five at hold's back door are told by no play (R-1123)"},
+  {"id": "p8-6", "owed_by": "round 12's split work (PLAN 8 round 12, items g and o; leftover C2)", "since": "2026-12-15", "what": "OG v cope 1:32: cope's Mes/A told a collapse turned at 1:04; he turned about 1:33, a join"},
+  {"id": "p8-7", "owed_by": "round 12's split work (PLAN 8 round 12, items g and o; leftover C2)", "since": "2026-12-15", "what": "NwAy v hook 1:08: hook's Hammer and 7 Monk told a collapse; he sees none"},
+  {"id": "p8-11", "owed_by": "round 12's split work (PLAN 8 round 12, items g and o; leftover C2)", "since": "2026-12-15", "what": "hdm v Men: hdm's back-door split told to end 11:14; it ends when it joins the main team, about 11:35"}
+ ]
 }

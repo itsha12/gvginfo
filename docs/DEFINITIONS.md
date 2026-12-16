@@ -74,6 +74,18 @@ energy, degen, execution; the last section says where every ruling no other page
   joining (R-1202, with R-441, R-1156, R-430: NwAy v Men 11:48, the 4 v 4; hdm v hook 6:24 and 7:16). *As built* (round 11,
   ENGINE_NOTES 61): so is a defender up from the base res who has been with the defenders 12 s, and one who was at
   home already (the last is Claude's reading; his mark at Men v Apes 1:52, all four a collapse, stands against it for the Dervish, PLAN 8 round 12, item g).
+- **Push side, backside, split, main team (R-1216, 15 December; read before the lines below, which are the engine's older order of names).** A team in two groups along the flag
+  path or at the front doors is a push side (nearest the enemy base) and a backside: both teams do it, to slow the flagger or catch a monk while damage and monks are
+  spread out; nobody splits, joins a split or collapses. It becomes a split when a player of the push ignores the flag and goes for the pit NPCs (stays after the flag has gone, or
+  goes past it); footmen and the outside archer taken are part of the push (R-1217). A split is a deliberate play for NPCs or kills, generally by the back door and off the flag path, with distance made from the defence. There need
+  not be a main team, and a player may be on neither: moving, or lost. Not built; NwAy v hook 0:16 to 1:56 and HC v cope 1:48 to 2:04 are both pushes.
+- **What has to be right (R-1219): a push on the flagger, against the rest.** A split and a main team pushing for NPCs usually want the same thing, NPCs; which of the two is told is
+  not worth a build or a risk. By his marks (set 9): in by the back door is a split, NPC hit or not; at the front door with no flagger to push is a split too; on the flagger at the
+  front door is a push, until it goes on for NPCs (HC's Ranger, about 1:15; NwAy on hook, about 1:27, once the flagger is dead).
+  Going for them is hitting pit NPCs from inside the pit or at range from outside it (R-1221). A push generally hits the flagger; one that is aborted may not (BcS's Air Ele); only the players who go on for NPCs have turned, the rest are still the push or the main team (Men's Ranger on hold, One's Dervish). Not built.
+- **What each one asks of the defence (R-1218).** A push on the flagger can slow him or kill: defend him and help him in; nobody need go back for the pit NPCs, they are not
+  threatened. A split wants pit NPCs or kills: it has to be answered. A main team pushing for NPCs is a third thing. A split by the back door may pull back when a flagger
+  comes home, for fear that he is really coming to collapse on it. Not built.
 - The main team: in an even split, the group on the stand side, responsible for flags; monks only break a tie (R-335,
   R-355). In an uneven divide, the larger part (R-421, R-487). An even divide with both groups on the main flag
   path is a push team (forward, at the enemy's door) and a defence team (at its own), not a main team and a split
@@ -107,7 +119,10 @@ energy, degen, execution; the last section says where every ruling no other page
   held in (R-1132, amending R-506). But a split the 7 Monk joins stays a split while the Prot and most of the team are
   at home: the home part is the main team (R-1189, R-1139, R-560; Dz v Team 3:24 to 3:46, RACK v chic 25:20 to 26:54,
   "Both are a split"). The name is a label on the parts and cuts no play (R-1134, R-1189). *As built:* a label stored beside the plays (`Moments.name_label`, the record's
-  `name_label`, branch `r8-label`), read by nothing; the plays still use the name of the lines above (R-1134 waits).
+  `name_label`, branch `r8-label`), read by nothing; the plays still use the name of the lines above (R-1134 waits), so today the name does cut plays: a main
+  team pushing up in ones and twos is told as a split, with joins and collapses on it (NwAy v hook 0:16 to 1:56, hdm v Men 9:28; batch read 26).
+  *Claude's reading of his set 7 answers 7 and 11, with R-421, his to overrule:* a main team that pushes onto the other team's ground is never
+  told as a split, nobody joins it and nobody collapses on it. Counted first (PLAN 8 round 12, the split piece).
 - A player cannot be in two fights at once, and some are in neither: moving to position with no output (R-488).
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).
 - On a split: the players who came with it and stand with it, its back line included; brief support is not one more
@@ -430,12 +445,9 @@ energy, degen, execution; the last section says where every ruling no other page
   it (R-510, R-562), and no play's time moves with the start; it arrives when its players first stand on the
   defenders' doors, footmen, pit or base (R-440) for good. "Never stood there" is an outcome. The arrival is stored and
   read by no play (R-496).
-- Players who stay at the back of their own base while the rest fight at the front door, the enemy's other players at
-  the stand, are read as defending the back, not as a split of their own team (R-1209, his "I think", not firm; Men v
-  NwAy 11:00). How it is said waits with the sentences. *Set out, not settled:* R-1174 (earlier) has the same four a split
-  from their parting at about 10:43, told at 13:00. The two meet only if R-1209 holds until NwAy is one group again at
-  about 12:10 and the split told at 13:00 is a new one: as built, its stored start is 11:55,
-  and the stored record shows no such merge: it has two groups from 9:13 to 13:53.
+- Players who part from the rest at the back of their own base are a split from the parting (R-1174, R-1223: NwAy v Men 10:43;
+  R-1209 withdrawn). As built the split told at 13:00 starts 11:55. A chase, and players getting out of a lost fight, are no
+  split; a split ends when it is in casting range of its main team (R-1223).
 - A lone player is splitting only when he hits NPCs or trades damage with a defender (R-381). *As built:* asked of the
   record of a player who was alone throughout, and of any stretch in which a player is left on the enemy's ground by
   the others of his split (Men v hold 9:56, "he is not splitting"); a lone player on his way in is a split from the
@@ -544,6 +556,11 @@ energy, degen, execution; the last section says where every ruling no other page
 - Taken out: the race back when a split ends (R-448; it was item 6 of R-434).
 
 ## Collapse
+- **What a collapse is (R-1222, 15 December; it stands over the lines below).** An attempt to kill the split or push it out; a defender is
+  trying to save the NPCs, and even is enough for him. Usually more players than the split has; often, not always, by the
+  collapse route; often added to a defender already there, or overwhelming force when nobody defends. Who turned first is not
+  part of it: that was Claude's, is still in the engine, and goes with the build (PLAN 8). **A join (R-1224):** they come to hold the pit
+  and defend with someone already there, and make no attempt to kill or catch the split, even if they are briefly more than it.
 - A collapse is its own call, apart from defending: players leave the main fight to kill the split and go back, at the
   cost of flags (R-429). The defence must become at least one more than the split; a join that makes it even is a join
   (R-441). A player who comes and stays is "add one"; come and go is a collapse (R-429). *As built:* a visit of 45 s or

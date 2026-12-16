@@ -709,6 +709,696 @@
     "question": "Which part is BcS's main team?",
     "saved": "2026-12-13T01:33:02.292Z"
    }
+  },
+  "set-7": {
+   "1": {
+    "why": "I'm confused by this. Team defends 3v4 (taking 2 deaths), hammer joins defense around 1:48. Team pushes with their own 4 split around 3:58. Is that what the engine is reading?",
+    "question": "When did this split start?",
+    "saved": "2026-12-15T16:40:20.509Z"
+   },
+   "2": {
+    "why": "Men was defending and pushes there own split of 4 (your three + prot) around 4:08. They are in a 4v4 with Nway around 5:12. Split ends when mainteam joins. They resplit ranger later joined by warrior and 8 monk. \n\nIs this what the engine sees?",
+    "question": "When did this split start?",
+    "saved": "2026-12-15T16:46:28.322Z"
+   },
+   "3": {
+    "why": "SPlit ends at the merge around 17:31.",
+    "question": "When did this split end?",
+    "saved": "2026-12-15T16:48:12.534Z"
+   },
+   "4": {
+    "why": "Which split is this? I see Dz has a split that ends around 18:36 but then they are back on split shortly after with the same 5. I am confused by this one.",
+    "question": "When did this split end?",
+    "saved": "2026-12-15T16:51:17.916Z"
+   },
+   "5": {
+    "why": "No, you are correct. Monk 4 (4) comes to defend around 3:00.",
+    "question": "Did hold's Monk 4 defend against this split between 1:42 and 2:00?",
+    "saved": "2026-12-15T16:54:05.505Z"
+   },
+   "6": {
+    "choice": "b",
+    "choice_text": "about 1:33",
+    "question": "When did cope's Mes/A turn for this split?",
+    "saved": "2026-12-15T16:55:25.275Z"
+   },
+   "7": {
+    "why": "I don't understand this at all. NwAy's mainteam just pushes up for NPCs, it's not a split. Then the AoB derv flag pushes the Mes (5) of hook. I don't see any splits or collapses of those players at that time.",
+    "question": "Is this a collapse by hook?",
+    "saved": "2026-12-15T16:58:47.682Z"
+   },
+   "8": {
+    "choice": "a",
+    "choice_text": "yes",
+    "question": "Is this a collapse by meow's Hammer?",
+    "saved": "2026-12-15T17:00:35.875Z"
+   },
+   "9": {
+    "choice": "a",
+    "choice_text": "yes",
+    "question": "Is this a push on the runner by two players?",
+    "saved": "2026-12-15T17:01:41.725Z"
+   },
+   "10": {
+    "choice": "a",
+    "choice_text": "a push on the runner",
+    "question": "Which is it?",
+    "saved": "2026-12-15T17:03:07.775Z"
+   },
+   "11": {
+    "why": "I don't understand, this is not a split, this is just mainteam pushing. hdm has a three man split which joins to mainteam around 11:35.",
+    "question": "When did this split end?",
+    "saved": "2026-12-15T17:07:16.770Z"
+   },
+   "12": {
+    "why": "this is a single run but it's by the stand mes, not mes/a.",
+    "question": "Is this a flag run?",
+    "saved": "2026-12-15T17:08:40.866Z"
+   }
+  },
+  "set-9": {
+   "1": {
+    "choice": "d",
+    "why": "about 1:15.",
+    "choice_text": "a push that turned into a split (say about when)",
+    "question": "What is this: HC's Ranger?",
+    "saved": "2026-12-15T19:36:00.549Z"
+   },
+   "2": {
+    "why": "I would say this is mainteam pushing around 1:27 (after they kill flagger). They are still on the flag path, came in through front door, pushed the flagger, killed the flagger, and are taking advantage of the death to take NPCs. They are still in a position to push the flagger again if he reses and tried to run. But honestly, if this is called a split that's fine.",
+    "question": "You have called this a push. From 1:30 the four are in hook's pit, and the AoB Derv hits both knights for about ten seconds. Does that change it?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "3": {
+    "choice": "c",
+    "why": "HC's mainteam of 5 is on backside.",
+    "choice_text": "a split",
+    "question": "What is this: HC's Hammer, Ranger and Prot?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "4": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: RACK's Ranger?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "5": {
+    "choice": "c",
+    "why": "definitely a split, this is one of the situations it goes through frontdoor.",
+    "choice_text": "a split",
+    "question": "What is this: RACK's Dervish?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "6": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: Team's Hammer and Ritualist?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "7": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: Team's Warrior and Mes/A?",
+    "saved": "2026-12-15T19:42:56.220Z"
+   },
+   "8": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: Team's Warrior and 7 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "9": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: cope's Ranger?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "10": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "11": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: RACK's Ranger?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "12": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: HC's Ranger?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "13": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: NwAy's Hammer, Dervish, Mes/A and 8 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "14": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: NwAy's Dervish?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "15": {
+    "choice": "c",
+    "why": "a split the whole time",
+    "choice_text": "a split",
+    "question": "What is this: hold's Air Ele, Fire Ele and 8 Monk?",
+    "saved": "2026-12-15T19:50:41.121Z"
+   },
+   "16": {
+    "choice": "a",
+    "choice_text": "a push on their flagger (push side)",
+    "question": "What is this: cope's Ranger?",
+    "saved": "2026-12-15T19:52:25.318Z"
+   },
+   "17": {
+    "choice": "c",
+    "choice_text": "a split",
+    "question": "What is this: RACK's Hammer, Mes/A and 8 Monk?",
+    "saved": "2026-12-15T19:52:25.318Z"
+   },
+   "18": {
+    "choice": "a",
+    "choice_text": "a push on their flagger (push side)",
+    "question": "What is this: cope's Ranger, Hammer and Prot?",
+    "saved": "2026-12-15T19:53:28.619Z"
+   }
+  },
+  "set-10": {
+   "1": {
+    "answers": [
+     {
+      "question": "What is this: RACK's Hammer, Ranger, Prot and 7 Monk?",
+      "choice": "c",
+      "choice_text": "a push on their flagger that turned into going for NPCs:",
+      "text": "3:23"
+     },
+     {
+      "question": "Where is RACK's main team here?",
+      "choice": "a",
+      "choice_text": "with this group"
+     }
+    ],
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "2": {
+    "answers": [
+     {
+      "question": "What is this: ohno's Hammer (1), Mesmer and 7 Monk?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is ohno's main team here?",
+      "choice": "a",
+      "choice_text": "with this group"
+     }
+    ],
+    "why": "mainteam here I would call, but it doesn't have to be a classic row.",
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "3": {
+    "answers": [
+     {
+      "question": "What is this: cope's AoB Derv, Mesmer and 7 Monk?",
+      "choice": "d",
+      "choice_text": "none of these, or it depends:"
+     },
+     {
+      "question": "Where is cope's main team here?",
+      "choice": "a",
+      "choice_text": "with this group"
+     }
+    ],
+    "depends": "mainteam pushing for NPCs that turns into pushing for flagger at around 7:45;",
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "4": {
+    "answers": [
+     {
+      "question": "What is this: Men's Hammer, Ranger and 8 Monk?",
+      "choice": "c",
+      "choice_text": "a push on their flagger that turned into going for NPCs:",
+      "text": "4:35ish"
+     },
+     {
+      "question": "Where is Men's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this group"
+     }
+    ],
+    "why": "full team push on flagger turns into solo split by ranger for NPCs;",
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "5": {
+    "answers": [
+     {
+      "question": "What is this: the guild push's Ritualist and Prot?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is the guild push's main team here?",
+      "choice": "c",
+      "choice_text": "there is no main team here"
+     }
+    ],
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "6": {
+    "answers": [
+     {
+      "question": "What is this: One's Dervish?"
+     },
+     {
+      "question": "Where is One's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this player"
+     }
+    ],
+    "why": "this is a mainteam push into base, that turns into a push onto flagger, that turns into derv solo splitting for NPCs at around 8:26. at 8:26; mainteam is everyone except the derv.",
+    "saved": "2026-12-15T21:14:14.170Z"
+   },
+   "7": {
+    "answers": [
+     {
+      "question": "What is this: RJT's Ranger, Stand Mes and 7 Monk?"
+     },
+     {
+      "question": "Where is RJT's main team here?"
+     }
+    ],
+    "why": "the very beginning was a split by the ranger. Then  RJT pushes RACK's flagger, it sort of ends up as a regular fight, then they push flagger again. It would be fine to call this one push (minus the beginning solo split by ranger).",
+    "saved": "2026-12-15T21:17:06.985Z"
+   },
+   "8": {
+    "answers": [
+     {
+      "question": "What is this: BcS's Air Ele?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is BcS's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this player"
+     }
+    ],
+    "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "9": {
+    "answers": [
+     {
+      "question": "What is this: ohno's Water Ele and Fire Ele?",
+      "choice": "b",
+      "choice_text": "a split, or the main team pushing for NPCs"
+     },
+     {
+      "question": "Where is ohno's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this group"
+     }
+    ],
+    "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "10": {
+    "answers": [
+     {
+      "question": "What is this: NwAy's Dervish?"
+     },
+     {
+      "question": "Where is NwAy's main team here?",
+      "choice": "b",
+      "choice_text": "the rest of the team, not this player"
+     }
+    ],
+    "why": "solo split turns briefly into 1 player pushing flagger, then back to solo split. Would be fine if this was just called a split.",
+    "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "11": {
+    "answers": [
+     {
+      "question": "What is this: True's Hammer, Prot and 7 Monk?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is True's main team here?",
+      "choice": "c",
+      "choice_text": "there is no main team here"
+     }
+    ],
+    "why": "not really a clear mainteam. there is a push on the flagger, then hammer warrior runs across the map doing nothing to try to join the defence/split of true but doesn't end up merging with them and dies.",
+    "saved": "2026-12-15T21:23:48.912Z"
+   },
+   "12": {
+    "answers": [
+     {
+      "question": "What is this: Team's AoB Derv and Prot?",
+      "choice": "a",
+      "choice_text": "a push on their flagger"
+     },
+     {
+      "question": "Where is Team's main team here?"
+     }
+    ],
+    "why": "not really a clear mainteam here I don't think.",
+    "saved": "2026-12-15T21:25:21.714Z"
+   },
+   "13": {
+    "answers": [
+     {
+      "question": "What is this: NwAy's Dervish?"
+     },
+     {
+      "question": "Where is NwAy's main team here?"
+     }
+    ],
+    "why": "I hate trouble watching this one but it sounds like just a regular mainteam fight with no pushing or splitting.",
+    "saved": "2026-12-15T21:27:09.163Z"
+   }
+  },
+  "set-11": {
+   "1": {
+    "answers": [
+     {
+      "question": "What are NwAy's Ritualist, Air Ele, Fire Ele and 8 Monk?",
+      "choice": "a",
+      "choice_text": "a split"
+     },
+     {
+      "question": "Where is NwAy's main team here?",
+      "choice": "a",
+      "choice_text": "the three at the front door (Dervish, Prot, 7 Monk)"
+     }
+    ],
+    "why": "air ele merges with mainteam around 11:49.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "2": {
+    "answers": [
+     {
+      "question": "Which group does Team's 7 Monk belong to?",
+      "choice": "c",
+      "choice_text": "neither: he is defending against hook's Ranger"
+     },
+     {
+      "question": "Where is Team's main team here?",
+      "choice": "a",
+      "choice_text": "the three at the stand (AoB Derv, Mes/A, Prot)"
+     }
+    ],
+    "why": "7 monk joins mainteam around 15:19.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "3": {
+    "answers": [
+     {
+      "question": "What are NwAy's five behind hook's base?",
+      "choice": "a",
+      "choice_text": "a split"
+     },
+     {
+      "question": "Where is NwAy's main team here?",
+      "choice": "a",
+      "choice_text": "the three at hook's front door (AoB Derv, Stand Mes, 7 Monk)"
+     }
+    ],
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "4": {
+    "answers": [
+     {
+      "question": "What are Men's Ranger, Prot and 8 Monk at NwAy's back door?",
+      "choice": "b",
+      "choice_text": "three players getting out of a lost fight"
+     },
+     {
+      "question": "Where is Men's main team from 24:30 to 24:55?",
+      "choice": "b",
+      "choice_text": "the four at the front (Hammer, AoB Derv, Mesmer, 7 Monk)"
+     }
+    ],
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "5": {
+    "answers": [
+     {
+      "question": "What are meow's Hammer, Dervish, Mes/A and 8 Monk doing?",
+      "choice": "a",
+      "choice_text": "a chase, nothing more"
+     },
+     {
+      "question": "Where is meow's main team here?",
+      "choice": "a",
+      "choice_text": "the four at One's front door (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "6": {
+    "answers": [
+     {
+      "question": "push's Mesmer and 8 Monk go home. What is it?",
+      "choice": "b",
+      "choice_text": "they join the defence: the split was already on its way"
+     },
+     {
+      "question": "Where is True's main team at 23:45?",
+      "choice": "c",
+      "choice_text": "there is no main team here"
+     }
+    ],
+    "why": "It you said 7 monk and prot that would be fine too.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "7": {
+    "answers": [
+     {
+      "question": "When does the split of OG's Hammer, Ritualist and 8 Monk end?",
+      "choice": "c",
+      "choice_text": "it does not end: they are still a split there"
+     },
+     {
+      "question": "Where is OG's main team from 9:03?",
+      "choice": "a",
+      "choice_text": "the four who came in by the front (AoB Derv, Mesmer, Prot, 7 Monk)"
+     }
+    ],
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "8": {
+    "answers": [
+     {
+      "question": "What is hold's Ritualist from 8:20 to 8:46, with the flag?",
+      "choice": "a",
+      "choice_text": "a flag runner"
+     },
+     {
+      "question": "Where is hold's main team here?",
+      "choice": "a",
+      "choice_text": "the five at home (AoB Derv, Mesmer, Prot, 7 Monk, 8 Monk)"
+     }
+    ],
+    "why": "you say he puts it down but I think he actually caps the top obelisk, no?",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "9": {
+    "answers": [
+     {
+      "question": "What is hdm's 7 Monk doing when he goes home?",
+      "choice": "a",
+      "choice_text": "collapsing on HC's split"
+     },
+     {
+      "question": "Where is hdm's main team from 17:47 to 18:12?",
+      "choice": "a",
+      "choice_text": "the ones at the stand (Hammer 2, Prot, 8 Monk)"
+     }
+    ],
+    "why": "in november, sometimes monk positionings are a bit different, so hope that is not too confusing.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "10": {
+    "answers": [
+     {
+      "question": "What are HC's players who go round to hdm's back door?",
+      "choice": "a",
+      "choice_text": "the main team, going in by the back"
+     },
+     {
+      "question": "Where is HC's main team at 25:15?",
+      "choice": "a",
+      "choice_text": "the six in hdm's base (Hammer, AoB Derv, Ranger, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "11": {
+    "answers": [
+     {
+      "question": "What are hold's Hammer, Ritualist, Mes/A and 8 Monk?",
+      "choice": "b",
+      "choice_text": "a split"
+     },
+     {
+      "question": "Where is hold's main team here?",
+      "choice": "a",
+      "choice_text": "the four at the front door (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "why": "I think this is a split that got collapsed on and/or kill and is just falling back to base (rather than defending) but if you said defenders, I wouldn't say that's wrong.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "12": {
+    "answers": [
+     {
+      "question": "What are QenK's AoB Derv, Mesmer and 7 Monk in Fun's base?",
+      "choice": "b",
+      "choice_text": "the main team pushing"
+     },
+     {
+      "question": "Where is Fun's main team here?",
+      "choice": "b",
+      "choice_text": "the three at home (Air Ele 2, 7 Monk, 8 Monk)"
+     }
+    ],
+    "why": "If you said mainteam were the five, I don't think that would be wrong, but I think the 5 of Fun are actually a split.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "13": {
+    "answers": [
+     {
+      "question": "What is RACK's Prot doing at chic's front door?",
+      "choice": "a",
+      "choice_text": "he is on the split"
+     },
+     {
+      "question": "Where is RACK's main team here?",
+      "choice": "a",
+      "choice_text": "the ones at the stand (Hammer 1, Mes/A, Stand Mes, 8 Monk)"
+     }
+    ],
+    "why": "so it's a strange situation, hopefully it doesn't mess things up. the 6 monk runs through front door to support split a bit, then he rejoins mainteam.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "14": {
+    "answers": [
+     {
+      "question": "What are ohno's Ranger and 8 Monk at the stand?",
+      "choice": "c",
+      "choice_text": "players held back to defend"
+     },
+     {
+      "question": "Where is ohno's main team here?",
+      "choice": "a",
+      "choice_text": "the ones at NwAy's front door (Warrior, AoB Derv, Ritualist, Mesmer, 7 Monk)"
+     }
+    ],
+    "why": "a bit of a weird play. I assume they were defending and then just followed the split out of the base through backdoor.",
+    "saved": "2026-12-16T00:34:23.487Z"
+   },
+   "15": {
+    "answers": [
+     {
+      "question": "What are Dz's Hammer, Dervish, Prot and 8 Monk?",
+      "choice": "b",
+      "choice_text": "a chase after hold's four, who were going home"
+     },
+     {
+      "question": "Where is Dz's main team here?",
+      "choice": "a",
+      "choice_text": "the ones at the front (AoB Derv, Stand Mes, 7 Monk, then the Mes/A)"
+     }
+    ],
+    "why": "messy, if you said split that would be okay too. but I think it's just defenders chasing.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "16": {
+    "answers": [
+     {
+      "question": "cope's Dervish, Mes/A and 8 Monk go home. What is it?",
+      "choice": "b",
+      "choice_text": "they join the defence: the split was already on its way"
+     },
+     {
+      "question": "Where is Crew's main team from 11:12 to 11:42?",
+      "choice": "a",
+      "choice_text": "the ones at home (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "17": {
+    "answers": [
+     {
+      "question": "Team's four at hook's back door: one split or two?",
+      "choice": "b",
+      "choice_text": "two: it ends when they walk out at about 14:37, and a new one starts at about 15:12"
+     },
+     {
+      "question": "Where is Team's main team from 14:42 to 15:12?",
+      "choice": "a",
+      "choice_text": "the three at the stand (AoB Derv, Mes/A, Prot)"
+     }
+    ],
+    "depends": "one would be fine too.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "18": {
+    "answers": [
+     {
+      "question": "When does the split of RACK's Hammer (2), Ranger and 7 Monk end?",
+      "choice": "e",
+      "choice_text": "none of these, or it depends:",
+      "text": "I think it's around 21:51 when they merge with mainteam (they are now in casting range of the prot)."
+     },
+     {
+      "question": "Where is RACK's main team from 21:20 to 21:40?",
+      "choice": "a",
+      "choice_text": "the five at the stand (Hammer 1, Mes/A, Stand Mes, Prot, 8 Monk)"
+     }
+    ],
+    "why": "again, monk positioning is sometimes weird in november.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "19": {
+    "answers": [
+     {
+      "question": "What is meow's Hammer doing when he goes to the back door?",
+      "choice": "a",
+      "choice_text": "a collapse: he turns for the split first"
+     },
+     {
+      "question": "Where is meow's main team from 9:02 to 9:30?",
+      "choice": "a",
+      "choice_text": "the four at One's front door (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "why": "this is a classic collapse.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   },
+   "20": {
+    "answers": [
+     {
+      "question": "What is hold's Hammer doing from 13:21 to 13:41?",
+      "choice": "c",
+      "choice_text": "both"
+     },
+     {
+      "question": "Where is hold's main team here?",
+      "choice": "a",
+      "choice_text": "the ones at the front door (AoB Derv, Stand Mes, Prot, 7 Monk)"
+     }
+    ],
+    "why": "this is a classic part run.",
+    "saved": "2026-12-16T00:45:00.849Z"
+   }
   }
  },
  "about": "Denning's marks on the blind situations (R-1038 to R-1040, R-1045), by set and situation number. Set 1 (one question): `choice` (the option's letter) and `choice_text` (its words as he saw them), `question`. From set 2 (two or three questions): `answers`, one per question in order, each {question, choice, choice_text, text (the free line: who, or the order of acts)}; `gains` and `gives_up` ({ticked: [the results as he saw them], other: the free text of \"something else\"}); `other_choice` (what happens if they do the other thing). Both: `why` (his reason), `depends` (what it depends on), `leaves_out` (what the situation leaves out that he would need) and `saved` (when). Only what he marked. Saved by the Situations page."
