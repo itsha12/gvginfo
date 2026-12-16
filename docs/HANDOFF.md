@@ -30,15 +30,15 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   A branch merges main before its next Development check, or those four show as failures.
 - **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
-- **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them. A stored match is 20% larger.
+- **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.
 - **Round 12 goes ahead** (R-1214), round 11's leftovers included; the order of what moves plays is in PLAN 8. Batch read 27 is in (notes); its three counts all stopped, nothing built:
   **the push on the flagger** 25 of 31 marks whole (`push-flagger-count.md`); **collapse or join** 16 of 20 (`r12-collapse-count-3.md`, R-1229); **the numbers mend** on Men v hold 0:52 (R-1230)
-  (`r12-numbers-count-4.md`). Fable's read of the three is in (`batch-read-28.md`; PLAN 8): two stored facts (M1, M2) and two counts (A, N) are next, briefs `r12-build-briefs-8.md`, waiting on his yes to use four Opus spares of BACKUP CO-ORDINATOR 2. The price fit's tools and mends are on `r13-fit-build`, switch off. Fights and the Lord push are as
-  settled (R-1212, R-1213; PLAN 8 items 6 and 7). One piece at a time moves plays (R-1070); landing needs his yes.
+  (`r12-numbers-count-4.md`). Fable's read of the three is in (`batch-read-28.md`; PLAN 8): two stored facts (M1, M2) and two counts (A, N) are next, briefs `r12-build-briefs-8.md`, waiting on his yes to use four Opus spares of BACKUP CO-ORDINATOR 2. The price fit's tools and mends are done on `r13-fit-build` 3dcfdb43, switch off, both checks green (`r13-fit-build.md` s6); `r13-fit-switch-on-trial` never lands. Fights and the Lord push are as
+  settled (R-1212, R-1213). One piece at a time moves plays (R-1070); landing needs his yes.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; N6c waited on round 10, now in;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
-- **From round 9, still waiting:** Reading checks fa53, fa54 (R-452; `docs/fable/`); fa48 s3, s4's checks (Fable);
+- **From round 9, still waiting:** Reading checks fa53, fa54 (R-452); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.
 
 ## Round 12: decided by Claude so far (his to overrule, R-899; in full in the same archive page)
