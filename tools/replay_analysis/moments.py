@@ -4645,7 +4645,7 @@ class Moments:
 
     def walk_backs(self):
         """The walk back of every runner from his cap (R-1231), or from where he lost his flag (R-360 counts his time away per flag, however it ended): [{"team", "who", "t0": the second the flag left his hand, "t1": the second he is back}]. He is back
-        when he is next counted in a fight (R-360, "seconds away from the fight"; counted as in the numbers, `visits`), whichever fight of the map it is. It ends
+        when he is next counted in a fight (R-360, "seconds away from the fight"; counted as in the numbers, `visits`) with a team mate in it: a duel of his own is not being back (Book v Crew 21:34). It ends
         too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`)."""
         if getattr(self, "_wbk", None) is not None: return self._wbk
         out, last = [], min(int(self.over), self.T)
@@ -4653,7 +4653,7 @@ class Moments:
         def counted(a):
             if a not in inn:
                 tm = self.m.team(a)
-                at = [next((g for g in self.fights(t) if g["n"][1] and g["n"][2] and a in g["ids"][tm]), None) for t in times]
+                at = [next((g for g in self.fights(t) if g["n"][tm] > 1 and g["n"][3 - tm] and a in g["ids"][tm]), None) for t in times]      # with a team mate in it: a duel of his own is not his team's fight
                 inn[a] = self.visits(times, [g is not None for g in at], [g is not None and self.engaged_in(a, g["ids"][1] | g["ids"][2], t) for g, t in zip(at, times)], self.st.death_times.get(a, []))
             return inn[a]
         for L in self.flag_lives():
