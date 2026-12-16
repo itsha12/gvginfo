@@ -3952,7 +3952,8 @@ class Moments:
           "carrying"       from a pickup to its put-down or capture (`carry_to`), whoever has the flag in hand, however short the carry;
           "going back"     a player on his way home for a fresh flag at his own spawn, from the second he set off as the run record reads it
                            (`_walk_home`), the whole walk, however short;
-          "at the spawn"   the same player from when he stands at the spawn to wait (`waited`) until he picks the flag up.
+          "at the spawn"   the same player from when he stands at the spawn to wait (`waited`), or from the gates where he has waited back in
+                           his own base since then (`waited_back`), until he picks the flag up.
         So a player is no flagger for where he stands: a monk who defends his pit beside the flag spawn and takes no flag is none. Before he has the flag a
         player is the flagger only on his way home for a flag at his own spawn (R-1148; waiting there, R-1156): not a player waiting to be handed it, nor one
         sent for a flag on the ground, who is one from his pickup. Every pickup at the spawn is read, not only the first of each flag (NwAy v Men 11:40: the Hammer
@@ -3965,7 +3966,7 @@ class Moments:
         for L in self.flag_lives():
             for c in L["carries"]:
                 for u in range(max(math.ceil(c[1]), 0), min(int(self.carry_to(c, [L])), last) + 1): out[L["team"]][u][c[0]] = ("carrying", c[1])
-        lives = self.flag_lives()
+        lives, back0 = self.flag_lives(), {(r["a"], r["pickup"]) for r in self.run_starts() if r["waited_back"]}
         for L in lives:
             tm, sp = L["team"], self.spawn[L["team"]]
             for c in L["carries"]:
@@ -3974,6 +3975,7 @@ class Moments:
                 a, tp, t0, _, _, waited, _, _ = self._walk_home(L, c, lives)
                 wait = waited if tp - waited >= 10 else None      # he stood there to wait (the run record's 10 s)
                 if wait is not None: t0 = min(t0, wait)         # ... and is there for it from then, though his walk is read from later (a second runner who stands at the spawn among his team, meow v One 6:49)
+                if (a, tp) in back0: t0 = wait = 0              # he has not been out of his own base since the gates: he waited back for it (the run record's `waited_back`)
                 for u in range(int(t0), min(math.ceil(c[1]) - 1, last) + 1):
                     out[tm][u].setdefault(a, ("at the spawn" if wait is not None and u >= wait else "going back", c[1]))
         self._fls = {tm: dict(v) for tm, v in out.items()}
