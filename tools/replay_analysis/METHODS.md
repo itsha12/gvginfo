@@ -152,6 +152,11 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
 - **Monk casting efficiency** (`casting.py`, R-689): useful healing and prevention per energy spent, against the same
   monk role; a backline monk is told by his bar (`common.monk_kind`, R-698).
 - **NPC damage by bar** (`npcpower.py`, R-433): how fast a group of given classes of bar kills each kind of NPC.
+- **A fight's parts, stored as events and read by no play** (R-1197, R-1213, R-496; ENGINE_NOTES 65 to 67): damage prevented hit by hit
+  (`prevented.py`; a block at what that attack usually hits for times its odds of being a block, R-1215); interrupts, shutdown, cleans and reses
+  (`parts.py`); spikes and their catch, damage, healing landed and monk energy (`parts2.py`). Each event has its second, player, target, skill and the
+  linked group it happened in.
+- **Lord damage on a play** (`lordfacts.py`, R-1185; ENGINE_NOTES 68): what its players did to the enemy Lord while it ran, and in the 30 s after, kept apart.
 - `python3 execution.py deaths <report id>` says every death with the checked chances his team missed; `attempts`,
   `pressure`, `even` and `positions` the rest.
 
@@ -289,7 +294,8 @@ Kept as a description beside the forensics; the micro answer is the execution le
 - **Process = code** in `tools/replay_analysis/` (the engine; every file there is in the measurement cache key) and
   `tools/golden/` (the tests and report tools; no cache key). Thresholds live in `common.py`.
 - **The hall**: `data/maps/labels/<map id>.json` (Denning's, saved by the site), `data/maps/outline/`, 
-  `data/maps/hall_features.json`, `data/benchmarks/footmen_reach.json`.
+  `data/maps/hall_features.json`, `data/benchmarks/footmen_reach.json`,
+  `data/benchmarks/archer_posts.json` (which labelled post each archer stands at, by the game's own number of him, R-1226).
 - **A full run's plays** (`moments.py all`): near a gigabyte, not kept; its digest is `data/model/plays_digest.json`.
 - **The reports of a full run** (`data/model/*_cases.json`, `flag_ladder.json`, `families_run.json`): on the engine
   branch until the merge, then main.

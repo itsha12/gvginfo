@@ -82,7 +82,7 @@ energy, degen, execution; the last section says where every ruling no other page
 - **What has to be right (R-1219): a push on the flagger, against the rest.** A split and a main team pushing for NPCs usually want the same thing, NPCs; which of the two is told is
   not worth a build or a risk. By his marks (set 9): in by the back door is a split, NPC hit or not; at the front door with no flagger to push is a split too; on the flagger at the
   front door is a push, until it goes on for NPCs (HC's Ranger, about 1:15; NwAy on hook, about 1:27, once the flagger is dead).
-  Going for them is hitting pit NPCs from inside the pit or at range from outside it (R-1221). A push generally hits the flagger; one that is aborted may not (BcS's Air Ele); only the players who go on for NPCs have turned, the rest are still the push or the main team (Men's Ranger on hold, One's Dervish). Not built.
+  Going for them is hitting pit NPCs from inside the pit or at range from outside it (R-1221). A push generally hits the flagger; one that is aborted may not (BcS's Air Ele); only the players who go on for NPCs have turned, the rest are still the push or the main team (Men's Ranger on hold, One's Dervish). After their flag has gone back, who stays near the flagger and hits him with the pit open is still pushing him; who makes straight for the pit without waiting is a split, even held up by a defender (R-1227). Not built.
 - **What each one asks of the defence (R-1218).** A push on the flagger can slow him or kill: defend him and help him in; nobody need go back for the pit NPCs, they are not
   threatened. A split wants pit NPCs or kills: it has to be answered. A main team pushing for NPCs is a third thing. A split by the back door may pull back when a flagger
   comes home, for fear that he is really coming to collapse on it. Not built.
@@ -404,7 +404,8 @@ energy, degen, execution; the last section says where every ruling no other page
   the situation (the deaths that made the numbers are its cause, not its result); a numbers difference is told once (a
   level spell or a reversal shorter than a numbers moment is no break in it); a player is in one fight at a time (a
   split player, or a defender, standing with three or more of the attackers' other players is at the main fight);
-  pit archers are the archers his hall labels place in the pit; a coming boost is timed from the stand's capture,
+  pit archers are the archers his hall labels place in the pit, each told by his own number in the hall (R-1226), and on
+  Isle of Solitude the archer by the bridge; a coming boost is timed from the stand's capture,
   never from another trigger of the same moment; a double run is the pair of runs, the second flag included.
 - Held in its base (pinned): a break-out meets the job only if no player and no pit NPC was lost before it (R-478).
   It is no decision family: "the only thing they can do is to try to kill and keep up NPCs"; what a team already
@@ -561,6 +562,9 @@ energy, degen, execution; the last section says where every ruling no other page
   collapse route; often added to a defender already there, or overwhelming force when nobody defends. Who turned first is not
   part of it: that was Claude's, is still in the engine, and goes with the build (PLAN 8). **A join (R-1224):** they come to hold the pit
   and defend with someone already there, and make no attempt to kill or catch the split, even if they are briefly more than it.
+  **What tells them apart, in general (R-1225):** a collapse gives something up, usually a player advantage at the main team, to send one more than the
+  split has and try to kill it, often by a path between the split and where it would fall out; a join gives nothing up, only matches the split, often by
+  the safe way (the base, the front door and pit). Cutting it off is a sign, not a condition (NwAy v Men 11:48, a collapse to him, either answer passes, R-1229). A Prot who follows and makes it even does not undo it.
 - A collapse is its own call, apart from defending: players leave the main fight to kill the split and go back, at the
   cost of flags (R-429). The defence must become at least one more than the split; a join that makes it even is a join
   (R-441). A player who comes and stays is "add one"; come and go is a collapse (R-429). *As built:* a visit of 45 s or
@@ -649,7 +653,8 @@ energy, degen, execution; the last section says where every ruling no other page
   base"); a living player who stops at their footmen or their door has not been sent (R-646, Crew v cope).
 - The attackers are the players in the enemy's base, not only those beside the Lord (R-446). They are counted against
   the pit NPCs alive: as many, more, or fewer. The pit NPCs are the Bodyguard, two knights and two archers, and on
-  Isle of Solitude the archer by the bridge in each base (R-435, R-140). Taking pit NPCs earlier means fewer players
+  Isle of Solitude the archer by the bridge in each base (R-435, R-140): a defence that loses him has lost a pit NPC, but
+  taking him does not turn a push into a split (R-1226, R-1217). Taking pit NPCs earlier means fewer players
   are needed at the end to break Entourage (R-148).
 - What is read beside it: one monk or two with the push (R-146); what a send plays for: killing the defenders,
   the kill, or Lord damage, from where its hits land and whether it kills (his marks on Crew v cope 24:44, ohno v
@@ -724,7 +729,7 @@ energy, degen, execution; the last section says where every ruling no other page
   is said on the card (his words on Men v hold 2:07, 2026-11-20). A team that sends nobody while its next flag is
   already up is deciding with a flag in hand, not staying (R-553). A flag in hand and a double run are
   identified, never judged; whether either was right is tested as a hypothesis (R-1207). *As built* (round 11): the
-  double run is read (ENGINE_NOTES 59); a flag in hand is counted only (PLAN 8 round 12, item a).
+  double run is read (ENGINE_NOTES 59); a flag in hand is stored, read by no play (ENGINE_NOTES 69).
 - Who ran first is read on the same clock: the runner who turned for home first. A run is the answer to theirs only
   when its runner turned for home no earlier than theirs did (R-546, R-498; his words on hold v RACK 11:00,
   2026-11-19: hold sending an Earth Ele and RACK responding 11 s later, not hold deciding whether to run).

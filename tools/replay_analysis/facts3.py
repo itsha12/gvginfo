@@ -812,6 +812,8 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     import tested
     C = tested._Ctx(M)
     out = {"held": held_runs(M, C), "four_or_fewer": four_or_fewer(M, plays, C), "split_answer": split_answer(M, C)}
+    import prevented
+    out["prevented"] = prevented.stored(M.m, M.over)      # round 12, job D (R-1213): damage prevented hit by hit, with its second; stored, read by nothing (R-496)
     mm = monk_move(M, deaths, C)
     if deaths is not None: out["monk_move_not_on_a_death"] = [x for x in mm if not x["on_death_record"]]
     if attempts is not None:
@@ -821,6 +823,15 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     out["home_moves"] = home_moves(M, C)
     out["giving_ground"] = giving_ground(M, attempts)      # round 10, item 6 (R-1169, ENGINE_NOTES 57): the main team goes home; stored, read by nothing (R-496)
     out["deaths_before_clock"] = before_clock(M)
+    if EX is not None:
+        import parts
+        out["parts"] = parts.events(EX.F, deaths, M.over)      # round 12, job E (R-1197, R-1213): interrupts, shutdown, cleans and reses as events; stored, read by nothing (R-496)
+    if EX is not None and attempts is not None:
+        import parts2
+        out["parts2"] = parts2.record(M, EX, attempts, pressure)      # round 12, job G (R-1197, R-1213): spikes and their catch, damage, healing landed as events, the groups of each second, monk energy; stored, read by nothing (R-496)
+        for k in ("prevented", "parts"): parts2.with_groups(M, (out[k] if k == "parts" else out[k]["events"]))      # `grp` on every stored event (batch read 25)
+    import flaghand
+    out["flag_hand"] = flaghand.stored(M)      # round 12, job I (R-1207, R-553, R-1095): a flag in hand, a cap nobody answers, both flags up; stored, read by nothing (R-496)
     out["main_fight_states"] = main_fight_states(M, attempts)
     if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
     import common

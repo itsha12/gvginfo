@@ -19,6 +19,7 @@ Footmen (R-307, R-311): there is no footmen zone. A team is "at its footmen" whe
 Usage:  python3 hallmap.py numbers           the map numbers of every hall, old straight lines beside the walked ones
         python3 hallmap.py routes            labelled routes: drawn and walked length, and the grid's own shortest way
         python3 hallmap.py reach [--write]   measure the footmen reach per hall from the stored replays
+        python3 hallmap.py posts [--write]   measure which archer stands at which post, per hall, from the stored replays
 In code: h = Hall.get(map_id); h.zone(p, side); h.walk(p, q); h.to(point)[cell]; h.numbers()."""
 import collections, heapq, json, math, os, sys
 from common import REPO
@@ -26,6 +27,7 @@ from common import REPO
 CELL = 100
 MAPS = os.path.join(REPO, "data", "maps")
 REACH_FILE = os.path.join(REPO, "data", "benchmarks", "footmen_reach.json")
+POSTS_FILE = os.path.join(REPO, "data", "benchmarks", "archer_posts.json")
 TERRITORY = ("Pit", "Base", "Flag stand area")
 HOP_END, HOP_MIN = 600, 1500      # a drawn route leg between two teleporter ends, this long, is a hop (audit_labels.py)
 SNAP_RING = 6                     # cells searched around a point that is just off the walkable ground
@@ -413,6 +415,20 @@ class Hall:
         h = (_REACH.get("halls") or {}).get(self.id) or {}
         return h.get("reach") if h.get("hits", 0) >= REACH_MIN_HITS else _REACH.get("pooled")
 
+    def archer_posts(self, side):
+        """{the game's own number of an archer: the labelled post he stands at, or None for an archer with no label} for this side (`measure_posts`).
+        A post is kept as its point, and read as the Archer label nearest it, so a label moved on the map keeps its archer."""
+        global _POSTS
+        if _POSTS is None: _POSTS = json.load(open(POSTS_FILE))["halls"]
+        L = self.npc[side]["Archer"]
+        return {int(n): (min(L, key=lambda q: math.dist(q, x["post"])) if x["post"] and L else None) for n, x in ((_POSTS.get(self.id) or {}).get(side) or {}).items()}
+
+    def bridge_post(self, side):
+        """The labelled post of the archer by the bridge: the Archer label of this side nearest a labelled Bridge area, or None without one. On Isle of
+        Solitude he is the third archer of the pit's count (R-140, R-435; `state.MapGeo._by_labels`)."""
+        B = [l["pts"] for l in self.labels if l["kind"] == "area" and l["type"] == "Bridge"]
+        return min(self.npc[side]["Archer"], key=lambda p: min(_seg_dist(p, u, v) for q in B for u, v in zip(q, q[1:] + q[:1])), default=None) if B else None
+
     def at_footmen(self, pts, side):
         """The share of these points within the footmen's reach of a labelled Footman of `side`; None on a hall
         without footmen (R-311) or before the reach is measured."""
@@ -422,6 +438,7 @@ class Hall:
 
 
 _REACH = None
+_POSTS = None
 
 
 class _Field:
@@ -473,10 +490,48 @@ def measure_reach(write=False):
     return out
 
 
+def npc_number(agent):
+    """The game's own number of an NPC (the replay's key "session_001:93" is agent 93): the same NPC in every match on a hall."""
+    return int(agent["k"].split(":")[-1])
+
+
+def measure_posts(write=False):
+    """Which archer stands at which labelled post, per hall and side, from every replay that counts. The game numbers a hall's NPCs the same way in every
+    match, so an archer's number is his post, and one match's few hits on him need not say where he stands. Each number's distance to each Archer label is
+    read from where his attackers stood (the middle of a match's hits, then the middle of the matches), and the numbers are paired with the labels one to
+    one at the least distance in all. A number left over has no label on the hall (a seventh archer each side on Imperial Isle): kept with no post."""
+    import statistics
+    from scipy.optimize import linear_sum_assignment
+    from common import replay_ids
+    from replaylib import Match
+    from state import MapGeo
+    import hallmap; hallmap._POSTS = {}                  # measured from nothing: the posts of an earlier measurement are not read
+    seen = collections.defaultdict(lambda: collections.defaultdict(list))
+    for rid in replay_ids():
+        m = Match.from_branch(rid); g = MapGeo(m); h = Hall.get(g.map_id)
+        sides = h.team_sides(g.base) if h else {}
+        for a, v in g.npcs.items():
+            if isinstance(a, int) and v["kind"] == "archer" and v["hits"] and sides.get(v["team"]): seen[h.id, sides[v["team"]]][npc_number(m.A[a])].append(v["hits"])
+    halls = {}
+    for (k, side), by in sorted(seen.items()):
+        L, ns = Hall.get(k).npc[side]["Archer"], sorted(by)
+        if not L: continue
+        D = [[statistics.median(statistics.median(math.dist(q, p) for q in H) for H in by[n]) for p in L] for n in ns]
+        pair = dict(zip(*(x.tolist() for x in linear_sum_assignment(D))))
+        x = halls.setdefault(k, {"map": Hall.get(k).name})
+        x[side] = {str(n): {"post": [round(z) for z in L[pair[i]]] if i in pair else None, "matches": len(by[n]), "from": round(D[i][pair[i]]) if i in pair else None} for i, n in enumerate(ns)}
+    out = {"about": "The labelled post of each archer by the game's own number of him, the same in every match on a hall (hallmap.py posts). matches: how many he was hit in; "
+                    "from: how far from the post his attackers stood, the middle of the matches. post null: an archer seen who has no label on the hall.", "halls": halls}
+    if write: json.dump(out, open(POSTS_FILE, "w"), indent=1)
+    return out
+
+
 if __name__ == "__main__":
     cmd = sys.argv[1] if len(sys.argv) > 1 else "numbers"
     if cmd == "reach":
         print(json.dumps(measure_reach("--write" in sys.argv), indent=1))
+    if cmd == "posts":
+        print(json.dumps(measure_posts("--write" in sys.argv), indent=1))
     for k in hall_ids() if cmd in ("numbers", "routes") else []:
         h = Hall.get(k)
         if not h: print(k, "not readable"); continue

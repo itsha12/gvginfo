@@ -29,7 +29,7 @@ DATA_DEPS = ["data/model/strength.json", "data/model/lineup.json", "data/model/c
              "data/model/integrity.json", "data/review_labels.json", "data/benchmarks/snare_measured.json",
              "data/benchmarks/time_down.json"]      # the measured time a dead player stays down (features.py time-down, R-965): read by the win model's table
 # the labelled halls are measurement inputs since bundle 4 (hallmap.py): a saved label changes zones and distances
-DATA_DEPS += ["data/maps/hall_features.json", "data/benchmarks/footmen_reach.json"] + sorted(
+DATA_DEPS += ["data/maps/hall_features.json", "data/benchmarks/footmen_reach.json", "data/benchmarks/archer_posts.json"] + sorted(
     f"data/maps/{sub}/{f}" for sub in ("labels", "outline") if os.path.isdir(os.path.join(REPO, "data", "maps", sub))
     for f in os.listdir(os.path.join(REPO, "data", "maps", sub)) if f.endswith(".json"))
 FIT_DEPS = ["data/model_corrections.json", "data/model/cap_choices.json"]
