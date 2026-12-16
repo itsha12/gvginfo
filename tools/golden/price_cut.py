@@ -6,20 +6,25 @@ made again from the cut record. An input whose two values differ holds something
   python3 tools/golden/price_cut.py run <out.json.gz> [--ids id,id,...] [--first n] [--shard k/n] [--jobs j]
       The cuts of every counted match (or some): both values of every input where they differ, and at 0:00 and 5:00 always.
   python3 tools/golden/price_cut.py read <in.json.gz> [<in.json.gz> ...] [--json <out.json>]
-      The tables: how often each input differs, how much, in how many matches, by which reading; and for each that differs, its value at 0:00 and 5:00
+      (also a Lane pass's merged/cuts.json) The tables: how often each input differs, how much, in how many matches, by which reading; and for each that differs, its value at 0:00 and 5:00
       against who won. Stops if the test fails on itself: it must catch no_res_dead_diff, res_ready_own and res_ready_enemy and be silent on alive_diff.
   python3 tools/golden/price_cut.py check <report id> [...]
       The harness against itself on a match: its whole-record values are those of features.table, a record cut after its end changes nothing, and a cut
       read alone gives what it gives beside the whole record.
 
+Every counted match is read on GitHub, by the Lane pass (tools/lane_scripts/r13_cut/cuts.py): never on his PC.
+
 Where it cuts: 0:00, 5:00, and one reading (the price reads every 5 s) drawn in each minute of the match before its result, by SEED and the match's id, the
 same readings for every input. What the cut does, and does not see: `cut` and NOT_SEEN. Lives outside tools/replay_analysis/ (the cache key)."""
 import bisect, collections, gzip, json, math, os, random, subprocess, sys
 
-REPO = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+REPO = os.environ.get("LANE_REPO") or os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))      # in a Lane pass: the checkout that has the replays
 sys.path.insert(0, os.path.join(REPO, "tools", "replay_analysis"))
+SOON = 10                               # a second cut this many seconds later, read at the same second: a difference it mends is a short look ahead, the rest is the match to come
 STEP, SEED = 5, 20261216
+HELD = 21                               # tenths after the cut's second at which each player's last reading is said once more (beyond the 20 the engine looks for a reading)
 FIXED = (0, 300)
+THIN = 30                               # fewer matches than this say nothing (as price_faults.py)
 MUST_CATCH = {"off": ("no_res_dead_diff",), "on": ("no_res_dead_diff", "res_ready_own", "res_ready_enemy")}
 MUST_BE_SILENT = {"off": ("alive_diff",)}
 MODES = ("off", "on")
@@ -31,6 +36,8 @@ NOT_SEEN = (
     "wrote for later seconds, not what later seconds taught it about this one",
     "players' attribute ranks, from the match records, and the labels of their weapon sets: kept whole",
     "the fight state's own value: it is the deaths model's, fitted on whole records, so the cut reads that model's inputs in its place",
+    "the size of one fault: degen on a player each second is gvg.report's total for the whole match laid evenly over the seconds it was up, so the deaths model's degen_pips_now holds later "
+    "seconds by the way it is made; the total as it stood at second t is in no record, and the input reads the same here",
     "readings from the second of the result on: the price is not read there",
 )
 
@@ -76,7 +83,11 @@ def cut(o, x, t, uses):
     for a, q in o["tracks"].items():
         ts = q["t"]; i = bisect.bisect_left(ts, T); i = min(i, len(ts) - 1)
         if i > 0 and abs(ts[i - 1] - T) < abs(ts[i] - T): i -= 1
-        if i >= 0 and ts[i] <= T + 20: tr[a] = {k: v[:i + 1] if isinstance(v, list) else v for k, v in q.items()}
+        if i < 0 or ts[i] > T + 20: continue
+        tr[a] = {k: v[:i + 1] if isinstance(v, list) else v for k, v in q.items()}
+        if ts[i] >= T - 20:                                        # he stands where he stood to the cut match's last second (t + 2), or the engine's walk over every second finds nobody there
+            for k, v in tr[a].items():
+                if isinstance(v, list): v.append(T + HELD if k == "t" else v[-1])
     o["tracks"] = tr
     seen = set()
     for e in o["ev"]:
@@ -101,7 +112,7 @@ def cut(o, x, t, uses):
 
 class Side:
     """One reading of a match, whole or cut: the game state and scoreboard the price's inputs are read from."""
-    def __init__(self, o, x, on):
+    def __init__(self, o, x, on, whole=False, dg=None):
         import common, features as F, movepower
         from extras import Extras
         from nodes import Timeline
@@ -116,7 +127,14 @@ class Side:
                 if s._x is None: s._x = Extras(x, "the cut test")
                 return s._x
         self.on = on
-        self.m = M(o, ("the cut test",)); self.st = GameState(self.m)
+        self.m = M(o, ("the cut test",)); self.untold = 0
+        for a in self.m.PL:                                        # a Monk whose bar so far tells neither kind stops the engine (R-460): in a cut he is counted and is neither
+            try: common.monk_kind(self.m, a)
+            except ValueError:
+                if not whole: self.m._monk_kind[a] = None; self.untold += 1
+                else: raise
+        self.st = GameState(self.m)
+        if dg: self.m._dg = dg
         if on: F.mend_living(self.st)
         self.sb = Scoreboard(self.st)
         if on: F._fit_moments(self.sb, self.st)
@@ -131,6 +149,13 @@ class Side:
         sb._cache = {}; st.__dict__.pop("_mg", None); st.geo.__dict__.pop("_x", None)
         for k in ("_backline", "_boost_ticks", "_geo_shape", "_fit_S"): sb.__dict__.pop(k, None)
         self.m._en.__dict__.pop("_pools", None); self.tl.__dict__.pop("_groups", None)
+
+
+def degen_to(W, t):
+    """The whole record's degen up to second t. gvg.report gives degen as totals of the match, which the engine lays evenly over the seconds a condition was
+    up (degen.py): what the totals stood at by t is not in the record, so the cut keeps what was laid on the seconds before it."""
+    import copy
+    D = copy.copy(W.m.degen()); D.rows = collections.defaultdict(list, {k: [q for q in v if q[0] <= t] for k, v in D.rows.items()}); D._index(); return D
 
 
 def _pressure(m):
@@ -149,7 +174,7 @@ def inputs(on):
     names = model._cols(model.RECORD) + ([n for n, _, _ in F.FIT_CANDIDATES] if on else [])
     out = []
     for n in dict.fromkeys(names):
-        if n == "fight_state": continue                            # read through the deaths model's inputs
+        if n in ("fight_state", "strength_gap"): continue          # the first is read through the deaths model's inputs; the second is in no replay (`KNOWN`)
         if fn.get(n): out.append((n, fn[n], None))
         elif n.endswith("_smooth") and n[:-7] in F.SMOOTHED: out.append((n, fn[n[:-7]], n[:-7]))
         else: raise SystemExit(f"price_cut: the input {n} is read from the rows before it in a way this test does not know (R-460)")
@@ -252,12 +277,13 @@ PARTS = (
     ("the carries' ends", _both(_attr(_st, "carries"), _attr(_m, "carries"))),
     ("the size of the enemy's spikes (the whole match's, until five are seen)", _attr(_sb, "burst")),
     ("whether a Lord's damage was seen (told at his death)", _both(_attr(lambda S: S.sb.lordstate, "unobserved"), lambda W, C: _integ(W, C))),
-    ("where the stand, the spawns and the pits are", _both(_attr(_geo, "base", "stand", "spawn", "pit"), _attr(_m, "stand", "base"))),
+    ("where the pits are (read from later hits on their NPCs)", _attr(_geo, "pit")),
+    ("where the stand, the flag spawns and the bases are", _both(_attr(_geo, "base", "stand", "spawn"), _attr(_m, "stand", "base"))),
     ("which NPCs are the pit's", _attr(_geo, "npcs")),
     ("the base res's offset on the clock", _attr(_m, "_res")),
     ("gvg.report's energy samples", _attr(lambda S: S.m._en, "ok", "_p", "_cap")),
     ("gvg.report's Lord record", _attr(_m, "_x")),
-    ("the Lord's health", _attr(lambda S: S.sb.lordstate, "_hp", "ev")),
+    ("the Lord's health (the hits in the rest of that second)", _attr(lambda S: S.sb.lordstate, "_hp", "ev")),
     ("the stand's captures", _attr(_st, "caps")),
     ("the mended living (the seconds after a death record)", _both(_attr(_st, "pos", "groups"), _attr(_sb, "_fit_M"))),
     ("the engine's second-by-second record (Moments)", _attr(_sb, "_fit_M")),
@@ -299,7 +325,7 @@ def match(rid, idx):
     if win not in (1, 2): return {"left_out": "no winner recorded"}
     res = {"won": win, "month": idx[rid]["date"][:7], "teams": [q["tag"] for q in sorted(m0["teams"], key=lambda q: q["id"])], "modes": {}}
     for mode in MODES:
-        on = mode == "on"; W = Side(*cut(o, x, None, uses), on)
+        on = mode == "on"; W = Side(*cut(o, x, None, uses), on, True)
         if W.m.o["integrity"]["exclude"]: return {"left_out": "; ".join(W.m.o["integrity"]["exclude"])}
         ends = [r["t"] / 10 for r in (o.get("objectives") or {}).get("match_results") or [] if r.get("t") is not None]
         over = int(min([W.st.end - 1] + ends)); want = inputs(on); rows = []
@@ -307,25 +333,29 @@ def match(rid, idx):
             m = W.m; tag = m.tag
             res["gap"] = strength_gap(rid, tag[1], m0.get("started"), tag[2], {q["tag"]: q.get("rating") for q in m0["teams"]}, {tag[k]: [m.nm(a) for a in m.PL if m.team(a) == k] for k in (1, 2)})[1]
         for t in seconds(rid, over):
-            C = Side(*cut(o, x, t, uses), on)
+            C = Side(*cut(o, x, t, uses), on, dg=degen_to(W, t)); L = Side(*cut(o, x, t + SOON, uses), on, dg=degen_to(W, t + SOON))
             vw, vc = values(W, t, want), values(C, t, want)
             diff = [w for w in want if not same(vw[w[0]], vc[w[0]])]
+            vl = values(L, t, diff)
             why, bad = causes(W, C, t, diff, vw, vc) if diff else ({}, [])
-            row = {"t": t, "d": {n: [vw[n], vc[n], why[n]] for n, _, _ in diff}}
+            row = {"t": t, "d": {n: [vw[n], vc[n], why[n], same(vl[n], vw[n])] for n, _, _ in diff}}
             if bad: row["parts_not_read"] = bad
+            if C.untold: row["untold"] = C.untold
             if t in FIXED: row["v"] = {n: [vw[n], vc[n]] for n, _, _ in want}
-            dw, dc = deaths_inputs(W, t), deaths_inputs(C, t)
+            dw, dc, dl = deaths_inputs(W, t), deaths_inputs(C, t), deaths_inputs(L, t)
+            both = dw[DM + "minute"].keys() & dc[DM + "minute"].keys() & dl[DM + "minute"].keys()      # a player one reading has dead is `alive_diff`'s difference, not these inputs'
+            dw, dc, dl = ({n: {a: q for a, q in v.items() if a in both} for n, v in D.items()} for D in (dw, dc, dl))
             team = lambda D: tuple(round(sum(v for a, v in D.items() if W.m.team(a) == tm), 3) for tm in (1, 2))
             moved = {n for n in dw.keys() | dc.keys() if not same(dw.get(n, {}), dc.get(n, {}))}
-            row["dm"] = {n: [team(dw.get(n, {})), team(dc.get(n, {})), sum(1 for a in dw.get(n, {}) if not same(dw[n][a], dc.get(n, {}).get(a)))] for n in moved}
-            row["dm_players"] = len(dw.get(DM + "minute", {}))
+            row["dm"] = {n: [team(dw[n]), team(dc[n]), sum(1 for a in both if not same(dw[n][a], dc[n][a])), same(dw[n], dl[n])] for n in moved}
+            row["dm_players"] = len(both)
             if t in FIXED: row["dmv"] = {n: [team(dw[n]), team(dc.get(n, {}))] for n in dw}
             # the nearest reading of the track can lie a little after the second: the cut read again with nothing after it
-            T = int(t * 10); ahead = [q["t"][-1] - T for q in C.m.TR.values() if q["t"]]
+            T = int(t * 10); ahead = [u - T for q in C.m.TR.values() for u in q["t"][-2:] if T < u < T + HELD]
             for q in C.m.TR.values():
-                if q["t"] and q["t"][-1] > T and len(q["t"]) > 1:
-                    for k, L in q.items():
-                        if isinstance(L, list): q[k] = L[:-1]
+                n = bisect.bisect_right(q["t"], T)
+                for k, L in q.items():
+                    if isinstance(L, list): q[k] = L[:n]
             vs = values(C, t, [w for w in want if not on or w[0] not in ("spare_flag_diff", "heavy_in_reach_diff")])
             row["near"] = {"ahead": max([0] + ahead), "n": [n for n in vs if not same(vs[n], vc[n])]}
             rows.append(row)
@@ -388,14 +418,16 @@ def _table(rows):
 
 
 def _pull(rows):
-    """How much a value tells of the winner beyond strength: the largest gap, in points, between won and strength's word in a group of 30 or more (signed by group)."""
-    T = [r for r in _table(rows) if r[1] >= 30]
+    """The group of THIN or more teams that won furthest from what strength says of them."""
+    T = [r for r in _table(rows) if r[1] >= THIN]
     return max(T, key=lambda r: abs(r[2] - r[3]), default=None)
 
 
 def read(paths, out_json=None):
     D = {}
-    for p in paths: D.update(json.load(gzip.open(p, "rt", encoding="utf-8"))["matches"])
+    for p in paths:
+        with (gzip.open if p.endswith(".gz") else open)(p, "rt", encoding="utf-8") as fh: v = json.load(fh)
+        D.update(v.get("matches", v))
     bad = [r for r, v in D.items() if "error" in v]; left = collections.Counter(v["left_out"] for v in D.values() if "left_out" in v)
     G = {r: v for r, v in D.items() if "modes" in v}
     if bad: raise SystemExit(f"price_cut: {len(bad)} matches stopped (R-460)")
@@ -405,7 +437,7 @@ def read(paths, out_json=None):
     res, faults = {"matches": len(G), "modes": {}}, []
     for mode in MODES:
         cuts = sum(len(v["modes"][mode]["cuts"]) for v in G.values()); R = {}
-        N = collections.defaultdict(lambda: {"n": 0, "games": set(), "why": collections.Counter(), "amt": [], "blank": 0, "by": collections.Counter(), "up": [], "near": 0, "players": 0})
+        N = collections.defaultdict(lambda: {"n": 0, "games": set(), "why": collections.Counter(), "amt": [], "blank": 0, "by": collections.Counter(), "up": [], "near": 0, "players": 0, "soon": 0})
         stage = collections.Counter(); val = {t: collections.defaultdict(list) for t in FIXED}; cval = {t: collections.defaultdict(list) for t in FIXED}; unread = collections.Counter(); ahead = []; pl = 0
         names = []
         for r, v in G.items():
@@ -413,11 +445,11 @@ def read(paths, out_json=None):
                 st = c["t"] // 300; stage[st] += 1; pl += c["dm_players"]; ahead.append(c["near"]["ahead"] / 10)
                 for k in c.get("parts_not_read", ()): unread[k] += 1
                 for n in c["near"]["n"]: N[n]["near"] += 1
-                for n, q in list(c["d"].items()) + [(n, [q[0], q[1], None, q[2]]) for n, q in c["dm"].items()]:
-                    w, k = q[0], q[1]; x = N[n]; x["n"] += 1; x["games"].add(r); x["by"][st] += 1
+                for n, q in list(c["d"].items()) + [(n, [q[0], q[1], None, q[3], q[2]]) for n, q in c["dm"].items()]:
+                    w, k = q[0], q[1]; x = N[n]; x["n"] += 1; x["games"].add(r); x["by"][st] += 1; x["soon"] += q[3]
                     if q[2]:
                         for y in q[2]: x["why"][y] += 1 / len(q[2])
-                    else: x["players"] += q[3]
+                    else: x["players"] += q[4]
                     for i in (0, 1):
                         if (w[i] is None) != (k[i] is None): x["blank"] += i == 0
                         elif w[i] is not None and w[i] != k[i]:
@@ -433,17 +465,26 @@ def read(paths, out_json=None):
               f"\n{cuts:,} cuts, {cuts / len(G):.0f} a match; by five minutes: " + ", ".join(f"{s * 5} to {s * 5 + 5} min {n:,}" for s, n in sorted(stage.items())) +
               f".\nThe engine takes the track's nearest reading for a second, which lies at most {ahead[-1]:.1f} s after it (the middle cut: {ahead[len(ahead) // 2]:.1f} s); kept in the cut, and counted apart.")
         silent = [n for n in names if not N[n]["n"]]
-        print(f"\n{sum(1 for n in names if N[n]['n'])} of {len(names)} inputs differ (the deaths model's inputs among them).\n\n| Input | Differs, share of cuts | Matches | Usual amount (9 in 10 under) | Blank on one side only | By 5 minutes: share of cuts | Where the whole record reads higher: won, strength says (matches) | The reading it comes from | Moved by the track's nearest reading alone |\n|" + "---|" * 9)
+        un = [c["untold"] for v in G.values() for c in v["modes"][mode]["cuts"] if c.get("untold")]
+        print(f"At {len(un)} cuts the bar seen so far of {sum(un)} Monks told neither a backline nor a smite monk; the engine would stop there, and here he is neither.")
+        print(f"\n{sum(1 for n in names if N[n]['n'])} of {len(names)} inputs differ (the deaths model's inputs among them, each summed over a team's living players). Told by later seconds = the difference is still "
+              f"there on the record cut {SOON} s later. Where it reads higher = the cuts at which the whole record gives a team more than the cut does: each match one vote, the share of those "
+              "teams that won less what strength says, with its 99% range; a range that leaves out nought says the later record tells who won.\n\n"
+              "| Input | Differs, share of cuts | Told by later seconds | Matches | Usual amount (9 in 10 under) | Blank on one side only | By 5 minutes: share of cuts | Where it reads higher: won less strength, points (matches) | Tells the winner | The reading it comes from | Moved by the track's nearest reading alone |\n|" + "---|" * 11)
         for n in sorted(names, key=lambda n: -N[n]["n"]):
             x = N[n]
             if not x["n"]: continue
-            a = sorted(x["amt"]); up = [(w, g) for _, s, w, g in x["up"] if s > 0]; ug = len({r for r, s, _, _ in x["up"] if s > 0})
-            u = (100 * sum(w for w, _ in up) / len(up), sum(_said(g) for _, g in up) / len(up)) if up else None
+            a = sorted(x["amt"]); per = collections.defaultdict(list)
+            for r, s_, w, g in x["up"]:
+                if s_ > 0: per[r].append(100 * w - _said(g))
+            e = [sum(v) / len(v) for v in per.values()]; mean = sum(e) / len(e) if e else None
+            wide = 2.576 * (sum((v - mean) ** 2 for v in e) / (len(e) - 1) / len(e)) ** 0.5 if len(e) >= THIN else None
+            told = "" if mean is None else "thin" if wide is None else "yes" if abs(mean) > wide else "no"
             tot = sum(x["why"].values()); why = "; ".join(f"{k} {100 * q / tot:.0f}%" for k, q in x["why"].most_common(4)) if tot else f"the deaths model's own input: {100 * x['players'] / pl:.1f}% of living players"
-            R[n] = {"cuts": x["n"], "share": x["n"] / cuts, "matches": len(x["games"]), "median": a[len(a) // 2] if a else None, "p90": a[len(a) * 9 // 10] if a else None, "blank": x["blank"],
-                    "by_stage": {s: x["by"][s] / stage[s] for s in sorted(stage)}, "higher": {"won": u[0], "strength": u[1], "matches": ug} if u else None, "why": dict(x["why"]), "near": x["near"]}
-            print(f"| {n} | {100 * x['n'] / cuts:.1f}% | {len(x['games']):,} | " + (f"{a[len(a) // 2]:.3g} ({a[len(a) * 9 // 10]:.3g})" if a else "") + f" | {x['blank']:,} | " + ", ".join(f"{100 * x['by'][s] / stage[s]:.0f}%" for s in sorted(stage)) +
-                  " | " + (f"{u[0]:.0f}%, {u[1]:.0f}% ({ug})" if u else "") + f" | {why} | {100 * x['near'] / cuts:.1f}% |")
+            R[n] = {"cuts": x["n"], "share": x["n"] / cuts, "later": 1 - x["soon"] / x["n"], "matches": len(x["games"]), "median": a[len(a) // 2] if a else None, "p90": a[len(a) * 9 // 10] if a else None, "blank": x["blank"],
+                    "by_stage": {s: x["by"][s] / stage[s] for s in sorted(stage)}, "higher": {"points": mean, "range": wide, "matches": len(e), "tells": told}, "why": dict(x["why"]), "near": x["near"]}
+            print(f"| {n} | {100 * x['n'] / cuts:.1f}% | {100 - 100 * x['soon'] / x['n']:.0f}% | {len(x['games']):,} | " + (f"{a[len(a) // 2]:.3g} ({a[len(a) * 9 // 10]:.3g})" if a else "") + f" | {x['blank']:,} | " + ", ".join(f"{100 * x['by'][s] / stage[s]:.0f}%" for s in sorted(stage)) +
+                  " | " + ("" if mean is None else f"{mean:+.0f}" + (f" (±{wide:.0f})" if wide is not None else "") + f" ({len(e)})") + f" | {told} | {why} | {100 * x['near'] / cuts:.1f}% |")
         print("\nThe same at every cut: " + ", ".join(silent) + ".")
         only = [n for n in silent if N[n]["near"]]
         if only: print("Of these, moved by the track's nearest reading: " + ", ".join(f"{n} {100 * N[n]['near'] / cuts:.1f}%" for n in only) + ".")
@@ -455,7 +496,7 @@ def read(paths, out_json=None):
             print(f"\n**{n}**")
             for t in FIXED:
                 a, b = _table(val[t][n]), _table(cval[t][n]); L[n][t] = {"whole": a, "cut": b}
-                say = lambda T: "; ".join(f"{k}: won {w:.0f}%, strength {s:.0f}% ({c})" for k, c, w, s in T)
+                say = lambda T: "; ".join(f"{k}: won {w:.0f}%, strength {s:.0f}% ({c}{', beyond chance' if c >= THIN and abs(w - s) > 2.576 * (max(s * (100 - s), 1) / c) ** 0.5 else ''})" for k, c, w, s in T)
                 print(f"- {t // 60}:{t % 60:02d} whole: {say(a)}\n- {t // 60}:{t % 60:02d} cut: {say(b)}")
         res["modes"][mode] = {"cuts": cuts, "differ": R, "silent": silent, "winners": L, "ahead_max_s": ahead[-1]}
         for n in MUST_CATCH[mode]:
@@ -481,14 +522,14 @@ def check(ids):
             st = GameState(Match.from_branch(rid))
             if on: F.mend_living(st)
             sb = Scoreboard(st); rows = {(r["team"], r["t"]): r for r in F.table(st, sb)}
-            W = Side(*cut(o, x, None, uses), on); want = inputs(on); ts = seconds(rid, W.st.end - 2); n = k = late = order = 0
+            W = Side(*cut(o, x, None, uses), on, True); want = inputs(on); ts = seconds(rid, W.st.end - 2); n = k = late = order = 0
             for t in ts:
                 v = values(W, t, want)
                 for name, q in v.items():
                     for i, tm in enumerate(W.st.teams):
                         n += 1
                         if not same(q[i], rows[(W.m.tag[tm], t)][name]): k += 1; print("  not the table's:", mode, t, name, q[i], rows[(W.m.tag[tm], t)][name]) if k < 6 else None
-            t = ts[len(ts) // 2]; a = values(Side(*cut(o, x, t, uses), on), t, want); causes(W, Side(*cut(o, x, t, uses), on), t, want, values(W, t, want), a)
+            t = ts[len(ts) // 2]; C = Side(*cut(o, x, t, uses), on, dg=degen_to(W, t)); causes(W, C, t, want, values(W, t, want), values(C, t, want))
             b = values(W, t, want); order = sum(1 for q in b if not same(b[q], tuple(rows[(W.m.tag[tm], t)][q] for tm in W.st.teams)))      # the parts put in the whole's place are all taken out again
             E = Side(*_late(o, x, uses), on)
             for t in ts:
