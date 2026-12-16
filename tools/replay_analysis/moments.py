@@ -3944,6 +3944,7 @@ class Moments:
                         "chain": min(max(int(ser[i0][1]), 0), self.T) if ser and i0 > 0 and ser[i0 - 1][2] is not None else None, "first_end": ser[i0 - 1][2] if ser and i0 > 0 else None,      # the flag lay on the ground and was taken up again: when, and until when it had been carried before
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd
+        self._nums = None      # numbers read while the part-runs were still being found did not know them (`_running`): they are read again
         return out
 
     def flagger_seconds(self):
@@ -3959,7 +3960,7 @@ class Moments:
         sent for a flag on the ground, who is one from his pickup. Every pickup at the spawn is read, not only the first of each flag (NwAy v Men 11:40: the Hammer
         has the flag for 5 s at the spawn at 12:09, and Monk 3, gone back for it since 11:40, takes the same flag up there at 12:15 and caps it). A player who
         went home for a flag and never took it has no pickup, and is not seen here.
-        A stored fact: no play reads it (R-496)."""
+        A stored fact; the numbers read it for who is a runner (`_running`)."""
         if getattr(self, "_fls", None) is not None: return self._fls
         out = {tm: collections.defaultdict(dict) for tm in self.st.teams}
         last = min(int(self.over), self.T)
@@ -3981,12 +3982,18 @@ class Moments:
         self._fls = {tm: dict(v) for tm, v in out.items()}
         return self._fls
 
+    def _no_run(self, a, p):
+        """Why the pickup of player a at second p was no run, or None where it was one: "brief pickup" (R-339), "part-run" (R-535) or "held at home" (R-576)."""
+        if getattr(self, "_brief", None) is None: self._brief = {(c[0], c[1]) for L in self.flag_lives() for c in L["carries"] if c[0] not in L["serious"]}
+        if (a, p) in self._brief: return "brief pickup"
+        if any(self.part_run_at(a, v) for v in (p, p + 1)): return "part-run"
+        return "held at home" if any(self.held_at(a, v) for v in (p, p + 1)) else None
+
     def flagger_stretches(self):
         """`flagger_seconds` as kept on the match: for each team, stretches of one player doing one thing, [{"team", "who", "doing", "t0", "t1", "pickup"}], both
-        seconds counted. A pickup that was no run says which, on the way to it too: "brief pickup" (R-339), "part-run" (R-535) or "held at home" (R-576). Read by
-        nothing (R-496)."""
+        seconds counted. A pickup that was no run says which, on the way to it too: "brief pickup" (R-339), "part-run" (R-535) or "held at home" (R-576). The
+        stretches themselves are read by nothing (R-496)."""
         rows = []
-        brief = {(c[0], c[1]) for L in self.flag_lives() for c in L["carries"] if c[0] not in L["serious"]}
         for tm, F in self.flagger_seconds().items():
             cur = {}
             for u in sorted(F):
@@ -3994,9 +4001,8 @@ class Moments:
                     x = cur.get(a)
                     if x is not None and x["t1"] == u - 1 and (x["doing"], x["pickup"]) == (doing, round(p, 1)): x["t1"] = u; continue
                     cur[a] = x = {"team": self.m.tag[tm], "who": self.m.roles[a], "doing": doing, "t0": u, "t1": u, "pickup": round(p, 1)}; rows.append(x)
-                    if (a, p) in brief: x["no_run"] = "brief pickup"
-                    elif any(self.part_run_at(a, v) for v in (p, p + 1)): x["no_run"] = "part-run"
-                    elif any(self.held_at(a, v) for v in (p, p + 1)): x["no_run"] = "held at home"
+                    no = self._no_run(a, p)
+                    if no: x["no_run"] = no
         return sorted(rows, key=lambda x: (x["t0"], x["team"], x["who"]))
 
     def handed_on(self, c1, c2):
@@ -4614,6 +4620,13 @@ class Moments:
             self._down[a] = on
         return t in self._down[a]
 
+    def _running(self, a, tm, t):
+        """Is he his team's runner at second t: its flagger there by the stored fact (`flagger_seconds`: carrying, going back for a flag, or waiting for it at the
+        spawn), on a pickup that was a run. Where he stands is not asked (a man who defends his pit beside the flag spawn is no runner), and he is none once the flag
+        is out of his hand (Men v hold 19:38, "5v4 men has player advantage": hold's Water Ele, eight seconds off his flag, is no second runner). Two at once may be."""
+        x = self.flagger_seconds()[tm].get(int(t), {}).get(a)
+        return x is not None and self._no_run(a, x[1]) is None
+
     def _short_because(self, short, fight_ids, t):
         """Why the side that is down on numbers in a fight is short at second t: its players not counted in the fight, by where they are (dead, running
         a flag, on their way, split elsewhere)."""
@@ -4621,7 +4634,7 @@ class Moments:
         for a in self.st.players[short]:
             if a in fight_ids: continue
             if self._dead(a, t): why["kills"] += 1
-            elif self.carrying(a, t) or any(r["a"] == a and self._went_to_run(r) - 5 <= t <= r["pickup"] + 60 for r in self.run_starts()) or d(self.P[a][t], self.spawn[short]) < SPAWN_R: why["runner away"] += 1
+            elif self._running(a, short, t): why["runner away"] += 1
             elif self._deep(a, t - t % SPLIT_STEP) is None and self.moving(a, t): why["on the way"] += 1                 # R-488: in neither fight, changing position (walking back from the base res, crossing the map)
             else: why["split elsewhere"] += 1
         return why
@@ -5430,7 +5443,7 @@ def match_records(rid):
     import npcpower; EXTRA[rid]["npc_deaths"] = npcpower.deaths(M)   # round 8, job C: every NPC the players killed, fast or slow against the rebuilt benchmark; nothing reads it (R-496)
     EXTRA[rid]["npc_balls"] = execution.npc_balls(EX_)       # round 11, item 4 (R-1200): every stretch of a Dervish's swings on knights and footmen in the match, once each, those on no play among them (a play's record holds its own, clipped to it); nothing reads it
     EXTRA[rid]["split_defenders"] = jobs.split_defenders(M)   # round 11, item 2: every split's defenders by what each does, entry by entry; nothing reads it
-    EXTRA[rid]["flagger"] = M.flagger_stretches()   # round 12, job M1: who each team's flagger is, by the second; a stored fact, nothing reads it
+    EXTRA[rid]["flagger"] = M.flagger_stretches()   # round 12, job M1: who each team's flagger is, by the second; a stored fact (the numbers read its seconds: `_running`)
     EXTRA[rid]["split_left"] = jobs.split_left(M)   # round 11 (R-1193, R-1092): when each told split left, how it ended, and who was still after it; nothing reads it
     EXTRA[rid]["two_groups"] = M._two_groups = M.two_groups(EXTRA[rid]["split_defenders"])   # round 11, item 2, step A: every spell a team stands in two groups, each with its players, ground, enemy and told split plays
     EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
