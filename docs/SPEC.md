@@ -259,7 +259,7 @@ knockdowns that landed on a runner.
   the family's fourth stage: who sent whom and when, the position (who holds the stand, who it favours, R-547), what the
   team gave up or gained against the alternatives on average. Other families' cards follow at their fourth stage
   (R-844). **No card is written (R-1207)** for a flag in hand or for a double run from the sender's side: they are
-  identified (the double run is read, a flag in hand only counted), and hypotheses test whether they were right.
+  identified (the double run is read, a flag in hand stored and read by no play), and hypotheses test whether they were right.
 - **The accounts** (`cases.py accounts`; `cases.accounts` for the exporter; R-903): a split and its answer, the
   opening and a push on a flagger as sentences, each with the chance of winning before and after and what the
   stand-in's change was made of (R-904). Only a split carries similar spots, a reading until its size's test on unseen

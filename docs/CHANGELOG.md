@@ -5,6 +5,28 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, batch read 28 in the plan)
+- "Update matches" added 35 matches, the three missing results of 13 December among them. Batch read 28: round 12's next build is two stored facts (the flagger by the second; where a comer set out from), with two counts beside them; PLAN 8, HANDOFF (documents only).
+
+## 2026-12-16 (Opus, R-1228 to R-1230 filed)
+- R-1230: an advantage that is only their runner away is the flag run's, no numbers row (Men v hold 0:52, key f1-572c-4; R-431 upheld).
+- R-1228: when a numbers advantage opens, both teams' men away are set against each other and what is left over is where it comes from (key f1-d06e-6, f1-c19f-11). R-1229: NwAy v Men 11:48 passes either way (key s1-21, s1-21-join: the check that asked for a collapse taken out). R-431, R-441, R-1225 marked; DEFINITIONS, PLAN 8, HANDOFF (documents and the review key only).
+
+## 2026-12-16 (Opus, round 12's stored facts on main)
+- Stored on every match, read by no play (R-496): damage prevented (`prevented.py`), interrupts, shutdown, cleans and reses (`parts.py`), spikes, damage, healing, monk energy (`parts2.py`), a flag in hand (`flaghand.py`), the added splits' ways (`addedsplits.py`), and `lord_got` on every play (`lordfacts.py`, R-1185).
+- Development check 49828507058 against 1ab3955a: 82 games, 0 errors, 7,220 plays, none gone, new or moved; the gate passes (four rows owed). One old row differs: 옷옷옷옷 v RACK 8:15, Monk 5 out by the teleporter.
+- A stored match is 20% larger. Prepared data is rebuilt; no trial, no fit. ENGINE_NOTES 65 to 70, METHODS, PLAN 8 and 12, SPEC, DEFINITIONS, HANDOFF.
+
+## 2026-12-16 (Opus, the archer mend on main, R-1226)
+- An archer is told pit or outer by his own number in the hall (`data/benchmarks/archer_posts.json`, `hallmap.py posts`; `state._by_labels`); Isle of Solitude's archer by the bridge is the third of its pit's count and is dead when he dies.
+- Development check 49813267554: 7,220 plays, none gone, new or moved; 447 with a changed NPC fact; 11 split defence verdicts change; the gate passes, also on R-1225's key. Prepared data is rebuilt; no trial, no fit.
+- ENGINE_NOTES 39, METHODS, DEFINITIONS, PLAN 8, HANDOFF. The push on the flagger is not built (27 of its 31 marks held).
+
+## 2026-12-16 (Opus, R-1225 and R-1226 filed)
+- R-1225: a collapse gives something up to send one more than the split and kill it; NwAy v Men 11:48 is a collapse (key s1-21, s1-21-join; open until the build). R-441, R-1224 marked; DEFINITIONS, PLAN 8, HANDOFF.
+- R-1227: after their flag has gone back, waiting on the flagger is a push, going straight for the pit a split (key p10-3, p10-18); Men v hold 14:18 a collapse or a join, either accepted.
+- R-1226: the archer mend has his yes (documents and the review key only).
+
 ## 2026-12-15 (Opus, set 11 marked, R-1222 to R-1224)
 - Situations set 8 dropped unmarked; a new set after the next engine build (HANDOFF, PLAN 8 items g and o).
 - R-1224: a join makes no attempt to kill or catch the split; push v True 22:46 and Crew v cope 10:52 are joins (key p12-6, p12-16).

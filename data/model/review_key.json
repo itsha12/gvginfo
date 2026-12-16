@@ -644,8 +644,8 @@
    "type": "split attacker",
    "call": "Collapsed on",
    "shown": "Men's three by the front door; NwAy's Monk 3 collapses for 44 s | Met: nobody on the split died in those 44 s, and the flag lead gained. Two died later in the same split",
-   "mark": "wrong",
-   "said": "Incorrect identification. This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.",
+   "mark": "in his words",
+   "said": "For NwAy v Men this one is close and on review I would actually call this a collapse. He doesn't cut of the split, but he does try to make a player advantage to kill the split.",
    "checks": [
     {
      "has": {
@@ -661,26 +661,10 @@
       "answer": "even",
       "scenario~": "4 v 4 from 11:4"
      }
-    },
-    {
-     "none": {
-      "play": "split",
-      "side": "defender",
-      "team": "NwAy",
-      "at": [
-       700,
-       760
-      ],
-      "want": {
-       "call": [
-        "collapse",
-        "full collapse"
-       ]
-      }
-     }
     }
    ],
-   "note": "With a split fight told once (2026-11-14) the check asks that it is read as even and that the 4 v 4 is told in it, not that a phase of its own says so."
+   "note": "With a split fight told once (2026-11-14) the check asks that it is read as even and that the 4 v 4 is told in it, not that a phase of its own says so. 2026-12-16 (R-1225): on review he calls it a collapse, which replaces 'a join'; the check that no collapse is told is replaced by one that asks for it, open until the collapse or join build. That it ends 4 v 4 stands: the Prot follows the third damage. 2026-12-16 (R-1229): either answer passes, 'it's a close enough call that even players in game could reasonably disagree about which one it is'; the open check that asked for a collapse is taken out, and no build is failed on it either way.",
+   "said_before": "Incorrect identification. This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split."
   },
   {
    "id": "s1-21-join",
@@ -696,11 +680,11 @@
    "call": "",
    "shown": "Men's three by the front door; NwAy's Monk 3 collapses for 44 s | Met: nobody on the split died in those 44 s, and the flag lead gained. Two died later in the same split",
    "grade": "classic",
-   "mark": "wrong",
-   "said": "Incorrect identification. This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.",
-   "ruling": "R-441",
+   "mark": "in his words",
+   "said": "For NwAy v Men this one is close and on review I would actually call this a collapse. He doesn't cut of the split, but he does try to make a player advantage to kill the split.",
+   "ruling": "R-1225",
    "link": "https://tolkano.com/match/1789804082744405 at 11:36",
-   "note": "R-441's own example as a firm Classic row (R-452, batch read 18 section 6 item 4; 2026-12-15): s1-21 (no grade) keeps its checks; this row binds them. Passes on main, fails on round 10's item 5 (r10-b4), which reads it as a collapse: said to him at the checkpoint before his yes to land.",
+   "note": "R-441's own example as a firm Classic row (R-452, batch read 18 section 6 item 4; 2026-12-15): s1-21 (no grade) keeps its checks; this row binds them. Passes on main, fails on round 10's item 5 (r10-b4), which reads it as a collapse: said to him at the checkpoint before his yes to land. 2026-12-16 (R-1225): on review he calls it a collapse, which replaces 'a join'; the check that no collapse is told is replaced by one that asks for it, open until the collapse or join build. That it ends 4 v 4 stands: the Prot follows the third damage. 2026-12-16 (R-1229): either answer passes, 'it's a close enough call that even players in game could reasonably disagree about which one it is'; the open check that asked for a collapse is taken out, and no build is failed on it either way.",
    "checks": [
     {
      "has": {
@@ -717,26 +701,9 @@
       "scenario~": "4 v 4 from 11:4"
      },
      "was": "NwAy v Men 11:36 to 12:25 (R-441): 'This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.' Owed by round 11's defenders record (PLAN 8 item 2; batch read 17 section 4); on data/model/owed_rows.json"
-    },
-    {
-     "none": {
-      "play": "split",
-      "side": "defender",
-      "team": "NwAy",
-      "at": [
-       700,
-       760
-      ],
-      "want": {
-       "call": [
-        "collapse",
-        "full collapse"
-       ]
-      }
-     },
-     "was": "NwAy v Men 11:36 to 12:25 (R-441): 'This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split.' Owed by round 11's defenders record (PLAN 8 item 2; batch read 17 section 4); on data/model/owed_rows.json"
     }
-   ]
+   ],
+   "said_before": "Incorrect identification. This was a join of defense that lead to and even 4v4. Collapse on a split means the defending team becomes at least +1 compared to the split."
   },
   {
    "id": "s1-22",
@@ -19805,7 +19772,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "2026-12-16 (R-1230): hold's Earth Ele, gone back for the flag, is the whole difference, so it is part of hold's flag run and no numbers row; the row and its checks stay as they are until that is built, then they go."
   },
   {
    "id": "f1-572c-5",
@@ -26250,7 +26218,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "2026-12-16 (R-1228): asked where the extra player comes from as the row opens, he answers from the kill: both teams have two split, so RACK's dead 8 Monk is the whole difference; the row's mark stands, its words 'from players split elsewhere' do not."
   },
   {
    "id": "f1-d06e-7",
@@ -36132,7 +36101,8 @@
      },
      "auto": true
     }
-   ]
+   ],
+   "note": "2026-12-16 (R-1228): asked where the extra player comes from as the row opens, he answers one from the split and one from the kill (NwAy's Stand Mes, 4:35); the row's mark stands, its words 'from players split elsewhere' do not."
   },
   {
    "id": "f1-c19f-12",
@@ -42730,7 +42700,7 @@
    "said": "HC's mainteam of 5 is on backside.",
    "choice_text": "a split",
    "link": "https://tolkano.com/match/1793739866203515 at 4:25",
-   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-20. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade.",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-20. Told right on 15 Dec (check 49606373230), so the check is firm: the push or split build must keep it. Graded Classic by Claude so that the gate reads the row; he gave no grade. 2026-12-16 (R-1227), why it is a split: 'He doesn't wait for the flagger to come back, he just runs straight at the pit to try to get NPCs.'",
    "checks": [
     {
      "has": {
@@ -43326,7 +43296,7 @@
    "said": "",
    "choice_text": "a push on their flagger (push side)",
    "link": "https://tolkano.com/match/1793739866203515 at 1:40",
-   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-11, f1-3d0f-13. Every check is open until the push or split build.",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-11, f1-3d0f-13. Every check is open until the push or split build. 2026-12-16 (R-1227), why it is a push: 'the ranger stays with the flagger the whole time (the mes/a character). He has ample opportunity to run to pit but doesn't, he stays in range and attacks the flagger.'",
    "checks": [
     {
      "has": {
@@ -44595,7 +44565,7 @@
    "said": "this is a classic collapse.",
    "choice_text": "What is meow's Hammer doing when he goes to the back door? a collapse: he turns for the split first | Where is meow's main team from 9:02 to 9:30? the four at One's front door (AoB Derv, Stand Mes, Prot, 7 Monk)",
    "link": "https://tolkano.com/match/1791060357356907 at 8:55",
-   "note": "Marked 15 Dec 2026. Every check is open: nothing is built from it yet.",
+   "note": "Marked 15 Dec 2026. Every check is open: nothing is built from it yet. 2026-12-16 (R-1225): he confirms it: one more than the split, across where it would fall out; the Prot who follows makes it 4 v 4.",
    "checks": [
     {
      "has": {
