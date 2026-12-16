@@ -3944,6 +3944,7 @@ class Moments:
                         "chain": min(max(int(ser[i0][1]), 0), self.T) if ser and i0 > 0 and ser[i0 - 1][2] is not None else None, "first_end": ser[i0 - 1][2] if ser and i0 > 0 else None,      # the flag lay on the ground and was taken up again: when, and until when it had been carried before
                         "first_ids": [c2[0] for c2 in ser[:max(i0, 0)]], "chain_ids": [c2[0] for c2 in ser[max(i0, 0):]]})
         self._rs, self._pr, self._hd = out, pr, hd
+        self._wbk = None
         self._nums = None      # numbers read while the part-runs were still being found did not know them (`_running`): they are read again
         return out
 
@@ -4634,10 +4635,35 @@ class Moments:
 
     def _running(self, a, tm, t):
         """Is he his team's runner at second t: its flagger there by the stored fact (`flagger_seconds`: carrying, going back for a flag, or waiting for it at the
-        spawn), on a pickup that was a run. Where he stands is not asked (a man who defends his pit beside the flag spawn is no runner), and he is none once the flag
-        is out of his hand (Men v hold 19:38, "5v4 men has player advantage": hold's Water Ele, eight seconds off his flag, is no second runner). Two at once may be."""
+        spawn), on a pickup that was a run; or walking back to his team from his cap (`walk_backs`, R-1231). Where he stands is not asked (a man who defends his pit
+        beside the flag spawn is no runner). One who goes off to a split or a defence after his cap is walking back no more, from the first reading that the
+        split's own reading counts him there (`_split_candidates`). Two at once may be."""
         x = self.flagger_seconds()[tm].get(int(t), {}).get(a)
-        return x is not None and self._no_run(a, x[1]) is None
+        if x is not None: return self._no_run(a, x[1]) is None
+        w = next((w for w in self.walk_backs() if w["who"] == a and w["t0"] < t < w["t1"]), None)
+        return w is not None and not any((a, u) in (self._cands or {}) for u in range(w["t0"] + w["t0"] % SPLIT_STEP, int(t) + 1, SPLIT_STEP))
+
+    def walk_backs(self):
+        """The walk back of every runner from his cap (R-1231): [{"team", "who", "t0": the second the flag left his hand, "t1": the second he is back}]. He is back
+        when he is next counted in a fight (R-360, "seconds away from the fight"; counted as in the numbers, `visits`), whichever fight of the map it is. It ends
+        too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`)."""
+        if getattr(self, "_wbk", None) is not None: return self._wbk
+        out, last = [], min(int(self.over), self.T)
+        times, inn = list(range(0, self.T + 1, SPLIT_STEP)), {}
+        def counted(a):
+            if a not in inn:
+                tm = self.m.team(a)
+                at = [next((g for g in self.fights(t) if g["n"][1] and g["n"][2] and a in g["ids"][tm]), None) for t in times]
+                inn[a] = self.visits(times, [g is not None for g in at], [g is not None and self.engaged_in(a, g["ids"][1] | g["ids"][2], t) for g, t in zip(at, times)], self.st.death_times.get(a, []))
+            return inn[a]
+        for L in self.flag_lives():
+            if L["how"] != "captured": continue
+            c = L["carries"][-1]; a, t0 = c[0], int(self.carry_to(c, [L]))
+            if t0 < 0 or t0 >= last or self._no_run(a, c[1]) is not None: continue
+            ends = [last] + [int(td) for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [int(p) for p in self.pick.get(a, ()) if p > t0] + [t for t, v in zip(times, counted(a)) if v and t > t0][:1]
+            if min(ends) > t0: out.append({"team": L["team"], "who": a, "t0": t0, "t1": min(ends)})
+        self._wbk = out
+        return out
 
     def _short_because(self, short, fight_ids, t):
         """Why the side that is down on numbers in a fight is short at second t: its players not counted in the fight, by where they are (dead, running
