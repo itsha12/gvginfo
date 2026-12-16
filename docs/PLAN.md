@@ -225,7 +225,8 @@ Found on the way:
   if still unclear, beside what the build changed.
 
 *Round 13, the price.*
-9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches.
+9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches. First mend every input read off a bar seen over the whole match
+   (a res in hand, `no_res_dead_diff`: they see the future; ENGINE_NOTES 71).
 10. **Held results stored beside their decisions** (R-1183).
 11. **The win-rate coverage map:** where the win chance moves in an average match, by kind of spot; for each, whether
     a play names it, a tested hypothesis speaks to it, execution explains it. Not built before the fit.

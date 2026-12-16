@@ -3839,5 +3839,7 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   hold v BcS 4:24, BcS's Monk 2, https://tolkano.com/match/1792529290970243); monk energy is one pool of 62.
 - **On, inputs to try, each a candidate alone:** a res in hand, his four energy bands, a spare flag while the stand is not ours, a player at -16% or worse in their reach, a certain boost quiet where a Lord's
   damage was never seen (the 46-point jump's cause).
+- **Not to be fitted as it stands: a res in hand** (`_res_in_hand`) reads bars seen over the whole match, so it knows the future: at 0:00 the team blank against an enemy with one won 95% of 456 matches.
+  `no_res_dead_diff`, in the price of record, rests on the same bars (`_res_index`); its effect on the price is not measured. The other candidates gave no gain (run 49869584410).
 - **Known with it on:** four plays' "kill attempts by pressure" differ (NwAy v Men 4:32, https://tolkano.com/match/1788820552239359; RJT v RACK 11:08, https://tolkano.com/match/1793779842649488), put down to R-1076's 55% line, not held apart.
 - **Tools:** workflows "Price faults" (a price at each known fault; fits nothing), "Price unseen games" (names them; pricing is spent once), "Price candidates"; `tools/golden/price_faults.py`, `price_unseen.py`.
