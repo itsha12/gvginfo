@@ -48,18 +48,54 @@ def dead_lags(st):
     return out
 
 
+DEATH_BEFORE_S = 2            # a death recorded this long before the track's first dead reading belongs to it (the count of the 0% readings, batch read 27)
+NO_HEALTH = 1                 # what a living player read at 0% health is read at: the least the track shows of a living one, in percent
+
+
+def not_deaths(st, lags):
+    """The stretches in which the track reads a player dead (0% health, or down) and no death of his is recorded: {player: [(first reading, last reading)]}
+    in seconds, with every stretch of his, the died ones too, as (first, last, died). He was at no health and lived: he casts, is healed and comes back with
+    no res (65 of 1,573 stretches on the development set; batch read 27, section 4). A death belongs to the stretch it falls in, to one that starts up to
+    DEATH_BEFORE_S after it, and to the one the track shows it by (`lags`). A stretch that reaches the result stands: the record keeps no deaths there."""
+    import integrity
+    end = integrity.whole(st.m.o)["at"]; end = 1e9 if end is None else end
+    out = {}
+    for tm in st.teams:
+        for a in st.players[tm]:
+            T = st.m.TR.get(str(a))
+            if not T: continue
+            ts, ups, dts, L, i = T["t"], {up for _, up in lags.get(a, ())}, st.death_times.get(a, ()), [], 0
+            while i < len(ts):
+                if T["st"][i] != "d" and T["hp"][i] > 0: i += 1; continue
+                j = i
+                while j + 1 < len(ts) and (T["st"][j + 1] == "d" or T["hp"][j + 1] <= 0): j += 1
+                lo, hi = ts[i] / 10, ts[j] / 10
+                till = ts[j + 1] / 10 if j + 1 < len(ts) else 1e9                      # up to the reading that finds him alive
+                L.append((lo, hi, till >= end or any(lo - DEATH_BEFORE_S <= td < till for td in dts) or any(lo <= up <= hi for up in ups)))
+                i = j + 1
+            if any(not died for _, _, died in L): out[a] = L
+    st.mended["read dead, no death recorded"] = sum(1 for L in out.values() for x in L if not x[2])
+    return out
+
+
 def mend_living(st):
     """The players alive read at the mended second, on this game state alone (A5): from a player's death record until the track shows him dead he reads
-    dead, in every reading of who lives, where he is and who stands with whom. Only `common.FIT_BUILD` calls it (the win model's table and the deaths
-    model's rows); no other reading's game state is touched."""
+    dead, and where the track reads him dead with no death of his recorded he reads alive, at NO_HEALTH (`not_deaths`): in every reading of who lives, where
+    he is and who stands with whom. Only `common.FIT_BUILD` calls it (the win model's table and the deaths model's rows); no other reading's game state is
+    touched."""
     if st.__dict__.get("mended") is not None: return st
     lag, pos, groups = dead_lags(st), st.pos, st.groups
+    spells = not_deaths(st, lag)
     def in_lag(a, t): return a in lag and any(td <= t < up for td, up in lag[a])
+    def lives(a, t, s):                                   # read dead at t, in a stretch with no death: the stretch of the reading `pos` took, the nearest to t
+        return a in spells and not st.m.alive(s) and not min(spells[a], key=lambda x: max(x[0] - t, t - x[1], 0))[2]
     def pos_(a, t):
         p, s = pos(a, t)
-        return (p, dict(s, st="d", hp=0)) if s and in_lag(a, t) else (p, s)
+        if not s: return p, s
+        if in_lag(a, t): return p, dict(s, st="d", hp=0)
+        return (p, dict(s, st="?" if s["st"] == "d" else s["st"], hp=max(s["hp"], NO_HEALTH))) if lives(a, int(t * 10) / 10, s) else (p, s)
     def groups_(tm, t):
-        gone = {a for a in st.players[tm] if in_lag(a, t)}
+        gone = any(in_lag(a, t) or a in spells and (s := pos(a, t)[1]) and lives(a, int(t * 10) / 10, s) for a in st.players[tm])
         if not gone: return groups(tm, t)
         m, gs = st.m, []                                  # grouped again without him: he may have been the link between two parts (`Match.groups`)
         from replaylib import FIGHT_RANGE
