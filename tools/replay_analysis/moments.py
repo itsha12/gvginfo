@@ -55,6 +55,7 @@ from common import (FLAG_LEFT_S, STAND_R, FOUGHT, DOUBLE_NEXT_S, FLAG_MOMENT_GRE
                     PUSHFLAG_R, PUSHFLAG_S, PUSHFLAG_SHORT_S, PUSHFLAG_LATE_S, PUSHFLAG_GAP_S, PUSHFLAG_MATES, PUSHFLAG_AHEAD_S, ROUTE_ENDS, ROUTE_OFF, ROUTE_CLEAR, ROUTE_MIN_S, LEAD_S,
                     WAY_OUT_GAP_S, STANDOFF_S, STANDOFF_HITS, STANDOFF_MIN, STANDOFF_R, STANDOFF_SPLIT_MIN, STANDOFF_SPLIT_S, STANDOFF_STILL, STANDOFF_NEAR, LEAD_HALF, LEAD_ONE, LEAD_ONE_HALF, LEAD_TWO, HOLD_BACK_S, LEFT_AT_SPAWN_S, RUN_SPEED, PICKUP_DELAY_S, HOLD_S, BOOST_LATE_S, HELP_IN_S, HELP_BACK_S, LEAVE_RES_S, MONK_S, MONK_MIN, LORD_GAP_S)
 from state import d
+from integrity import hall_npc
 from hallmap import _seg_dist, mid, HOP_END
 
 HOME, THEIRS = ("own pit", "own base"), ("enemy pit", "enemy base")
@@ -128,7 +129,7 @@ class Moments:
         self.foot_act = collections.defaultdict(list)        # team -> seconds its footmen dealt or took damage
         foot_hit = collections.defaultdict(list)             # footman -> [(second, the player who hit him)]: which group he stood in is read from where they stood
         self.hits = collections.defaultdict(list)            # second -> [(actor, target)] damage between players
-        self.npc_hits = collections.defaultdict(list)        # player -> seconds he damaged an enemy NPC
+        self.npc_hits = collections.defaultdict(list)        # player -> seconds he damaged an enemy NPC (a spirit is none, R-1236)
         self.acts = collections.defaultdict(list)            # second -> [(actor, target)] damage dealt or a skill landed, between players of the two teams
         self.aid = collections.defaultdict(list)             # second -> [(actor, target)] a heal or a skill landed on a team mate
         self.casts = collections.defaultdict(list)           # second -> [player] a cast or an attack started
@@ -155,7 +156,7 @@ class Moments:
             for x, y in ((r[2], r[3]), (r[3], r[2])):
                 if m.A[x].get("npc") in ("knight", "bodyguard", "guild_lord") and y in self.P and m.A[x].get("team") not in (None, m.team(y)):
                     self.pit_act[m.A[x].get("team")][int(r[0] / 10)].add(y); self.pit_kind[m.A[x].get("team")][int(r[0] / 10)].add(m.A[x].get("npc"))
-            if r[2] in self.P and r[3] not in self.P and m.A[r[3]].get("npc") and m.A[r[3]].get("team") not in (None, m.team(r[2])): self.npc_hits[r[2]].append(r[0] / 10)
+            if r[2] in self.P and r[3] not in self.P and hall_npc(m.A[r[3]]) and m.A[r[3]].get("team") not in (None, m.team(r[2])): self.npc_hits[r[2]].append(r[0] / 10)
         self.foot_gone = collections.defaultdict(lambda: collections.defaultdict(list))      # team -> "front" or "back" -> times a footman of that group died (the replays carry no footman positions)
         if self.hall is not None:
             for r in m.o["ev"]:

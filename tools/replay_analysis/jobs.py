@@ -35,6 +35,7 @@ import collections, json, os, statistics, sys
 from common import (CONSEQ_S, MEET_R, OPEN_FROM_S, OPEN_BY_S, OPEN_S, STAND_R, MERGE_S, FIGHT_ACT, FIGHT_CLOSE, FIGHT_HOLD_S, HOLD_S, HANDOFF_GAP_S, REPO, READ_TO, SPLIT_STEP, SPLIT_GAP_S, FIGHT_LINK, JOIN_S, JOIN_LOOK_S, NPC_NEAR, can_kill, SOH_REMOVED, RUN_SPEED, GROUND_JUMP, RES_EVERY, BOOST_EVERY, BOOST_WARN_S, BOOST_LATE_S, LEAD_HALF, LEAD_ONE, CARRY_SPEED, PIT_R,
                     FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, CAST_R, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE, SPAWN_R, PUSHFLAG_AHEAD_S)
 from state import d
+from integrity import hall_npc
 from common import line as _line, RETURN_R, backline_monk, carriers_out_over
 
 HOMEG = ("pit", "base", "front door", "back door", "front footies", "back footies")
@@ -2562,7 +2563,7 @@ def _dmg_on(M):
     it). Amounts take both; who is hitting a player is asked of the hits alone (R-655)."""
     if getattr(M, "_dmg_taken", None) is None:
         A, o = M.m.A, collections.defaultdict(list)
-        is_npc = lambda src, tg: isinstance(src, int) and src not in M.P and bool(A[src].get("npc")) and A[src].get("team") not in (None, M.m.team(tg))
+        is_npc = lambda src, tg: isinstance(src, int) and src not in M.P and hall_npc(A[src]) and A[src].get("team") not in (None, M.m.team(tg))
         for r in M.m.o["ev"]:
             if r[1] != "dm" or r[3] not in M.P: continue
             src = r[2] if isinstance(r[2], int) and r[2] < len(A) else None

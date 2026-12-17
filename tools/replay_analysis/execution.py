@@ -55,6 +55,7 @@ Usage:  python3 execution.py <report id> [m:ss]            the execution record 
         python3 execution.py positions <report id> [m:ss]  the readings from positions (stage 5): Flail lock, area damage, should have kited, each attempt's place"""
 import bisect, collections, sys
 from common import SPIKE_BURST, backline_monk
+from integrity import hall_npc
 
 EXEC_MIN_S = 6              # a play shorter than this has no execution read
 HOLD_FIRST_S = 20           # a team held in its base is also read on the first seconds of the hold, against what it then loses (R-621), kept as "first"
@@ -158,8 +159,8 @@ class Exec:
             if n <= 0 or r[2] not in pl: continue
             if r[1] == "dm":
                 if r[3] in pl and m.team(r[3]) != m.team(r[2]): self.dm.append((r[0] / 10, r[2], r[3], n))
-                elif m.A[r[3]].get("npc") and m.A[r[3]].get("team") not in (None, m.team(r[2])): self.dm_npc.append((r[0] / 10, r[2], r[3], n))
-            elif m.A[r[3]].get("npc") and m.A[r[3]].get("team") == m.team(r[2]): self.hl_npc.append((r[0] / 10, r[2], r[3], n))
+                elif hall_npc(m.A[r[3]]) and m.A[r[3]].get("team") not in (None, m.team(r[2])): self.dm_npc.append((r[0] / 10, r[2], r[3], n))
+            elif hall_npc(m.A[r[3]]) and m.A[r[3]].get("team") == m.team(r[2]): self.hl_npc.append((r[0] / 10, r[2], r[3], n))
         # Degen is damage too (R-638, R-649): gvg.report's, by the player it credits (degen.py). It counts in the amounts and the shares; a spike is still read
         # from the hits, and so is the damage against the roles' usual until the usual itself takes degen in (eventlayer.py, at the rebuild).
         self.dg, self.dg_npc = [], []
@@ -167,7 +168,7 @@ class Exec:
             for u, n, src, _ in v:
                 if src not in pl or tg >= len(m.A): continue
                 if tg in pl and m.team(tg) != m.team(src): self.dg.append((u, src, tg, n))
-                elif m.A[tg].get("npc") and m.A[tg].get("team") not in (None, m.team(src)): self.dg_npc.append((u, src, tg, n))
+                elif hall_npc(m.A[tg]) and m.A[tg].get("team") not in (None, m.team(src)): self.dg_npc.append((u, src, tg, n))
         for L in (self.dm, self.dm_npc, self.hl_npc, self.dg, self.dg_npc): L.sort(key=lambda x: x[0])
         self._t = {id(L): [x[0] for x in L] for L in (self.dm, self.dm_npc, self.hl_npc, self.dg, self.dg_npc)}
         self.intr = sorted((i[0] / 10, i[1], i[3]) for i in (m.o.get("interrupts") or []) if i[0] is not None and i[1] in pl and i[3] in pl)
@@ -4159,7 +4160,7 @@ def _npc_on(E):
         for r in m.o["ev"]:
             if r[0] is None or r[1] != "dm" or not isinstance(r[2], int) or not isinstance(r[3], int) or max(r[2], r[3]) >= len(m.A) or r[2] in pl or r[3] not in pl: continue
             n = r[5] if len(r) > 5 and isinstance(r[5], (int, float)) else 0
-            if n > 0 and m.A[r[2]].get("npc") and m.A[r[2]].get("team") not in (None, m.team(r[3])): L.append((r[0] / 10, r[2], r[3], n))
+            if n > 0 and hall_npc(m.A[r[2]]) and m.A[r[2]].get("team") not in (None, m.team(r[3])): L.append((r[0] / 10, r[2], r[3], n))
         E._npcon = sorted(L)
     return E._npcon
 
