@@ -15,7 +15,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-16; rulings to R-1233, SO THE NEXT RULING IS R-1234)
+## State (2026-12-16; rulings to R-1234, SO THE NEXT RULING IS R-1235)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -30,7 +30,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Round 12's numbers and split piece is on main** (his yes, 16 Dec; `r12-landing` 8abc429d merged as 9900e798; ENGINE_NOTES 72 to 74): 7,220 plays to 7,128; runners
   counted back (R-1230, R-1231), a count's own second and reason (R-1228), when a player turned for a split, the Mesmers' names. Check on main 49936908483: the same plays as
   the branch's, the gate passes. `r13-cut-test` (a tool) is on main too. The prepared data has to be built again (`cache.py warm`).
-- **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the runner who holds the stand (N5, R-1233), two stored facts, the Lord push, the rest of fights
+- **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the runner who holds the stand (N5, R-1233, R-1234; built, `r12-stand-held`, its check being read), two stored facts, the Lord push, the rest of fights
   (R-1212, R-1213), round 11's leftovers. Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
 - **Standing chats:** the eight are up (16 Dec; WORKFLOW, "The standing chats"), named "Opus builder 1" to "4", "Sonnet counts", "Fable analysis", "Fable builder", "Fable discussion".
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
