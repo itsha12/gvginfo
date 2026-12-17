@@ -12,6 +12,7 @@ the carrier), who came back to help and how fast, and what the main fight was do
 import collections, math, sys
 from replaylib import Match
 from state import GameState, d
+from integrity import hall_npc
 from common import PIT_R, BASE_R, NEAR_R, SPLIT_FAR, DEFEND_R, SNARE_CONDITIONS as SNARES, line, is_hold, carry_progress
 
 
@@ -109,7 +110,7 @@ def _split_detail(st, e):
         if not (t0 * 10 <= r[0] <= (t1 + 2) * 10) or r[2] not in members: continue
         if r[1] == "dm" and isinstance(r[3], int) and r[3] < len(m.A):
             tgt = m.A[r[3]]
-            if tgt.get("npc"): npc_dmg[tgt["npc"]] += r[5] or 0
+            if hall_npc(tgt): npc_dmg[tgt["npc"]] += r[5] or 0
             elif tgt.get("player") and m.team(r[3]) == foe: pdmg[m.roles[r[3]]] += r[5] or 0
     for a, tdead in st.npc_dead.items():
         v = st.geo.npcs.get(a)

@@ -39,6 +39,17 @@ from common import REPO
 HALL_NPCS = ("guild_lord", "bodyguard", "knight", "archer", "footman")       # the NPCs of a hall that belong to a team (a spirit is its caster's)
 NPC_TEAM_SHARE = 0.9                    # of an NPC's fights with players, the share with one team for its own to be told (the one archer of 1,976 that disagrees with its record is at 0.67)
 
+NOT_NPCS = ("spirit",)                  # what the record gives a kind though it is a player's own: a Ritualist's spirit (R-1236)
+
+
+def hall_npc(ag):
+    """Is this agent of the replay one of a team's own NPCs (HALL_NPCS)? Told by the name of its kind (R-1236): a spirit a player made is none, nor is a
+    player or an agent the record gives no kind. A kind that is not known is an error, never taken for an NPC or left out in silence (R-460)."""
+    k = ag.get("npc")
+    if not k or k in NOT_NPCS: return False
+    if k not in HALL_NPCS: raise ValueError(f"integrity.hall_npc: an agent of the kind {k!r} ({ag.get('n')}): not known for an NPC of a team or for none (R-460)")
+    return True
+
 
 def npc_teams(o):
     """Gives every hall NPC that the record leaves without a team the team it fought against's opposite, in place; returns what was told and what was not."""

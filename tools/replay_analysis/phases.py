@@ -22,6 +22,7 @@ In code: phases(st, sb) -> list of dicts (analyze.py)."""
 import collections, math, statistics, sys
 from replaylib import Match
 from state import GameState, d
+from integrity import hall_npc
 from scoreboard import Scoreboard, LATE
 from common import RES_EVERY, PIT_R, line, backline_monk
 import common
@@ -219,7 +220,7 @@ def capacities(st, sb, members, foes, t0, t1, ev_idx):
     for r in ev:
         if r[1] != "dm" or r[2] not in mem or not (r[5] or 0) > 0 or not isinstance(r[3], int) or r[3] >= len(m.A): continue
         x = m.A[r[3]]
-        if x.get("npc"): tg["NPCs" if x.get("npc") != "guild_lord" else "Lord"] += r[5]
+        if hall_npc(x): tg["NPCs" if x.get("npc") != "guild_lord" else "Lord"] += r[5]
         elif x.get("player") and m.team(r[3]) != m.team(members[0]):
             tg["flag carrier" if r[3] in carriers else ("monks" if healer(m, r[3]) else "other players")] += r[5]
     tot_t = sum(tg.values())

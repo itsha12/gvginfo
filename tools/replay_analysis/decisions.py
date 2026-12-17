@@ -587,19 +587,22 @@ def record(M, rid, S, job_stretch=None):
         other than the capper of the flag before, the capper's own walk home (the hall's walk from the stand to his spawn at the median pace of his
         own walks home, his team's where none of his is read) and the pickup less the cap. R-472's test, which R-1078 says stands: the next flag
         "picked up sooner than the first runner could have done it". `late` is a second runner who set off after the cap and still picked it up
-        sooner (R-1199's three are singles by it: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41; Men v Crew 11:32, his single, is 1.4 s inside it). The test
-        is `Moments.picked_up_sooner`, which the plays ask too, of a player resed at his base or home from a split alone (R-1210; `home_from` names which)."""
+        sooner (R-1199's three are singles by it: HC v Team 10:24, Book v Crew 12:18, ohno v Fun 2:41) and did not hand it on to that same capper, whose half
+        run it then is, a single (R-504: Men v Crew 11:32, his single, 1.4 s inside the pickup test): the plays' own reading, `Moments.home_second_runner`, asked
+        of a player who set off more than a step of the records (SPLIT_STEP) after the cap, as the plays ask it. `picked_up_sooner` is the bare test;
+        `home_from` names where R-1210's players came from."""
         cap, capper, tm = r["cap_before"], r["capper_before"], r["tm"]
         if cap is None or capper is None or capper == r["runner"]: return None
         walk_s, pace_from, less, sooner = M.picked_up_sooner(tm, r["pickup"], cap, capper)
         after = bool(r["start"] >= cap) if r["set_off_read"] else None
+        second = sooner and not (after and r["start"] > int(cap) + SPLIT_STEP and not r["home_second"])      # sooner, and not the capper's own half run (R-504)
         return {"capper_walk_home_s": walk_s, "pace_from": pace_from, "home_from": r["home_from"],
                 "pickup_less_cap_s": less, "set_off_after_cap": after, "picked_up_sooner": sooner,
-                "late": (after and sooner) if after is not None and sooner is not None else None,
+                "late": (after and second) if after is not None and sooner is not None else None,
                 # the two tests in their order (Fable's round 11 start): set off before the cap, a double whatever the pickup (R-854, R-856; Dz v Team
                 # 6:08, picked up 26 s after the cap against a walk of 22); set off after the cap, a double only by the pickup (R-472's test)
                 # and a player resed at his base or home from a split a double by the pickup, with or without a walk read on him (R-1210)
-                "double": True if after is False else sooner if after is True or r["home_from"] is not None else None}
+                "double": True if after is False else second if after is True or r["home_from"] is not None else None}
 
     for tm in teams:
         Ls = [L for L in lives if L["team"] == tm]
