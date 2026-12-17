@@ -4654,6 +4654,12 @@ class Moments:
         h = next((h for h in self._after_caps()[1].values() if h["who"] == a and h["t0"] < t < h["t1"]), None)
         return h is not None and self._hold_of(h) is not None and not self._on_split(a, h["t0"], t)
 
+    def _stayed_on(self, a, t):
+        """Did he hold the stand against their flag, and is he not back with his team yet at second t, the hold being over (`_after_caps`, "away")? Asked for the words alone:
+        he is counted as anybody else is (R-1234), but he split nowhere (push v True 4:26, push's Ritualist; NwAy v Men 20:54, Men's Ritualist)."""
+        h = next((h for h in self._after_caps()[1].values() if h["who"] == a and h["t1"] <= t < h["away"]), None)
+        return h is not None and self._hold_of(h) is not None and not self._on_split(a, h["t0"], t)
+
     def walk_backs(self):
         """The walk back of every runner from his cap (`_after_caps`), but for one who stayed to hold the stand against their flag (`stand_holds`): he walks nowhere."""
         return [w for w in self._after_caps()[0] if self._hold_of(w) is None]
@@ -4708,7 +4714,9 @@ class Moments:
             if h is None: continue
             end = min([last, h.pop("ends")] + [int(td) for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [int(p) for p in self.pick.get(a, ()) if p > t0]
                       + [math.ceil(x["end"]) for x in self.flag_lives() if x["team"] != L["team"] and x["how"] == "captured" and x["end"] > t0])
-            if end > h["met"]: holds[a, t0] = dict(out[-1], **h, t1=end)
+            # "away": from the hold's end until he is back, in a walk back's own sense (a fight with a team mate in it, his death, his next pickup, the end)
+            back = min([t for t, v in zip(times, counted(a)) if v and t >= end][:1] + [int(td) for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [int(p) for p in self.pick.get(a, ()) if p > t0] + [last])
+            if end > h["met"]: holds[a, t0] = dict(out[-1], **h, t1=end, away=max(back, end))
         self._wbk = (out, holds)
         return self._wbk
 
@@ -4839,12 +4847,18 @@ class Moments:
     def _left_over(self, e, u, coming):
         """(The short side's men away, the other side's, what is left of the short side's) at reading `u`, each by reason (`_short_because`). R-1228: "both teams' men away
         are set against each other, and what is left over gives the reason". Both teams' runners are set apart first (R-431, R-1230), then dead against dead, split
-        against split, on the way against on the way, and last split against on the way. One on the way who does not come (`coming`, `_coming`) is split elsewhere."""
+        against split, on the way against on the way, and split against on the way; a man who stayed at the stand after a hold (`_stayed_on`) last. One on the way who does not come (`coming`, `_coming`) is split elsewhere."""
         foe, ids = 3 - e["adv"], e["at"][u]
         a, b = (self._short_because(tm, frozenset(q for q in ids if self.m.team(q) == tm), u, coming) for tm in (foe, e["adv"]))
         A, B = (collections.Counter({k: v for k, v in q.items() if k != "runner away"}) for q in (a, b))
+        for tm, X in ((foe, A), (e["adv"], B)):          # of those split elsewhere, the men who stayed at the stand after a hold are said apart
+            k = min(X["split elsewhere"], sum(1 for q in self.st.players[tm] if q not in ids and not self._dead(q, u) and not self._running(q, tm, u) and self._stayed_on(q, u)
+                                              and not (q in coming and self._deep(q, u - u % SPLIT_STEP) is None and self.moving(q, u))))
+            X["stayed at the stand"] += k; X["split elsewhere"] -= k
         A["holding the stand"] -= min(A["holding the stand"], b["runner away"])      # he holds the stand against their runner: one for one (R-1233)
-        for x, y in (("kills", "kills"), ("split elsewhere", "split elsewhere"), ("on the way", "on the way"), ("split elsewhere", "on the way"), ("on the way", "split elsewhere")):
+        stay = "stayed at the stand"
+        for x, y in (("kills", "kills"), ("split elsewhere", "split elsewhere"), (stay, stay), ("on the way", "on the way"), ("split elsewhere", "on the way"), ("on the way", "split elsewhere"),
+                     ("split elsewhere", stay), (stay, "split elsewhere"), ("on the way", stay), (stay, "on the way")):
             k = min(A[x], B[y]); A[x] -= k; B[y] -= k
         return a, b, +A
 
@@ -4855,7 +4869,7 @@ class Moments:
         is left, a runner away. A wipe stays a wipe. Sets each count's "reasons", "why" (the first of them: the job is its), "because_up" (the other side's men away) and
         "left" (both on an average reading), and e["cut_why"]: the first count's reason as `_count_why` reads it, from the short side alone, which what is told, and for
         how long it is judged, goes on asking (`jobs.numbers_plays`): the words move no start, end or count (batch read 30)."""
-        C, order = e["counts"], ("kills", "split elsewhere", "on the way")
+        C, order = e["counts"], ("kills", "split elsewhere", "stayed at the stand", "on the way")
         e["cut_why"] = C[0]["why"]
         for i, c in enumerate(C):
             end = C[i + 1]["from"] if i + 1 < len(C) else e["last"] + 1
@@ -4874,7 +4888,7 @@ class Moments:
             if c["death"] and c["cut_own"]: top = ("kills",) + (tuple(k for k in top if k != "kills") if i == 0 else ())
             elif not top and sum(1 for r in R if r[2]["holding the stand"]) * 2 > len(R): top = ("holding the stand",)      # nobody left but a man at the stand whose runner is not away
             elif not top: top = ("runner away",) if any(r[0]["runner away"] for r in R) else (c["why"],)
-            c["reasons"], c["why"] = list(top), top[0]
+            c["reasons"], c["why"] = list(top), "split elsewhere" if top[0] == "stayed at the stand" else top[0]      # a word only: the job is that of any man away (R-1234)
 
     def _runners_only(self, e, i):
         """Is count `i` of a numbers difference only runners being away (R-1230, R-431): with both teams' runners counted back the side up is up no more, for most
@@ -4969,7 +4983,7 @@ class Moments:
         own = lambda c: c if tm == 1 else c[::-1]
         n = own(told[0]["n"])
         since = (f", from {int(told[0]['from']) // 60}:{int(told[0]['from']) % 60:02d}" if told[0]["from"] > e["start"] else "")      # the first count's own second, where the difference began with a count that is not told
-        words = {"kills": "kills", "runner away": "a runner away", "holding the stand": "a player holding the stand", "split elsewhere": "players split elsewhere", "wipe": "a wipe", "on the way": "players on their way to it (in neither fight)"}
+        words = {"kills": "kills", "runner away": "a runner away", "holding the stand": "a player holding the stand", "stayed at the stand": "a player who stayed at the stand", "split elsewhere": "players split elsewhere", "wipe": "a wipe", "on the way": "players on their way to it (in neither fight)"}
         from_ = lambda r: " and ".join(words[k] for k in r["reasons"])      # both, where two are left alike (R-1228)
         say = f"({n[0]} v {n[1]}, {self.place_words(*e['told_place'])}{since}"
         for i, r in enumerate(told[1:]):                 # the reason is said once for the counts in a row that share it (hold v Men 6:28: two minutes short with players away, then two deaths)
