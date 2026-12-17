@@ -12,10 +12,21 @@ from scoreboard import Scoreboard
 SRC = inspect.getsource(jobs.split_plays)
 JOINED = "        joined = lambda a, u, rest: M.with_rest(a, rest, u) or (M.with_rest(a, rest, u, need=2) and M.with_rest(a, [b for b in team_ if b != a], u, need=MAIN_BIG - 1))\n"
 RAWPART = "and not M.with_rest(a, mates_at(u, a), u) and"
-HOOK = "        Ss = [[a for a in x[\"ids\"] if s_on[a][i]] for i in range(len(times))]\n"
+HOOK = "        split_deaths = [td for a in x[\"ids\"] for td in st.death_times.get(a, [])]\n"
 for s in (JOINED, RAWPART, HOOK): assert SRC.count(s) == 1, (SRC.count(s), s)
 MAINSRC = SRC.replace(HOOK, HOOK + "        _TRACE(M, locals())\n")
 RULEDSRC = MAINSRC.replace(JOINED, "        joined = lambda a, u, rest: _BACK(M, a, u, rest)\n").replace(RAWPART, "and not _BACK(M, a, u, mates_at(u, a)) and")
+
+DEEP = "        deep = lambda a, u: bool(M.AL[a][u] and M.P[a][u]) and ("
+assert SRC.count(DEEP) == 1
+# the other half of the ruling (R-1134: "until it merges with the rest or goes home"): once on it, a living player stays on it off the enemy's ground until he is home
+WHOLESRC = RULEDSRC.replace(DEEP, "        deep = lambda a, u: bool(M.AL[a][u] and M.P[a][u]) and (_STILL(M, a, u, frm[a], own_d) or ")
+
+def _STILL(M, a, u, f, foe_side):
+    """Alive since he came on it, and not home."""
+    if u <= f or not all(M.AL[a][v] for v in range(f, u + 1)): return False
+    k, sd = M.place_at(a, u)
+    return not (sd == M.st.side.get(M.m.team(a)) and k in jobs.HOMEG)
 
 def grp(M, a, u, rest):
     """The players of `rest` in his group at second u (R-1094)."""
@@ -23,10 +34,11 @@ def grp(M, a, u, rest):
     return [b for b in rest if a in G and G.get(b) == G[a]]
 def _BACK(M, a, u, rest): return bool(grp(M, a, u, rest))
 
-WIN, ROWS = [], []
+WIN, ROWS, JOINS = [], [], []
 def _TRACE(M, L):
     x, st, role = L["x"], M.st, M.m.roles
     if getattr(M, "_side_off", False): return
+    JOINS.append([M.m.tag[x["tm"]], int(x["t_in"]), int(L["t0"]), int(L["t9"]), L["by9"], {role[a]: [int(L["end"][a]), L["gap"][a], L["why_end"].get(a), [role[b] for b in grp(M, a, min(L["end"][a] + 2, M.T), L["mates_at"](min(L["end"][a] + 2, M.T), a))]] for a in x["ids"]}])
     for lo, hi in WIN:
         if L["times"][0] > hi or x["t1"] + 60 < lo: continue
         row = {"team": M.m.tag[x["tm"]], "rec": [x["t_in"], x["t1"], x["end"]], "told": [L["t0"], L["t9"], L["by9"]],
@@ -43,15 +55,16 @@ def _TRACE(M, L):
 
 def build(rid, src):
     ns = jobs.__dict__
-    ns["_TRACE"], ns["_BACK"] = _TRACE, _BACK
+    ns["_TRACE"], ns["_BACK"], ns["_STILL"] = _TRACE, _BACK, _STILL
     exec(compile(src, "split_plays", "exec"), ns)
-    ROWS.clear()
+    ROWS.clear(); JOINS.clear()
     st = GameState(Match.from_branch(rid)); M = moments.Moments(st, Scoreboard(st))
     recs = M.records(); P = jobs.plays(M, recs)
     M._two_groups = M.two_groups(jobs.split_defenders(M))
     M.two_group_plays(P, recs)
-    keep = ("play", "side", "tm", "team", "t0", "t1", "who", "size", "defenders", "scenario", "call", "answer", "judged", "met", "start", "end", "split", "id")
-    return M, [{k: p[k] for k in keep if k in p} for p in P], list(ROWS)
+    last = {}
+    for j in JOINS: last[(j[0], j[1])] = j                  # the told pass is the last one
+    return M, P, list(ROWS), list(last.values())
 
 if __name__ == "__main__":
     ids = [l.strip() for l in open(sys.argv[1]) if l.strip()]
@@ -60,8 +73,8 @@ if __name__ == "__main__":
     for rid in ids:
         WIN[:] = wins.get(rid, [])
         try:
-            M, a, ra = build(rid, MAINSRC); _, b, rb = build(rid, RULEDSRC)
-            out[rid] = {"teams": [M.m.tag[1], M.m.tag[2]], "main": a, "ruled": b, "trace_main": ra, "trace_ruled": rb}
+            M, a, ra, ja = build(rid, MAINSRC); _, b, rb, jb = build(rid, RULEDSRC); _, c, rc, jc = build(rid, WHOLESRC)
+            out[rid] = {"teams": [M.m.tag[1], M.m.tag[2]], "main": a, "ruled": b, "whole": c, "joins": {"main": ja, "ruled": jb, "whole": jc}, "trace_whole": rc, "trace_main": ra, "trace_ruled": rb}
             if WIN:
                 inv = {tm: [a_ for a_ in M.st.players[tm]] for tm in M.st.teams}
                 out[rid]["groups"] = {str(u): {M.m.tag[tm]: [[M.m.roles[a_], list(M.place_at(a_, u)), M._team_groups()[tm][u].get(a_)] if M.AL[a_][u] and M.P[a_][u] else [M.m.roles[a_], "dead", None] for a_ in inv[tm]] for tm in inv} for lo, hi in WIN for u in range(lo // 2 * 2, hi + 1, 2)}
