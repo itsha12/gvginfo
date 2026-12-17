@@ -8,7 +8,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- Nothing. (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
+- **hold v Dz, 18:04 to 18:36** (https://tolkano.com/match/1791663966877101): Dz's Hammer, Dervish, Mes/A, Prot and 8 Monk fight hold's split in the field, follow it home (hold's players in front of them until about 18:18) and
+  stand at hold's back door, hitting no NPC; they step back at 18:34, return, and hit one at 18:51. He called both visits a split (p8-4), before R-1235. Is the first a) still chasing, the split starting at 18:51, or b) a split? Recommended: a). Asked 16 Dec.
+- (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
