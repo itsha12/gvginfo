@@ -319,7 +319,7 @@ def game(rid, path, set_id="w"):
         for p in g:
             tests = [("yes: " if v else "no: ") + k for k, v in list(p["tests"].items()) + list(p.get("any_of", {}).items())]
             lab = label_of(p)
-            res.append(f"**{p['team']}**" + (f" ({p['side']})" if p["side"] not in ("own",) and p["play"] in ("split", "lord") else "") + (f" [{lab}]" if lab else "") + f": {p['job']}. **{'Met' if p['met'] else 'Not met'}**" + (" (" + "; ".join(tests) + ")" if tests else "") + ("" if p.get("ruled", True) else " *(job is a draft)*"))
+            res.append(f"**{p['team']}**" + (f" ({p['side']})" if p["side"] not in ("own",) and p["play"] in ("split", "lord") else "") + (f" [{lab}]" if lab else "") + (": told as a fact, with no job to meet" if not p["job"] else f": {p['job']}. **{'Met' if p['met'] else 'Not met'}**" + (" (" + "; ".join(tests) + ")" if tests else "") + ("" if p.get("ruled", True) else " *(job is a draft)*")))      # a play with no job (a flag run by a team held in its base) has no verdict either (R-621)
         print(f"| {i} | {cl(g[0]['t0'])}–{cl(max(p['t1'] for p in g))} | {read} | " + "<br>".join(res) + " |")
 
 
@@ -382,7 +382,7 @@ def export(path, out, part, set_id="f1", label=None, drop=(), confidence=None):
         for i, g in enumerate(situations(P), 1):
             read = _reads(g); calls = []
             unclear = g[0].get("unclear") if all(p.get("clear") is False for p in g) else None      # R-488: nothing a team clearly had to decide: told as context, with no call under it
-            for p in ([] if unclear else g):
+            for p in ([] if unclear else [p for p in g if p["job"]]):      # a play told as a fact has no job and so no call to mark or verdict to show (R-621): its row says what happened
                 side = p["side"] if p["side"] not in ("own",) and p["play"] in ("split", "lord", "numbers") else ""
                 moved = f": {', '.join(p['who'])} at {cl(p['at'])}" if p.get("change") and p.get("at") is not None else ""
                 calls.append({"id": p["id"], "team": p["team"], "side": side, "label": label_of(p) + moved + (f": {p['hand']}" if p.get("hand") else ""), "job": p["job"], "met": bool(p["met"]),
