@@ -1,8 +1,8 @@
 {
  "about": "The owed list (Fable Analysis 47, read 1, section 2; step J): Classic rows of the review key known to fail, each with the step that owes it and the date it was put on the list. Read by `tools/golden/review.py score`: a failing Classic row on this list does not fail the gate; one not on it does. The list is printed in every run. A row on it that starts passing is said ('OWED ROW NOW PASSES') and is struck from this file in the same step. The review key itself is not changed: his words stay firm checks, and the score still counts these rows as failing.",
  "rows": [
-  {"id": "p8-7", "owed_by": "round 12's split work (PLAN 8 round 12, items g and o; leftover C2)", "since": "2026-12-15", "what": "NwAy v hook 1:08: hook's Hammer and 7 Monk told a collapse; he sees none"},
-  {"id": "p8-11", "owed_by": "round 12's split work (PLAN 8 round 12, items g and o; leftover C2)", "since": "2026-12-15", "what": "hdm v Men: hdm's back-door split told to end 11:14; it ends when it joins the main team, about 11:35"},
-  {"id": "f1-c19f-22", "owed_by": "round 12's numbers work (job N2; the count after a death)", "since": "2026-12-16", "what": "Men v NwAy 10:14: told from 10:22; the eight seconds at 5 v 6 after Men's Stand Mes 1 died are not told (his yes to it as a known fault, 16 December)"}
+  {"id": "p8-7", "owed_by": "round 14's one try at the push on the flagger (PLAN 8, item 13)", "since": "2026-12-15", "what": "NwAy v hook 1:08: hook's Hammer and 7 Monk told a collapse; he sees none"},
+  {"id": "p8-11", "owed_by": "nobody: a known miss, left as it is (PLAN 9; his yes, 17 December)", "since": "2026-12-15", "what": "hdm v Men: hdm's back-door split told to end 11:14; it ends when it joins the main team, about 11:35"},
+  {"id": "f1-c19f-22", "owed_by": "nobody: a known miss, left as it is (PLAN 9; his yes, 17 December)", "since": "2026-12-16", "what": "Men v NwAy 10:14: told from 10:22; the eight seconds at 5 v 6 after Men's Stand Mes 1 died are not told (his yes to it as a known fault, 16 December)"}
  ]
 }

@@ -5,6 +5,10 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-17 (Opus, the plan cut; batch reads 34 and 35)
+- His yes. PLAN.md rewritten short: what is left in order (8), closed for good (7), known misses left as they are (9); section and item numbers kept; the old sections 1 to 11 word for word in `docs/archive/plan-cut-2026-12.md`, part 2.
+- Dropped: the three small numbers faults, the player-down play beside a told split, hdm v Men's split end, one stored stand-off. Struck: Men v NwAy's two groups to 13:53, which is right. To mend: three missing flag runs of a held-in team.
+
 ## 2026-12-17 (Opus, round 12's last small pieces before the Lord push and fights)
 - His yes; Development check 49974879282 on `r12-small`: 7,132 plays to 7,147, 26 changed, none gone, no marked row moved (ENGINE_NOTES 77, 78).
 - Spirits are no NPCs (R-1236); a flag run is told while the other team is held in (14 plays); a base res near where he fell is not a res where he fell; the stored late double and a told run's door agree with the plays.

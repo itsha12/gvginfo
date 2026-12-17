@@ -22,18 +22,19 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: green over 1,009 matches, 60,937 plays.
   No Train batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%,
   flag 34.3%, numbers 34.1%.
-- **Three Classic rows are owed:** p8-7, 11 (round 12's split work) and f1-c19f-22 (Men v NwAy 10:14, told 8 s late); the gate passes.
+- **Three Classic rows are owed:** p8-7 (the push on the flagger's one more try), p8-11 and f1-c19f-22 (known misses, PLAN 9); the gate passes.
   A branch merges main before its next Development check, or those three show as failures.
 - **On main from round 12, each on his yes of 16 Dec** (ENGINE_NOTES 39, 65 to 74): the archer mend (R-1226), the stored facts nothing reads, the numbers and split piece (R-1228, R-1230, R-1231),
   `r13-cut-test` (a tool). The prepared data has to be built again (`cache.py warm`).
 - **The runner who holds the stand is on main** (N5; his yes, 16 Dec; R-1233, R-1234; ENGINE_NOTES 75; check on main 49947200959).
 - **Two more stored facts are on main** (his yes, 16 Dec; ENGINE_NOTES 76; check 49954349732: no play moved): when a runner was back, and each player's fight every 2 s.
-- **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the Lord push, the rest of fights
-  (R-1212, R-1213), what is left of round 11's leftovers (PLAN 8). Not this round: the push on the flagger, the collapse or join word (what it means is settled, R-1222 to R-1229: no more marks asked before a build; counted again after fights, PLAN 8).
+- **Left of round 12** (PLAN 8, in order): the missing flag runs, the Lord push (R-1212), the rest of fights (R-1213); beside them the guards on
+  the 245 plays, the three plays read once, one look at how a run is paired. After the price fit, one try each: the push on the flagger, collapse or join.
+- **The plan was cut on 17 December** on his yes (batch reads 34, 35): what is dropped is in PLAN 7, the misses left on purpose in PLAN 9, the old text in the archive.
 - **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are off Remote Control and are cleared before every new job; only he clears the Fable ones.
 - **The last small pieces are on main** (his yes, 17 Dec; ENGINE_NOTES 77, 78; check 49974879282: 15 plays new, 26 changed): spirits are no NPCs, a run told while the other team is held in, a base res near where he fell.
-  The three small numbers faults were tried and dropped; they go with the rest of fights (PLAN 8, (6)).
-- **Running:** nothing; the five working chats are cleared. **Next, after Friday 18 December, 5 a.m. Eastern:** the Lord push (R-1212), then the rest of fights (R-1213).
+- **Running:** the missing flag runs (`r12-held-run`, an Opus builder, from 17 December; it lands only on his yes). **Next, after Friday 18 December, 5 a.m. Eastern:**
+  the Lord push, then the rest of fights.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
@@ -55,8 +56,6 @@ Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-deci
 - **Splits** end when their players leave, die or are reached, never because the main team's name moved.
 - **Double runs:** a second runner who hands the flag to the capper makes a single run; "home all along" is the capper's whole carry.
 - **When a split left:** the chase runs to R-1092's end, and every defender's turn is stored.
-- **To show him on the marking page:** OG v Dz 2:30 to 3:40 (https://tolkano.com/match/1792254371440225), Men v Apes 5:10 to 5:55
-  (https://tolkano.com/match/1793999153370610), hdm v Men 16:22 to 24:58 (https://tolkano.com/match/1792268622438647).
 
 ## Cautions
 - Men v Apes (149fbdc6): Tolkano runs 12 s ahead of our clock (19 of 19 deaths line up); its times are given him in Tolkano's. Other games: ours is Tolkano's.
