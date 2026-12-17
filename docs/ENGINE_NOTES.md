@@ -79,6 +79,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 72. The flagger by the second (round 12, M1; `Moments.flagger_seconds`, `flagger_stretches`): stored; read by the numbers
 - 73. The numbers' seconds and reasons, and the runner counted back (round 12, A, P, N2, N4, L13, L14; R-1228, R-1230, R-1231; `moments.py`)
 - 74. When a comer to a split turned, and what he left (round 12, S2, M2; R-1199; `jobs.left_team`, `jobs.set_out`)
+- 75. The runner who stays to hold the stand (round 12, N5; R-1233, R-1234; `Moments.stand_holds`, `moments.py`)
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3876,7 +3877,7 @@ Twelve changed reasons read on the record: 8 right, 2 wrong, 2 either. A kill le
 "On their way" is said only of a man who is nearer to the fight's middle at the end of the count than at its start (`_coming`, L14); ten more read: 7, 1, 2.
 Tried and replaced: a walk back that ended at any fight, a duel of his own included.
 Numbers fights in the 82 games at the last step (N4): 829 to 714. Known limits: 144 s in the 82 games are under no play, the walk after a cap among them
-(owed next round: the run's record stores when its runner was back); Men v NwAy 10:14 starts 8 s late (owed). A runner who caps and stays at the stand: R-1233, job N5.
+(owed next round: the run's record stores when its runner was back); Men v NwAy 10:14 starts 8 s late (owed). A runner who caps and stays at the stand: section 75.
 Known wrong wordings, for the list: a row that opens on a man already dead can lose "kills" once he is up again (hdm v hook 9:44, https://tolkano.com/match/1791318826736662); one can say "kills" before the first death (hold v BcS
 26:26, https://tolkano.com/match/1792529290970243). Both come from reading a count by most of its seconds. Men v hold 4:08 is unclear.
 `common.RUN_SKILLS` reads Dash under the record's own name, "Dash PvP"; 30 games' Mesmers are named anew.
@@ -3886,3 +3887,12 @@ He has turned when he leaves his team for the split, not when he first shifts th
 not come is within 1,000 of him, and still so 4 s on. It moved 76 split rows, 62 of them in words, almost all the second alone; two go
 from collapse to join (OG v cope 1:32, his mark on p8-6; RACK v chic 20:02). `set_out` stores when he left what he was doing and what
 that was (flag, base res, main, fight, home, other), and his next flag; no play reads it. Collapse or join is not decided from it.
+
+### 75. The runner who stays to hold the stand (round 12, job N5; R-1233, R-1234, R-1228; `moments.py`)
+After a cap the first fight he is counted in says what he did (`_after_caps`, `_hold_of`): alone in it with their flag's carrier, he was holding the stand, from his cap to the first of their cap, that fight's
+end, his death and his next pickup; otherwise the walk back of section 73. One whom the split's reading has before they meet went to that split. No figure. He is set against their runner, one for one
+(`_holding`, `_at_flag`, `_left_over`); "a player holding the stand" is said only if he alone is left. After the hold a short-handed fight is a numbers row like any other (R-1234).
+Stored as `stand_holds`: "told_by" points to the push on their flagger where one is told (OG v cope 9:40, https://tolkano.com/match/1792268603691382; NwAy v Men 1:42, https://tolkano.com/match/1790011069779555), else how long
+their runner was met (Men v OG 1:16, https://tolkano.com/match/1792260051043389). Check 49942216736: two fights new (push v True 4:26, NwAy v Men 20:54), none gone, 15 numbers rows' stored counts changed, no word.
+Known: "met" is the second their fight begins, not the second he brings the flag (Men v OG 1:18, the 8 Monk there with it from 1:30). Both new rows say "players split elsewhere" of a man at the stand or just leaving it.
+Three walk backs are none, read on the record and left as built: Men v Apes 5:12 and OG v cope 23:06 go to a split or a duel, hdm v One 18:56 to a back door and a pit; the split's reading has each only later.

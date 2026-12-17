@@ -142,7 +142,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 
 *Round 12, the order of what moves plays* (batch read 26, 15 December; one piece at a time, R-1070; items g, h and o below sit under it):
 - **On main, 16 December** (`r12-landing`; check 49936908483; ENGINE_NOTES 72 to 74): A2 below in its final form with M1, M2, N2, N4, S2 and the Mesmers' names. What follows on them is how they were reached.
-- **What is left of round 12, in order:** (1) N5 below; (2) two stored facts (batch read 32): when a runner was back, on the flag run's record (144 s under no play), and each player's fight by the step,
+- **What is left of round 12, in order:** (1) N5 below, done; (2) two stored facts (batch read 32): when a runner was back, on the flag run's record (144 s under no play), and each player's fight by the step,
   from which who left a fight can be counted; (3) the Lord push, item 7, which the price fit waits for; (4) the rest of fights, item 6; (5) round 11's leftovers below (c, d, f to o), with the owed rows p8-4, p8-7, p8-11;
   (6) Men v NwAy 10:14 (a kills stretch opens only on a death of a man counted there; count first) and the two wrong wordings of ENGINE_NOTES 73. One count: main's pushes on a flagger who defends at home (batch read 30).
 - **A2, the numbers mend** (`r12-numbers-second` 6bcbc27f; on main with the piece above): each told count carries its own reason, read over
@@ -164,7 +164,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   then starts 10:22 (owed, said at landing). Later, count first: a stretch from kills opens only on a death of a man counted there (R-557, R-552). Asked of him: whose is a team short only by its runner
   walking back from his cap. After N2, one count: main's pushes on a flagger who is defending at home.
   N2 is built (`r12-numbers-build` 70cdbfdc, with the Mesmers' names), and R-1230 was found built nowhere: of 18 new fights read, 10 are short only by a runner. N4 builds that rule and lands with it.
-- **N5, the runner who stays to hold the stand** (R-1233; batch read 33 section 4; after the landing, its own small piece): three of the 38 walk backs are a man holding the stand against their flag; he is set one for one against their runner, and their flag run's record says he was met and held. After the hold a short-handed fight is a numbers row like any other (R-1234).
+- **N5, the runner who stays to hold the stand** (R-1233; on main, 16 December, ENGINE_NOTES 75): three of the 38 walk backs are a man holding the stand against their flag; he is set one for one against their runner, and their flag run's record says he was met and held. After the hold a short-handed fight is a numbers row like any other (R-1234).
 - **S2, when one player turned for a split** (on main, 16 December): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the

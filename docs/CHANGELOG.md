@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-16 (Opus, the runner who holds the stand; R-1233, R-1234)
+- His yes; Development check 49942216736: 7,128 plays to 7,132, the two fights of R-1234 alone; the gate passes. `stand_holds` stored on every match (ENGINE_NOTES 75, METHODS, DEFINITIONS, PLAN 8).
+
 ## 2026-12-16 (Opus, round 12's reading: numbers, the runner and the turn for a split)
 - His yes; Development check 49930220759 on `r12-landing`: 7,220 plays to 7,128, every change put to its job (ENGINE_NOTES 72 to 74).
 - Numbers: each count from its own second and with its own reason, which is what is left when both teams' men away are set against each other (R-1228); a death's count told however short; an advantage that is only a runner away, or walking back from his cap, has no row (R-1230, R-1231).
