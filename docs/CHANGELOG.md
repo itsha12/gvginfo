@@ -7,7 +7,7 @@ the same way (`docs/archive/changelog-YYYY-MM.md`).
 
 ## 2026-12-16 (Opus, two stored facts; round 11's leftovers counted)
 - His yes; Development check 49954349732: 7,132 plays the same. When a runner was back with his team after his cap, and each player's fight every 2 s, are stored (ENGINE_NOTES 76); nothing reads them.
-- Counted, none built: "back with his team" by R-1094's measure (4 Classic rows break), two left behind (4 of 7 new plays wrong), a chase that ends (waits for his word on Crew v hook 3:46), and items c, i, j, k, m (PLAN 8).
+- Counted, none built: "back with his team" by R-1094's measure (4 Classic rows break), two left behind (4 of 7 new plays wrong), a chase that ends (his word: Crew v hook 3:46 is still the chase, R-1235), and items c, i, j, k, m (PLAN 8).
 
 ## 2026-12-16 (Opus, the runner who holds the stand; R-1233, R-1234)
 - His yes; Development check 49942216736: 7,128 plays to 7,132, the two fights of R-1234 alone; the gate passes. `stand_holds` stored on every match (ENGINE_NOTES 75, METHODS, DEFINITIONS, PLAN 8).

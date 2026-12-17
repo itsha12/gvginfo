@@ -473,7 +473,8 @@ energy, degen, execution; the last section says where every ruling no other page
   its back door; told from 11:54 as built, PLAN 8 round 12, item f). A group that went out to answer a
   split and follows it home stays the answer while the group it chases is in front of it, until that group is dead or
   back with its team; if it then stays on their ground and hits their NPCs or base, it is a split from that second
-  (R-1092, refining review key s1-20, s1-26; Crew v hook 3:00 to 5:08, the game of 19 September). "Named by what it is
+  (R-1092, refining review key s1-20, s1-26; Crew v hook 3:00 to 5:08, the game of 19 September). Still so once the
+  chased players are home or dead, for as long as those after them hit no NPC (R-1235; the same game, 3:46 to 4:18). "Named by what it is
   doing" decides answer against split only (R-1093).
 - A split's answer is who is fighting it, or giving ground in front of it while it follows them; a defender who walks
   off to another fight has left; enemy players near it but not turned to it are in reach, its danger and not its

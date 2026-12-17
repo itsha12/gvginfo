@@ -8,16 +8,14 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **Crew v hook, 3:46 to 4:18** (https://tolkano.com/match/1789843568188128): Crew's 8 Monk, Warrior and Monk 4 chased hook's split home; by 3:45 hook's split is home or dead, and the three are still around hook's back door. The Warrior and 8 Monk hit no NPC;
-  Monk 4 hits some from 4:06, from the stand. Is Crew a) a split, or b) still chasing? Recommended: a), the chase is over once hook's players are home, as Dz's five at hold v Dz 18:04 (https://tolkano.com/match/1791663966877101), which he calls a split. Asked 16 Dec.
-- (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
+- Nothing. (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-16; rulings to R-1234, SO THE NEXT RULING IS R-1235)
+## State (2026-12-16; rulings to R-1235, SO THE NEXT RULING IS R-1236)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
