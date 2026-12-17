@@ -380,6 +380,20 @@ def opening_plays(M, K):
     return out
 
 
+def _left_base(M, f):
+    """When a flag that was run left its team's base, and by which door: the first second one of its runners carries it past his own doors (out of the pit and
+    base and off both doorsteps, the places `pinned_plays` counts as home), and the last doorstep he carried it over (None where he was read on neither).
+    (None, None) where it never left."""
+    own, door = M.st.side.get(f["tm"]), None
+    for u in range(max(int(f["pick"]), 0), min(int(f["e"]), M.T) + 1):
+        c = next((a for a in f["ids"] if M.AL[a][u] and M.carrying(a, u)), None)
+        if c is None: continue
+        z, s = M.place_at(c, u)
+        if s != own or z not in ("pit", "base", "front door", "back door"): return u, door
+        if z in ("front door", "back door"): door = z
+    return None, None
+
+
 def flag_plays(M, K, pinned_at):
     FR, out, T, role = _flag_rows(M), [], M.T, M.m.roles
     runs = []                                                             # their runs: a flag dropped or returned and taken again at once is one run, the one that got further
@@ -413,12 +427,21 @@ def flag_plays(M, K, pinned_at):
         sent = "" if f.get("left_at") is None else ", sent for the flag left lying since " + (clock(f["left_at"]) if f["left_at"] > 0 else "before the gates opened")      # R-581
         return f"{M.m.tag[f['tm']]} {theirs} ({both(f, carried(f))}{sent}{', to the Obelisk flag stand' if f['other_stand'] else ''})"
     held_out = []                                                         # runs whose other team is held in its base as they are told: no decision of that team, but a run all the same
-    for f in sorted(runs, key=lambda f: f["s0"]):
+    # Such a run is read a second time, after every other play is told (`hold_` is then the hold it was told in): the hold can end while that run is still out, and
+    # the team that was held in then runs a flag of its own (hold v OG 4:17: held in to 4:40, OG's Mesmer takes the flag out at 5:09 and caps at 5:24). From the
+    # hold's end that is a decision like any other, and it was lost with the hold
+    untold = lambda g_: not any(rid_(g_) in (p["run_id"], p["answer_id"]) and p["t0"] < g_["e"] for p in out)      # no play tells it while it is out
+    todo = [(f, None) for f in sorted(runs, key=lambda f: f["s0"])]
+    for f, hold_ in todo:
         B, A = f["tm"], 3 - f["tm"]
         w0, w1 = f["s0"], min(f["e"], T)
         if w1 - w0 < 10: continue
-        if pinned_at(A, w0): held_out.append(f); continue
+        if hold_ is None and pinned_at(A, w0):
+            held_out.append(f); todo.append((f, next((a, b) for k, a, b in pinned(M) if k == A and a <= w0 <= b))); continue
         mine = [g for g in FR if g["tm"] == A]
+        if hold_ is not None:
+            w0 = hold_[1] + 4                                              # `pinned` is read every 4 s: the first reading after the hold, where `pinned_plays` ends it too
+            if w1 - w0 < 10 or pinned_at(A, w0): continue
         # Who set off first is read on the one clock of R-546, the second a runner turned for home (`off`, R-498), not the second the hall's rule tells his run (`s0`,
         # R-461): a runner who turned for home 11 s before theirs ran first, and theirs is the answer, though the hall's rule tells his run after theirs (his words on
         # hold v RACK 11:00, 2026-11-19: "How can hold have a decision point of whether to run or not when they already sent their earth ele 11s before? Wouldn't this
@@ -441,6 +464,11 @@ def flag_plays(M, K, pinned_at):
         # ours five minutes on (his mark on Men v Crew 5:52, Classic: Men's AoB Derv holds the flag until 11:36 and Crew's Water Ele sets off at 11:32: "crew does not run a flag")
         new = next((g for g in mine if not first(g) and g["e"] > w0 and go(g) <= min(w1, w0 + FLAG_JOB_MAX_S)), None)      # a run of ours already over (capped or lost) before theirs is told is no answer to it (R-546; fa52 section 2, the strict test)
         inhand = our_cap = capped = None; told = []
+        if hold_ is not None:
+            # only its own flag, told by nothing yet, that left the base after the hold was over; a flag of its own already out before theirs is another case
+            if earlier or new is None or not untold(new): continue
+            left = _left_base(M, new)[0]
+            if left is None or left < w0 or pinned_at(A, left): continue
         if earlier:
             # in hand means close to the flag stand (his mark, TFS v 옷옷옷옷 1:40), and waiting there. A team that holds the stand cannot cap its flag until the other team
             # caps (R-483), so its flag at the stand is in hand; a team that does not hold the stand can cap on arrival, so its flag is in hand only if it is still uncapped
@@ -513,7 +541,7 @@ def flag_plays(M, K, pinned_at):
         is_open = scen.startswith("The opening.")
         kw = dict(their=theirs, ours=ours, soh=bool(f["soh"] or (g and g["soh"])),
                   run_id=rid_(f), answer_id=rid_(new) if (new is not None and not inhand) else None,      # R-521: the run this play answers and the run it answers with, so that every run is told once on the page
-                  said=[said0, said1],
+                  said=[said0, said1], **({"after_hold": list(hold_)} if hold_ is not None else {}),
                   **({"opening": opening(M)["words"]} if is_open else {}))
         # the position the answer is chosen from and what followed it on the fixed 90 and 180 s record (R-294), both read at the second the decision arises: what the
         # similar cases match on and are judged by (cases.py). The play's own clock ends at a cap, theirs for a stay and ours for a run, so it cannot be compared across calls
@@ -550,7 +578,7 @@ def flag_plays(M, K, pinned_at):
         # (`their_waited_back`: their runner had waited back at his flag spawn since the gates, from that second, and did not set off; `their_pick`: when he took the
         # flag up; `cap_over`: our cap is our first flag of the match and goes in over theirs, in since that second: they capped first; `before_cap`: the play is
         # told from the second our next runner went back, before our own flag was in, and this is the second it then goes in, R-485)
-        if from_cap and kw["clock"]["our_off"] is not None and kw["clock"]["our_off"] < anc:      # as below: nobody answers before the second he is asked (R-460)
+        if hold_ is None and from_cap and kw["clock"]["our_off"] is not None and kw["clock"]["our_off"] < anc:      # as below: nobody answers before the second he is asked (R-460)
             raise ValueError(f"flag play of team {A} at {w0}: its runner set off at {kw['clock']['our_off']}, before the second the play is told from ({anc})")
         # the answer to a run is never before the run (R-460: a fault here stops the run; the mirror card of 2026-11-19 came back once)
         if not from_cap and kw["clock"]["our_off"] is not None and kw["clock"]["our_off"] < o_ and not (f["pregame"] and nxt_["pregame"]):      # (the two first flags, from the gates, are the opening's)
@@ -654,7 +682,10 @@ def flag_plays(M, K, pinned_at):
     # team that runs (his mark, Men v Apes 6:17: "Men runs flag on derv", Apes held in): once (R-521), so not where another play has told it already, and
     # not the first flag from the gates, which is the opening's (R-520). It carries no position, clock or record of what followed (`state`, `clock`, `after`):
     # it answers no run, so no reading of the flag answers takes it in
-    told_ids = {x_ for p in out for x_ in (p["run_id"], p["answer_id"]) if x_}
+    for p in out:                                                         # told from the end of a hold: judged as any flag play, but its clock is neither their set-off nor our own cap, the two clocks the readings of the flag answers know, so none of them takes it in
+        if p.get("after_hold"):
+            for k_ in ("state", "after", "followed", "before", "clock", "track"): p.pop(k_, None)
+    told_ids = {x_ for p in out if not p.get("after_hold") for x_ in (p["run_id"], p["answer_id"]) if x_}
     for f in held_out:
         if rid_(f) in told_ids or (f["pregame"] and f["s0"] <= OPEN_BY_S): continue
         told_ids.add(rid_(f))
@@ -663,6 +694,21 @@ def flag_plays(M, K, pinned_at):
         out.append(_play(M, "flag", "run", B, f["s0"], min(f["e"], T), [role[a] for a in dict.fromkeys(f["ids"])], "; ".join(said), "Get the flag in", {"the flag is capped": f["how"] == "captured"},
                          beside={"flag": f["how"], "form": f["form"], "off": int(f.get("off", f["s0"])), "end": int(f["e"])}, ruled=False, call="double run" if f["double"] else "single run",
                          soh=bool(f["soh"]), run_id=rid_(f), answer_id=None, said=said))
+    # ... and the flag a held team runs itself, the hold still on as it leaves the base (Book v hook 6:54: Dervish 2 out by the back door with seven of hook in
+    # Book's base, and caps). Told as a fact of the team that ran it: who, by which door, capped or not, and whose run was out with it. It has no job and no verdict
+    # (`met` None, no tests), and no position, clock or after: what a held team does is no decision of its own (R-621). Most of these runs are told already, as the
+    # run the other team answers; this is for those lost because the other team's flag was out first (R-521: once)
+    for f in sorted(runs, key=lambda f: f["s0"]):
+        B, A = f["tm"], 3 - f["tm"]
+        if min(f["e"], T) - f["s0"] < 10 or not pinned_at(B, f["s0"]) or not untold(f) or (f["pregame"] and f["s0"] <= OPEN_BY_S): continue
+        left, door = _left_base(M, f)
+        if left is None or not pinned_at(B, left): continue
+        beside_ = max((g for g in runs if g["tm"] == A and g["s0"] <= left < g["e"]), key=lambda g: g["s0"], default=None)      # the other team's flag, out at that second
+        said = [run_words(f) + f", out of its own base{f' by the {door}' if door else ''} while held in by {M.m.tag[A]}" + (", capped" if f["how"] == "captured" else ", not capped"),
+                f"{M.m.tag[A]}'s own flag is out with {carried(beside_)}" if beside_ is not None else f"{M.m.tag[A]} has no flag out"]
+        out.append(_play(M, "flag", "run", B, f["s0"], min(f["e"], T), [role[a] for a in dict.fromkeys(f["ids"])], "; ".join(said), "", {},
+                         beside={"flag": f["how"], "form": f["form"], "off": int(f.get("off", f["s0"])), "end": int(f["e"]), "left": int(left), "door": door, "their_run": beside_ and rid_(beside_)},
+                         ruled=False, met=None, held_in=True, call="double run" if f["double"] else "single run", soh=bool(f["soh"]), run_id=rid_(f), answer_id=None, said=said))
     return out
 
 
@@ -3108,7 +3154,7 @@ def summary(path):
     for verb in ("push flagger", "split", "flag"):
         print(f"  moments whose allocation holds a '{verb}' play:", sum(1 for x in R if any(a["play"] == verb for a in x.get("alloc", []))))
     def key(p):
-        if p["play"] == "flag" and p["side"] == "run": return f"{p['call']}, the other team held in its base"
+        if p["play"] == "flag" and p["side"] == "run": return f"{p['call']}, {'run by a team held in its base' if p.get('held_in') else 'the other team held in its base'}"
         if p["play"] == "flag": return f"they {p['their']}, we {p['ours']}"
         if p["play"] == "split": return f"{p['side']}: {p.get('answer') or p.get('call')}".split(" (")[0]
         if p["play"] == "numbers": return f"{p['side']} ({p['source']}): {p['job']}"
