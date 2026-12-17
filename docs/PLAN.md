@@ -141,7 +141,11 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
    the inputs to try, the price's parts by rule), each row's Usual and Faults joining after the fit (R-1171).
 
 *Round 12, the order of what moves plays* (batch read 26, 15 December; one piece at a time, R-1070; items g, h and o below sit under it):
-- **A2, the numbers mend, lands first** (`r12-numbers-second` 6bcbc27f; not landed as it stands): each told count carries its own reason, read over
+- **On main, 16 December** (`r12-landing`; check 49936908483; ENGINE_NOTES 72 to 74): A2 below in its final form with M1, M2, N2, N4, S2 and the Mesmers' names. What follows on them is how they were reached.
+- **What is left of round 12, in order:** (1) N5 below; (2) two stored facts (batch read 32): when a runner was back, on the flag run's record (144 s under no play), and each player's fight by the step,
+  from which who left a fight can be counted; (3) the Lord push, item 7, which the price fit waits for; (4) the rest of fights, item 6; (5) round 11's leftovers below (c, d, f to o), with the owed rows p8-4, p8-7, p8-11;
+  (6) Men v NwAy 10:14 (a kills stretch opens only on a death of a man counted there; count first) and the two wrong wordings of ENGINE_NOTES 73. One count: main's pushes on a flagger who defends at home (batch read 30).
+- **A2, the numbers mend** (`r12-numbers-second` 6bcbc27f; on main with the piece above): each told count carries its own reason, read over
   that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
   Batch read 27 (16 Dec): no part of it lands yet. Both teams' men away are set against each other and what is left over is the reason (R-1228); both teams' runners
   counted back is counted (notes, `r12-numbers-count-4.md`): a fight level then is the flag run's and no numbers row, the row he had marked correct included (R-1230). Anyone within 800 of his base spawn is read as a runner: a fault to mend first.
@@ -161,7 +165,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   walking back from his cap. After N2, one count: main's pushes on a flagger who is defending at home.
   N2 is built (`r12-numbers-build` 70cdbfdc, with the Mesmers' names), and R-1230 was found built nowhere: of 18 new fights read, 10 are short only by a runner. N4 builds that rule and lands with it.
 - **N5, the runner who stays to hold the stand** (R-1233; batch read 33 section 4; after the landing, its own small piece): three of the 38 walk backs are a man holding the stand against their flag; he is set one for one against their runner, and their flag run's record says he was met and held.
-- **S2, when one player turned for a split** (`r12-turn-second`): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
+- **S2, when one player turned for a split** (on main, 16 December): from the second he leaves his team's fight for it; a team's turn (R-508) is untouched.
 - **Collapse or join, by its aim (R-1222).** "Who turned first" goes (`jobs.split_plays`, the change rows; ENGINE_NOTES 13). Step 1, before any build: every
   collapse and join he has marked, with the numbers sent, defenders already there, the way taken, and whether they go at the split to kill or catch it or stand with the
   NPCs to hold the pit (R-1224: that is what tells them apart). The count is done (16 Dec; notes `r12-collapse-aim.md`): no measure alone tells his marks apart, but what was given up at the main team and whether the way
@@ -181,7 +185,7 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **Stored facts: on main, moving no play** (16 December, his yes; Development check 49828507058; ENGINE_NOTES 65 to 70): damage prevented; interrupts, cleans, reses; spikes,
   damage, healing, energy; the Lord damage and kill on each play; the added splits' ways (item b); a flag in hand (item a). Nothing reads them (R-496). Lord damage in the 30 s after a play
   is kept apart and never added; the team's turn is the clock (R-508; answers item n). The facts of a Lord push are a function nothing calls until the push is found (item 7).
-- **The Mesmers' names:** the naming looks for "Dash" and the record says "Dash PvP", so two Mesmers are swapped in 10 of the 82 games; the mend renames 45 players
+- **The Mesmers' names (on main, 16 December):** the naming looks for "Dash" and the record says "Dash PvP", so two Mesmers are swapped in 10 of the 82 games; the mend renames 45 players
   in 30 games and goes with the next piece that moves plays.
 - **The price fit's preparation** runs beside it and moves no play (`r13-fit-build` bf7cb4f6; the read's section 7): a plain error is mended even where the score is only
   "no better", both fits scored on the same readings, those before the result.

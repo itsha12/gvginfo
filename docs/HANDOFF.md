@@ -22,17 +22,19 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: green over 1,009 matches, 60,937 plays.
   No Train batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%,
   flag 34.3%, numbers 34.1%.
-- **Four Classic rows are owed**, his set 7 marks (p8-4, 6, 7, 11; round 12's split work); the gate passes.
+- **Four Classic rows are owed:** p8-4, 7, 11 (round 12's split work) and f1-c19f-22 (Men v NwAy 10:14, told 8 s late); the gate passes.
   A branch merges main before its next Development check, or those four show as failures.
 - **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.
-- **Round 12** (R-1214; PLAN 8 has the order and batch reads 28 to 30). Done on branches, stored facts: M1 `r12-flagger-second` 15a18114, M2 `r12-turn-second` a7166ee0. N2, the runner
-  test, is built (`r12-numbers-build` 70cdbfdc) and never lands alone: N4, R-1230's rule, goes with it (`r12-build-briefs-9.md`; building, `r12-numbers-flagrun`). Not built this round: the push on the flagger, the collapse or join word. Not started: the Lord push, the rest of fights
-  (R-1212, R-1213), `r12-from-r11.md`. Lands in one piece on his yes.
+- **Round 12's numbers and split piece is on main** (his yes, 16 Dec; `r12-landing` 8abc429d merged as 9900e798; ENGINE_NOTES 72 to 74): 7,220 plays to 7,128; runners
+  counted back (R-1230, R-1231), a count's own second and reason (R-1228), when a player turned for a split, the Mesmers' names. Check on main 49936908483: the same plays as
+  the branch's, the gate passes. `r13-cut-test` (a tool) is on main too. The prepared data has to be built again (`cache.py warm`).
+- **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the runner who holds the stand (N5, R-1233), two stored facts, the Lord push, the rest of fights
+  (R-1212, R-1213), round 11's leftovers. Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
+- **Standing chats:** the eight are up (16 Dec; WORKFLOW, "The standing chats"), named "Opus builder 1" to "4", "Sonnet counts", "Fable analysis", "Fable builder", "Fable discussion".
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
-- **Round 12's merged piece lands on his yes of 16 Dec:** `r12-landing` 8abc429d, check 49930220759 (the two allowed rows only), with the key, owed list and document texts of `r12-landing.md` section 4. The new co-ordinator does it: `coord-handover-28.md` (the standing chats, the landing, what is left of round 12). Then Job N5 (R-1233, `batch-read-33.md`).
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
