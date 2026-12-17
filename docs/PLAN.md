@@ -143,8 +143,8 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 *Round 12, the order of what moves plays* (batch read 26, 15 December; one piece at a time, R-1070; items g, h and o below sit under it):
 - **On main, 16 December** (`r12-landing`; check 49936908483; ENGINE_NOTES 72 to 74): A2 below in its final form with M1, M2, N2, N4, S2 and the Mesmers' names. What follows on them is how they were reached.
 - **What is left of round 12, in order:** (1) N5 below, done; (2) two stored facts, done (16 Dec, ENGINE_NOTES 76): when a runner was back, and each player's fight by the step,
-  from which who left a fight can be counted (a Sonnet job, no run); (3) the Lord push, item 7, which the price fit waits for; (4) the rest of fights, item 6; (5) round 11's leftovers below (d, h, l, n, o and what the 16 December counts left of the rest), with the owed rows p8-7, p8-11;
-  (6) Men v NwAy 10:14 (a kills stretch opens only on a death of a man counted there; count first) and the two wrong wordings of ENGINE_NOTES 73. One count: main's pushes on a flagger who defends at home (batch read 30).
+  from which who left a fight can be counted (a Sonnet job, no run); (3) the Lord push, item 7, which the price fit waits for; (4) the rest of fights, item 6; (5) round 11's leftovers below (d, h, n, o and what the 16 December counts left of the rest; c, k and l are done, 17 Dec, ENGINE_NOTES 77, 78), with the owed rows p8-7, p8-11;
+  (6) with (4), since they are how a fight's count opens and gives its reason: Men v NwAy 10:14 and the wrong wordings of ENGINE_NOTES 73 and 75, each tried alone on 16 Dec and dropped (notes `r12-numbers-faults.md`, read first: a kills stretch opened only by a counted man's death runs rows together, hold v RACK 0:20; a man dead for one reading gives his reason to the whole count, Men v Crew 5:58; a stored hold of 3 s is called a stay, NwAy v Men 0:12). The count of batch read 30 is in: 1 of 229 pushes is on a flagger who defends at home, dropped.
 - **A2, the numbers mend** (`r12-numbers-second` 6bcbc27f; on main with the piece above): each told count carries its own reason, read over
   that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
   Batch read 27 (16 Dec): no part of it lands yet. Both teams' men away are set against each other and what is left over is the reason (R-1228); both teams' runners
@@ -190,13 +190,17 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 - **The price fit's preparation** runs beside it and moves no play (`r13-fit-build` bf7cb4f6; the read's section 7): a plain error is mended even where the score is only
   "no better", both fits scored on the same readings, those before the result.
 
+*From 17 December (ENGINE_NOTES 77, 78):* on main: a flag run told while the other team is held in, items c, k (the stored late double) and l. Left: a wrong stand-off record told by no play (hold v hook 8:32); 19 of 884 captured flags with no run told to their cap
+(`r12-run-held-in.md`), three of them a held-in team's own run; **item d, counted:** 38 flags lay twice or more before they were run in, 12 told as one run, 25 by their last stretch alone (`r12-res-runs.md`); no build: a flag brought part way to the front door with no serious attempt to cap is no run
+(R-505), which the count did not ask; cope's Warrior, cope v hold 8:06, reads the same (Claude's reading).
+
 *Counted on 16 December, before any build* (notes `r12-split-back.md`, `r12-leftover-counts.md`; the items below stand corrected by this):
 - **g, when a split player is back (R-502's clause): stays as it is.** R-1094's measure in its place breaks four Classic rows and his examples at HC v Team 13:20 and Men v hold 10:40, and does not give his two at RJT v RACK 12:26.
 - **f, ohno v One: stays told from 11:54.** Keeping two players left behind as a split gets it right and adds four wrong plays of seven (Book v hook 13:06, https://tolkano.com/match/1793213287633406; NwAy v SKT 23:44, https://tolkano.com/match/1789675588805767).
 - **p8-4, hold v Dz 18:04: closed** (R-1236): still the chase, and not critical. No further work on telling a chase from a split.
-- **Spirits are counted as enemy NPCs** (found by him, R-1236): `Moments.npc_hits` takes a hit on a Ritualist's spirit for a hit on an NPC: 10,082 of 59,067 hits, in 51 of the 82 games. It feeds whether a lone player is splitting
+- **Spirits are counted as enemy NPCs: mended, on main 17 December (ENGINE_NOTES 77).** As found by him (R-1236): `Moments.npc_hits` takes a hit on a Ritualist's spirit for a hit on an NPC: 10,082 of 59,067 hits, in 51 of the 82 games. It feeds whether a lone player is splitting
   (R-381, "only when he hits NPCs or trades damage with a defender"), whether a player left alone on a split is busy, stand-offs, and "NPC damage in progress". To mend at its root: the hits are on the team's own NPCs only; a hit on a defender's
-  spirit is not one. How many plays move is not counted.
+  spirit is not one. 22 base res plays moved.
 - **p8-11** stays owed: its root is leaving their ground, and R-1134's half breaks nine more Classic rows.
 - **c:** the story already tells the new door; only a decision moment's `way` in `moments.py` reads the old one (59 of 987 runs differ front for back). **j:** seven lone stays in 82 games: dropped. **i:** nothing wrong in the 82; the two known are outside them.
   **k:** 8 doubles name one man twice, all at 0:00, and `r1078` is still late at Men v Crew 11:32. **m:** 44 split plays name a door nobody stands at in their seconds: the door they came in by, kept on purpose (the

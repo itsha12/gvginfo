@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-17 (Opus, round 12's last small pieces before the Lord push and fights)
+- His yes; Development check 49974879282 on `r12-small`: 7,132 plays to 7,147, 26 changed, none gone, no marked row moved (ENGINE_NOTES 77, 78).
+- Spirits are no NPCs (R-1236); a flag run is told while the other team is held in (14 plays); a base res near where he fell is not a res where he fell; the stored late double and a told run's door agree with the plays.
+- Tried once and dropped, each for wrong fights beside its own: Men v NwAy 10:14's start, "kills" said or lost, "players split elsewhere" of a man at the stand. They go with the rest of fights (PLAN 8).
+
 ## 2026-12-16 (Opus, two stored facts; round 11's leftovers counted)
 - His yes; Development check 49954349732: 7,132 plays the same. When a runner was back with his team after his cap, and each player's fight every 2 s, are stored (ENGINE_NOTES 76); nothing reads them.
 - Counted, none built: "back with his team" by R-1094's measure (4 Classic rows break), two left behind (4 of 7 new plays wrong), a chase that ends (his word: Crew v hook 3:46 is still the chase, R-1235), and items c, i, j, k, m (PLAN 8).

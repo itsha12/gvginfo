@@ -81,6 +81,8 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 74. When a comer to a split turned, and what he left (round 12, S2, M2; R-1199; `jobs.left_team`, `jobs.set_out`)
 - 75. The runner who stays to hold the stand (round 12, N5; R-1233, R-1234; `Moments.stand_holds`, `moments.py`)
 - 76. When a runner was back, and each player's fight by the step (round 12, F1; R-1231, R-1233, R-519; `moments.py`): stored, read by nothing
+- 77. Spirits are no NPCs, the stored late double, a told run's door (round 12, F2; R-1236; `integrity.hall_npc`, `decisions.r1078`, `Moments.shape`)
+- 78. A flag run while the other team is held in (round 12, R1; R-621, R-521; `jobs.flag_plays`); a base res is not a res where he fell (round 12, L4; `fell_rose`)
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3906,3 +3908,21 @@ split, on a defence, died, match over; or `stand_hold` for one who stayed to hol
 `engaged_in` and `visits`, asked of each fight apart. Who left a fight is the end of his stretch while both teams' stretches in it go on; his deaths are in `series`. 185 KB over the 82 games.
 `_after_caps` still works its own out: reading this instead would move 14 of 830 walks. Read by nothing (R-496). Development check 49954349732: no play changed. Read on positions: ten walks (9 right, 1 either way), ten leavers (10 right).
 Example: hook v hold 0:38 (https://tolkano.com/match/1793562839928070), hold's Air Ele walks back 0:44 to 0:56.
+
+### 77. Spirits are no NPCs, the stored late double, a told run's door (round 12, job F2; R-1236, R-460, R-504, R-1078)
+**Spirits.** The record gives a spirit a kind, and the readers asked only whether an agent has one. One test now, `integrity.hall_npc`: the five kinds of `HALL_NPCS` by name are NPCs; a spirit, a player and an agent with no kind are not;
+any other kind is an error (none in the 1,006 stored replays). Asked by `Moments.npc_hits` (R-381's lone splitter, stand-offs, ground gained elsewhere), `execution` (damage on their NPCs, healing on ours, the split's targets, NPCs on a split's
+players), `jobs._dmg_on` (NPCs on a player at a base res), `episodes`, `phases`. hold v Dz 18:51 (https://tolkano.com/match/1791663966877101): Dz's Hammer and Dervish hit the Ritualist's Bloodsong, no NPC. On the 82: 22 base res plays' NPC count and
+damage fall, all read right; no call changes; no input of the price reads it. The usual of the two NPC measures, in files built before, holds the spirits until rebuilt.
+Known: the stand-off test asks only for quiet between its two groups, so hold v hook 8:32 (https://tolkano.com/match/1793562839928070) is now a wrong stand-off record (hook's two are fighting hold's main group); no play is told from it.
+**Late double.** `decisions.r1078` asks the plays' own reading, so a flag handed on to the capper of the one before is his half run, a single: 8 of 638 stored runs, Men v Crew 11:32's among them. Not touched: the decision record's own "double run" entry (`by_form`) still stands for some.
+**Door.** A told run's door on a moment is `ways.run_door`, as in the story, no longer the first door he is near: 272 moment records, fifteen read at random, all right; no play moves.
+
+### 78. A flag run while the other team is held in, and a base res near where he fell (round 12, jobs R1 and L4; R-621, R-521, R-520; `jobs.py`)
+**The run.** A team held in its base has no flag decision (R-621), and skipping it lost the other team's run as well. The run is now told once, from the side that runs: `play` flag, `side` "run" ("Men single run (AoB Derv); Apes is held in its own base
+or pit", Men v Apes 5:45, https://tolkano.com/match/1793999153370610, his row of 6:17), not where another play tells it and never the first flag from the gates. It has no `state`, `clock` or `after`, so by the code no reader of the flag answers takes it in. Its job, "Get the flag in", is a
+draft. 14 new plays on the 82, the named runner the carrier in each. "Held in" is true at the second it is told, not all the run. Men v HC 15:58 (https://tolkano.com/match/1793648539626586) is the second leg of one carry: the flag lay 7 s, which the run record holds as two runs.
+Captured flags told by no play that ends at their cap: 28 of 884, now 19: 12 overlap another told run of the same team; 3 are the held-in team's own run (Book v hook 6:54, hold v OG 4:42, 옷옷옷옷 v cope 5:51). Not yet looked at in a match report.
+**Resed where he fell.** `fell_rose` refuses a player whose last return was the base res (`base_res_up`), however near it stands him up; the exception for RJT v RACK 12:28 is gone. Two of the ten players it named were wrong: RJT v RACK 12:12
+(https://tolkano.com/match/1793779842649488), Men v hold 20:06 (https://tolkano.com/match/1793564937212998). Tried and taken off: also reading his rising only once he has lain dead, which finds one more real res (옷옷옷옷 v RACK 14:47) but then tells him leaving a split he was never on (15:20).
+Combined check of 77 and 78, 49974879282: 7,132 plays to 7,147, 26 changed, none gone, no marked row moved.

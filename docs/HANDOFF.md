@@ -15,7 +15,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-16; rulings to R-1236, SO THE NEXT RULING IS R-1237)
+## State (2026-12-17; rulings to R-1236, SO THE NEXT RULING IS R-1237)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -24,19 +24,16 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   flag 34.3%, numbers 34.1%.
 - **Three Classic rows are owed:** p8-7, 11 (round 12's split work) and f1-c19f-22 (Men v NwAy 10:14, told 8 s late); the gate passes.
   A branch merges main before its next Development check, or those three show as failures.
-- **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
-  verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
-- **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.
-- **Round 12's numbers and split piece is on main** (his yes, 16 Dec; `r12-landing` 8abc429d merged as 9900e798; ENGINE_NOTES 72 to 74): 7,220 plays to 7,128; runners
-  counted back (R-1230, R-1231), a count's own second and reason (R-1228), when a player turned for a split, the Mesmers' names. Check on main 49936908483: the same plays as
-  the branch's, the gate passes. `r13-cut-test` (a tool) is on main too. The prepared data has to be built again (`cache.py warm`).
+- **On main from round 12, each on his yes of 16 Dec** (ENGINE_NOTES 39, 65 to 74): the archer mend (R-1226), the stored facts nothing reads, the numbers and split piece (R-1228, R-1230, R-1231),
+  `r13-cut-test` (a tool). The prepared data has to be built again (`cache.py warm`).
 - **The runner who holds the stand is on main** (N5; his yes, 16 Dec; R-1233, R-1234; ENGINE_NOTES 75; check on main 49947200959).
 - **Two more stored facts are on main** (his yes, 16 Dec; ENGINE_NOTES 76; check 49954349732: no play moved): when a runner was back, and each player's fight every 2 s.
 - **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the Lord push, the rest of fights
-  (R-1212, R-1213), round 11's leftovers (counted 16 Dec, none ready to build). Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
+  (R-1212, R-1213), what is left of round 11's leftovers (PLAN 8). Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
 - **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are off Remote Control and are cleared before every new job; only he clears the Fable ones.
-- **Running (16 Dec, night; none on main):** the last small pieces, briefs in `r12-build-briefs-11.md`: `r12-spirits` (Opus Builder 1), `r12-numbers-faults` (3), `r12-res-runs` (2), `r12-run-held-in` (4). Then one merged piece, one Development check, his yes.
-  His wish: only the fights and the Lord push left for Friday's reset.
+- **The last small pieces are on main** (his yes, 17 Dec; ENGINE_NOTES 77, 78; check 49974879282: 15 plays new, 26 changed): spirits are no NPCs, a run told while the other team is held in, a base res near where he fell.
+  The three small numbers faults were tried and dropped; they go with the rest of fights (PLAN 8, (6)).
+- **Running:** nothing; the five working chats are cleared. **Next, after Friday 18 December, 5 a.m. Eastern:** the Lord push (R-1212), then the rest of fights (R-1213).
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
