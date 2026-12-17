@@ -1842,7 +1842,7 @@ def split_plays(M, K, runs=None):
             return ("; numbers along the way: " + ", ".join(f"{k_} v {n_} from {int(a_) // 60}:{int(a_) % 60:02d}" for k_, n_, a_ in L)) if len(L) > 1 else ""
         along_m = {}                                      # step 2 D (batch read 11b): a fight whose changes are read tells the membership's numbers, one count with its change rows
         along = lambda p0: along_m[p0] if p0 in along_m else along_txt([(k_, n_, a_) for (k_, n_), a_, b_ in parts_of[p0]])
-        prevD, way = set(), x["way"]
+        prevD, untold, way = set(), set(), x["way"]
         DOOR_OF = {"front door": "front door", "front footies": "front door", "back door": "back door", "back footies": "back door"}
         # The split family, stage 1 (R-558): what the answer to a split is read from and judged by, kept on every play of the split (`split`) and changing none of
         # them (as `_numbers_at` for a numbers play). The clock is the second the split is told (R-562: when its players are committed and the other team has to
@@ -1975,7 +1975,7 @@ def split_plays(M, K, runs=None):
             # a collapse (R-429, R-441): players come to it, the defence becomes at least one more than the split, and they go back
             # ... a comer is one whose counted stay begins at this stretch: not one already counted, nor one who followed the split out and came back with it, who is its
             # answer still (`already`, R-1092)
-            new = [b for b in Dp if b not in prevD and not already(b, idx)]
+            new = [b for b in Dp if b not in prevD and (b in untold or not already(b, idx))]
             # ... but one home for the flag (R-1202), up from the base res or home already when he turned joins the defence (`comes_as`) and never bears the name. The
             # count is the whole defence, those who join with it (R-441, "the defending team becomes at least one more than the split"; R-1202, "he is counted with
             # them"; his mark w1p1-149f-9, right: Men v Apes 1:52, four on three, the Dervish home already)
@@ -2035,13 +2035,12 @@ def split_plays(M, K, runs=None):
                 #   away      a joiner who is not on the split's ground is not named: a split player not on the enemy's ground nor standing (FIGHT_CLOSE)
                 #             with a team mate of the split who is; a defender not on his own side's ground nor within reach of a split player (hook v hold
                 #             19:18, hold's Prot at hook's front door; Apes v hold 1:42, Apes' two on their own back footmen)
-                def fell_rose(z, a1_):                    # resurrected where he fell, rising in the SPLIT_GAP_S before a1_; his death may be long before (hold v OG 7:50: OG's Ritualist dead from 6:18, resed where he lay at 7:46). Up at the base res is not that, however near it stands him up (`base_res_up`; Men v hold 20:06, hold's Mesmer)
+                def fell_rose(z, a1_):                    # resurrected where he fell, rising in the SPLIT_GAP_S before a1_; his death may be long before (hold v OG 7:50: OG's Ritualist dead from 6:18, resed where he lay at 7:46)
                     for td in st.death_times.get(z, []):
                         if not td <= a1_: continue
                         u0 = max(int(td) - 1, 0)
-                        down = next((u for u in range(int(td), min(int(a1_), T) + 1) if not M.AL[z][u]), None)      # (his samples can show him alive for a second or two after the death: RJT v RACK 11:51, the AoB Derv)
-                        r = next((u for u in range(down, min(int(a1_), T) + 1) if M.AL[z][u] and M.P[z][u]), None) if down is not None else None
-                        if r is not None and a1_ - SPLIT_GAP_S <= r and M.P[z][u0] and d(M.P[z][u0], M.P[z][r]) < FIGHT_LINK and base_res_up(M, z, r) is None: return True
+                        r = next((u for u in range(int(td) + 1, min(int(a1_), T) + 1) if M.AL[z][u] and M.P[z][u]), None)
+                        if r is not None and a1_ - SPLIT_GAP_S <= r and M.P[z][u0] and d(M.P[z][u0], M.P[z][r]) < FIGHT_LINK: return True
                     return False
                 def back_from(z, sd, j):                  # he was on this side of the fight in an earlier part and is back in part j: the reason, or None
                     i = next((i for i in range(j - 2, -1, -1) if z in memb[i][sd]), None)
@@ -2302,7 +2301,9 @@ def split_plays(M, K, runs=None):
             M._split_fights.append(dict(tm=tm, id=srec["id"], t_in=int(x["t_in"]), p0=int(p0), p1=int(p1), name=base, times=times, Ss=Ss, mates=mates, S=Sn, D=Dn, parts=rec_parts, fc_names=fc_names, waits=waits, Ds=Ds,
                                         call="full collapse" if full else "collapse" if collapse else "defended" if n else "nobody", came=came if collapse else [],
                                         turns={b: turn_of_add(b, p0, s0_) if full else left_team(M, b, p0, s0_, turn_of_add(b, p0, s0_), Dp) for b in (Dn if full else as_ if plus_one else ())}, **{"as": as_ if plus_one else {}}))
-            if tn is None: prevD = set(Dp) | (set(rec_parts[1][-1][1]) if rec_parts else set())      # those told as defending in it or at its end
+            if tn is None:                                 # those told as defending in it or at its end; not one up from the base res whose coming its changes passed over as a res where he fell (`untold`; RJT v RACK 12:12 and 12:28, the AoB Derv): the next stretch tells it
+                untold = {z for c in rec_parts[2] for (sd, z), r_ in c["why"].items() if sd == 1 and r_ == "res" and base_res_up(M, z, int(c["a1"])) is not None} - set(Dp) if rec_parts else set()
+                prevD = set(Dp) | (set(rec_parts[1][-1][1]) - untold if rec_parts else set())
             if len(out) > mark and first_pi is None: first_pi = pi
             for q_ in out[mark:]:
                 q_["split"] = srec
