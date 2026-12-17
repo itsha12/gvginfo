@@ -183,6 +183,13 @@ runs and keeps the documents. A kind of build that keeps failing Fable's review 
     Control; so it starts them all, at the desktop, and turns Remote Control off on the ones he does not talk to. Where a chat cannot be
     cleared he types `/clear`, or a fresh chat is opened (the same cost). A cleared chat knows nothing: its next brief is written as for
     a new one. Before a clear: hand-in written, work pushed, nothing running.
+  - ***Always, high priority* (his word, 16 December):** the five working chats (4 Opus builders, Sonnet counts) are off Remote Control, and the
+    coordinator clears each one as soon as its job is read and before any new job goes in. Before every job sent: read that chat's size
+    (`get_usage`); a chat is kept uncleared only if the job needs what it holds, and he is told which and why. If a clear is refused, he
+    is told before the job is sent, not after.
+  - The three Fable chats stay on Remote Control so that he can watch them; only he can clear them. Before work goes to a Fable chat that
+    holds an earlier job, the coordinator asks him to type `/clear` there and waits for it. The coordinator reads its own size each
+    batch and tells him when to compact it, with the line to paste, before 200k tokens where it can. If this does not work well, he goes back to the old way.
   - A turn begun by Remote Control or by another session's report cannot start a session. A Fable chat is switched to Fable before its brief.
 
 ## Tokens and time (his word, 1 December)

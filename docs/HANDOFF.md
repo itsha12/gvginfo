@@ -34,7 +34,9 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Two more stored facts are on main** (his yes, 16 Dec; ENGINE_NOTES 76; check 49954349732: no play moved): when a runner was back, and each player's fight every 2 s.
 - **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the Lord push, the rest of fights
   (R-1212, R-1213), round 11's leftovers (counted 16 Dec, none ready to build). Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
-- **Standing chats:** the eight are up (16 Dec; WORKFLOW, "The standing chats"), named "Opus builder 1" to "4", "Sonnet counts", "Fable analysis", "Fable builder", "Fable discussion".
+- **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are off Remote Control and are cleared before every new job; only he clears the Fable ones.
+- **Running (16 Dec, night; none on main):** the last small pieces, briefs in `r12-build-briefs-11.md`: `r12-spirits` (Opus Builder 1), `r12-numbers-faults` (3), `r12-res-runs` (2), `r12-run-held-in` (4). Then one merged piece, one Development check, his yes.
+  His wish: only the fights and the Lord push left for Friday's reset.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
