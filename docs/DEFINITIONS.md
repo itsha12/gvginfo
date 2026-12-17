@@ -407,6 +407,8 @@ energy, degen, execution; the last section says where every ruling no other page
   pit archers are the archers his hall labels place in the pit, each told by his own number in the hall (R-1226), and on
   Isle of Solitude the archer by the bridge; a coming boost is timed from the stand's capture,
   never from another trigger of the same moment; a double run is the pair of runs, the second flag included.
+- A held-in team's own flag run is told as a fact (who, by which door, capped or not), with no job and no verdict (R-621); a run that leaves the
+  base once the hold is over is an ordinary flag play, judged from the hold's end (ENGINE_NOTES 79).
 - Held in its base (pinned): a break-out meets the job only if no player and no pit NPC was lost before it (R-478).
   It is no decision family: "the only thing they can do is to try to kill and keep up NPCs"; what a team already
   losing does there that gains or loses win points is read as execution, with the execution measurements (R-619,

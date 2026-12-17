@@ -5,6 +5,9 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-17 (Opus, the missing flag runs of a held-in team)
+- His yes; Development check 50121523839: 7,147 plays the same, 5 new (ENGINE_NOTES 79). A held-in team's own run out of its base is told as a fact with no verdict (four); a run begun as a hold ends is an ordinary flag play (one).
+
 ## 2026-12-17 (Opus, the plan cut; batch reads 34 and 35)
 - His yes. PLAN.md rewritten short: what is left in order (8), closed for good (7), known misses left as they are (9); section and item numbers kept; the old sections 1 to 11 word for word in `docs/archive/plan-cut-2026-12.md`, part 2.
 - Dropped: the three small numbers faults, the player-down play beside a told split, hdm v Men's split end, one stored stand-off. Struck: Men v NwAy's two groups to 13:53, which is right. To mend: three missing flag runs of a held-in team.

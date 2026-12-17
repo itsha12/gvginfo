@@ -38,7 +38,7 @@ Rounds 1 to 11 are done. Round 12's pieces on main, each with its section in `do
 parts, stored (65 to 67); Lord damage and the facts of a Lord push, stored (68); a flag in hand (69); the added splits' ways (70); the price
 fit's switch, off (71); the numbers piece, with the flagger by the second and when a player turned for a split (72 to 74); the runner who
 holds the stand (75); when a runner was back and each player's fight every 2 s (76); spirits, the flag run while the other team is held in,
-and the base res (77, 78).
+and the base res (77, 78); a held-in team's own flag run (79).
 
 ## 6. In the background: new matches
 Fetching changes no figure; only a Train batch with "add batch" = yes takes a match in (R-901). "Fetch replays" runs on GitHub, up to 500 a
@@ -60,11 +60,6 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
 ## 8. What is left, in order
 
 ### Round 12, what decides games
-**First, the missing flag runs** (his yes, 17 December; batch read 35). A team held in its base that runs its own flag out is told as a fact,
-with no job and no verdict (R-621): Book v hook 7:00, https://tolkano.com/match/1793213287633406. A run whose hold has ended before the flag
-leaves the base is an ordinary flag play: hold v OG 4:46, https://tolkano.com/match/1790539544338512. 옷옷옷옷 v cope 5:51
-(https://tolkano.com/match/1791749447499169) is one or the other. It only adds plays.
-
 7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181; contents settled). The price fit waits for it. It replaces the last
    minutes' view and the 50 Lord lines in 31 games.
    - *Found loosely* (moves plays): a game still open late where a team sends players to stay in the other base; a late kill by a team
@@ -88,9 +83,6 @@ leaves the base is an ordinary flag play: hold v OG 4:46, https://tolkano.com/ma
   read, then the rest. In his words, never by a script; the review key only.
 - *Three plays he marked right that are now told with different players,* each read once on the record and he is told: Men v Apes 1:52 and
   8:02 (https://tolkano.com/match/1793999153370610), cope v Team 3:22 (https://tolkano.com/match/1792702041667874).
-- *One look, no build:* how a run is paired with the run that answers it, at NwAy v Men 8:15 to 8:59
-  (https://tolkano.com/match/1789804082744405, Men's Ritualist told by no play) and the eight flags told with a wrong cap or an early end.
-  Mended only if one root mends all nine and moves no other flag play.
 
 8. **The price fit's last preparation** (one Opus job; ENGINE_NOTES 71; `r13-cut-test.md`, `batch-read-31.md`, `-32.md`), behind
    `FIT_BUILD`: no input may see the future. The res and `no_res_dead_diff` by what is seen by then and R-1232's table; the pit from the
@@ -118,7 +110,7 @@ With them: each row's usual and faults join (R-1171), and a team's second split 
     - a flag in hand and double runs: were they the right decision (R-1207);
     - pushes and splits by what the other team does about them (R-1218).
     **With R-1218's, one more try each; if it fails, what main tells stays for good. What each means is settled: nothing more is asked of him.**
-    - *A push on the flagger told as a split,* the one that has to be right (R-1219). From R-1227 (who waits for the flagger, who runs for the
+    - *A push on the flagger told as a split,* the one that has to be right (R-1219); the test is his 31 marks (R-1219 to R-1221). From R-1227 (who waits for the flagger, who runs for the
       pit) and what each visit did first. Must keep Men v hold 17:01 a split (https://tolkano.com/match/1793564937212998); p8-7 goes with it.
     - *Collapse or join* (R-1222, R-1224, R-1225, R-1227, R-1229): what was given up, one more than the split, the way that cuts it off. First the
       table of who left a fight, from each player's stored fight. With it RJT v RACK 4:56, a collapse told with nobody named.
@@ -140,7 +132,9 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
   the reverse (hdm v hook 9:44, https://tolkano.com/match/1791318826736662). A runner who stayed at the stand is told as split elsewhere
   (push v True 4:26, https://tolkano.com/match/1791877090887527). If fights' stored facts make the reason free, it is taken; no job is cut for it.
 - hdm v Men (https://tolkano.com/match/1792268622438647): hdm's split ends at 11:14, about 11:35 for him.
-- cope v hold 8:34 to 18:43 (https://tolkano.com/match/1792529820170126): a flag capped ten minutes after its pickup is told by no play.
+- A flag put down and taken up again: only the leg to the put-down is told, not the leg that caps. cope v hold 5:50 (https://tolkano.com/match/1792529820170126),
+  Dz v Team 5:15, hdm v HC 5:43, hdm v Men 12:01. NwAy v Men 8:15 to 8:59 (https://tolkano.com/match/1789804082744405), Men's Ritualist, is told by no
+  play: NwAy's flag put down at 7:48 is stored as out until its return at 10:41. Mending either can move flag plays he has marked (ENGINE_NOTES 79).
 - hold v hook 8:32 (https://tolkano.com/match/1793562839928070): a wrong stand-off stored, told by no play. Stand-offs are checked on a
   sample before anything reads them (R-707).
 - A few seconds of a few players told as a split inside a push on a flagger: HC v cope 1:40 (https://tolkano.com/match/1793739866203515) and

@@ -28,13 +28,13 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   `r13-cut-test` (a tool). The prepared data has to be built again (`cache.py warm`).
 - **The runner who holds the stand is on main** (N5; his yes, 16 Dec; R-1233, R-1234; ENGINE_NOTES 75; check on main 49947200959).
 - **Two more stored facts are on main** (his yes, 16 Dec; ENGINE_NOTES 76; check 49954349732: no play moved): when a runner was back, and each player's fight every 2 s.
-- **Left of round 12** (PLAN 8, in order): the missing flag runs, the Lord push (R-1212), the rest of fights (R-1213); beside them the guards on
-  the 245 plays, the three plays read once, one look at how a run is paired. After the price fit, one try each: the push on the flagger, collapse or join.
+- **Left of round 12** (PLAN 8, in order): the Lord push (R-1212), the rest of fights (R-1213); beside them the guards on
+  the 245 plays, the three plays read once. After the price fit, one try each: the push on the flagger, collapse or join.
 - **The plan was cut on 17 December** on his yes (batch reads 34, 35): what is dropped is in PLAN 7, the misses left on purpose in PLAN 9, the old text in the archive.
 - **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are off Remote Control and are cleared before every new job; only he clears the Fable ones.
 - **The last small pieces are on main** (his yes, 17 Dec; ENGINE_NOTES 77, 78; check 49974879282: 15 plays new, 26 changed): spirits are no NPCs, a run told while the other team is held in, a base res near where he fell.
-- **Running:** the missing flag runs (`r12-held-run`, an Opus builder, from 17 December; it lands only on his yes). **Next, after Friday 18 December, 5 a.m. Eastern:**
-  the Lord push, then the rest of fights.
+- **The missing flag runs of a held-in team are on main** (his yes, 17 Dec; ENGINE_NOTES 79; check 50121523839: 5 plays new, none changed).
+- **Running:** nothing. **Next, after Friday 18 December, 5 a.m. Eastern:** the Lord push, then the rest of fights.
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;

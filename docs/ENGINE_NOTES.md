@@ -83,6 +83,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 76. When a runner was back, and each player's fight by the step (round 12, F1; R-1231, R-1233, R-519; `moments.py`): stored, read by nothing
 - 77. Spirits are no NPCs, the stored late double, a told run's door (round 12, F2; R-1236; `integrity.hall_npc`, `decisions.r1078`, `Moments.shape`)
 - 78. A flag run while the other team is held in (round 12, R1; R-621, R-521; `jobs.flag_plays`); a base res is not a res where he fell (round 12, L4; `fell_rose`)
+- 79. A flag run by a team held in its own base, and one begun as a hold ends (round 12, R2; R-621, R-521; `jobs.flag_plays`, `_left_base`)
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3926,3 +3927,13 @@ Captured flags told by no play that ends at their cap: 28 of 884, now 19: 12 ove
 **Resed where he fell.** `fell_rose` refuses a player whose last return was the base res (`base_res_up`), however near it stands him up; the exception for RJT v RACK 12:28 is gone. Two of the ten players it named were wrong: RJT v RACK 12:12
 (https://tolkano.com/match/1793779842649488), Men v hold 20:06 (https://tolkano.com/match/1793564937212998). Tried and taken off: also reading his rising only once he has lain dead, which finds one more real res (옷옷옷옷 v RACK 14:47) but then tells him leaving a split he was never on (15:20).
 Combined check of 77 and 78, 49974879282: 7,132 plays to 7,147, 26 changed, none gone, no marked row moved.
+
+### 79. A flag run by a team held in its own base, and one begun as a hold ends (round 12, job R2; R-621, R-521, R-520; `jobs.py`, `_left_base`): on main 17 December 2026
+Such a run was lost only when the other team's flag went out first (35 others are told as the run the other team answers).
+- **The hold still on as the flag leaves the base:** told as a fact from the side that runs: `side` "run", `held_in`, who, by which door, capped or not, whose flag is out beside it. No job, `met` None, no `state`, `clock` or `after` (R-621). Four: Book v hook 6:54
+  (https://tolkano.com/match/1793213287633406), 옷옷옷옷 v cope 5:51 (https://tolkano.com/match/1791749447499169), cope v hold 18:19 (https://tolkano.com/match/1792529820170126), Crew v Team 11:43, not capped (https://tolkano.com/match/1790199037088152).
+- **The hold over before it leaves:** an ordinary flag play judged from the hold's end (`after_hold`), never part of the opening. One: hold v OG 4:44 (https://tolkano.com/match/1790539544338512). It carries no `state`, `clock` or `after` either, so the flag-answer readings do not count it.
+- hold v OG 17:19, 6 s past the door, is under the engine's 10 s floor. `review.py` prints no verdict beside a play with no job.
+- **Check 50121523839:** 7,147 plays the same, 5 new, none gone; flag 67/67, held-in 38/38. Runners read on the raw positions; not watched on Tolkano, not looked at in a match report.
+- **Looked at, not built:** (1) in a double run `clock.our_end` can hold the other leg's cap, the play itself being right (xxx v ohno 6:20, xxx v NwAy 0:40, hdm v 옷옷옷옷 22:11, NwAy v Men d6ef0b00 8:33): the flag-answer readings take it in; (2) a flag put down and
+  taken up again is two runs, the first alone told as the answer; (3) an uncapped run whose first pickup was not at the spawn ends at the flag's return, not its put-down (NwAy v Men 8:15). 2 and 3 can move marked flag plays (how many: not counted). Left (PLAN 9).
