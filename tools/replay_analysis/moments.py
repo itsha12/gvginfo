@@ -4865,8 +4865,11 @@ class Moments:
             av = lambda j: {k: int(v / len(R) + 0.5) for k, v in sum((r[j] for r in R), collections.Counter()).items() if int(v / len(R) + 0.5)}
             c["because_up"], c["left"] = av(1), av(2)
             if c["why"] == "wipe": c["reasons"] = ["wipe"]; continue
-            tops = collections.Counter(tuple(k for k in order if r[2][k] and (k == "kills" or r[2][k] == max(r[2][q] for q in order))) for r in R)
-            if tops[()] * 2 <= len(R): del tops[()]      # nothing but runners only where that is most of its readings, as a count is left to the flag run (`_runners_only`)
+            # why the numbers are what they are is asked as the count opens (R-1228: "when a numbers advantage opens"): a man dead then is said, though he is up again for more of
+            # the count than not (hdm v hook 9:44, hook's Dervish), and one who dies inside it, the numbers the same, did not make it (hold v BcS 26:26, BcS's 7 Monk at 26:40)
+            Q = [r for r in R if bool(r[2]["kills"]) == bool(R[0][2]["kills"])]
+            tops = collections.Counter(tuple(k for k in order if r[2][k] and (k == "kills" or r[2][k] == max(r[2][q] for q in order))) for r in Q)
+            if tops[()] * 2 <= len(Q): del tops[()]      # nothing but runners only where that is most of its readings, as a count is left to the flag run (`_runners_only`)
             top = max(tops, key=lambda q: (tops[q], "kills" in q, len(q)))
             if c["death"] and c["cut_own"]: top = ("kills",) + (tuple(k for k in top if k != "kills") if i == 0 else ())
             elif not top and sum(1 for r in R if r[2]["holding the stand"]) * 2 > len(R): top = ("holding the stand",)      # nobody left but a man at the stand whose runner is not away
