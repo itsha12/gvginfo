@@ -29,7 +29,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **The runner who holds the stand is on main** (N5; his yes, 16 Dec; R-1233, R-1234; ENGINE_NOTES 75; check on main 49947200959).
 - **Two more stored facts are on main** (his yes, 16 Dec; ENGINE_NOTES 76; check 49954349732: no play moved): when a runner was back, and each player's fight every 2 s.
 - **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the Lord push, the rest of fights
-  (R-1212, R-1213), what is left of round 11's leftovers (PLAN 8). Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
+  (R-1212, R-1213), what is left of round 11's leftovers (PLAN 8). Not this round: the push on the flagger, the collapse or join word (what it means is settled, R-1222 to R-1229: no more marks asked before a build; counted again after fights, PLAN 8).
 - **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are off Remote Control and are cleared before every new job; only he clears the Fable ones.
 - **The last small pieces are on main** (his yes, 17 Dec; ENGINE_NOTES 77, 78; check 49974879282: 15 plays new, 26 changed): spirits are no NPCs, a run told while the other team is held in, a base res near where he fell.
   The three small numbers faults were tried and dropped; they go with the rest of fights (PLAN 8, (6)).
