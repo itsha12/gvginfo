@@ -8,7 +8,9 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- Nothing. (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
+- **Crew v hook, 3:46 to 4:18** (https://tolkano.com/match/1789843568188128): Crew's 8 Monk, Warrior and Monk 4 chased hook's split home; by 3:45 hook's split is home or dead, and the three are still around hook's back door. The Warrior and 8 Monk hit no NPC;
+  Monk 4 hits some from 4:06, from the stand. Is Crew a) a split, or b) still chasing? Recommended: a), the chase is over once hook's players are home, as Dz's five at hold v Dz 18:04 (https://tolkano.com/match/1791663966877101), which he calls a split. Asked 16 Dec.
+- (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
@@ -31,8 +33,9 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   counted back (R-1230, R-1231), a count's own second and reason (R-1228), when a player turned for a split, the Mesmers' names. Check on main 49936908483: the same plays as
   the branch's, the gate passes. `r13-cut-test` (a tool) is on main too. The prepared data has to be built again (`cache.py warm`).
 - **The runner who holds the stand is on main** (N5; his yes, 16 Dec; R-1233, R-1234; ENGINE_NOTES 75; check on main 49947200959).
-- **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): two stored facts, the Lord push, the rest of fights
-  (R-1212, R-1213), round 11's leftovers. Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
+- **Two more stored facts are on main** (his yes, 16 Dec; ENGINE_NOTES 76; check 49954349732: no play moved): when a runner was back, and each player's fight every 2 s.
+- **Left of round 12** (R-1214; in order in PLAN 8, "What is left"): the Lord push, the rest of fights
+  (R-1212, R-1213), round 11's leftovers (counted 16 Dec, none ready to build). Not this round: the push on the flagger, the collapse or join word (his marks on a new Situations set first).
 - **Standing chats:** the eight are up (16 Dec; WORKFLOW, "The standing chats"), named "Opus builder 1" to "4", "Sonnet counts", "Fable analysis", "Fable builder", "Fable discussion".
 - **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.

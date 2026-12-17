@@ -142,8 +142,8 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
 
 *Round 12, the order of what moves plays* (batch read 26, 15 December; one piece at a time, R-1070; items g, h and o below sit under it):
 - **On main, 16 December** (`r12-landing`; check 49936908483; ENGINE_NOTES 72 to 74): A2 below in its final form with M1, M2, N2, N4, S2 and the Mesmers' names. What follows on them is how they were reached.
-- **What is left of round 12, in order:** (1) N5 below, done; (2) two stored facts (batch read 32): when a runner was back, on the flag run's record (144 s under no play), and each player's fight by the step,
-  from which who left a fight can be counted; (3) the Lord push, item 7, which the price fit waits for; (4) the rest of fights, item 6; (5) round 11's leftovers below (c, d, f to o), with the owed rows p8-4, p8-7, p8-11;
+- **What is left of round 12, in order:** (1) N5 below, done; (2) two stored facts, done (16 Dec, ENGINE_NOTES 76): when a runner was back, and each player's fight by the step,
+  from which who left a fight can be counted (a Sonnet job, no run); (3) the Lord push, item 7, which the price fit waits for; (4) the rest of fights, item 6; (5) round 11's leftovers below (d, h, l, n, o and what the 16 December counts left of the rest), with the owed rows p8-4, p8-7, p8-11;
   (6) Men v NwAy 10:14 (a kills stretch opens only on a death of a man counted there; count first) and the two wrong wordings of ENGINE_NOTES 73. One count: main's pushes on a flagger who defends at home (batch read 30).
 - **A2, the numbers mend** (`r12-numbers-second` 6bcbc27f; on main with the piece above): each told count carries its own reason, read over
   that count's seconds; a death is a death in the record, not one reading of 0% health; a wipe stays told as on main. Brief: the read's section 5.
@@ -189,6 +189,15 @@ how each is built: `docs/ENGINE_NOTES.md` sections 59 to 64. What still binds:
   in 30 games and goes with the next piece that moves plays.
 - **The price fit's preparation** runs beside it and moves no play (`r13-fit-build` bf7cb4f6; the read's section 7): a plain error is mended even where the score is only
   "no better", both fits scored on the same readings, those before the result.
+
+*Counted on 16 December, before any build* (notes `r12-split-back.md`, `r12-leftover-counts.md`; the items below stand corrected by this):
+- **g, when a split player is back (R-502's clause): stays as it is.** R-1094's measure in its place breaks four Classic rows and his examples at HC v Team 13:20 and Men v hold 10:40, and does not give his two at RJT v RACK 12:26.
+- **f, ohno v One: stays told from 11:54.** Keeping two players left behind as a split gets it right and adds four wrong plays of seven (Book v hook 13:06, https://tolkano.com/match/1793213287633406; NwAy v SKT 23:44, https://tolkano.com/match/1789675588805767).
+- **p8-4, hold v Dz 18:04:** Dz's five have a split record; the chase line drops it first (`jobs.split_plays`, `chased`), R-1108's line only second. Waits for his word: Crew v hook 3:46 to 4:18 (https://tolkano.com/match/1789843568188128), a split or still the
+  chase (R-1092, against Claude's reading under R-1117)? Then the count over the 82; as tried it also told Dz's two visits as one. **p8-11** stays owed: its root is leaving their ground, and R-1134's half breaks nine more Classic rows.
+- **c:** the story already tells the new door; only a decision moment's `way` in `moments.py` reads the old one (59 of 987 runs differ front for back). **j:** seven lone stays in 82 games: dropped. **i:** nothing wrong in the 82; the two known are outside them.
+  **k:** 8 doubles name one man twice, all at 0:00, and `r1078` is still late at Men v Crew 11:32. **m:** 44 split plays name a door nobody stands at in their seconds: the door they came in by, kept on purpose (the
+  phase's door, Men v hold 10:40); whether each entry door is right is not checked. 30 split starts have a player 12 s or more at home: read before any reader.
 
 *Round 12, left from round 11* (counted or found, not built; notes `r12-from-r11.md`). Each is counted on the 82 first. Parts of
 round 11 not done:

@@ -80,6 +80,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 73. The numbers' seconds and reasons, and the runner counted back (round 12, A, P, N2, N4, L13, L14; R-1228, R-1230, R-1231; `moments.py`)
 - 74. When a comer to a split turned, and what he left (round 12, S2, M2; R-1199; `jobs.left_team`, `jobs.set_out`)
 - 75. The runner who stays to hold the stand (round 12, N5; R-1233, R-1234; `Moments.stand_holds`, `moments.py`)
+- 76. When a runner was back, and each player's fight by the step (round 12, F1; R-1231, R-1233, R-519; `moments.py`): stored, read by nothing
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3896,3 +3897,12 @@ Stored as `stand_holds`: "told_by" points to the push on their flagger where one
 their runner was met (Men v OG 1:16, https://tolkano.com/match/1792260051043389). Check 49942216736: two fights new (push v True 4:26, NwAy v Men 20:54), none gone, 15 numbers rows' stored counts changed, no word.
 Known: "met" is the second their fight begins, not the second he brings the flag (Men v OG 1:18, the 8 Monk there with it from 1:30). Both new rows say "players split elsewhere" of a man at the stand or just leaving it.
 Three walk backs are none, read on the record and left as built: Men v Apes 5:12 and OG v cope 23:06 go to a split or a duel, hdm v One 18:56 to a back door and a pit; the split's reading has each only later.
+
+### 76. When a runner was back, and each player's fight by the step (round 12, job F1; R-1231, R-1233, R-519; `moments.py`)
+**On each flag's record** (`flag_hands.lives`; `keep_walk_backs`): `walk_back`, from the second the flag left the capper's hand to the second he is back, and how it ended: back in a fight (a team mate in it), next pickup, on a
+split, on a defence, died, match over; or `stand_hold` for one who stayed to hold the stand (R-1233), never both. The flag's own times do not move. "Next pickup" is usually a man going straight home for the next flag.
+82 games: 972 walks, 43 holds, 3 captures with neither (not traced). Batch read 32's 144 s under no play: 85 are walks; the 59 left fall before anybody sets off, or after a lost flag, which has no walk back.
+**On the match** (`fight_by_step`): which fight each player is counted in, every 2 s, as stretches [t0, t1, fight], "split" added where he is given to the split's side of one fight (R-519). Fights are the followed ones by number; he counts by
+`engaged_in` and `visits`, asked of each fight apart. Who left a fight is the end of his stretch while both teams' stretches in it go on; his deaths are in `series`. 185 KB over the 82 games.
+`_after_caps` still works its own out: reading this instead would move 14 of 830 walks. Read by nothing (R-496). Development check 49954349732: no play changed. Read on positions: ten walks (9 right, 1 either way), ten leavers (10 right).
+Example: hook v hold 0:38 (https://tolkano.com/match/1793562839928070), hold's Air Ele walks back 0:44 to 0:56.
