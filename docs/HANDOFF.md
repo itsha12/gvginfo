@@ -8,24 +8,22 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- **hold v Dz, 18:04 to 18:36** (https://tolkano.com/match/1791663966877101): Dz's Hammer, Dervish, Mes/A, Prot and 8 Monk fight hold's split in the field, follow it home (hold's players in front of them until about 18:18) and
-  stand at hold's back door, hitting no NPC; they step back at 18:34, return, and hit one at 18:51. He called both visits a split (p8-4), before R-1235. Is the first a) still chasing, the split starting at 18:51, or b) a split? Recommended: a). Asked 16 Dec.
-- (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
+- Nothing. (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-16; rulings to R-1235, SO THE NEXT RULING IS R-1236)
+## State (2026-12-16; rulings to R-1236, SO THE NEXT RULING IS R-1237)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
 - **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: green over 1,009 matches, 60,937 plays.
   No Train batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%,
   flag 34.3%, numbers 34.1%.
-- **Four Classic rows are owed:** p8-4, 7, 11 (round 12's split work) and f1-c19f-22 (Men v NwAy 10:14, told 8 s late); the gate passes.
-  A branch merges main before its next Development check, or those four show as failures.
+- **Three Classic rows are owed:** p8-7, 11 (round 12's split work) and f1-c19f-22 (Men v NwAy 10:14, told 8 s late); the gate passes.
+  A branch merges main before its next Development check, or those three show as failures.
 - **On main from round 12: the archer mend** (his yes, R-1226; ENGINE_NOTES 39): pit or outer by the archer's own number; Solitude's bridge archer is a pit NPC. Check 49813267554: no play moved, 11 split defence
   verdicts changed, gate passes. Both need the prepared data built again (`cache.py warm`).
 - **Also on main: the stored facts** (his yes, 16 Dec; ENGINE_NOTES 65 to 70): a fight's parts, Lord damage on plays, a flag in hand, the added splits' ways. Check 49828507058: no play moved; nothing reads them.

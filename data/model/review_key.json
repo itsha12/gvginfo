@@ -42119,55 +42119,9 @@
    "said": "Which split is this? I see Dz has a split that ends around 18:36 but then they are back on split shortly after with the same 5. I am confused by this one.",
    "choice_text": "",
    "link": "https://tolkano.com/match/1791663966877101 at 18:10",
-   "grade": "classic",
-   "note": "Owed. The split he names is Dz's Hammer (1), Dervish (3), Mes/A (4), Prot (6) and 8 Monk (8) at hold's back door, about 18:04 to 18:30, back from about 18:52. No play tells it. The two-groups record holds all five; the rule that tells a part as a split passes over the larger part of a team (R-1108), against R-1123 (the larger part round the back is the split, whatever its size). Traced 2026-12-15. The question asked about another split, hold's four. Graded Classic by Claude so that the gate reads the row; he gave no grade. On data/model/owed_rows.json.",
-   "checks": [
-    {
-     "has": {
-      "play": "split",
-      "side": "attacker",
-      "team": "Dz",
-      "at": [
-       1084,
-       1110
-      ],
-      "end": [
-       1104,
-       1128
-      ]
-     },
-     "want": {
-      "who~": [
-       "Hammer",
-       "Dervish",
-       "Mes/A",
-       "Prot",
-       "8 Monk"
-      ]
-     },
-     "was": "'Dz has a split that ends around 18:36'"
-    },
-    {
-     "has": {
-      "play": "split",
-      "side": "attacker",
-      "team": "Dz",
-      "start": [
-       1116,
-       1150
-      ]
-     },
-     "want": {
-      "who~": [
-       "Hammer",
-       "Dervish",
-       "Mes/A",
-       "8 Monk"
-      ]
-     },
-     "was": "'but then they are back on split shortly after with the same 5' (the Prot comes after the other four)"
-    }
-   ]
+   "grade": "",
+   "note": "Closed 2026-12-16 (R-1236). Asked again about Dz's five at 18:04 to 18:36, he answered \"Still chasing I think but this is not that critical I think\", so his first words here (a split) are no longer a test. Dz hit no NPC between 18:00 and 19:50: the hit the engine read at 18:51 was on hold's Ritualist's Bloodsong. The Classic grade and the two checks were Claude's, not his; both are taken off.",
+   "checks": []
   },
   {
    "id": "p8-5",
