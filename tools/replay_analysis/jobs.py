@@ -522,7 +522,7 @@ def flag_plays(M, K, pinned_at):
         said0 = run_words(f)
         said1 = f"{M.m.tag[A]} has a flag already in hand{mine_}" if inhand else f"{M.m.tag[A]} {up or 'stays'}" if not new else f"{M.m.tag[A]} {ours}{mine_}"
         scen = said0 + "; " + said1
-        first_flags = not any(u < w0 + 1 for u, _ in M.st.caps)          # nobody has capped yet: each team's first flag (R-500)
+        first_flags = hold_ is None and not any(u < w0 + 1 for u, _ in M.st.caps)      # (a run from the end of a hold is never the opening's) nobody has capped yet: each team's first flag (R-500)
         if not (f["pregame"] or (g and g["pregame"])) and first_flags and f.get("left_at") is None: scen = "The opening. " + scen      # (a player sent for a first flag left on the field comes after the opening, R-581)
         if f["pregame"] or (g and g["pregame"]):                         # the opening (R-479): each team's first flag is a run, and a player left at the spawn for the next one is part of the call
             back = lambda tm, x: [role[q["a"]] for q in M.run_starts() if q["tm"] == tm and q["pickup"] > 2 and q["set_off"] is None and q["waited"] is not None and q["waited"] < x["e"]]
