@@ -4699,9 +4699,11 @@ class Moments:
             if L["how"] != "captured": continue
             c = L["carries"][-1]; a, t0 = c[0], int(self.carry_to(c, [L]))
             if t0 < 0 or t0 >= last or self._no_run(a, c[1]) is not None: continue
-            ends = [last] + [int(td) for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [int(p) for p in self.pick.get(a, ()) if p > t0] + [t for t, v in zip(times, counted(a)) if v and t > t0][:1]
-            if min(ends) <= t0: continue
-            out.append({"team": L["team"], "who": a, "t0": t0, "t1": min(ends)})
+            ends = ([(int(td), 0, "died") for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [(int(p), 1, "next pickup") for p in self.pick.get(a, ()) if p > t0]
+                    + [(t, 2, "back in a fight") for t, v in zip(times, counted(a)) if v and t > t0][:1] + [(last, 3, "match over")])      # the first of them; where two fall on one second, in this order
+            t1, _, how = min(ends)
+            if t1 <= t0: continue
+            out.append({"team": L["team"], "who": a, "t0": t0, "t1": t1, "how": how, "cap": L["end"]})
             h = stays(a, L["team"], t0)
             if h is None: continue
             end = min([last, h.pop("ends")] + [int(td) for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [int(p) for p in self.pick.get(a, ()) if p > t0]
@@ -4709,6 +4711,52 @@ class Moments:
             if end > h["met"]: holds[a, t0] = dict(out[-1], **h, t1=end)
         self._wbk = (out, holds)
         return self._wbk
+
+    def keep_walk_backs(self, lives):
+        """When each flag's runner was back with his team, kept on the flag's own record (`jobs.flag_hands`, "lives"): "walk_back" {"who", "t0": the second the flag
+        left his hand, "t1": the second the walk ends, "how": "back in a fight" (with a team mate in it), "died", "next pickup", "match over", or "on a split" or
+        "on a defence" where the split's own reading has him first (`_split_candidates`, as `_running` ends it)}, from `walk_backs` as it stands; None for a flag
+        not captured, one capped by a pickup that was no run, and a walk that ends on the second of the cap. One who stayed to hold the stand has "stand_hold"
+        {"who", "t0", "t1"} and no walk back (R-1233). The flag's own times do not move. Read by nothing (R-496)."""
+        R, rows = self.m.roles, {}
+        for w in self._after_caps()[0]:
+            h, r = self._hold_of(w), {"who": R[w["who"]], "t0": w["t0"], "t1": w["t1"], "how": w["how"]}
+            if h is not None: rows[w["team"], round(w["cap"], 1)] = {"stand_hold": {"who": R[h["who"]], "t0": h["t0"], "t1": h["t1"]}}; continue
+            u = next((u for u in range(w["t0"] + w["t0"] % SPLIT_STEP, w["t1"], SPLIT_STEP) if (w["who"], u) in (self._cands or {})), None)
+            if u is not None: r.update(t1=u, how={"split": "on a split", "defence": "on a defence"}[self._cands[w["who"], u]])
+            if r["t1"] > r["t0"]: rows[w["team"], round(w["cap"], 1)] = {"walk_back": r}
+        for x in lives: x.update(dict({"walk_back": None, "stand_hold": None}, **(rows.pop((x["tm"], x["end"]), {}) if x["how"] == "captured" else {})))
+        if rows: raise RuntimeError(f"STOPPED (R-460): a runner's walk back or hold with no flag record to keep it on: {rows}")
+
+    def fight_by_step(self):
+        """Which fight each player is counted in, every SPLIT_STEP seconds: {"step", "players": {team: {player: [[t0, t1, fight] or [t0, t1, fight, "split"]]}}},
+        both readings counted; no row, no fight. A fight is a followed one (`_followed`, the groups of `fights` that hold both teams) under its number, the same
+        number for as long as it goes on. He counts in it from when he engages to when he last does, by the test of the numbers (`engaged_in`, `visits`), asked of
+        each fight apart; a gap inside one visit is his, unless he is counted in another fight then. "split": the main fight and a split's fight stand within reach of
+        one another under one number, and he is given to the split's (`fight_side`, R-519), so he is in one fight only. Who left a fight and when is the end of his
+        row while others' rows in it go on; a death is in `series`. A stored fact, read by nothing (R-496)."""
+        import common
+        if not common.FIGHT_BUILD: return None               # no followed fights to number
+        fol, times, out = self._followed(), list(range(0, self.T + 1, SPLIT_STEP)), {self.m.tag[tm]: {} for tm in self.st.teams}
+        grp = {}
+        for t in times:
+            for a, f in fol[t].items(): grp.setdefault((f, t), set()).add(a)
+        for a in self.m.PL:
+            at, inn, V = [fol[t].get(a) for t in times], [None] * len(times), {}
+            for f in sorted({f for f in at if f is not None}):
+                V[f] = self.visits(times, [x == f for x in at], [x == f and self.engaged_in(a, grp[f, t], t) for x, t in zip(at, times)], self.st.death_times.get(a, []))
+            for i, f in enumerate(at):
+                if f is not None and V[f][i]: inn[i] = f
+            for i in range(1, len(times)):                   # a gap inside a visit goes with the fight he was counted in before it
+                if inn[i] is None and inn[i - 1] is not None and V[inn[i - 1]][i]: inn[i] = inn[i - 1]
+            rows = []
+            for t, f in zip(times, inn):
+                if f is None: continue
+                k = [f, "split"] if self.fight_side(a, t) == "split" else [f]
+                if rows and rows[-1][1] == t - SPLIT_STEP and rows[-1][2:] == k: rows[-1][1] = t
+                else: rows.append([t, t] + k)
+            out[self.m.tag[self.m.team(a)]][self.m.roles[a]] = rows
+        return {"step": SPLIT_STEP, "players": out}
 
     def stand_held(self, plays):
         """`stand_holds` as kept on the match, names for agents. Where a told play already says their runner was met there (a push on their flagger by this man, the
@@ -5619,6 +5667,8 @@ def match_records(rid):
     EXTRA[rid]["two_group_splits"] = M.two_group_plays(P, recs)   # round 11, item 2, step B: a team's part told as a split from that record; the last thing read, so nothing above sees the added plays or the moved starts (R-496)
     import lordfacts; EXTRA[rid]["lord_got"] = lordfacts.on_plays(M, P)   # round 12, job F (R-1185): the Lord damage and the Lord kill on the play that got them, once every play is added; no play reads it (R-496)
     import addedsplits; EXTRA[rid]["added_splits"], EXTRA[rid]["told_split_facts"] = addedsplits.record(M, EXTRA[rid]["two_group_splits"], P), addedsplits.told_facts(M, P)   # round 12, job H: the added splits' ways and when they left, and two facts on each told split; stored, read by nothing (R-496)
+    M.keep_walk_backs(EXTRA[rid]["flag_hands"]["lives"])   # round 12, job F1 (R-1231, R-1233): when each runner was back with his team after his cap, on the flag's own record; nothing reads it (R-496)
+    EXTRA[rid]["fight_by_step"] = M.fight_by_step()   # round 12, job F1 (R-519): which fight each player is counted in, every 2 s; nothing reads it (R-496)
     return recs
 
 
