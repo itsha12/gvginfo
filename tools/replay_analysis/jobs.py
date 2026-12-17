@@ -393,10 +393,31 @@ def flag_plays(M, K, pinned_at):
         for x_ in sorted((x_ for x_ in FR if x_["tm"] == tm_), key=lambda x_: x_["s0"]):
             if last is not None and x_["s0"] - last[1] <= 10: canon[(tm_, x_["s0"])] = last[0]; last = (last[0], x_["s0"])
             else: canon[(tm_, x_["s0"])] = x_["s0"]; last = (x_["s0"], x_["s0"])
+    # each side is named with what it does and who does it (his words on HC v Team: "Team single run (Monk 5 (WoC)); HC single run (Mes/A)", not "They ...")
+    def both(x_, names):                                              # a double run is two players (R-472, R-485): one caps a flag while the other is already back for the next. Both are named (his words)
+        if not x_["double"]: return names
+        if x_.get("first_leg") is not None: return f"first runner {x_['first_leg']['runner']}, capping the flag before; second runner {names}, back for this one"
+        prev = max((y for y in FR if y["tm"] == x_["tm"] and y is not x_ and y["s0"] < x_["s0"] and (y.get("form") or "").startswith("double")), key=lambda y: y["s0"], default=None)
+        if prev is not None and x_["s0"] - prev["e"] <= 60: return f"first runner {prev.get('capper') or prev['runner']}, capping the flag before; second runner {names}, back for this one"
+        nxt = min((y for y in FR if y["tm"] == x_["tm"] and y is not x_ and y["s0"] >= x_["s0"]), key=lambda y: y["s0"], default=None)
+        if nxt is not None and nxt["s0"] - x_["s0"] <= 10 and nxt["how"] == "captured" and nxt["e"] < x_["e"]:      # the two flags set off for together: the one capped first is the first runner's, and the player named here went back for the next (hold v Men 1:38: the Ritualist 1 and the AoB Derv cap at 2:03, the Hammer, back at the spawn, at 2:36)
+            return f"first runner {carried(nxt)}; second runner {names}, back for the next flag"
+        if nxt is not None: return f"first runner {names}; second runner {nxt['runner']}, back for the next flag"
+        return names + "; no second runner found"
+    def carried(x_):                                                  # who ran it, and who it was handed on to (a half run: "single run half run to stand mes", his words on 옷옷옷옷 v RACK 6:15)
+        c = list(dict.fromkeys([x_["runner"]] + [role[a] for a in x_["ids"]]))
+        return c[0] + (", handing it to " + " and ".join(c[1:]) if len(c) > 1 else "")
+    rid_ = lambda x_: f"{x_['tm']}-{canon[(x_['tm'], x_['s0'])]}"
+    def run_words(f):                                                     # a team's run, as the team that answers it is told it
+        theirs = "double run" if f["double"] else "single run"
+        sent = "" if f.get("left_at") is None else ", sent for the flag left lying since " + (clock(f["left_at"]) if f["left_at"] > 0 else "before the gates opened")      # R-581
+        return f"{M.m.tag[f['tm']]} {theirs} ({both(f, carried(f))}{sent}{', to the Obelisk flag stand' if f['other_stand'] else ''})"
+    held_out = []                                                         # runs whose other team is held in its base as they are told: no decision of that team, but a run all the same
     for f in sorted(runs, key=lambda f: f["s0"]):
         B, A = f["tm"], 3 - f["tm"]
         w0, w1 = f["s0"], min(f["e"], T)
-        if w1 - w0 < 10 or pinned_at(A, w0): continue
+        if w1 - w0 < 10: continue
+        if pinned_at(A, w0): held_out.append(f); continue
         mine = [g for g in FR if g["tm"] == A]
         # Who set off first is read on the one clock of R-546, the second a runner turned for home (`off`, R-498), not the second the hall's rule tells his run (`s0`,
         # R-461): a runner who turned for home 11 s before theirs ran first, and theirs is the answer, though the hall's rule tells his run after theirs (his words on
@@ -464,28 +485,13 @@ def flag_plays(M, K, pinned_at):
         ours = "a flag already in hand" if inhand else "stay" if not new else "double run" if new["double"] else "single run"
         g = inhand or new
         who = [role[a] for a in dict.fromkeys(g["ids"])] if g else []
-        # each side is named with what it does and who does it (his words on HC v Team: "Team single run (Monk 5 (WoC)); HC single run (Mes/A)", not "They ...")
-        def both(x_, names):                                              # a double run is two players (R-472, R-485): one caps a flag while the other is already back for the next. Both are named (his words)
-            if not x_["double"]: return names
-            if x_.get("first_leg") is not None: return f"first runner {x_['first_leg']['runner']}, capping the flag before; second runner {names}, back for this one"
-            prev = max((y for y in FR if y["tm"] == x_["tm"] and y is not x_ and y["s0"] < x_["s0"] and (y.get("form") or "").startswith("double")), key=lambda y: y["s0"], default=None)
-            if prev is not None and x_["s0"] - prev["e"] <= 60: return f"first runner {prev.get('capper') or prev['runner']}, capping the flag before; second runner {names}, back for this one"
-            nxt = min((y for y in FR if y["tm"] == x_["tm"] and y is not x_ and y["s0"] >= x_["s0"]), key=lambda y: y["s0"], default=None)
-            if nxt is not None and nxt["s0"] - x_["s0"] <= 10 and nxt["how"] == "captured" and nxt["e"] < x_["e"]:      # the two flags set off for together: the one capped first is the first runner's, and the player named here went back for the next (hold v Men 1:38: the Ritualist 1 and the AoB Derv cap at 2:03, the Hammer, back at the spawn, at 2:36)
-                return f"first runner {carried(nxt)}; second runner {names}, back for the next flag"
-            if nxt is not None: return f"first runner {names}; second runner {nxt['runner']}, back for the next flag"
-            return names + "; no second runner found"
-        def carried(x_):                                                  # who ran it, and who it was handed on to (a half run: "single run half run to stand mes", his words on 옷옷옷옷 v RACK 6:15)
-            c = list(dict.fromkeys([x_["runner"]] + [role[a] for a in x_["ids"]]))
-            return c[0] + (", handing it to " + " and ".join(c[1:]) if len(c) > 1 else "")
         mine_ = f" ({both(g, carried(g))})" if g else ""
         # a flag of ours only brought up with the team meanwhile is said, since it is no run and no stay either (R-505; his words on 옷옷옷옷 v RACK 0:00: "RACK
         # brings flag up on Warrior, but DOES NOT run the flag")
         bu = next((q for q in M.run_starts() if q["tm"] == A and (M.not_run(q) or M.not_run_first(q)) and q["pickup"] <= w1
                    and any(M.carry_to(c) >= w0 and c[1] <= w1 for c in q["carries"] if c[0] in q["serious"] and (M.not_run(q) or c[1] < q["chain"]))), None)
         up = bu and f"brings a flag up with its team ({', '.join(dict.fromkeys(role[c[0]] for c in sorted(bu['carries'], key=lambda c: c[1]) if c[0] in bu['serious'] and M.carry_to(c) >= w0 and c[1] <= w1 and (M.not_run(bu) or c[1] < bu['chain'])))}) but does not run it"
-        sent = "" if f.get("left_at") is None else ", sent for the flag left lying since " + (clock(f["left_at"]) if f["left_at"] > 0 else "before the gates opened")      # R-581
-        said0 = f"{M.m.tag[B]} {theirs} ({both(f, carried(f))}{sent}{', to the Obelisk flag stand' if f['other_stand'] else ''})"
+        said0 = run_words(f)
         said1 = f"{M.m.tag[A]} has a flag already in hand{mine_}" if inhand else f"{M.m.tag[A]} {up or 'stays'}" if not new else f"{M.m.tag[A]} {ours}{mine_}"
         scen = said0 + "; " + said1
         first_flags = not any(u < w0 + 1 for u, _ in M.st.caps)          # nobody has capped yet: each team's first flag (R-500)
@@ -504,7 +510,6 @@ def flag_plays(M, K, pinned_at):
         d0 = min(max(g["s0"], w0), end) if ran else w0
         dA, dB = (lambda t1: K.died_main(A, d0, t1)), (lambda t1: K.died_main(B, d0, t1))      # deaths at the main fights only (R-466)
         bes = lambda t1: {"flag_lead": [K.lead(A, w0), K.lead(A, t1)], "deaths_at_the_main_fight": [dA(t1), dB(t1)], "deaths_anywhere": [K.died(A, w0, t1), K.died(B, w0, t1)], "their_flag": f["how"], "their_form": f["form"], "our_form": g and g["form"]}
-        rid_ = lambda x_: f"{x_['tm']}-{canon[(x_['tm'], x_['s0'])]}"
         is_open = scen.startswith("The opening.")
         kw = dict(their=theirs, ours=ours, soh=bool(f["soh"] or (g and g["soh"])),
                   run_id=rid_(f), answer_id=rid_(new) if (new is not None and not inhand) else None,      # R-521: the run this play answers and the run it answers with, so that every run is told once on the page
@@ -645,6 +650,19 @@ def flag_plays(M, K, pinned_at):
                              {"no worse than a flag behind at the end": lv is None or lv >= -LEAD_ONE},
                              any_of={"more of theirs die at the main fight than of ours": dB(end) > dA(end), "ground taken": s0 is not None and s1 is not None and s1 < s0,
                                      "one of their NPCs dies": K.npcs(B, w0, end) > 0}, beside=bes(end), **kw))
+    # A team held in its base has no flag decision (R-621), so no play of its own is told for the other team's run. The run itself is told, from the side of the
+    # team that runs (his mark, Men v Apes 6:17: "Men runs flag on derv", Apes held in): once (R-521), so not where another play has told it already, and
+    # not the first flag from the gates, which is the opening's (R-520). It carries no position, clock or record of what followed (`state`, `clock`, `after`):
+    # it answers no run, so no reading of the flag answers takes it in
+    told_ids = {x_ for p in out for x_ in (p["run_id"], p["answer_id"]) if x_}
+    for f in held_out:
+        if rid_(f) in told_ids or (f["pregame"] and f["s0"] <= OPEN_BY_S): continue
+        told_ids.add(rid_(f))
+        B, A = f["tm"], 3 - f["tm"]
+        said = [run_words(f), f"{M.m.tag[A]} is held in its own base or pit"]
+        out.append(_play(M, "flag", "run", B, f["s0"], min(f["e"], T), [role[a] for a in dict.fromkeys(f["ids"])], "; ".join(said), "Get the flag in", {"the flag is capped": f["how"] == "captured"},
+                         beside={"flag": f["how"], "form": f["form"], "off": int(f.get("off", f["s0"])), "end": int(f["e"])}, ruled=False, call="double run" if f["double"] else "single run",
+                         soh=bool(f["soh"]), run_id=rid_(f), answer_id=None, said=said))
     return out
 
 
@@ -3091,6 +3109,7 @@ def summary(path):
     for verb in ("push flagger", "split", "flag"):
         print(f"  moments whose allocation holds a '{verb}' play:", sum(1 for x in R if any(a["play"] == verb for a in x.get("alloc", []))))
     def key(p):
+        if p["play"] == "flag" and p["side"] == "run": return f"{p['call']}, the other team held in its base"
         if p["play"] == "flag": return f"they {p['their']}, we {p['ours']}"
         if p["play"] == "split": return f"{p['side']}: {p.get('answer') or p.get('call')}".split(" (")[0]
         if p["play"] == "numbers": return f"{p['side']} ({p['source']}): {p['job']}"
