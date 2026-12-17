@@ -5448,7 +5448,12 @@ class Moments:
             gone = [self._went_to_run(r) for r in self.run_starts() if r["tm"] == tm and (r["runner"] in ids or r["a"] in ids) and t - 10 <= self._went_to_run(r) <= t + READ_TO]
             when = min(gone) if gone else None
             fr = next((f for f in self.flags_record() if f["tm"] == tm and set(f["ids"]) & set(ids) and f["end"] >= t - 10 and f["start"] <= t + READ_TO + PURPOSE_S), None)
-            if fr: way = {"flag_run": fr["route"], "door": fr["door"], "walk_back": fr["back_route"], "form": fr["form"]}
+            if fr:
+                # the door by the ways record (`ways.run_door`, as the story tells it), not the flag record's own, the first door he is near on the way (R-1236)
+                L = next((L for L in self.flag_lives() if L["team"] == tm and next((c[1] for c in L["carries"] if c[0] in L["serious"]), None) == fr["pickup"]), None) if self.hall is not None else None
+                if L is None and self.hall is not None: raise ValueError(f"Moments.shape: no flag life for the run picked up at {fr['pickup']} (R-460)")
+                import ways
+                way = {"flag_run": fr["route"], "door": ways.run_door(self, L) if L else None, "walk_back": fr["back_route"], "form": fr["form"]}
         elif fam == 2:
             g = x["refs"][0]
             if "answer" in g:
