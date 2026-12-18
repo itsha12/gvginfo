@@ -2955,15 +2955,18 @@ def _pit_words(M, tm, t, t1):
 
 
 # ---- the Lord push: the final play, the play for 28:00 (R-1184 to R-1187 as amended by R-1212)
+LORD_PUSH_SENT = 2      # a team "sends" in the Lord push only with more than one player out (his ruling, 18 Dec, R-1239: "Let's make the rule has to be more than 1 out")
+
+
 def lord_push(M):
     """The Lord push of the match, or None (R-1212; batch read 36 Part 1): a game has a Lord push when it is settled by the Lords and not by the fight.
     Read over the end of the match as `Moments.end_play` reads it (from END_LOOK_FROM to the Lord's death or the match's end; R-653's 25:00 line is not
     read, R-1184), on `lordfacts.settled`'s sent and kept (sent from setting out, R-1187: his last going into the other base still on, or ended by his
-    death in it or on his way). A team has a send when one of its settled-sent players set out inside the stretch (one already out as it began made no
+    death in it or on his way). A team has a send when LORD_PUSH_SENT (two) or more of its settled-sent players set out inside the stretch (R-1239) (one already out as it began made no
     send there, R-1185); in a match ended by a Lord kill, one who set out less than JOIN_S before the kill is not yet sent (a step in cut short by the
     end, as `lordfacts.sends`' "a step in and out again is no send").
       the match runs to its end   a Lord push when either team has a send (aggressiveness decides it; one team keeping all eight is one: hold v OG)
-      a Lord is killed            a Lord push when the team that lost its Lord has a send and the killers have players settled as sent; a Lord who dies
+      a Lord is killed            a Lord push when the team that lost its Lord has a send and the killers have two or more settled as sent (R-1239); a Lord who dies
                                   while his whole team is at home or dead is none: the kill is the result of the play that beat them (R-1185)
     Start: the later of the two teams' sends, each the middle set-out of its sent players that count (both have chosen; where only one sends, its own);
     `by` the team whose send is the earlier. Its timing is loose, never tested to the second (R-1212). At most one a game. Returns {t0, t1, by, open,
@@ -2983,14 +2986,14 @@ def lord_push(M):
             if k not in last or x["set_out"] >= last[k]["set_out"]: last[k] = x
     counts = {tg: sorted(last[(tg, r)]["set_out"] for r in fin[tg]["sent"] if (tg, r) in last and last[(tg, r)]["set_out"] >= t_from
                          and (killed is None or E - last[(tg, r)]["set_out"] >= JOIN_S)) for tg in fin}
-    send = {tg: int(statistics.median(v)) for tg, v in counts.items() if v}
+    send = {tg: int(statistics.median(v)) for tg, v in counts.items() if len(v) >= LORD_PUSH_SENT}       # a send is two or more out (R-1239)
     out = {"t1": E, "settled": fin, "sends": S, "G": G, "stays": sum(len(v) for v in counts.values()), "open": True}
     if killed is None:
         if not send: return dict(out, t0=None, why="the match runs to its end and neither team sends")
     else:
         killer = next(tg for tg in fin if tg != killed)
         if killed not in send: return dict(out, t0=None, why=f"{killed}'s Lord is killed with no send of {killed}'s: the kill is the result of the play that beat them")
-        if not fin[killer]["sent"]: return dict(out, t0=None, why=f"{killed}'s Lord is killed with no player of {killer}'s settled as sent")
+        if len(fin[killer]["sent"]) < LORD_PUSH_SENT: return dict(out, t0=None, why=f"{killed}'s Lord is killed with fewer than {LORD_PUSH_SENT} of {killer}'s settled as sent")
     by = min(send, key=lambda tg: send[tg])
     return dict(out, t0=max(send.values()), by=by, why=None)
 
