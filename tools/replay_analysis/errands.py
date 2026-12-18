@@ -96,7 +96,10 @@ def vine_seed(M):
     near_tm = lambda q: min(M.st.teams, key=lambda tm: _d(q, sp[tm]))
     circle_of = {near_tm(c): c for c in circles}
     if len(circle_of) != 2: raise RuntimeError("errands: both vine circles lie nearer one team's spawn (R-460)")
-    objs = [o for o in objs if o[0] < M.over]                                    # after the match is over the hall is cleared
+    import collections
+    many = collections.Counter(round(o[0], 1) for o in objs if o[0] > 0)
+    cleared = min((t for t, n in many.items() if n >= 4), default=None)              # the hall cleared: four or more objects listed in one instant (Fun v Free 5:42.8, the Lord down at 5:43)
+    objs = [o for o in objs if o[0] < M.over and (cleared is None or o[0] < cleared - 0.05)]
     first = min(o[0] for o in objs) if objs else None
     opening = [o for o in objs if o[0] <= first + 1]
     spots = [q for q in sp.values()] + [M.hall.stand]
