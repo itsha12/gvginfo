@@ -2145,7 +2145,47 @@
      "said": "What can TPS not kill? If it's because mesmer is dead you are correct."
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "TFS",
+      "at": [
+       380,
+       408
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 1,
+      "who~": [
+       "Ritualist"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "옷옷옷옷",
+      "at": [
+       380,
+       408
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 1,
+      "who~": [
+       "8 Monk"
+      ],
+      "scenario~": [
+       "the lone defender carries his flag"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-23",
@@ -2482,7 +2522,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "옷옷옷옷",
+      "at": [
+       542,
+       558
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "TFS's flagger (AoB Derv",
+       "with its main team"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-33",
@@ -2544,7 +2601,45 @@
      "said": "mainteam full collapses at 9:20 at gets the kill at 9:52ish"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "TFS",
+      "at": [
+       552,
+       592
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 1,
+      "who~": [
+       "8 Monk",
+       "Warrior"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "옷옷옷옷",
+      "at": [
+       552,
+       592
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 1,
+      "who~": [
+       "7 Monk (WoC)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-35",
@@ -2961,7 +3056,50 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Apes",
+      "at": [
+       74,
+       114
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Warrior",
+       "Necromancer",
+       "Ritualist",
+       "8 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       74,
+       114
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "AoB Derv",
+       "Mes/A",
+       "Prot",
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-7",
@@ -3029,7 +3167,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       82,
+       114
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 0,
+      "who~": [
+       "Ranger"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-9",
@@ -3057,7 +3214,49 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       112,
+       128
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 4,
+      "who~": [
+       "Ranger",
+       "7 Monk",
+       "Stand Mes"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Apes",
+      "at": [
+       112,
+       128
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 4,
+      "who~": [
+       "Dervish",
+       "Mesmer",
+       "Prot",
+       "7 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-10",
@@ -3118,7 +3317,47 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       126,
+       152
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 3,
+      "who~": [
+       "Ranger",
+       "7 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Apes",
+      "at": [
+       126,
+       152
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 3,
+      "who~": [
+       "Dervish",
+       "Mesmer",
+       "7 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-12",
@@ -3755,7 +3994,48 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       430,
+       470
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 3,
+      "who~": [
+       "Hammer",
+       "Ranger",
+       "7 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Apes",
+      "at": [
+       430,
+       470
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 3,
+      "who~": [
+       "Mesmer",
+       "7 Monk",
+       "Ritualist"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-31",
@@ -4045,7 +4325,44 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Apes",
+      "at": [
+       556,
+       570
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 1,
+      "who~": [
+       "Dervish"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       556,
+       570
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 1,
+      "who~": [
+       "Mes/A"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-39",
@@ -4880,7 +5197,50 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hook",
+      "at": [
+       280,
+       322
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "Monk 4",
+       "Ritualist 1"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hdm",
+      "at": [
+       280,
+       322
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Fire Ele",
+       "8 Monk",
+       "Air Ele",
+       "Mes/A"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-16",
@@ -4952,7 +5312,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hook",
+      "at": [
+       300,
+       315
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm's flagger (AoB Derv, carrying",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-18",
@@ -4985,7 +5363,50 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hdm",
+      "at": [
+       326,
+       358
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "Mes/A",
+       "8 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hook",
+      "at": [
+       326,
+       358
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "Ritualist 1",
+       "Monk 4"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-19",
@@ -5278,7 +5699,43 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "hook",
+      "at": [
+       405,
+       440
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "two runners"
+      ],
+      "who~": [
+       "Ritualist 2",
+       "Mes/A"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "flag",
+      "team": "hdm",
+      "at": [
+       405,
+       440
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook double run (first runner Ritualist 2",
+       "second runner Mes/A"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-26",
@@ -5351,7 +5808,51 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hdm",
+      "at": [
+       412,
+       434
+      ]
+     },
+     "want": {
+      "size": 5,
+      "defenders": 4,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "Mes/A",
+       "8 Monk",
+       "Ritualist"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hook",
+      "at": [
+       412,
+       434
+      ]
+     },
+     "want": {
+      "size": 5,
+      "defenders": 4,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "Ritualist 1",
+       "Monk 4"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-28",
@@ -5426,7 +5927,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hook",
+      "at": [
+       430,
+       444
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm's flagger (AoB Derv, carrying",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-31",
@@ -5535,7 +6054,50 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hdm",
+      "at": [
+       456,
+       474
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "Mes/A",
+       "8 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hook",
+      "at": [
+       456,
+       474
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "Ritualist 1",
+       "Monk 4"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-34",
@@ -5679,7 +6241,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hook",
+      "at": [
+       492,
+       501
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm's flagger (Ritualist, carrying",
+       "with 2 players"
+      ],
+      "who#": 2
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-38",
@@ -5892,7 +6472,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hdm",
+      "at": [
+       582,
+       599
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook's flagger (Ritualist 2, carrying",
+       "with its main team"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-45",
@@ -6801,7 +7398,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hold",
+      "at": [
+       162,
+       185
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook's flagger (Necromancer, carrying",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-7",
@@ -6829,7 +7444,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hook",
+      "at": [
+       170,
+       256
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold's flagger (Ritualist, going back",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-8",
@@ -7802,7 +8435,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "hook",
+      "at": [
+       890,
+       901
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold's flagger (Prot, carrying",
+       "with its main team"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-36",
@@ -8168,7 +8818,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "hook",
+      "at": [
+       1231,
+       1276
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold's boost is 30 s away",
+       "no runner"
+      ],
+      "who#": 0
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-missed",
@@ -9165,7 +9833,45 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       30,
+       78
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 2,
+      "who~": [
+       "Ranger"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RJT",
+      "at": [
+       30,
+       78
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 2,
+      "who~": [
+       "8 Monk",
+       "AoB Derv"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-5",
@@ -9283,7 +9989,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "RACK",
+      "at": [
+       124,
+       150
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RJT's flagger (AoB Derv, carrying",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-8",
@@ -9762,7 +10486,49 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       296,
+       330
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 4,
+      "who~": [
+       "Ranger",
+       "Prot",
+       "Hammer"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RJT",
+      "at": [
+       296,
+       330
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 4,
+      "who~": [
+       "Hammer",
+       "Mes/A",
+       "Prot",
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-21",
@@ -10163,7 +10929,51 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RJT",
+      "at": [
+       416,
+       436
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 5,
+      "who~": [
+       "Ranger",
+       "Stand Mes",
+       "7 Monk",
+       "AoB Derv"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       416,
+       436
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 5,
+      "who~": [
+       "AoB Derv",
+       "Mes/A",
+       "Stand Mes",
+       "7 Monk",
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-32",
@@ -10191,7 +11001,50 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RJT",
+      "at": [
+       434,
+       452
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "Ranger",
+       "Stand Mes",
+       "7 Monk",
+       "AoB Derv"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       434,
+       452
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 4,
+      "who~": [
+       "AoB Derv",
+       "Stand Mes",
+       "7 Monk",
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-33",
@@ -10275,7 +11128,52 @@
      "mark": "not marked"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       460,
+       482
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 4,
+      "who~": [
+       "Hammer",
+       "Ranger",
+       "Prot"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RJT",
+      "at": [
+       460,
+       482
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 4,
+      "who~": [
+       "Hammer",
+       "Ranger",
+       "Mes/A",
+       "8 Monk"
+      ],
+      "scenario~": [
+       "collapse by Ranger"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-36",
@@ -10547,7 +11445,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "RACK",
+      "at": [
+       604,
+       649
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RJT's flagger (Mes/A, carrying",
+       "with its main team"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-44",
@@ -10634,7 +11549,48 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RJT",
+      "at": [
+       640,
+       704
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ],
+      "scenario~": [
+       "by the front door",
+       "4 v 2 from",
+       "3 v 2 from 11:28"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       640,
+       704
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "Mes/A carries his flag"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-46",
@@ -10662,7 +11618,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "RJT",
+      "at": [
+       662,
+       690
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK's flagger (AoB Derv, carrying",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-47",
@@ -10695,7 +11669,47 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       662,
+       748
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 2,
+      "who~": [
+       "Hammer",
+       "Ranger",
+       "Prot"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RJT",
+      "at": [
+       662,
+       748
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 2,
+      "who~": [
+       "Mes/A",
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-48",
@@ -10789,7 +11803,51 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RJT",
+      "at": [
+       702,
+       732
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 5,
+      "who~": [
+       "Ranger",
+       "Stand Mes",
+       "Hammer",
+       "7 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       702,
+       732
+      ]
+     },
+     "want": {
+      "size": 4,
+      "defenders": 5,
+      "who~": [
+       "Mes/A",
+       "Stand Mes",
+       "7 Monk",
+       "8 Monk",
+       "AoB Derv"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-51",
@@ -10968,7 +12026,29 @@
      "said": "same as above"
     }
    ],
-   "checks": [],
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "HC",
+      "at": [
+       40,
+       140
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Team's flagger (Monk 5 (WoC)",
+       "with 2 players"
+      ],
+      "who~": [
+       "Hammer",
+       "Ranger"
+      ],
+      "who#": 2
+     }
+    }
+   ],
    "note": "His words on Team's call (partly): 'same as above' (the opening, row 1).",
    "answered": {
     "on": "2026-11-21",
@@ -11278,7 +12358,25 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "Team",
+      "at": [
+       182,
+       215
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "HC's flagger (Mes/A, at the spawn",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-9",
@@ -11350,7 +12448,25 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "Team",
+      "at": [
+       258,
+       308
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "HC's flagger (Mes/A, going back",
+       "with 2 players"
+      ],
+      "who#": 2
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-11",
@@ -12106,7 +13222,25 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "Team",
+      "at": [
+       560,
+       627
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "HC's flagger (Mes/A, carrying",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-27",
@@ -12138,7 +13272,24 @@
      "mark": "not judged"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Team",
+      "at": [
+       598,
+       610
+      ]
+     },
+     "want": {
+      "who~": [
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-28",
@@ -12169,7 +13320,48 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       606,
+       738
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 3,
+      "who~": [
+       "Ranger",
+       "Hammer",
+       "Prot"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Team",
+      "at": [
+       606,
+       738
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 3,
+      "who~": [
+       "8 Monk",
+       "Hammer",
+       "7 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-29",
@@ -12413,7 +13605,25 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "Team",
+      "at": [
+       712,
+       722
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "HC's flagger (Mes/A, carrying",
+       "with one player"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-35",
@@ -12475,7 +13685,24 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "HC",
+      "at": [
+       730,
+       753
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Team's flagger (Monk 5 (WoC), carrying",
+       "with its main team"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-37",
@@ -12824,7 +14051,45 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       858,
+       874
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 1,
+      "who~": [
+       "Ranger",
+       "Hammer"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Team",
+      "at": [
+       858,
+       874
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 1,
+      "who~": [
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-43",
@@ -12896,7 +14161,27 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       872,
+       898
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 0,
+      "who~": [
+       "Ranger",
+       "Hammer"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-45",
@@ -14584,7 +15869,26 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "Men",
+      "at": [
+       1313,
+       1358
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Crew's boost is 30 s away",
+       "no runner",
+       "fall back into the base"
+      ],
+      "who#": 0
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-27",
@@ -14690,7 +15994,28 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "Men",
+      "at": [
+       1433,
+       1468
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "one runner",
+       "fall back into the base"
+      ],
+      "who~": [
+       "Warrior"
+      ],
+      "who#": 1
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-30",
@@ -14716,7 +16041,24 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Crew",
+      "at": [
+       1436,
+       1461
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men single run (Warrior)",
+       "Crew stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-31",
@@ -14894,7 +16236,26 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "Men",
+      "at": [
+       1553,
+       1598
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Crew's boost is 30 s away",
+       "no runner",
+       "fall back into the base"
+      ],
+      "who#": 0
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-35",
@@ -14961,7 +16322,47 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       1602,
+       1644
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 2,
+      "who~": [
+       "8 Monk",
+       "Paragon",
+       "AoB Derv"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Crew",
+      "at": [
+       1602,
+       1644
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 2,
+      "who~": [
+       "Water Ele",
+       "Air Ele 2"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-37",
@@ -19159,7 +20560,50 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "RACK",
+      "at": [
+       1128,
+       1148
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 5,
+      "who~": [
+       "Mes/A",
+       "Ranger",
+       "8 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       1128,
+       1148
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 5,
+      "who~": [
+       "Hammer A",
+       "Hammer B",
+       "Ranger",
+       "Mes/A",
+       "8 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-45cf-39",
@@ -19198,7 +20642,46 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       1132,
+       1148
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 2,
+      "who~": [
+       "Stand Mes",
+       "7 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       1132,
+       1148
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 2,
+      "who~": [
+       "Stand Mes",
+       "7 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-45cf-40",
@@ -20182,7 +21665,29 @@
      "mark": "not judged"
     }
    ],
-   "checks": [],
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "Men",
+      "at": [
+       184,
+       189
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold's flagger (Earth Ele",
+       "with 2 players"
+      ],
+      "who~": [
+       "Mesmer",
+       "Ritualist 1"
+      ],
+      "who#": 2
+     }
+    }
+   ],
    "answered": {
     "on": "2026-11-21",
     "asked": "Three rows you graded correct now show a different number. Are the new ones right? HC v Team 0:40: three players becomes two (Hammer and Ranger; the 7 Monk healed them from over 1,200 away while also healing the main team). Men v hold 3:04: main team becomes two (Mesmer and Ritualist 1; the 7 Monk stood about 950 off and landed nothing). HC v hdm 14:24: main team becomes one (the Assassin; hdm's Water Ele reaches the stand at 14:28 and holds there; both main teams arrive at 14:44).",
@@ -21293,7 +22798,49 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Men",
+      "at": [
+       558,
+       598
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 5,
+      "who~": [
+       "Hammer",
+       "Ranger"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "hold",
+      "at": [
+       558,
+       598
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 5,
+      "who~": [
+       "Earth Ele",
+       "7 Monk",
+       "Water Ele",
+       "Mesmer",
+       "Prot"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-31",
@@ -22968,7 +24515,24 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hold",
+      "at": [
+       1212,
+       1244
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by Men's main team",
+       "0 of 2 knights, 1 of 2 pit archers, the Bodyguard dead"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-66",
@@ -23493,7 +25057,46 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "at": [
+       10,
+       326
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 2,
+      "who~": [
+       "AoB Derv",
+       "Ranger",
+       "8 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       60,
+       120
+      ]
+     },
+     "want": {
+      "change": true,
+      "call": "join",
+      "who~": [
+       "Hammer"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-b870-4",
@@ -25512,7 +27115,28 @@
      "mark": "correct"
     }
    ],
-   "checks": [],
+   "checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "HC",
+      "at": [
+       864,
+       894
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm's flagger (Water Ele",
+       "with one player"
+      ],
+      "who~": [
+       "Assassin"
+      ],
+      "who#": 1
+     }
+    }
+   ],
    "answered": {
     "on": "2026-11-21",
     "asked": "Three rows you graded correct now show a different number. Are the new ones right? HC v Team 0:40: three players becomes two (Hammer and Ranger; the 7 Monk healed them from over 1,200 away while also healing the main team). Men v hold 3:04: main team becomes two (Mesmer and Ritualist 1; the 7 Monk stood about 950 off and landed nothing). HC v hdm 14:24: main team becomes one (the Assassin; hdm's Water Ele reaches the stand at 14:28 and holds there; both main teams arrive at 14:44).",
@@ -26745,7 +28369,46 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "at": [
+       64,
+       138
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 1,
+      "who~": [
+       "Air Ele",
+       "Fire Ele",
+       "8 Monk"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       64,
+       138
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 1,
+      "who~": [
+       "Water Ele"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-d492-5",
@@ -26971,7 +28634,27 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "at": [
+       174,
+       206
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 0,
+      "who~": [
+       "Air Ele",
+       "Fire Ele"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-d492-9",
@@ -29042,7 +30725,46 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "hold",
+      "at": [
+       1168,
+       1190
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 1,
+      "who~": [
+       "Fire Ele",
+       "8 Monk",
+       "Air Ele"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "RACK",
+      "at": [
+       1168,
+       1190
+      ]
+     },
+     "want": {
+      "size": 3,
+      "defenders": 1,
+      "who~": [
+       "Water Ele"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-d492-47",
@@ -31350,7 +33072,52 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "at": [
+       140,
+       206
+      ]
+     },
+     "want": {
+      "size": 5,
+      "defenders": 5,
+      "who~": [
+       "Hammer",
+       "Ranger",
+       "Prot",
+       "7 Monk",
+       "Stand Mes"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "cope",
+      "at": [
+       140,
+       206
+      ]
+     },
+     "want": {
+      "size": 5,
+      "defenders": 5,
+      "who~": [
+       "Hammer A",
+       "Mes/A",
+       "8 Monk",
+       "Stand Mes",
+       "7 Monk"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-3d0f-17",
@@ -31976,7 +33743,25 @@
      "mark": "correct"
     }
    ],
-   "checks": [],
+   "checks": [
+    {
+     "has": {
+      "play": "opening",
+      "team": "옷옷옷옷",
+      "at": [
+       0,
+       20
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Nobody caps for the first 3:21",
+       "hdm caps first at 3:21",
+       "and not run"
+      ]
+     }
+    }
+   ],
    "later": {
     "on": "2026-11-22",
     "asked": "How long can a first flag lie before it stops being the opening's flag (draft 3 minutes; 옷옷옷옷 v hdm: put down 0:03, taken up 3:15)?",
@@ -34237,7 +36022,27 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "at": [
+       382,
+       416
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 0,
+      "who~": [
+       "Hammer",
+       "Ritualist"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-15a2-16",
@@ -34664,7 +36469,47 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "Team",
+      "at": [
+       458,
+       472
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 1,
+      "who~": [
+       "Warrior"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Dz",
+      "at": [
+       458,
+       472
+      ]
+     },
+     "want": {
+      "size": 1,
+      "defenders": 1,
+      "who~": [
+       "Mesmer"
+      ],
+      "scenario~": [
+       "the lone defender carries his flag"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-15a2-23",
@@ -36653,7 +38498,53 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "NwAy",
+      "at": [
+       640,
+       676
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 6,
+      "who~": [
+       "Dervish",
+       "Hammer"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "Men",
+      "at": [
+       640,
+       676
+      ]
+     },
+     "want": {
+      "size": 2,
+      "defenders": 6,
+      "who~": [
+       "8 Monk",
+       "Prot",
+       "Hammer",
+       "AoB Derv",
+       "Stand Mes 2",
+       "7 Monk"
+      ],
+      "scenario~": [
+       "full collapse"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-c19f-25",
