@@ -2955,24 +2955,24 @@ def _pit_words(M, tm, t, t1):
 
 
 # ---- the Lord push: the final play, the play for 28:00 (R-1184 to R-1187 as amended by R-1212)
-def lord_decided(M, G, t):
-    """Whether the match is already decided at second t (R-1212: "a late kill by a team already winning is no Lord push"; Claude's reading of "still
-    open"): a team is a Lord kill away with its defenders dead when nobody of it is alive on its own ground while players of the other team stand in
-    its base. Returns that team's tag, or None while the match is open."""
-    st = M.st
-    for tm in st.teams:
-        if not any(G(a, t) == "H" for a in st.players[tm]) and any(G(b, t) == "E" for b in st.players[3 - tm]): return M.m.tag[tm]
-    return None
+def lord_grows_from(M, told, tg, t):
+    """The ordinary play of team tg, already told and still running at second t, that a send of tg set out at t grows out of (R-1185, the co-ordinator's
+    second form of "still open", 18 December): tg's numbers play on the side up (after a wipe or kills), the other team's held row (tg's push into their
+    base), or tg's split as attacker. Its Lord damage and any kill are that play's result (`lordfacts.on_plays`). Returns it, or None."""
+    return next((p for p in told if p["t0"] <= t <= p["t1"] and (
+        (p["play"] == "numbers" and p["team"] == tg and p.get("numbers_side") == "up") or
+        (p["play"] == "pinned" and p["team"] != tg) or
+        (p["play"] == "split" and p["team"] == tg and p["side"] == "attacker" and not p.get("change")))), None)
 
 
-def lord_push(M):
+def lord_push(M, told=()):
     """The Lord push of the match, found loosely, or None (R-1212). At most one a game: the game still open late and a team sends players to stay in
     the other base, for Lord damage or the kill; a late kill by a team already winning is none. Read over the end of the match as `Moments.end_play`
     reads it (from END_LOOK_FROM to the Lord's death or the match's end; R-653's 25:00 line is not read, R-1184). A send is `lordfacts.sends`',
     counted from setting out (R-1187); it stays when one of its players is among `lordfacts.settled`'s sent at the end (his last going into the other
     base still on, or ended by his death in it or on his way). The push is the earliest send that stays, set out inside the stretch (a team already
-    out in the other base as it began made no send there: its kill is the result of the play it was in, R-1185), at a second the match is open
-    (`lord_decided`). Its timing is loose, never tested to the second (R-1212). Returns {t0, t1, by, open, settled, sends, G, why}; `why` says
+    out in the other base as it began made no send there: its kill is the result of the play it was in, R-1185), and not grown out of an ordinary play
+    of its team still running as it set out (`lord_grows_from`: then the Lord damage and the kill are that play's). Its timing is loose, never tested to the second (R-1212). Returns {t0, t1, by, open, settled, sends, G, why}; `why` says
     why there is none."""
     import lordfacts
     o = M.end_play() if M.hall is not None else None
@@ -2989,13 +2989,14 @@ def lord_push(M):
     stays = [s for s in S if any(last[(s["team"], x["role"])][0] == id(s) and x["role"] in fin[s["team"]]["sent"] for x in s["who"])]
     out = {"t1": E, "settled": fin, "sends": S, "G": G, "stays": len(stays)}
     if not stays: return dict(out, t0=None, why="no send stays in the other base")
+    grown = []
     for s in stays:
         if s["before"]: continue
-        d = lord_decided(M, G, int(s["first"]))
-        if d is None: return dict(out, t0=int(s["first"]), by=s["team"], open=True, why=None)
-    first = next((s for s in stays if not s["before"]), None)
-    if first is None: return dict(out, t0=None, why="every send that stays was already out as the end began")
-    return dict(out, t0=None, why=f"{lord_decided(M, G, int(first['first']))}'s Lord is a kill away with its defenders dead when the sends that stay set out")
+        g = lord_grows_from(M, told, s["team"], int(s["first"]))
+        if g is None: return dict(out, t0=int(s["first"]), by=s["team"], open=True, why=None, grown=grown)
+        grown.append({"team": s["team"], "set_out": int(s["first"]), "play": g["play"], "of": g["team"], "t0": g["t0"], "t1": g["t1"]})
+    if not grown: return dict(out, t0=None, why="every send that stays was already out as the end began", grown=grown)
+    return dict(out, t0=None, why="every send that stays grows out of an ordinary play still running (R-1185)", grown=grown)
 
 
 def lord_plays(M, K, told=()):
@@ -3012,9 +3013,9 @@ def lord_plays(M, K, told=()):
     st, m, T = M.st, M.m, M.T
     o = M.end_play() if M.hall is not None else None
     if not o or o.get("short"): return []
-    LP = M._lord_push = lord_push(M)
+    LP = M._lord_push = lord_push(M, told)
     o["told"] = {"play": None, "lines": []}                                # where the end of this match is told: kept on the record (R-460)
-    o["lord_push"] = None if LP is None else {"t0": LP["t0"], "by": LP.get("by"), "why": LP["why"], "stays": LP["stays"]}
+    o["lord_push"] = None if LP is None else {"t0": LP["t0"], "by": LP.get("by"), "why": LP["why"], "stays": LP["stays"], "grown": LP.get("grown")}
     if LP is None or LP["t0"] is None: return []
     tag, E, t0 = m.tag, int(o["end"]), LP["t0"]
     res = m.o["meta"].get("result") or {}
