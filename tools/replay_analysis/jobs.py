@@ -2989,13 +2989,20 @@ def lord_push(M):
     stays = [s for s in S if any(last[(s["team"], x["role"])][0] == id(s) and x["role"] in fin[s["team"]]["sent"] for x in s["who"])]
     out = {"t1": E, "settled": fin, "sends": S, "G": G, "stays": len(stays)}
     if not stays: return dict(out, t0=None, why="no send stays in the other base")
+    no = []                                                                # each send that stays and is no Lord push, with why (his marks of 18 December)
     for s in stays:
         if s["before"]: continue
-        d = lord_decided(M, G, int(s["first"]))
-        if d is None: return dict(out, t0=int(s["first"]), by=s["team"], open=True, why=None)
-    first = next((s for s in stays if not s["before"]), None)
-    if first is None: return dict(out, t0=None, why="every send that stays was already out as the end began")
-    return dict(out, t0=None, why=f"{lord_decided(M, G, int(first['first']))}'s Lord is a kill away with its defenders dead when the sends that stay set out")
+        t, foe = int(s["first"]), next(x for x in o["teams"] if x != s["team"])
+        ftm = next(tm for tm in M.st.teams if m.tag[tm] == foe)
+        d = lord_decided(M, G, t)
+        if d is not None: no.append((s["team"], t, f"{d}'s Lord is a kill away with its defenders dead")); continue
+        dead = sum(1 for a in M.st.players[ftm] if G(a, t) == "D")
+        if 2 * dead > len(M.st.players[ftm]): no.append((s["team"], t, f"most of {foe} dead as it sets out ({dead})")); continue      # his cope v hold 22:50, BcS v hook 23:27
+        if o["lord_killed"] == foe and not any(x["team"] == foe and t <= x["first"] <= E for x in S):
+            no.append((s["team"], t, f"{foe} stays held in its base to the kill and sends nobody")); continue                        # his Book v Apes 21:00, hdm v One 20:34
+        return dict(out, t0=t, by=s["team"], open=True, why=None, not_pushes=no)
+    if not any(not s["before"] for s in stays): return dict(out, t0=None, why="every send that stays was already out as the end began", not_pushes=no)
+    return dict(out, t0=None, why="; ".join(sorted({w.split(" (")[0] for _, _, w in no})), not_pushes=no)
 
 
 def lord_plays(M, K, told=()):
@@ -3014,7 +3021,7 @@ def lord_plays(M, K, told=()):
     if not o or o.get("short"): return []
     LP = M._lord_push = lord_push(M)
     o["told"] = {"play": None, "lines": []}                                # where the end of this match is told: kept on the record (R-460)
-    o["lord_push"] = None if LP is None else {"t0": LP["t0"], "by": LP.get("by"), "why": LP["why"], "stays": LP["stays"]}
+    o["lord_push"] = None if LP is None else {"t0": LP["t0"], "by": LP.get("by"), "why": LP["why"], "stays": LP["stays"], "not_pushes": LP.get("not_pushes")}
     if LP is None or LP["t0"] is None: return []
     tag, E, t0 = m.tag, int(o["end"]), LP["t0"]
     res = m.o["meta"].get("result") or {}
