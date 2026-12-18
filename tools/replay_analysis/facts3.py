@@ -836,6 +836,7 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     import errands; out["opening_errands"] = errands.record(M)      # round 12's added list, job E (R-878, R-928, R-931, R-970, R-971): the vine seed and the top obelisk; stored, read by nothing (R-496)
     if plays is not None: import secondleg; secondleg.store(M, plays)      # round 12's added list, job E (ENGINE_NOTES 79): a flag put down and taken up again, on the first leg's play; read by nothing (R-496)
     out["main_fight_states"] = main_fight_states(M, attempts)
+    if plays is not None: import heldfacts; out["held_numbers"] = heldfacts.numbers_plays(M, plays)      # round 12, job H (item 15, R-1183): the H6 cut and H34 on every numbers play of the team up; stored, read by nothing (R-496)
     if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
     import common
     if common.FIGHT_BUILD or SPACE_SWITCH_OFF: out["split_space"] = split_space(M, names=common.FIGHT_BUILD)      # round 6, item 2b (ENGINE_NOTES 52): the names only with the fights switch
