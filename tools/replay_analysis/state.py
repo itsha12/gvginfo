@@ -58,11 +58,21 @@ class MapGeo:
             except OSError: raise RuntimeError(f"the pit from the hall: {path} is missing (tools/golden/lord_places.py makes it; R-460)")
         hall = Hall.get(self.map_id)
         sides = hall.team_sides(self.base) if hall else {}
-        mid = self.m.o["meta"]["id"]
+        mid, how = self.m.o["meta"]["id"], {}
         for tm in (1, 2):
             seen = [p for r, p in (_LORDS.get(self.map_id, {}).get(sides.get(tm)) or {}).items() if r != mid]
-            if not seen: raise RuntimeError(f"the pit from the hall: hall {self.map_id} has no Lord learned for team {tm}'s side from other matches (R-460)")
-            self.pit[tm] = (statistics.median(p[0] for p in seen), statistics.median(p[1] for p in seen))
+            if seen:
+                self.pit[tm] = (statistics.median(p[0] for p in seen), statistics.median(p[1] for p in seen)); how[tm] = f"learned from {len(seen)} matches"
+            elif tm in sides:            # no other match has learned this hall (Job P item b): the Lord Denning placed, known at 0:00, never a later attacker
+                self.pit[tm] = tuple(hall.lord[sides[tm]]); how[tm] = "NOT LEARNED: Denning's placed Lord"
+            elif self.base.get(tm):      # no label either: his team's base, where it starts (known at 0:00)
+                self.pit[tm] = self.base[tm]; how[tm] = "NOT LEARNED, NO LABEL: the team's base"
+            else: raise RuntimeError(f"the pit from the hall: hall {self.map_id}, team {tm}: nothing learned, no label, no base (R-460)")
+        integ = self.m.o.setdefault("integrity", {})
+        integ["pit_from"] = how
+        if any(v.startswith("NOT") for v in how.values()):
+            integ.setdefault("warnings", []).append(f"the pit (fit's build): hall {self.map_id} has no Lord learned from other matches: {how}")
+            print(f"WARNING: the pit (fit's build): hall {self.map_id} has no Lord learned from other matches: {how}", file=sys.stderr)
 
     def _by_labels(self):
         """Which archers are pit archers, from Denning's hall labels where the hall has them: every archer he has placed

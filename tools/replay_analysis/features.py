@@ -79,25 +79,53 @@ def not_deaths(st, lags):
 
 
 def mend_living(st):
-    """The players alive read at the mended second, on this game state alone (A5): from a player's death record until the track shows him dead he reads
-    dead, and where the track reads him dead with no death of his recorded he reads alive, at NO_HEALTH (`not_deaths`): in every reading of who lives, where
-    he is and who stands with whom. Only `common.FIT_BUILD` calls it (the win model's table and the deaths model's rows); no other reading's game state is
-    touched."""
+    """The players alive read at the mended second, on this game state alone (A5), from what the record holds by that second only (Job P item a: the
+    first cut test found the old mend a few seconds ahead). From a player's death record he reads dead until the track first shows him dead, or for
+    DEAD_LAG_S where it does not: whether it will is not known at the second. Where the track reads him dead (0% health, or down) with no death of his
+    recorded from DEATH_BEFORE_S before that stretch's first reading up to the second, he reads alive, at NO_HEALTH, only once he has been seen acting in
+    that stretch by the second (a skill of his begun, used or finished, damage he dealt, healing he took); until then he reads dead, as the track has
+    him. In every reading of who lives, where he is and who stands with whom. Only `common.FIT_BUILD` calls it (the win model's table and the deaths
+    model's rows); no other reading's game state is touched. `dead_lags` and `not_deaths` are kept for their counts (`st.mended`)."""
     if st.__dict__.get("mended") is not None: return st
-    lag, pos, groups = dead_lags(st), st.pos, st.groups
-    spells = not_deaths(st, lag)
+    import bisect
+    not_deaths(st, dead_lags(st))
+    m, pos, groups = st.m, st.pos, st.groups
+    lag, zero, acts = {}, {}, {a: [] for a in m.PL}
+    for e in m.o["ev"]:
+        if e[1] in ("cs", "ca", "cf", "dm") and e[2] in acts: acts[e[2]].append(e[0] / 10)
+        elif e[1] == "hl" and e[3] in acts and e[5]: acts[e[3]].append(e[0] / 10)
+    for a in acts: acts[a].sort()
+    for tm in st.teams:
+        for a in st.players[tm]:
+            T = m.TR.get(str(a)); W = []
+            for td in sorted(st.death_times.get(a, ())):
+                if td < 0: continue
+                up = td + DEAD_LAG_S
+                if T:
+                    for i in range(bisect.bisect_left(T["t"], round(td * 10)), len(T["t"])):
+                        if T["t"][i] / 10 - td > DEAD_LAG_S: break
+                        if T["st"][i] == "d" or T["hp"][i] <= 0: up = T["t"][i] / 10; break
+                if up > td: W.append((td, up))
+            if W: lag[a] = W
+            if T: zero[a] = [T["t"][i] / 10 for i in range(len(T["t"])) if (T["st"][i] == "d" or T["hp"][i] <= 0) and not (i and (T["st"][i - 1] == "d" or T["hp"][i - 1] <= 0))]
     def in_lag(a, t): return a in lag and any(td <= t < up for td, up in lag[a])
-    def lives(a, t, s):                                   # read dead at t, in a stretch with no death: the stretch of the reading `pos` took, the nearest to t
-        return a in spells and not st.m.alive(s) and not min(spells[a], key=lambda x: max(x[0] - t, t - x[1], 0))[2]
+    def lives(a, t, s):                                   # read dead at t with no death recorded by t: alive once seen acting in this stretch
+        if m.alive(s) or a not in zero: return False
+        Z = zero[a]; k = bisect.bisect_right(Z, t + 1) - 1  # the stretch's first reading (the reading taken may lie a little after t)
+        if k < 0: return False
+        lo = min(Z[k], t)
+        if any(lo - DEATH_BEFORE_S <= td <= t for td in st.death_times.get(a, ())): return False
+        A = acts[a]; i = bisect.bisect_left(A, lo)
+        return i < len(A) and A[i] <= t
     def pos_(a, t):
         p, s = pos(a, t)
         if not s: return p, s
         if in_lag(a, t): return p, dict(s, st="d", hp=0)
         return (p, dict(s, st="?" if s["st"] == "d" else s["st"], hp=max(s["hp"], NO_HEALTH))) if lives(a, int(t * 10) / 10, s) else (p, s)
     def groups_(tm, t):
-        gone = any(in_lag(a, t) or a in spells and (s := pos(a, t)[1]) and lives(a, int(t * 10) / 10, s) for a in st.players[tm])
+        gone = any(in_lag(a, t) or (s := pos(a, t)[1]) and lives(a, int(t * 10) / 10, s) for a in st.players[tm])
         if not gone: return groups(tm, t)
-        m, gs = st.m, []                                  # grouped again without him: he may have been the link between two parts (`Match.groups`)
+        gs = []                                           # grouped again: he may have been the link between two parts (`Match.groups`)
         from replaylib import FIGHT_RANGE
         for a in [a for a in st.players[tm] if st.alive(a, t)]:
             hit = [g for g in gs if any((m.dist(a, b, int(t * 10)) or 1e9) < FIGHT_RANGE for b in g)]
