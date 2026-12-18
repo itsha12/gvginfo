@@ -886,7 +886,7 @@ def add(M, recs, plays, attempts=None, deaths=None):
     """Every reading of the round, in place, on the records the engine already keeps. Returns what goes on the match's record: the spots no
     play tells (`tested_unplaced`: said, never dropped, R-460) and reading 8's rows (`tested_after_cap`)."""
     C = _Ctx(M)
-    M._decision_inputs = {"plays": plays, "deaths": deaths}   # the record of decisions (round 9, R9-3c) takes three kinds from these as they are: no play reads it
+    M._decision_inputs = {"plays": plays, "deaths": deaths, "recs": recs}   # the record of decisions (round 9, R9-3c) takes three kinds from these as they are, and H34 the records (heldfacts.py); no play reads it
     split_answers(M, plays, C)
     if deaths is not None: res_chances(M, deaths, C)
     if attempts is not None: dp_reach(M, attempts, deaths, C)
