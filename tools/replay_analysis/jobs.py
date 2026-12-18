@@ -2955,25 +2955,19 @@ def _pit_words(M, tm, t, t1):
 
 
 # ---- the Lord push: the final play, the play for 28:00 (R-1184 to R-1187 as amended by R-1212)
-def lord_decided(M, G, t):
-    """Whether the match is already decided at second t (R-1212: "a late kill by a team already winning is no Lord push"; Claude's reading of "still
-    open"): a team is a Lord kill away with its defenders dead when nobody of it is alive on its own ground while players of the other team stand in
-    its base. Returns that team's tag, or None while the match is open."""
-    st = M.st
-    for tm in st.teams:
-        if not any(G(a, t) == "H" for a in st.players[tm]) and any(G(b, t) == "E" for b in st.players[3 - tm]): return M.m.tag[tm]
-    return None
-
-
 def lord_push(M):
-    """The Lord push of the match, found loosely, or None (R-1212). At most one a game: the game still open late and a team sends players to stay in
-    the other base, for Lord damage or the kill; a late kill by a team already winning is none. Read over the end of the match as `Moments.end_play`
-    reads it (from END_LOOK_FROM to the Lord's death or the match's end; R-653's 25:00 line is not read, R-1184). A send is `lordfacts.sends`',
-    counted from setting out (R-1187); it stays when one of its players is among `lordfacts.settled`'s sent at the end (his last going into the other
-    base still on, or ended by his death in it or on his way). The push is the earliest send that stays, set out inside the stretch (a team already
-    out in the other base as it began made no send there: its kill is the result of the play it was in, R-1185), at a second the match is open
-    (`lord_decided`). Its timing is loose, never tested to the second (R-1212). Returns {t0, t1, by, open, settled, sends, G, why}; `why` says
-    why there is none."""
+    """The Lord push of the match, or None (R-1212; batch read 36 Part 1): a game has a Lord push when it is settled by the Lords and not by the fight.
+    Read over the end of the match as `Moments.end_play` reads it (from END_LOOK_FROM to the Lord's death or the match's end; R-653's 25:00 line is not
+    read, R-1184), on `lordfacts.settled`'s sent and kept (sent from setting out, R-1187: his last going into the other base still on, or ended by his
+    death in it or on his way). A team has a send when one of its settled-sent players set out inside the stretch (one already out as it began made no
+    send there, R-1185); in a match ended by a Lord kill, one who set out less than JOIN_S before the kill is not yet sent (a step in cut short by the
+    end, as `lordfacts.sends`' "a step in and out again is no send").
+      the match runs to its end   a Lord push when either team has a send (aggressiveness decides it; one team keeping all eight is one: hold v OG)
+      a Lord is killed            a Lord push when the team that lost its Lord has a send and the killers have players settled as sent; a Lord who dies
+                                  while his whole team is at home or dead is none: the kill is the result of the play that beat them (R-1185)
+    Start: the later of the two teams' sends, each the middle set-out of its sent players that count (both have chosen; where only one sends, its own);
+    `by` the team whose send is the earlier. Its timing is loose, never tested to the second (R-1212). At most one a game. Returns {t0, t1, by, open,
+    settled, sends, G, why, stays}; `why` says why there is none."""
     import lordfacts
     o = M.end_play() if M.hall is not None else None
     if not o or o.get("short"): return None
@@ -2981,21 +2975,24 @@ def lord_push(M):
     G = lordfacts._Ground(M)
     S = lordfacts.sends(M, t_from, E, G)
     fin = lordfacts.settled(M, G, S, max(E - 1, t_from))
+    killed = o["lord_killed"]
     last = {}                                                              # each player's last going: the one `settled` reads
     for s in S:
         for x in s["who"]:
             k = (s["team"], x["role"])
-            if k not in last or x["set_out"] >= last[k][1]["set_out"]: last[k] = (id(s), x)
-    stays = [s for s in S if any(last[(s["team"], x["role"])][0] == id(s) and x["role"] in fin[s["team"]]["sent"] for x in s["who"])]
-    out = {"t1": E, "settled": fin, "sends": S, "G": G, "stays": len(stays)}
-    if not stays: return dict(out, t0=None, why="no send stays in the other base")
-    for s in stays:
-        if s["before"]: continue
-        d = lord_decided(M, G, int(s["first"]))
-        if d is None: return dict(out, t0=int(s["first"]), by=s["team"], open=True, why=None)
-    first = next((s for s in stays if not s["before"]), None)
-    if first is None: return dict(out, t0=None, why="every send that stays was already out as the end began")
-    return dict(out, t0=None, why=f"{lord_decided(M, G, int(first['first']))}'s Lord is a kill away with its defenders dead when the sends that stay set out")
+            if k not in last or x["set_out"] >= last[k]["set_out"]: last[k] = x
+    counts = {tg: sorted(last[(tg, r)]["set_out"] for r in fin[tg]["sent"] if (tg, r) in last and last[(tg, r)]["set_out"] >= t_from
+                         and (killed is None or E - last[(tg, r)]["set_out"] >= JOIN_S)) for tg in fin}
+    send = {tg: int(statistics.median(v)) for tg, v in counts.items() if v}
+    out = {"t1": E, "settled": fin, "sends": S, "G": G, "stays": sum(len(v) for v in counts.values()), "open": True}
+    if killed is None:
+        if not send: return dict(out, t0=None, why="the match runs to its end and neither team sends")
+    else:
+        killer = next(tg for tg in fin if tg != killed)
+        if killed not in send: return dict(out, t0=None, why=f"{killed}'s Lord is killed with no send of {killed}'s: the kill is the result of the play that beat them")
+        if not fin[killer]["sent"]: return dict(out, t0=None, why=f"{killed}'s Lord is killed with no player of {killer}'s settled as sent")
+    by = min(send, key=lambda tg: send[tg])
+    return dict(out, t0=max(send.values()), by=by, why=None)
 
 
 def lord_plays(M, K, told=()):
