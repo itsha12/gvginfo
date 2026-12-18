@@ -617,6 +617,7 @@ def _no_res_dead(sb, tm, t):
     with a res skill recharged or a ready Res Signet, so the dead cannot come back before the base res); 0 where somebody can res."""
     st = sb.st
     dead = [a for a in st.players[tm] if not st.alive(a, t)]
+    if common.FIT_BUILD: return round(len(dead) * _res_none(sb, tm, t), 3) if dead else 0       # Job P item 1: the dead times the chance nobody living can res
     if not dead or any(_res_ready(sb, a, t) for a in st.players[tm] if a not in dead): return 0
     return len(dead)
 
@@ -667,17 +668,118 @@ def _res_in_hand(sb, a, t):
 
 
 def _res_team(sb, tm, t):
-    """Whether a living player of tm holds a res (D1): 1 one does, 0 none does, None nobody is seen to and a living player's bar was not seen whole."""
+    """Whether a living player of tm holds a res (D1): 1 one does, 0 none does, None nobody is seen to and a living player's bar was not seen whole. With
+    `common.FIT_BUILD` on (Job P item 1): the expected number of reses in hand among the living, the sum of `_res_q`."""
+    if common.FIT_BUILD: return round(sum(_res_q(sb, a, t) for a in sb.st.players[tm] if sb.st.alive(a, t)), 3)
     v = [_res_in_hand(sb, a, t) for a in sb.st.players[tm] if sb.st.alive(a, t)]
     return 1 if 1 in v else None if None in v else 0
 
 
 def _no_res_monks(sb, tm, t):
-    """tm's backline monks dead with no res in a living team mate's hands (C1's spot); None where one is dead and that is not read."""
+    """tm's backline monks dead with no res in a living team mate's hands (C1's spot); None where one is dead and that is not read. With
+    `common.FIT_BUILD` on: the dead backline monks times the chance that no living team mate holds a res (`_res_none`)."""
     dead = len(_monks(sb, tm)) - _monks_alive(sb, tm, t)
     if not dead: return 0
+    if common.FIT_BUILD: return round(dead * _res_none(sb, tm, t), 3)
     r = _res_team(sb, tm, t)
     return None if r is None else 0 if r else dead
+
+
+# ---- a res in hand from what is seen by the second (the fit's build, Job P item 1; batch read 31 B, R-1232): never the bar seen over the whole match,
+# whose "no res" meant "never needed one". A res not yet seen is the chance that a player of his kind carries one, counted on the other matches.
+CARRY_FILE = ("data", "model", "res_carry.json")
+CARRY_THIN = 30               # a cell with fewer players with the occasion takes its line's pooled figure (the cut test's "too thin")
+_CARRY = None
+
+
+def carry_line(m, a):
+    """The kind of player a hard res is counted by, from his professions alone (known at 0:00): (line, second), line Monk, Paragon, front (Warrior,
+    Dervish, Assassin) or mid (the rest); second "Rt" where either profession is Ritualist, "Mo" a Monk second, else "other"."""
+    p, s = m.A[a].get("p"), m.A[a].get("s")
+    line = "monk" if p == "Monk" else "paragon" if p == "Paragon" else "front" if p in ("Warrior", "Dervish", "Assassin") else "mid"
+    return line, "Rt" if "Ritualist" in (p, s) else "Mo" if s == "Monk" else "other"
+
+
+def carry_signet(m, a):
+    """The kind of player the Resurrection Signet is counted by: (Monk primary or not, his team's Monk primaries 1, 2 or 3+), professions alone."""
+    n = sum(1 for b in m.PL if m.team(b) == m.team(a) and m.A[b].get("p") == "Monk")
+    return "monk" if m.A[a].get("p") == "Monk" else "other", str(min(max(n, 1), 3))
+
+
+def _carry_table():
+    global _CARRY
+    if _CARRY is None:
+        import json, os
+        path = os.path.join(common.REPO, *CARRY_FILE)
+        try: _CARRY = json.load(open(path, encoding="utf-8"))
+        except OSError: raise RuntimeError(f"the res carry table {path} is missing (tools/golden/res_carry.py makes it; R-460)")
+    return _CARRY
+
+
+def _carry_p(sb, which, key):
+    """The chance a player of this kind carries the res (which: "hard" or "signet"), counted on the other matches: the table's totals less this match's own
+    players; a cell under CARRY_THIN players with the occasion takes its line's pooled figure."""
+    T = _carry_table(); own = T["matches"].get(sb.m.o["meta"]["id"], {}).get(which, {})
+    def cell(k):
+        occ, seen = T[which].get(k, (0, 0)); o = own.get(k, (0, 0))
+        return occ - o[0], seen - o[1]
+    occ, seen = cell("|".join(key))
+    if occ < CARRY_THIN: occ, seen = cell(key[0])
+    if occ < CARRY_THIN: raise RuntimeError(f"res carry table: {which} {key} has {occ} players with the occasion (R-460)")
+    return seen / occ
+
+
+def _res_seen(sb):
+    """Each res cast as it can be read by the second: {player: {skill: [(begun, ended by, ended how, the second the end is in the record, the second it is
+    known spent or None)]}}. The end is the raw record's finish, interrupt or cancel (within 10 s), or his death; spent where it finished, where an interrupt
+    put a hard res on its full recharge, or, with no end in the record, from the second its target is seen standing again within RES_UP_S of its start."""
+    if "_res_seen_" in sb.__dict__: return sb._res_seen_
+    m, st, out = sb.m, sb.st, {a: {} for a in m.PL}
+    by = {a: [] for a in m.PL}
+    for e in m.o["ev"]:
+        if e[2] in by and e[1] in ("cs", "ca", "cf", "cx", "ir"): by[e[2]].append(e)
+    for a, L in by.items():
+        for i, e in enumerate(L):
+            if e[1] != "cs" or not (e[4] == RES_SIGNET or e[4] in RES_RECHARGE): continue
+            t0 = e[0] / 10
+            nx = next((x for x in L[i + 1:] if x[0] - e[0] <= 100 and x[1] != "ca"), None)
+            how, at = (nx[1], nx[0] / 10) if nx is not None and nx[1] != "cs" else (None, None)
+            end = at if at is not None else t0 + (common.activation(m.sk(e[4])) or 0)
+            died = next((u for u in sorted(st.death_times.get(a, ())) if t0 < u < end), None)
+            if died is not None: how, at = "died", died
+            spent = at if how == "cf" or (how == "ir" and e[4] != RES_SIGNET) else None
+            if how is None and e[3] is not None:
+                spent = next(((e[0] + k) / 10 for k in range(20, 10 * RES_UP_S + 1, 10) if (lambda q: q and m.alive(q))(m.snap(e[3], e[0] + k))), None)
+            out[a].setdefault(e[4], []).append((t0, how, at, spent))
+    sb._res_seen_ = out
+    return out
+
+
+def _res_q(sb, a, t):
+    """The chance player a holds a res he can use at second t (Job P item 1): a hard res and the Signet apart, each 1 or 0 where a cast of it has been seen
+    by t (in his hands, or not spent, or recharged), else his kind's carry chance; q = 1 - (1 - hard)(1 - Signet)."""
+    seen = _res_seen(sb)[a]
+    def ready(k):
+        last = None
+        for t0, how, at, spent in seen[k]:
+            if t0 > t: break
+            if (at is None or at > t) and (spent is None or spent > t): return True         # begun, and no end or spending is in the record by t: held
+            if spent is not None and spent <= t: last = spent
+        if last is None: return True
+        if k == RES_SIGNET: return any(last < b <= t for b in _boost_ticks(sb)[sb.m.team(a)])
+        return last + RES_RECHARGE[k] <= t
+    hard = [k for k in seen if k != RES_SIGNET and seen[k][0][0] <= t]
+    h = float(any(ready(k) for k in hard)) if hard else _carry_p(sb, "hard", carry_line(sb.m, a))
+    g = float(ready(RES_SIGNET)) if RES_SIGNET in seen and seen[RES_SIGNET][0][0] <= t else _carry_p(sb, "signet", carry_signet(sb.m, a))
+    return 1 - (1 - h) * (1 - g)
+
+
+def _res_none(sb, tm, t):
+    """The chance that no living player of tm holds a res he can use at t: the product of 1 - q over the living."""
+    p = 1.0
+    for a in sb.st.players[tm]:
+        if sb.st.alive(a, t): p *= 1 - _res_q(sb, a, t)
+    return p
 
 
 def _monk_band(sb, tm, t):
