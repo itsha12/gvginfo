@@ -618,7 +618,7 @@ energy, degen, execution; the last section says where every ruling no other page
   the two are one play, told once (R-640). It happens at most once a game, has no clock (sometimes at 24:00, sometimes
   at 26:00, sometimes earlier; very rarely after a base res) and is told by its shape alone (R-1184; R-653's 25:00
   line is gone). A game has one only where it is still open late and a team sends players to stay in the other base, for Lord
-  damage or the kill; a late kill by a team already winning is none, and most games end before one (R-1212). Its timing is
+  damage or the kill; a late kill by a team already winning is none, and most games end before one (R-1212). It needs more than one player out: a team's send counts only at two or more, and one player in the other base is the play he is in (R-1239: Dz v Crew yes; Book v Crew, Book v hook, hdm v 옷옷옷옷 no). Its timing is
   loose: what matters is how it ends up (who pushes and who defends on each team, the pit NPCs up, death penalty, the Lord damage
   lead, the focus on Lord damage against trying to kill, the end). Keeping all eight home to kill the pushers is a choice inside it, not another kind, and the send and
   keep choices can change inside the one play (Team v hook from about 24:00: hook sends eight and Team keeps eight,
