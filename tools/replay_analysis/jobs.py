@@ -2962,7 +2962,7 @@ def lord_push(M):
     """The Lord push of the match, or None (R-1212; batch read 36 Part 1): a game has a Lord push when it is settled by the Lords and not by the fight.
     Read over the end of the match as `Moments.end_play` reads it (from END_LOOK_FROM to the Lord's death or the match's end; R-653's 25:00 line is not
     read, R-1184), on `lordfacts.settled`'s sent and kept (sent from setting out, R-1187: his last going into the other base still on, or ended by his
-    death in it or on his way). A team has a send when LORD_PUSH_SENT (two) or more of its settled-sent players set out inside the stretch (R-1239) (one already out as it began made no
+    death in it or on his way). A team has a send when it has LORD_PUSH_SENT (two) or more settled as sent (R-1239) and one of them set out inside the stretch (one already out as it began made no
     send there, R-1185); in a match ended by a Lord kill, one who set out less than JOIN_S before the kill is not yet sent (a step in cut short by the
     end, as `lordfacts.sends`' "a step in and out again is no send").
       the match runs to its end   a Lord push when either team has a send (aggressiveness decides it; one team keeping all eight is one: hold v OG)
@@ -2986,7 +2986,7 @@ def lord_push(M):
             if k not in last or x["set_out"] >= last[k]["set_out"]: last[k] = x
     counts = {tg: sorted(last[(tg, r)]["set_out"] for r in fin[tg]["sent"] if (tg, r) in last and last[(tg, r)]["set_out"] >= t_from
                          and (killed is None or E - last[(tg, r)]["set_out"] >= JOIN_S)) for tg in fin}
-    send = {tg: int(statistics.median(v)) for tg, v in counts.items() if len(v) >= LORD_PUSH_SENT}       # a send is two or more out (R-1239)
+    send = {tg: int(statistics.median(v)) for tg, v in counts.items() if v and len(fin[tg]["sent"]) >= LORD_PUSH_SENT}       # a send needs two or more out (R-1239)
     out = {"t1": E, "settled": fin, "sends": S, "G": G, "stays": sum(len(v) for v in counts.values()), "open": True}
     if killed is None:
         if not send: return dict(out, t0=None, why="the match runs to its end and neither team sends")
