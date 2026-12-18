@@ -4810,8 +4810,8 @@ class Moments:
         count that is not told, and that this one stands through, says nothing of why this one was (Dz v Team 6:28, "from kills": 7 v 6 a player dead, then 7 v 5
         and 7 v 4 as others left). A count made by the death of one of its own is from kills (hook v hold 20:00: "it's a 5v6
         fight where hook takes 5 deaths"). Any other has the reason that kept the most of its players away for the longest, over every one of
-        those readings. A runner's absence is the flag decision's (R-431): he is the reason only where the side's runners are the whole difference, that is where, counted
-        back in, it is not short for most of those readings (or where nobody else is away), and as many of its players run as are split or on their way; a
+        those readings. A runner's absence is the flag decision's (R-431): he is the reason only where the side's runners are the whole difference, that is where, with both
+        teams' runners counted back in (R-1230: a runner out on each side cancels; Dz v Crew 10:38, NwAy v Men 8:18), it is not short for most of those readings (or where nobody else is away), and as many of its players run as are split or on their way; a
         player dead beside him is a kill's. A wipe is how a stretch opens (`opens`), not a count inside it."""
         foe, tot, wiped, level, own = 3 - e["adv"], collections.Counter(), 0, 0, 0
         for u in at:
@@ -4819,7 +4819,8 @@ class Moments:
             why = self._short_because(foe, ids, u)
             if n is None or n[foe - 1] == len(ids) and sum(n) == len(e["at"][u]): tot.update(why); own += 1
             wiped += len(ids) <= 2 and why["kills"] >= 5
-            level += len(e["at"][u]) - 2 * len(ids) <= self._at_flag(why)
+            up = self._short_because(e["adv"], frozenset(a for a in e["at"][u] if self.m.team(a) == e["adv"]), u)      # R-1230: both teams' runners counted back, as `_runners_only`
+            level += len(e["at"][u]) - 2 * len(ids) <= self._at_flag(why) - self._at_flag(up)
         runners = level * 2 > len(at)
         whole = {k: int(v / own + 0.5) for k, v in tot.items()}      # in players: one reading more or fewer of a man does not turn a runner and a split, one each, into the other
         rest = [k for k in ("kills", "split elsewhere", "on the way") if tot[k]]
