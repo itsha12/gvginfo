@@ -543,6 +543,7 @@ class Moments:
             if not AL[a][u]: return True
             live = [b for b in mates if b != a and AL[b][u]]
             if not live: return True
+            if common.FIGHT_LEAVES and walks_away(a, u, live): return True       # the fight leaves switch: a leave read from movement (R-464), before any reach
             if together(u, [a], [y for y in live if m.team(y) != m.team(a)]): return False      # a raw fight holds him and an enemy player of the fight
             if rof[u].get(a) is not None: return True          # in another raw fight (one holding none of this fight's enemy players: two who walk to another fight
             # together do not hold each other in the one they left)
@@ -550,6 +551,22 @@ class Moments:
             # or within FIGHT_HOLD of a team mate who is engaged (a monk stepped back behind his line): his team mates alone hold nobody in a fight once
             # the two teams have drawn apart, else such a fight never ends
             return not any(m.team(b) == m.team(a) and self._reach(P[a][u], P[b][u]) < FIGHT_HOLD and engaged(b, u, live + [a]) for b in live)
+        def walks_away(a, u, live):                          # the fight leaves switch (round 12, job F3; R-464, "joining and leaving are read from movement, not from reach
+            # alone"): he is walking (a step of about half a run or more over the step before u, M1's test, `moving`), each enemy player of the fight is farther from him
+            # than a step before, and no act passes between him and any of them within FIGHT_HOLD_S (a man chased and hit is still fought). A man who stands is held by
+            # reach as before (a monk behind his line). No new figure (R-465)
+            v = u - SPLIT_STEP
+            if v < 0 or not AL[a][v]: return False
+            x = self._step_len(a, u)
+            if x is None or x < 150 * SPLIT_STEP: return False
+            foes = [y for y in live if m.team(y) != m.team(a)]
+            if not foes: return False
+            ac = acts_at(u)
+            for y in foes:
+                if (a, y) in ac or (y, a) in ac: return False
+                if not (AL[y][v] and P[y][v] and P[y][u]): return False
+                if self._reach(P[a][u], P[y][u]) <= self._reach(P[a][v], P[y][v]): return False
+            return True
         def engaged(x, u, live):                             # an enemy player of the fight holds him. Whether anybody is in a raw fight that second is not asked (round 6,
             # item 1, mend i): quiet ends nobody's membership
             return any(y != x and m.team(y) != m.team(x) and holds(x, y, u) for y in live)
