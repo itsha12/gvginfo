@@ -1444,7 +1444,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "옷옷옷옷",
+      "at": [
+       58,
+       78
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "TFS's front door",
+       "6 v 4 from 0:54), from players split elsewhere"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-5",
@@ -1757,7 +1774,23 @@
      "said": "They didn't stay through, they were out of base by 4:08."
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "옷옷옷옷",
+      "at": [
+       220,
+       270
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷 has 6 in TFS's base at the base res (1 defending, 4 coming back): 6 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-12",
@@ -1916,7 +1949,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "TFS",
+      "at": [
+       278,
+       313
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "옷옷옷옷's boost is 30 s away; TFS: one runner (Mes/A); the rest fall to footmen"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-16",
@@ -2035,7 +2087,24 @@
      "said": "Just check to make sure you saw archer death at 5:57 in pit"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "TFS",
+      "at": [
+       332,
+       360
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "TFS is held in its own base or pit by 옷옷옷옷's main team (pit NPCs alive at 5:32: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive",
+       "base res in 28 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-19",
@@ -2106,7 +2175,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "TFS",
+      "at": [
+       368,
+       436
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by 옷옷옷옷's main team (pit NPCs alive at 6:00: 2 of 2 knights, 1 of 2 pit archers, the Bodyguard alive; lost while held: a pit archer at 6:07",
+       "base res in 120 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-22",
@@ -2452,7 +2538,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "TFS",
+      "at": [
+       516,
+       548
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by 옷옷옷옷's main team (pit NPCs alive at 8:36: 1 of 2 knights, 0 of 2 pit archers, the Bodyguard alive",
+       "base res in 84 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-31",
@@ -2700,7 +2803,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "TFS",
+      "at": [
+       601,
+       636
+      ]
+     },
+     "want": {
+      "who~": [
+       "Stand Mes"
+      ],
+      "scenario~": [
+       "TFS: one runner (Stand Mes); the rest stay on their side"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-37",
@@ -2791,7 +2913,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "옷옷옷옷",
+      "at": [
+       700,
+       750
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷 has 7 in TFS's base at the base res (2 defending, 2 coming back): 7 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-40",
@@ -2814,7 +2952,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "TFS",
+      "at": [
+       721,
+       761
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷's boost is 30 s away; TFS: no runner; the rest nobody"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-bdaa-missed",
@@ -2903,7 +3057,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Apes",
+      "at": [
+       5,
+       38
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men single run (Mes/A); Apes single run (Dervish)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-2",
@@ -2926,7 +3096,27 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Apes",
+      "at": [
+       6,
+       38
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ],
+      "scenario~": [
+       "Apes single run (Dervish)",
+       "Men single run (Mes/A)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-3",
@@ -3556,7 +3746,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "Apes",
+      "at": [
+       180,
+       228
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Apes is held in its own base or pit by Men's main team (pit NPCs alive at 2:52: 0 of 2 knights, 1 of 2 pit archers, the Bodyguard dead"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-17",
@@ -3681,7 +3887,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "Apes",
+      "at": [
+       240,
+       304
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by Men's main team (pit NPCs alive at 3:48: 0 of 2 knights, 0 of 2 pit archers, the Bodyguard dead; base res in 120 s)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-21",
@@ -3733,7 +3955,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Men",
+      "at": [
+       277,
+       339
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Apes single run (Warrior); Men stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-23",
@@ -3785,7 +4023,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "Apes",
+      "at": [
+       312,
+       352
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by Men's main team (pit NPCs alive at 5:12: 0 of 2 knights, 0 of 2 pit archers, the Bodyguard dead"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-25",
@@ -3857,7 +4111,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Men",
+      "at": [
+       377,
+       437
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": [
+       "Men single run (AoB Derv)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-27",
@@ -4181,7 +4454,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "Apes",
+      "at": [
+       492,
+       588
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by Men's main team (pit NPCs alive at 8:12: 0 of 2 knights, 0 of 2 pit archers, the Bodyguard dead"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-35",
@@ -4414,7 +4703,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "Apes",
+      "at": [
+       600,
+       676
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by Men's main team (pit NPCs alive at 9:48: 0 of 2 knights, 0 of 2 pit archers, the Bodyguard dead; base res in 120 s)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-41",
@@ -4466,7 +4771,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Men",
+      "at": [
+       634,
+       676
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Apes single run (Warrior); Men stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p1-149f-43",
@@ -4925,7 +5246,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hdm",
+      "at": [
+       184,
+       212
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm is held in its own base or pit by hook's main team (pit NPCs alive at 3:04: 0 of 2 knights, 1 of 2 pit archers, the Bodyguard dead; base res in 56 s)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-8",
@@ -5027,7 +5364,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hdm",
+      "at": [
+       240,
+       260
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm down on numbers in the main fight (2 v 3, hook's front footies)",
+       "hdm: push up (go out by the front door)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-11",
@@ -5050,7 +5404,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hdm",
+      "at": [
+       245,
+       315
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": [
+       "hook single run (Dervish); hdm single run (AoB Derv)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-12",
@@ -6120,7 +6493,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "hdm",
+      "at": [
+       460,
+       510
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm has 4 in hook's base at the base res (3 defending, 1 coming back): 4 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-35",
@@ -6444,7 +6833,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "hdm",
+      "at": [
+       580,
+       630
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm has 8 in hook's base at the base res (7 defending, 1 coming back): 8 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-44",
@@ -6706,7 +7111,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hdm",
+      "at": [
+       680,
+       730
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm up on numbers in the main fight (8 v 6, hook's pit), from kills",
+       "8 v 7 from 12:00"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-51",
@@ -6752,7 +7174,24 @@
      "mark": "not marked"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hook",
+      "at": [
+       688,
+       720
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook is held in its own base or pit by hdm's main team (pit NPCs alive at 11:16: 2 of 2 knights, 0 of 2 pit archers, the Bodyguard alive",
+       "base res in 44 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-53",
@@ -6775,7 +7214,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "hdm",
+      "at": [
+       700,
+       750
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm has 8 in hook's base at the base res (6 defending, 2 coming back): 8 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-54",
@@ -6799,7 +7254,24 @@
      "said": "\"lose no one until the base res\" only matters if you have people base resing, otherwise it's just \"don't lose people or NPCs\" or break out"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hook",
+      "at": [
+       720,
+       748
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by hdm's main team (pit NPCs alive at 12:00: 1 of 2 knights, 0 of 2 pit archers, the Bodyguard alive",
+       "base res in 120 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-55",
@@ -6897,7 +7369,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hook",
+      "start": [
+       764,
+       772
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by hdm's main team (pit NPCs alive at 12:48: 0 of 2 knights, 0 of 2 pit archers, the Bodyguard alive",
+       "base res in 72 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-58",
@@ -7022,7 +7511,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hook",
+      "at": [
+       840,
+       960
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook is held in its own base or pit by hdm's main team"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-62",
@@ -7069,7 +7574,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "hdm",
+      "at": [
+       940,
+       990
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hdm has 6 in hook's base at the base res (5 defending, 1 coming back): 6 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-64",
@@ -7092,7 +7613,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hook",
+      "at": [
+       960,
+       1036
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook is held in its own base or pit by hdm's main team",
+       "lost while held: the Bodyguard at 16:56"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-65",
@@ -7144,7 +7682,40 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hdm",
+      "at": [
+       984,
+       1004
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "5 v 4, hook's pit; then 5 v 3 from 16:34",
+       "hdm: stay (stay on the enemy's side)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hdm",
+      "at": [
+       1004,
+       1042
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "5 v 2, hook's pit; then 5 v 1 from 17:04",
+       "hdm: stay (stay on the enemy's side)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w1p2-8bf4-67",
@@ -7341,7 +7912,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hook",
+      "start": [
+       96,
+       106
+      ]
+     },
+     "want": {
+      "who~": [
+       "Necromancer"
+      ],
+      "scenario~": [
+       "hold single run (Air Ele); hook single run (Necromancer"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-5",
@@ -7566,7 +8156,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hook",
+      "start": [
+       264,
+       274
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "hold single run (Ritualist); hook single run (Mes/A)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-11",
@@ -7617,7 +8226,38 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hook",
+      "at": [
+       304,
+       336
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook down on numbers in the main fight (6 v 8, the greater stand area, from 5:12), from kills"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hold",
+      "at": [
+       304,
+       336
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "8 v 6, the greater stand area, from 5:12), from kills; hold: stay (stay at the stand)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-13",
@@ -7843,7 +8483,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hold",
+      "at": [
+       427,
+       470
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook single run (Mes/A); hold stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-19",
@@ -7866,7 +8522,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "hook",
+      "at": [
+       462,
+       507
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold's boost is 30 s away; hook: no runner; the rest push up"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-20",
@@ -7934,7 +8606,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hold",
+      "start": [
+       509,
+       519
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ritualist"
+      ],
+      "scenario~": [
+       "hook single run (Mes/A); hold single run (Ritualist"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-22",
@@ -8007,7 +8698,27 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hook",
+      "start": [
+       557,
+       567
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "hold single run (Ritualist",
+       "hook has a flag already in hand (Mes/A)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-24",
@@ -8035,7 +8746,38 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hook",
+      "at": [
+       598,
+       626
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook down on numbers in the main fight (5 v 6, hook's front door), from players split elsewhere; hook: push up (push up to their front door)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hold",
+      "at": [
+       598,
+       626
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(6 v 5, hook's front door), from players split elsewhere; hold: push in"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-25",
@@ -8109,7 +8851,38 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hook",
+      "at": [
+       658,
+       684
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook down on numbers in the main fight (6 v 7, the greater stand area), from players split elsewhere; hook: retreat down the ladder (fall back into the base)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hold",
+      "at": [
+       658,
+       684
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(7 v 6, the greater stand area), from players split elsewhere; hold: stay (stay at the stand)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-27",
@@ -8132,7 +8905,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "hook",
+      "at": [
+       698,
+       733
+      ]
+     },
+     "want": {
+      "who~": [
+       "8 Monk"
+      ],
+      "scenario~": [
+       "hook: one runner (8 Monk); the rest push in"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-28",
@@ -8160,7 +8952,23 @@
      "mark": "right"
     }
    ],
-   "checks": [],
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hook",
+      "at": [
+       730,
+       778
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook down on numbers in the main fight (5 v 8, hold's front door), from players split elsewhere"
+      ]
+     }
+    }
+   ],
    "note": "2026-12-16 (built, ENGINE_NOTES 73): starts at 12:10 (5 v 8): until then only the runner was away (R-1230). Hook's call is now read at 12:10: retreat down the ladder, where it was push in."
   },
   {
@@ -8184,7 +8992,27 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "hook",
+      "at": [
+       716,
+       750
+      ]
+     },
+     "want": {
+      "who~": [
+       "Necromancer",
+       "Warrior"
+      ],
+      "scenario~": [
+       "hook leaves hold's base 4 s before the base res (2 coming back)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-30",
@@ -8583,7 +9411,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "hold",
+      "at": [
+       940,
+       990
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold has 8 in hook's base at the base res (5 defending, 3 coming back): 8 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-39",
@@ -8649,7 +9493,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "hook",
+      "at": [
+       1111,
+       1156
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold's boost is 30 s away; hook: no runner; the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-4629-41",
@@ -8905,7 +9765,38 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "cope",
+      "at": [
+       34,
+       54
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "cope down on numbers in the main fight (7 v 8, the flag stand), from kills; cope: stay (stay at the stand)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Team",
+      "at": [
+       34,
+       54
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(8 v 7, the flag stand), from kills; Team: stay (stay at the stand)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-2",
@@ -8933,7 +9824,39 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Team",
+      "at": [
+       104,
+       162
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Team down on numbers in the main fight (7 v 8, the flag stand; then 6 v 8 from 2:00; then 5 v 8 from 2:12",
+       "from kills"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "cope",
+      "at": [
+       104,
+       162
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(8 v 7, the flag stand; then 8 v 6 from 2:00; then 8 v 5 from 2:12"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-3",
@@ -9079,7 +10002,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "cope",
+      "at": [
+       220,
+       270
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "cope has 8 in Team's base at the base res (0 defending, 2 coming back): 8 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-8",
@@ -9102,7 +10041,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "Team",
+      "at": [
+       286,
+       321
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "cope's boost is 30 s away; Team: no runner; the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-9",
@@ -9130,7 +10085,40 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "cope",
+      "at": [
+       292,
+       312
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "cope up on numbers in the main fight (8 v 7, Team's front door",
+       "from kills; cope: stay (stay on the enemy's side)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Team",
+      "at": [
+       292,
+       312
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(7 v 8, Team's front door",
+       "Team: retreat down the ladder (fall back into the base)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-10",
@@ -9275,7 +10263,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "Team",
+      "at": [
+       406,
+       451
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "cope's boost is 30 s away; Team: no runner; the rest retreat to the pit"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-14",
@@ -9337,7 +10341,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "cope",
+      "at": [
+       520,
+       542
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "cope up on numbers in the main fight (8 v 7, Team's pit), from kills; cope: fall out"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-16",
@@ -9551,7 +10571,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Team",
+      "at": [
+       768,
+       829
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "cope single run (AoB Derv",
+       "Team stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-427c-22",
@@ -9782,7 +10819,27 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "RJT",
+      "at": [
+       0,
+       34
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": [
+       "The opening. RACK double run (first runner Ranger",
+       "second runner Mes/A, back for the next flag); RJT single run (AoB Derv)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-3",
@@ -10104,7 +11161,25 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "RACK",
+      "start": [
+       142,
+       152
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RJT double run (first runner AoB Derv",
+       "second runner Mes/A",
+       "RACK has a flag already in hand"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-10",
@@ -10290,7 +11365,27 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "RACK",
+      "start": [
+       223,
+       233
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": [
+       "RJT single run (Mes/A",
+       "RACK single run (AoB Derv)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-15",
@@ -10384,7 +11479,26 @@
      "mark": "not marked"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RJT",
+      "at": [
+       266,
+       301
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": [
+       "RJT: one runner (AoB Derv); the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-17",
@@ -10435,7 +11549,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "RJT",
+      "at": [
+       277,
+       309
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "RACK single run (AoB Derv); RJT has a flag already in hand (Mes/A"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-19",
@@ -10653,7 +11786,26 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "RACK",
+      "start": [
+       346,
+       356
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "RJT single run (Mes/A); RACK single run (Mes/A)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-24",
@@ -11246,7 +12398,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "RACK",
+      "at": [
+       472,
+       522
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RJT single run (Hammer); RACK stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-38",
@@ -11394,7 +12562,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RJT",
+      "at": [
+       543,
+       588
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK's boost is 30 s away; RJT: no runner; the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-42",
@@ -11775,7 +12959,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "RACK",
+      "at": [
+       700,
+       750
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK has 3 in RJT's base at the base res (2 defending, 1 coming back): 3 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-50",
@@ -11926,7 +13126,23 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RJT",
+      "at": [
+       780,
+       825
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK's boost is 30 s away; RJT: no runner; the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-54",
@@ -11949,7 +13165,24 @@
      "mark": "right"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "RJT",
+      "at": [
+       804,
+       828
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RJT is held in its own base or pit by RACK's main team (pit NPCs alive at 13:24: 0 of 2 knights, 1 of 2 pit archers, the Bodyguard alive",
+       "base res in 36 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "w2-eea5-missed",
@@ -11993,7 +13226,26 @@
      "said": "this is first flag with no one having the flag capped so it's a bit of a unique situation. Both were at the flag stand ready to cap (HC was actually faster) but it's really no one is behind on flags."
     }
    ],
-   "checks": [],
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "HC",
+      "at": [
+       3,
+       136
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "Team single run (Monk 5 (WoC)); HC single run (Mes/A)"
+      ]
+     }
+    }
+   ],
    "note": "His words on HC's call (partly): at the opening nobody has a flag capped, both were at the stand ready to cap, 'it's really no one is behind on flags': the flag job's flag-lead test does not fit the opening. Ruled: R-500; the job at the opening is the first flag only."
   },
   {
@@ -13544,7 +14796,40 @@
      "mark": "not judged"
     }
    ],
-   "checks": [],
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "HC",
+      "at": [
+       694,
+       716
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "HC down on numbers in the main fight (4 v 5",
+       "from players split elsewhere; HC: stay (stay at the stand)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Team",
+      "at": [
+       694,
+       716
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(5 v 4",
+       "Team: stay (stay at the stand); 3 damage against 2 monks"
+      ]
+     }
+    }
+   ],
    "later": {
     "on": "2026-11-22",
     "reading": "No longer told under R-583 (a difference of 12 s that a player's coming or going makes): level. He had graded it weak, correct; put to him."
@@ -14496,7 +15781,24 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "Team",
+      "at": [
+       1020,
+       1212
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Team is held in its own base or pit by HC's main team (pit NPCs alive at 17:00: 0 of 2 knights, 0 of 2 pit archers, the Bodyguard alive",
+       "base res in 60 s"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-52",
@@ -14585,7 +15887,24 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "HC",
+      "at": [
+       1158,
+       1210
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "HC up on numbers in the main fight (8 v 7, Team's pit; then 8 v 6 from 19:32; then 8 v 5 from 19:50",
+       "from kills"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-9b5c-54",
@@ -15016,7 +16335,41 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       338,
+       368
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men down on numbers in the main fight (6 v 7, the greater stand area, from 5:40), from kills",
+       "6 v 8 from 5:58",
+       "Men: retreat down the ladder (fall to footmen)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Crew",
+      "at": [
+       338,
+       368
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "8 v 6 from 5:58",
+       "Crew: stay (stay at the stand)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-9",
@@ -15466,7 +16819,26 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "Men",
+      "at": [
+       833,
+       868
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": [
+       "Men: one runner (AoB Derv); the rest stay at the stand"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-19",
@@ -15630,7 +17002,26 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "Men",
+      "at": [
+       953,
+       988
+      ]
+     },
+     "want": {
+      "who~": [
+       "AoB Derv"
+      ],
+      "scenario~": [
+       "Men: one runner (AoB Derv); the rest fall to footmen"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-5168-22",
@@ -16716,7 +18107,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "RACK",
+      "at": [
+       84,
+       108
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK is held in its own base or pit by 옷옷옷옷's main team (pit NPCs alive at 1:24: 2 of 2 knights, 2 of 3 pit archers, the Bodyguard alive; base res in 36 s)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-3",
@@ -16989,7 +18396,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "RACK",
+      "at": [
+       172,
+       220
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "by 옷옷옷옷's main team (pit NPCs alive at 2:52: 2 of 2 knights, 2 of 3 pit archers, the Bodyguard alive; lost while held: a knight at 3:17; base res in 68 s)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-8",
@@ -17118,7 +18541,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "옷옷옷옷",
+      "at": [
+       220,
+       270
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷 has 8 in RACK's base at the base res (4 defending, 3 coming back): 8 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-11",
@@ -17555,7 +18994,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "base res",
+      "team": "옷옷옷옷",
+      "at": [
+       460,
+       510
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷 has 7 in RACK's base at the base res (0 defending, 4 coming back): 7 stay"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-20",
@@ -17601,7 +19056,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RACK",
+      "at": [
+       513,
+       558
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷's boost is 30 s away; RACK: no runner; the rest retreat to the pit"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-22",
@@ -17893,7 +19364,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "옷옷옷옷",
+      "at": [
+       848,
+       868
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷 down on numbers in the main fight (5 v 6, RACK's pit), from players split elsewhere; 옷옷옷옷: stay (stay on the enemy's side)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-32",
@@ -17955,7 +19442,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RACK",
+      "at": [
+       873,
+       918
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷's boost is 30 s away; RACK: no runner; the rest stay on their side"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-34",
@@ -18138,7 +19641,26 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "옷옷옷옷",
+      "at": [
+       998,
+       1064
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK's pit",
+       "8 v 4 from 16:48",
+       "8 v 2 from 17:12",
+       "from kills; 옷옷옷옷: stay (stay on the enemy's side)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-a8ba-missed-1",
@@ -18782,7 +20304,26 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RACK",
+      "at": [
+       177,
+       212
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ],
+      "scenario~": [
+       "Men's boost is 30 s away; RACK: one runner (Mes/A); the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-45cf-9",
@@ -19133,7 +20674,38 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       232,
+       262
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men down on numbers in the main fight (3 v 4, RACK's front door, from 4:02), from players split elsewhere"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "RACK",
+      "at": [
+       232,
+       262
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK: retreat down the ladder (fall back into the base)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-45cf-13",
@@ -19535,7 +21107,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RACK",
+      "at": [
+       657,
+       702
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men's boost is 30 s away; RACK: no runner; the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-45cf-22",
@@ -20388,7 +21976,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "RACK",
+      "at": [
+       1017,
+       1062
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men's boost is 30 s away; RACK: no runner; the rest push up"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-45cf-36",
@@ -20422,7 +22026,38 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       1084,
+       1110
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men up on numbers in the main fight (6 v 5, RACK's front door; then 5 v 4 from 18:20), from players split elsewhere"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "RACK",
+      "at": [
+       1084,
+       1110
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "RACK: retreat down the ladder (fall back into the base)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-45cf-37",
@@ -21462,7 +23097,26 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "hold",
+      "at": [
+       106,
+       141
+      ]
+     },
+     "want": {
+      "who~": [
+       "Earth Ele"
+      ],
+      "scenario~": [
+       "Men's boost is 30 s away; hold: one runner (Earth Ele); the rest retreat to the pit"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-8",
@@ -21578,7 +23232,40 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       154,
+       176
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men down on numbers in the main fight (4 v 5, hold's front door)",
+       "Men: stay (stay at the stand)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hold",
+      "at": [
+       154,
+       176
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(5 v 4, hold's front door)",
+       "hold: stay (stay at the stand)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-11",
@@ -21726,7 +23413,38 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       188,
+       206
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men up on numbers in the main fight (6 v 5, the greater stand area), from players split elsewhere; Men: push in"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hold",
+      "at": [
+       188,
+       206
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(5 v 6, the greater stand area), from players split elsewhere; hold: retreat down the ladder (fall back into the base)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-14",
@@ -21825,7 +23543,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "hold",
+      "at": [
+       220,
+       244
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hold is held in its own base or pit by Men's main team (pit NPCs alive at 3:40: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard alive; lost while held: a knight at 3:41, a knight at 3:41; base res in 20 s)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-16",
@@ -22048,7 +23782,40 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       248,
+       284
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men down on numbers in the main fight (4 v 5, hold's front door)",
+       "Men: stay (stay on the enemy's side)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hold",
+      "at": [
+       248,
+       284
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(5 v 4, hold's front door)",
+       "hold: retreat down the ladder (fall back into the base)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-20",
@@ -23626,7 +25393,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "boost",
+      "team": "hold",
+      "at": [
+       816,
+       861
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men's boost is 30 s away; hold: no runner; the rest fall back into the base"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-46",
@@ -23894,7 +25677,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       994,
+       1010
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men up on numbers in the main fight (8 v 7, hold's pit), from players split elsewhere; Men: stay (stay on the enemy's side)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-572c-53",
@@ -25853,7 +27652,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "hold",
+      "at": [
+       365,
+       381
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men single run (Ritualist 1); hold stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-b870-19",
@@ -26569,7 +28384,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "pinned",
+      "team": "HC",
+      "at": [
+       480,
+       492
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "HC is held in its own base or pit by hdm's main team (pit NPCs alive at 8:00: 2 of 2 knights, 2 of 2 pit archers, the Bodyguard dead; base res in 120 s)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-af83-11",
@@ -33944,7 +35775,39 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "옷옷옷옷",
+      "at": [
+       254,
+       274
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "옷옷옷옷 down on numbers in the main fight (7 v 8, the greater stand area), from players on their way to it (in neither fight)"
+      ]
+     }
+    },
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hdm",
+      "at": [
+       254,
+       274
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "(8 v 7, the greater stand area)",
+       "hdm: stay (stay at the stand)"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-5317-6",
@@ -38467,7 +40330,23 @@
      "mark": "correct"
     }
    ],
-   "checks": []
+   "checks": [
+    {
+     "has": {
+      "play": "flag",
+      "team": "Men",
+      "at": [
+       631,
+       645
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "NwAy single run (8 Monk); Men stays"
+      ]
+     }
+    }
+   ]
   },
   {
    "id": "f1-c19f-24",
