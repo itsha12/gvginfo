@@ -833,6 +833,7 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
     import flaghand
     out["flag_hand"] = flaghand.stored(M)      # round 12, job I (R-1207, R-553, R-1095): a flag in hand, a cap nobody answers, both flags up; stored, read by nothing (R-496)
     import fightrecord; out["fight_record"] = fightrecord.record(M)      # round 12, job F (R-1213, R-1204): a runner's true seconds away and every wipe; stored, read by nothing (R-496)
+    import errands; out["opening_errands"] = errands.record(M)      # round 12's added list, job E (R-878, R-928, R-931, R-970, R-971): the vine seed and the top obelisk; stored, read by nothing (R-496)
     out["main_fight_states"] = main_fight_states(M, attempts)
     if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
     import common
