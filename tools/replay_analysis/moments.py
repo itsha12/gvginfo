@@ -4298,7 +4298,63 @@ class Moments:
         self._level = lev + self._level
         for e in second: e["second"] = True
         self._nums = sorted(first + second, key=lambda e: e["start"])
+        # Round 12, job B2 (batch read 38 s4; R-1234; `common.NUMBERS_BY_FIGHT`): the stretches are those of every followed fight, each read whole on its own.
+        # The reading above is run first, as it was, for R-519's answers alone (`_side`, `_side_log`, `_stayed`, `_level`: who is given to the main fight or a
+        # split's, asked for by the split's reading through `fight_side`), so no split play moves. Read only once the split's candidates are all found: while they
+        # are being found (`_split_candidates`) only R-519's answers are asked for, and the stretches read then are thrown away
+        if common.NUMBERS_BY_FIGHT and common.FIGHT_BUILD and getattr(self, "_cands_done", False):
+            self._nums = self._numbers_by_fight()
         return self._nums
+
+    def _numbers_by_fight(self):
+        """The numbers by the fight (round 12, job B2; batch read 38 s4; R-1234 "just count the number of players in each fight", R-1216; built from job B1's
+        count): every numbered fight of `_followed` (the fights `fight_by_step` stores) that holds both teams is read by `_numbers_in` whole, over its own
+        seconds: R-350, R-519, R-579, R-583, R-488, R-1228's reasons, R-1230's runners, all as in the first fight before. A reading where half or more of its
+        players are counted by the split's own reading, on a split or defending it, is the split's and is left out (R-483, R-488, as the second fight was).
+        `main_team` is not asked. The states the reading keeps (R-519's answers, read by `_numbers` from the reading before) are put back after each fight.
+        Each stretch carries its fight's number (`fight_no`). Where two stretches overlap by more than one reading, the one whose fight holds more players over
+        the overlap is the first and the other is marked `second` (a tie: the lower fight number), so `jobs.numbers_plays`, `facts3` and `lordfacts` read what
+        they read before."""
+        keep = {k: getattr(self, k, None) for k in ("_side", "_side_log", "_stayed", "_level")}
+        keep = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v) for k, v in keep.items()}
+        S, fol, told = SPLIT_STEP, self._followed(), self._cands or {}
+        times = list(range(0, self.T + 1, S))
+        mem = collections.defaultdict(dict)                  # fight -> {t: set of players}
+        for t in times:
+            for a, f in fol[t].items():
+                if f is not None and self.AL[a][t]: mem[f].setdefault(t, set()).add(a)
+        num = lambda f: (0, int(f), "") if isinstance(f, int) or (isinstance(f, str) and f.isdigit()) else (1, 0, str(f))
+        out = []
+        try:
+            for f in sorted(mem, key=num):
+                span = [t for t, ids in mem[f].items() if len({self.m.team(a) for a in ids}) == 2]
+                if len(span) * S < NUMBERS_MIN_S: continue
+                lo, hi = max(min(span) - 2 * JOIN_S, 0), min(max(span) + 2 * JOIN_S, self.T)
+                T_ = [t for t in times if lo <= t <= hi]
+                F = {}
+                for t in T_:
+                    ids = mem[f].get(t, set())
+                    g = {tm: frozenset(a for a in ids if self.m.team(a) == tm) for tm in self.st.teams}
+                    if not g[1] or not g[2] or sum(1 for a in ids if (a, t) in told) * 2 >= len(ids): F[t] = None; continue
+                    z = collections.Counter(self.place_at(a, t) for a in ids)
+                    kind, side = max(z, key=lambda k: (z[k], str(k)))
+                    F[t] = {"n": {tm: len(g[tm]) for tm in self.st.teams}, "ids": g, "kind": kind, "side": side}
+                if not any(F.values()): continue
+                for e in self._numbers_in(T_, F):
+                    e["fight_no"] = f
+                    out.append(e)
+                for k, v in keep.items(): setattr(self, k, (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v))
+        finally:
+            for k, v in keep.items(): setattr(self, k, v)
+        held = lambda e, us: sum(len(mem[e["fight_no"]].get(u, ())) for u in us)
+        for e in out:
+            for q in out:
+                if q is e: continue
+                us = list(range(max(int(e["start"]), int(q["start"])), min(int(e["last"]), int(q["last"])) + 1, S))
+                if len(us) <= 1: continue
+                he, hq = held(e, us), held(q, us)
+                if hq > he or (hq == he and num(q["fight_no"]) < num(e["fight_no"])): e["second"] = True; break
+        return sorted(out, key=lambda e: (e["start"], num(e["fight_no"])))
 
     def _numbers_in(self, times, F):
         """The stretches of a numbers difference in the fights `F` ({reading: a fight or None}); `_numbers` says which fights."""
@@ -4592,6 +4648,7 @@ class Moments:
                     more = take()
                     self._nums = None
                     if not more: break
+            self._cands_done = True                          # the numbers by the fight are read only from here (`_numbers`, `common.NUMBERS_BY_FIGHT`)
         return self._cands
 
     def fight_side(self, a, t):
@@ -4767,73 +4824,6 @@ class Moments:
                 else: rows.append([t, t] + k)
             out[self.m.tag[self.m.team(a)]][self.m.roles[a]] = rows
         return {"step": SPLIT_STEP, "players": out}
-
-    def numbers_by_fight(self, plays=None):
-        """Round 12, job B1 (batch read 37 s2; R-1234 "just count the number of players in each fight", R-1216): the numbers read by each numbered fight of
-        `_followed` (the fights of `fight_by_step`), in place of "the fight holding half of the main team" and its second fight. Every followed fight holding
-        both teams is read by `_numbers_in` whole, as the first fight is today (R-350, R-519, R-579, R-583, R-488, the reasons), over its own seconds; a reading
-        where half or more of its players are counted by the split's own reading, on a split or defending it, is the split's and is left out (as `_numbers`
-        leaves out the second fight's). `main_team` is not asked. Each stretch with what `jobs.numbers_plays` would do with it before telling ("drop": the
-        split, a brief difference, a stand-off, the flag decision's), its counts told and its words as the scenario would say them. A COUNT, stored beside
-        today's numbers rows and read by nothing (R-496): every state the numbers keep is put back as it was."""
-        import common
-        if not common.FIGHT_BUILD: return None
-        keep = {k: getattr(self, k, None) for k in ("_nums", "_side", "_side_log", "_stayed", "_level")}
-        keep = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v) for k, v in keep.items()}
-        S, fol, told = SPLIT_STEP, self._followed(), self._cands or {}
-        times = list(range(0, self.T + 1, S))
-        mem = collections.defaultdict(dict)                  # fight -> {t: set of players}
-        for t in times:
-            for a, f in fol[t].items():
-                if f is not None and self.AL[a][t]: mem[f].setdefault(t, set()).add(a)
-        tag, out = self.m.tag, []
-        try:
-            for f in sorted(mem, key=str):
-                span = [t for t, ids in mem[f].items() if len({self.m.team(a) for a in ids}) == 2]
-                if len(span) * S < NUMBERS_MIN_S: continue
-                lo, hi = max(min(span) - 2 * JOIN_S, 0), min(max(span) + 2 * JOIN_S, self.T)
-                T_ = [t for t in times if lo <= t <= hi]
-                F = {}
-                for t in T_:
-                    ids = mem[f].get(t, set())
-                    g = {tm: frozenset(a for a in ids if self.m.team(a) == tm) for tm in self.st.teams}
-                    if not g[1] or not g[2] or sum(1 for a in ids if (a, t) in told) * 2 >= len(ids): F[t] = None; continue
-                    z = collections.Counter(self.place_at(a, t) for a in ids)
-                    kind, side = max(z, key=lambda k: (z[k], str(k)))
-                    F[t] = {"n": {tm: len(g[tm]) for tm in self.st.teams}, "ids": g, "kind": kind, "side": side}
-                if not any(F.values()): continue
-                for e in self._numbers_in(T_, F):
-                    out.append(self._byfight_row(f, e, plays))
-        finally:
-            for k, v in keep.items(): setattr(self, k, v)
-        return {"note": "each followed fight's numbers by its own number (job B1, a count); read by nothing", "rows": sorted(out, key=lambda r: (r["start"], str(r["fight"])))}
-
-    def _byfight_row(self, f, e, plays):
-        """One stretch of `numbers_by_fight`, names for agents, and what `jobs.numbers_plays` would do with it (its tests, read the same way, by `e`)."""
-        R, tag, c = self.m.roles, self.m.tag, e["counts"]
-        cut, whole = e["cut_why"], e.get("why", c[0]["why"])
-        drop = None
-        if cut == "runner away" and all(r["runners"] for r in c): drop = "the flag decision (if a flag moment of the team is within READ_TO)"
-        elif {cut, whole} & {"split elsewhere", "on the way"} and e["last"] - e["start"] <= JOIN_S and not any(r["death"] for r in c): drop = "a brief difference"
-        elif all(self.standoff_at(e["at"][u], u) for u in e["at"]): drop = "a stand-off"
-        else:
-            on_split = lambda u: any(ids and sum(1 for a in ids if a in self._over(k, u - u % SPLIT_STEP)[0]) * 2 >= len(ids) for k, ids in e["ids"].items())
-            both = collections.Counter()
-            for u, ids in e["at"].items():
-                for sp in getattr(self, "_split_at", []):
-                    if u in sp["at"]:
-                        for a in ids & (sp["at"][u][0] | sp["at"][u][1]): both[a] += SPLIT_STEP
-            tot = sum(len(ids) for ids in e["at"].values()) * SPLIT_STEP
-            if (on_split(int(e["start"])) and on_split(int(e["last"]))) or (tot and sum(both.values()) * 2 >= tot): drop = "the split"
-        words = {}
-        for tm in self.st.teams:
-            x = {"family": 3, "tm": tm, "t": e["start"], "triggers": ["up" if tm == e["adv"] else "down"], "refs": [e]}
-            try: words[tag[tm]] = self.scenario(x, self._state(tm, e["start"]))["label"]
-            except Exception as err: words[tag[tm]] = f"(words not read: {type(err).__name__})"
-        return {"fight": f, "start": int(e["start"]), "last": int(e["last"]), "up": tag[e["adv"]], "second": False,
-                "counts": [{"n": list(r["n"]), "from": int(r["from"]), "why": r["why"], "reasons": r.get("reasons"), "death": bool(r["death"])} for r in c],
-                "place": self.place_words(*e["told_place"]), "src": e["src"], "clear": e.get("clear", True), "drop": drop,
-                "who": {tag[tm]: sorted(R[a] for a in e["told_ids"][tm]) for tm in self.st.teams}, "words": words}
 
     def stand_held(self, plays):
         """`stand_holds` as kept on the match, names for agents. Where a told play already says their runner was met there (a push on their flagger by this man, the
@@ -5810,7 +5800,6 @@ def match_records(rid):
     import addedsplits; EXTRA[rid]["added_splits"], EXTRA[rid]["told_split_facts"] = addedsplits.record(M, EXTRA[rid]["two_group_splits"], P), addedsplits.told_facts(M, P)   # round 12, job H: the added splits' ways and when they left, and two facts on each told split; stored, read by nothing (R-496)
     M.keep_walk_backs(EXTRA[rid]["flag_hands"]["lives"])   # round 12, job F1 (R-1231, R-1233): when each runner was back with his team after his cap, on the flag's own record; nothing reads it (R-496)
     EXTRA[rid]["fight_by_step"] = M.fight_by_step()   # round 12, job F1 (R-519): which fight each player is counted in, every 2 s; nothing reads it (R-496)
-    EXTRA[rid]["numbers_by_fight"] = M.numbers_by_fight(P)   # round 12, job B1 (batch read 37 s2): the numbers by each numbered fight, beside today's; a count, read by nothing (R-496)
     return recs
 
 
