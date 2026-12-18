@@ -332,8 +332,14 @@ class Moments:
         walking away has left (R-464)."""
         if any(b != a and self.AL[b][t] and d(self.P[a][t], self.P[b][t]) < FIGHT_CLOSE for b in members): return True
         if any((x == a and y in members) or (y == a and x in members) for x, y in self._acting(t)): return True
+        x = self._step_len(a, t)
+        return x is not None and x < 150 * SPLIT_STEP      # under about half a run: standing, or shuffling
+
+    def _step_len(self, a, t):
+        """How far a player went in the SPLIT_STEP before second t, or None where he was not alive and placed at its start or not placed at t."""
         u = max(t - SPLIT_STEP, 0)
-        return bool(self.AL[a][u] and self.P[a][u]) and d(self.P[a][t], self.P[a][u]) < 150 * SPLIT_STEP      # under about half a run: standing, or shuffling
+        if not (self.AL[a][u] and self.P[a][u] and self.P[a][t]): return None
+        return d(self.P[a][t], self.P[a][u])
 
     def visits(self, times, reach, engaged, deaths=(), min_s=None, to_end=True):
         """When a player counts as one more in a fight, from the seconds he is within reach of it and the seconds he is
@@ -371,12 +377,15 @@ class Moments:
 
     def moving(self, a, t):
         """A player in neither fight who is only changing his position (R-488: "players are part of neither fight and are just like moving to position and
-        essentially providing no output except for changing their position"): alive, in no group that holds an enemy (`fights`), not carrying a flag, and starting
-        no cast or attack from JOIN_S before t to JOIN_S after it."""
+        essentially providing no output except for changing their position"): alive, in no group that holds an enemy (`fights`), not carrying a flag, and walking
+        (a step of about half a run or more, `engaged_in`'s standing turned round) at some second from JOIN_S before t to JOIN_S after it. His position says
+        whether he walks, not his casting: a form or an enchantment cast at the res or on the way does not stop the walk (job M1, hdm v hook 10:00: hook's
+        Dervish resed and walking base, pit, back door while his cast at the res read him not moving to 10:12; R-552). One who stands JOIN_S either side is not
+        on his way."""
         t = int(t); u = t - t % SPLIT_STEP
         if not (self.AL[a][t] and self.P[a][t]) or self.carrying(a, t): return False
         if any(a in g["ids"][1] | g["ids"][2] for g in self.fights(u) if g["n"][1] and g["n"][2]): return False
-        return not any(x == a for v in range(max(t - JOIN_S, 0), min(t + JOIN_S, self.T) + 1) for x in self.casts.get(v, ()))
+        return any(self.AL[a][v] and (x := self._step_len(a, v)) is not None and x >= 150 * SPLIT_STEP for v in range(max(t - JOIN_S, 0), min(t + JOIN_S, self.T) + 1))
 
     def fights(self, t):
         """The groups on the map at second t: living players of both teams in the same fight, each with its numbers by team and where it stands (the
