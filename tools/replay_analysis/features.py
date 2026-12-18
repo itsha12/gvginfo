@@ -734,7 +734,7 @@ def _res_seen(sb):
     known spent or None)]}}. The end is the raw record's finish, interrupt or cancel (within 10 s), or his death; spent where it finished, where an interrupt
     put a hard res on its full recharge, or, with no end in the record, from the second its target is seen standing again within RES_UP_S of its start."""
     if "_res_seen_" in sb.__dict__: return sb._res_seen_
-    m, st, out = sb.m, sb.st, {a: {} for a in m.PL}
+    m, st = sb.m, sb.st; out = {a: {} for a in m.PL}
     by = {a: [] for a in m.PL}
     for e in m.o["ev"]:
         if e[2] in by and e[1] in ("cs", "ca", "cf", "cx", "ir"): by[e[2]].append(e)
@@ -954,13 +954,36 @@ def _at_lord(sb, tm, t):
     return ([a for a in foes if a not in mk], [a for a in foes if a in mk], [a for a in st.players[tm] if near(a)], [a for a in st.players[tm] if not near(a)])
 
 
+def _lord_hp_start(sb, tm, t):
+    """tm's Lord's health in points at the start of second t (the fit's build, Job P item 3): lord.py's health after the second before, never with the
+    hits of second t itself (`LordState.health_abs` at t holds them, which read who is being hit now); his base health at 0; 0 where he died before t;
+    None where the damage on him was not observed."""
+    L = sb.lordstate
+    if 3 - tm in L.unobserved: return None
+    if L.dead[tm] is not None and L.dead[tm] < t: return 0.0
+    S = L._hp[tm]; i = int(t) - 1
+    return float(L.base_hp[tm]) if i < 0 else S[min(i, len(S) - 1)]
+
+
+def _lord_health_diff(s, sb, tm, t):
+    """own minus enemy Lord health as a share of its max (lord_health_diff); with `common.FIT_BUILD` on, each at the second's start (`_lord_hp_start`)."""
+    if not common.FIT_BUILD:
+        o, e = O(s, sb, tm)["lord_health"], E(s, sb, tm)["lord_health"]
+        return o - e if o is not None and e is not None else None
+    L = sb.lordstate
+    h = [_lord_hp_start(sb, k, t) for k in (tm, 3 - tm)]
+    if None in h: return None
+    o, e = (round(v / L.max_hp(k, t), 3) for v, k in zip(h, (tm, 3 - tm)))
+    return o - e
+
+
 def _lord_kill_s(sb, tm, t):
     """The seconds tm's Lord has left with the enemy's damage dealers who stand at him now: his health (lord.py's, in health points) over their Lord damage
     a second, which is their build's measured Lord damage a second with every damage dealer at the Lord (`lord_dps_measured`) times the share of its
     damage dealers who are there. To LORD_SECONDS; LORD_SECONDS with nobody at him. None where the damage on him was not observed or the build has no
     measured rate. The pit's NPCs are not in it: the fit reads them beside it (the pairs of `the Lord under threat`)."""
     st = sb.st
-    L = sb.lordstate; hp = L.health_abs(tm, t)
+    L = sb.lordstate; hp = _lord_hp_start(sb, tm, t) if common.FIT_BUILD else L.health_abs(tm, t)
     dps = sb.arch[3 - tm]["lord_dps_measured"]
     if hp is None or dps is None or st.geo.pit.get(tm) is None: return None
     dealers = [a for a in st.players[3 - tm] if a not in _monks(sb, 3 - tm)] or list(st.players[3 - tm])
@@ -1097,8 +1120,7 @@ VARIABLES = [
      lambda s, sb, tm, t, x: (O(s, sb, tm)["lord_damage_dealt"] - E(s, sb, tm)["lord_damage_dealt"])
      if O(s, sb, tm)["lord_damage_observed"] and E(s, sb, tm)["lord_damage_observed"] else None),
     ("lord_health_diff", "own minus enemy Lord health as a share of its max (rebuilt from damage, healing and measured regeneration, lord.py); blank if unobserved",
-     lambda s, sb, tm, t, x: (O(s, sb, tm)["lord_health"] - E(s, sb, tm)["lord_health"])
-     if O(s, sb, tm)["lord_health"] is not None and E(s, sb, tm)["lord_health"] is not None else None),
+     lambda s, sb, tm, t, x: _lord_health_diff(s, sb, tm, t)),
     ("lord_exposed_diff", "enemy Lord exposed (its Bodyguard and knights dead) minus own: +1 = only the enemy's is exposed",
      lambda s, sb, tm, t, x: E(s, sb, tm)["lord_exposed"] - O(s, sb, tm)["lord_exposed"]),
     ("pit_pressure_diff", "own players in the enemy pit minus enemy players in the own pit",

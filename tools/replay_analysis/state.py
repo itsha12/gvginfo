@@ -10,6 +10,7 @@ estimated from where melee players stood when hitting each NPC, and saved per ma
 matches on the same map reuse (and refine) them."""
 import collections, json, math, os, statistics, sys
 from replaylib import Match
+import common
 from common import STAND_R, PIT_R, BASE_R, NEAR_R, REPO, RES_EVERY
 
 MELEE = {"Warrior", "Dervish", "Assassin"}
@@ -37,11 +38,31 @@ class MapGeo:
             if lord: self.pit[tm] = lord[0]
             elif core: self.pit[tm] = (statistics.mean(p[0] for p in core), statistics.mean(p[1] for p in core))
             else: self.pit[tm] = self.base.get(tm)
+        if common.FIT_BUILD: self._pit_from_hall()
         for v in self.npcs.values():    # archers far from their Lord are outside archers
             v["pit"] = v["kind"] in ("guild_lord", "bodyguard", "knight") or (
                 v["pos"] is not None and d(v["pos"], self.pit.get(v["team"])) < 3000)
         self._by_labels()
         self._fill_roster()
+
+    def _pit_from_hall(self):
+        """The fit's build (Job P item 2; batch read 32, part 2): each team's pit is where the hall's Lord on its side stands as learned from the other
+        counted matches (the middle of their estimates from his melee attackers, data/model/lord_places.json, this match's own taken out), a fact of the
+        hall known at 0:00; never where this match's attackers of the Lord stood (which put a Lord hit at 18:00 in his pit from 0:00). Sides by
+        Denning's hall labels (`Hall.team_sides`). A hall side with no other match learned stops the engine (R-460)."""
+        global _LORDS
+        from hallmap import Hall
+        if _LORDS is None:
+            path = os.path.join(REPO, "data", "model", "lord_places.json")
+            try: _LORDS = json.load(open(path, encoding="utf-8"))["halls"]
+            except OSError: raise RuntimeError(f"the pit from the hall: {path} is missing (tools/golden/lord_places.py makes it; R-460)")
+        hall = Hall.get(self.map_id)
+        sides = hall.team_sides(self.base) if hall else {}
+        mid = self.m.o["meta"]["id"]
+        for tm in (1, 2):
+            seen = [p for r, p in (_LORDS.get(self.map_id, {}).get(sides.get(tm)) or {}).items() if r != mid]
+            if not seen: raise RuntimeError(f"the pit from the hall: hall {self.map_id} has no Lord learned for team {tm}'s side from other matches (R-460)")
+            self.pit[tm] = (statistics.median(p[0] for p in seen), statistics.median(p[1] for p in seen))
 
     def _by_labels(self):
         """Which archers are pit archers, from Denning's hall labels where the hall has them: every archer he has placed
@@ -195,6 +216,7 @@ class MapGeo:
 
 
 _SPAWNS = None
+_LORDS = None               # the learned Lord places (MapGeo._pit_from_hall), read once
 def _spawn_table():
     """data/benchmarks/flag_spawns.json maps (benchmarks.py spawns)."""
     global _SPAWNS
