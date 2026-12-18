@@ -3001,10 +3001,11 @@ def lord_push(M):
     edge = min(x for v in counts.values() for x in v)                       # the first set-out of the play's players
     earlier = None
     while True:                                                            # the choices change inside the one play (R-1187: Team v hook, "hook sends eight and Team keeps eight, then after the
-        on = [s for s in S if s["first"] < edge and not s["before"]        # wipe Team sends eight and hook keeps eight"): a send that is still in the other base when the play's first player sets
-              and len(c := [x for x in s["who"] if x["ended"] in ("still out", "died")]) >= LORD_PUSH_SENT and max(x["to"] for x in c) >= edge]    # out, ended still out or by death, is part of the play
+        on = [s for s in S if not s["before"]                              # wipe Team sends eight and hook keeps eight"): a send that is still in the other base when the play's first player sets
+              and len(c := [x for x in s["who"] if x["ended"] in ("still out", "died")]) >= LORD_PUSH_SENT    # out, ended still out or by death, is part of the play
+              and min(x["set_out"] for x in c) < edge <= max(x["to"] for x in c)]
         if not on: break
-        s = min(on, key=lambda s: s["first"]); c = [x for x in s["who"] if x["ended"] in ("still out", "died")]
+        s = min(on, key=lambda s: min(x["set_out"] for x in s["who"] if x["ended"] in ("still out", "died"))); c = [x for x in s["who"] if x["ended"] in ("still out", "died")]
         t0, by, edge = int(statistics.median(x["set_out"] for x in c)), s["team"], min(x["set_out"] for x in c)
         other = next(tg for tg in fin if tg != s["team"])
         busy = {x["role"] for r in S if r["team"] == other for x in r["who"] if x["ended"] in ("still out", "died") and x["set_out"] <= t0 <= x["to"]}
