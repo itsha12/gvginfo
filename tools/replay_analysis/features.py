@@ -79,25 +79,53 @@ def not_deaths(st, lags):
 
 
 def mend_living(st):
-    """The players alive read at the mended second, on this game state alone (A5): from a player's death record until the track shows him dead he reads
-    dead, and where the track reads him dead with no death of his recorded he reads alive, at NO_HEALTH (`not_deaths`): in every reading of who lives, where
-    he is and who stands with whom. Only `common.FIT_BUILD` calls it (the win model's table and the deaths model's rows); no other reading's game state is
-    touched."""
+    """The players alive read at the mended second, on this game state alone (A5), from what the record holds by that second only (Job P item a: the
+    first cut test found the old mend a few seconds ahead). From a player's death record he reads dead until the track first shows him dead, or for
+    DEAD_LAG_S where it does not: whether it will is not known at the second. Where the track reads him dead (0% health, or down) with no death of his
+    recorded from DEATH_BEFORE_S before that stretch's first reading up to the second, he reads alive, at NO_HEALTH, only once he has been seen acting in
+    that stretch by the second (a skill of his begun, used or finished, damage he dealt, healing he took); until then he reads dead, as the track has
+    him. In every reading of who lives, where he is and who stands with whom. Only `common.FIT_BUILD` calls it (the win model's table and the deaths
+    model's rows); no other reading's game state is touched. `dead_lags` and `not_deaths` are kept for their counts (`st.mended`)."""
     if st.__dict__.get("mended") is not None: return st
-    lag, pos, groups = dead_lags(st), st.pos, st.groups
-    spells = not_deaths(st, lag)
+    import bisect
+    not_deaths(st, dead_lags(st))
+    m, pos, groups = st.m, st.pos, st.groups
+    lag, zero, acts = {}, {}, {a: [] for a in m.PL}
+    for e in m.o["ev"]:
+        if e[1] in ("cs", "ca", "cf", "dm") and e[2] in acts: acts[e[2]].append(e[0] / 10)
+        elif e[1] == "hl" and e[3] in acts and e[5]: acts[e[3]].append(e[0] / 10)
+    for a in acts: acts[a].sort()
+    for tm in st.teams:
+        for a in st.players[tm]:
+            T = m.TR.get(str(a)); W = []
+            for td in sorted(st.death_times.get(a, ())):
+                if td < 0: continue
+                up = td + DEAD_LAG_S
+                if T:
+                    for i in range(bisect.bisect_left(T["t"], round(td * 10)), len(T["t"])):
+                        if T["t"][i] / 10 - td > DEAD_LAG_S: break
+                        if T["st"][i] == "d" or T["hp"][i] <= 0: up = T["t"][i] / 10; break
+                if up > td: W.append((td, up))
+            if W: lag[a] = W
+            if T: zero[a] = [T["t"][i] / 10 for i in range(len(T["t"])) if (T["st"][i] == "d" or T["hp"][i] <= 0) and not (i and (T["st"][i - 1] == "d" or T["hp"][i - 1] <= 0))]
     def in_lag(a, t): return a in lag and any(td <= t < up for td, up in lag[a])
-    def lives(a, t, s):                                   # read dead at t, in a stretch with no death: the stretch of the reading `pos` took, the nearest to t
-        return a in spells and not st.m.alive(s) and not min(spells[a], key=lambda x: max(x[0] - t, t - x[1], 0))[2]
+    def lives(a, t, s):                                   # read dead at t with no death recorded by t: alive once seen acting in this stretch
+        if m.alive(s) or a not in zero: return False
+        Z = zero[a]; k = bisect.bisect_right(Z, t + 1) - 1  # the stretch's first reading (the reading taken may lie a little after t)
+        if k < 0: return False
+        lo = min(Z[k], t)
+        if any(lo - DEATH_BEFORE_S <= td <= t for td in st.death_times.get(a, ())): return False
+        A = acts[a]; i = bisect.bisect_left(A, lo)
+        return i < len(A) and A[i] <= t
     def pos_(a, t):
         p, s = pos(a, t)
         if not s: return p, s
         if in_lag(a, t): return p, dict(s, st="d", hp=0)
         return (p, dict(s, st="?" if s["st"] == "d" else s["st"], hp=max(s["hp"], NO_HEALTH))) if lives(a, int(t * 10) / 10, s) else (p, s)
     def groups_(tm, t):
-        gone = any(in_lag(a, t) or a in spells and (s := pos(a, t)[1]) and lives(a, int(t * 10) / 10, s) for a in st.players[tm])
+        gone = any(in_lag(a, t) or (s := pos(a, t)[1]) and lives(a, int(t * 10) / 10, s) for a in st.players[tm])
         if not gone: return groups(tm, t)
-        m, gs = st.m, []                                  # grouped again without him: he may have been the link between two parts (`Match.groups`)
+        gs = []                                           # grouped again: he may have been the link between two parts (`Match.groups`)
         from replaylib import FIGHT_RANGE
         for a in [a for a in st.players[tm] if st.alive(a, t)]:
             hit = [g for g in gs if any((m.dist(a, b, int(t * 10)) or 1e9) < FIGHT_RANGE for b in g)]
@@ -617,6 +645,7 @@ def _no_res_dead(sb, tm, t):
     with a res skill recharged or a ready Res Signet, so the dead cannot come back before the base res); 0 where somebody can res."""
     st = sb.st
     dead = [a for a in st.players[tm] if not st.alive(a, t)]
+    if common.FIT_BUILD: return round(len(dead) * _res_none(sb, tm, t), 3) if dead else 0       # Job P item 1: the dead times the chance nobody living can res
     if not dead or any(_res_ready(sb, a, t) for a in st.players[tm] if a not in dead): return 0
     return len(dead)
 
@@ -667,17 +696,118 @@ def _res_in_hand(sb, a, t):
 
 
 def _res_team(sb, tm, t):
-    """Whether a living player of tm holds a res (D1): 1 one does, 0 none does, None nobody is seen to and a living player's bar was not seen whole."""
+    """Whether a living player of tm holds a res (D1): 1 one does, 0 none does, None nobody is seen to and a living player's bar was not seen whole. With
+    `common.FIT_BUILD` on (Job P item 1): the expected number of reses in hand among the living, the sum of `_res_q`."""
+    if common.FIT_BUILD: return round(sum(_res_q(sb, a, t) for a in sb.st.players[tm] if sb.st.alive(a, t)), 3)
     v = [_res_in_hand(sb, a, t) for a in sb.st.players[tm] if sb.st.alive(a, t)]
     return 1 if 1 in v else None if None in v else 0
 
 
 def _no_res_monks(sb, tm, t):
-    """tm's backline monks dead with no res in a living team mate's hands (C1's spot); None where one is dead and that is not read."""
+    """tm's backline monks dead with no res in a living team mate's hands (C1's spot); None where one is dead and that is not read. With
+    `common.FIT_BUILD` on: the dead backline monks times the chance that no living team mate holds a res (`_res_none`)."""
     dead = len(_monks(sb, tm)) - _monks_alive(sb, tm, t)
     if not dead: return 0
+    if common.FIT_BUILD: return round(dead * _res_none(sb, tm, t), 3)
     r = _res_team(sb, tm, t)
     return None if r is None else 0 if r else dead
+
+
+# ---- a res in hand from what is seen by the second (the fit's build, Job P item 1; batch read 31 B, R-1232): never the bar seen over the whole match,
+# whose "no res" meant "never needed one". A res not yet seen is the chance that a player of his kind carries one, counted on the other matches.
+CARRY_FILE = ("data", "model", "res_carry.json")
+CARRY_THIN = 30               # a cell with fewer players with the occasion takes its line's pooled figure (the cut test's "too thin")
+_CARRY = None
+
+
+def carry_line(m, a):
+    """The kind of player a hard res is counted by, from his professions alone (known at 0:00): (line, second), line Monk, Paragon, front (Warrior,
+    Dervish, Assassin) or mid (the rest); second "Rt" where either profession is Ritualist, "Mo" a Monk second, else "other"."""
+    p, s = m.A[a].get("p"), m.A[a].get("s")
+    line = "monk" if p == "Monk" else "paragon" if p == "Paragon" else "front" if p in ("Warrior", "Dervish", "Assassin") else "mid"
+    return line, "Rt" if "Ritualist" in (p, s) else "Mo" if s == "Monk" else "other"
+
+
+def carry_signet(m, a):
+    """The kind of player the Resurrection Signet is counted by: (Monk primary or not, his team's Monk primaries 1, 2 or 3+), professions alone."""
+    n = sum(1 for b in m.PL if m.team(b) == m.team(a) and m.A[b].get("p") == "Monk")
+    return "monk" if m.A[a].get("p") == "Monk" else "other", str(min(max(n, 1), 3))
+
+
+def _carry_table():
+    global _CARRY
+    if _CARRY is None:
+        import json, os
+        path = os.path.join(common.REPO, *CARRY_FILE)
+        try: _CARRY = json.load(open(path, encoding="utf-8"))
+        except OSError: raise RuntimeError(f"the res carry table {path} is missing (tools/golden/res_carry.py makes it; R-460)")
+    return _CARRY
+
+
+def _carry_p(sb, which, key):
+    """The chance a player of this kind carries the res (which: "hard" or "signet"), counted on the other matches: the table's totals less this match's own
+    players; a cell under CARRY_THIN players with the occasion takes its line's pooled figure."""
+    T = _carry_table(); own = T["matches"].get(sb.m.o["meta"]["id"], {}).get(which, {})
+    def cell(k):
+        occ, seen = T[which].get(k, (0, 0)); o = own.get(k, (0, 0))
+        return occ - o[0], seen - o[1]
+    occ, seen = cell("|".join(key))
+    if occ < CARRY_THIN: occ, seen = cell(key[0])
+    if occ < CARRY_THIN: raise RuntimeError(f"res carry table: {which} {key} has {occ} players with the occasion (R-460)")
+    return seen / occ
+
+
+def _res_seen(sb):
+    """Each res cast as it can be read by the second: {player: {skill: [(begun, ended by, ended how, the second the end is in the record, the second it is
+    known spent or None)]}}. The end is the raw record's finish, interrupt or cancel (within 10 s), or his death; spent where it finished, where an interrupt
+    put a hard res on its full recharge, or, with no end in the record, from the second its target is seen standing again within RES_UP_S of its start."""
+    if "_res_seen_" in sb.__dict__: return sb._res_seen_
+    m, st = sb.m, sb.st; out = {a: {} for a in m.PL}
+    by = {a: [] for a in m.PL}
+    for e in m.o["ev"]:
+        if e[2] in by and e[1] in ("cs", "ca", "cf", "cx", "ir"): by[e[2]].append(e)
+    for a, L in by.items():
+        for i, e in enumerate(L):
+            if e[1] != "cs" or not (e[4] == RES_SIGNET or e[4] in RES_RECHARGE): continue
+            t0 = e[0] / 10
+            nx = next((x for x in L[i + 1:] if x[0] - e[0] <= 100 and x[1] != "ca"), None)
+            how, at = (nx[1], nx[0] / 10) if nx is not None and nx[1] != "cs" else (None, None)
+            end = at if at is not None else t0 + (common.activation(m.sk(e[4])) or 0)
+            died = next((u for u in sorted(st.death_times.get(a, ())) if t0 < u < end), None)
+            if died is not None: how, at = "died", died
+            spent = at if how == "cf" or (how == "ir" and e[4] != RES_SIGNET) else None
+            if how is None and e[3] is not None:
+                spent = next(((e[0] + k) / 10 for k in range(20, 10 * RES_UP_S + 1, 10) if (lambda q: q and m.alive(q))(m.snap(e[3], e[0] + k))), None)
+            out[a].setdefault(e[4], []).append((t0, how, at, spent))
+    sb._res_seen_ = out
+    return out
+
+
+def _res_q(sb, a, t):
+    """The chance player a holds a res he can use at second t (Job P item 1): a hard res and the Signet apart, each 1 or 0 where a cast of it has been seen
+    by t (in his hands, or not spent, or recharged), else his kind's carry chance; q = 1 - (1 - hard)(1 - Signet)."""
+    seen = _res_seen(sb)[a]
+    def ready(k):
+        last = None
+        for t0, how, at, spent in seen[k]:
+            if t0 > t: break
+            if (at is None or at > t) and (spent is None or spent > t): return True         # begun, and no end or spending is in the record by t: held
+            if spent is not None and spent <= t: last = spent
+        if last is None: return True
+        if k == RES_SIGNET: return any(last < b <= t for b in _boost_ticks(sb)[sb.m.team(a)])
+        return last + RES_RECHARGE[k] <= t
+    hard = [k for k in seen if k != RES_SIGNET and seen[k][0][0] <= t]
+    h = float(any(ready(k) for k in hard)) if hard else _carry_p(sb, "hard", carry_line(sb.m, a))
+    g = float(ready(RES_SIGNET)) if RES_SIGNET in seen and seen[RES_SIGNET][0][0] <= t else _carry_p(sb, "signet", carry_signet(sb.m, a))
+    return 1 - (1 - h) * (1 - g)
+
+
+def _res_none(sb, tm, t):
+    """The chance that no living player of tm holds a res he can use at t: the product of 1 - q over the living."""
+    p = 1.0
+    for a in sb.st.players[tm]:
+        if sb.st.alive(a, t): p *= 1 - _res_q(sb, a, t)
+    return p
 
 
 def _monk_band(sb, tm, t):
@@ -852,13 +982,36 @@ def _at_lord(sb, tm, t):
     return ([a for a in foes if a not in mk], [a for a in foes if a in mk], [a for a in st.players[tm] if near(a)], [a for a in st.players[tm] if not near(a)])
 
 
+def _lord_hp_start(sb, tm, t):
+    """tm's Lord's health in points at the start of second t (the fit's build, Job P item 3): lord.py's health after the second before, never with the
+    hits of second t itself (`LordState.health_abs` at t holds them, which read who is being hit now); his base health at 0; 0 where he died before t;
+    None where the damage on him was not observed."""
+    L = sb.lordstate
+    if 3 - tm in L.unobserved: return None
+    if L.dead[tm] is not None and L.dead[tm] < t: return 0.0
+    S = L._hp[tm]; i = int(t) - 1
+    return float(L.base_hp[tm]) if i < 0 else S[min(i, len(S) - 1)]
+
+
+def _lord_health_diff(s, sb, tm, t):
+    """own minus enemy Lord health as a share of its max (lord_health_diff); with `common.FIT_BUILD` on, each at the second's start (`_lord_hp_start`)."""
+    if not common.FIT_BUILD:
+        o, e = O(s, sb, tm)["lord_health"], E(s, sb, tm)["lord_health"]
+        return o - e if o is not None and e is not None else None
+    L = sb.lordstate
+    h = [_lord_hp_start(sb, k, t) for k in (tm, 3 - tm)]
+    if None in h: return None
+    o, e = (round(v / L.max_hp(k, t), 3) for v, k in zip(h, (tm, 3 - tm)))
+    return o - e
+
+
 def _lord_kill_s(sb, tm, t):
     """The seconds tm's Lord has left with the enemy's damage dealers who stand at him now: his health (lord.py's, in health points) over their Lord damage
     a second, which is their build's measured Lord damage a second with every damage dealer at the Lord (`lord_dps_measured`) times the share of its
     damage dealers who are there. To LORD_SECONDS; LORD_SECONDS with nobody at him. None where the damage on him was not observed or the build has no
     measured rate. The pit's NPCs are not in it: the fit reads them beside it (the pairs of `the Lord under threat`)."""
     st = sb.st
-    L = sb.lordstate; hp = L.health_abs(tm, t)
+    L = sb.lordstate; hp = _lord_hp_start(sb, tm, t) if common.FIT_BUILD else L.health_abs(tm, t)
     dps = sb.arch[3 - tm]["lord_dps_measured"]
     if hp is None or dps is None or st.geo.pit.get(tm) is None: return None
     dealers = [a for a in st.players[3 - tm] if a not in _monks(sb, 3 - tm)] or list(st.players[3 - tm])
@@ -995,8 +1148,7 @@ VARIABLES = [
      lambda s, sb, tm, t, x: (O(s, sb, tm)["lord_damage_dealt"] - E(s, sb, tm)["lord_damage_dealt"])
      if O(s, sb, tm)["lord_damage_observed"] and E(s, sb, tm)["lord_damage_observed"] else None),
     ("lord_health_diff", "own minus enemy Lord health as a share of its max (rebuilt from damage, healing and measured regeneration, lord.py); blank if unobserved",
-     lambda s, sb, tm, t, x: (O(s, sb, tm)["lord_health"] - E(s, sb, tm)["lord_health"])
-     if O(s, sb, tm)["lord_health"] is not None and E(s, sb, tm)["lord_health"] is not None else None),
+     lambda s, sb, tm, t, x: _lord_health_diff(s, sb, tm, t)),
     ("lord_exposed_diff", "enemy Lord exposed (its Bodyguard and knights dead) minus own: +1 = only the enemy's is exposed",
      lambda s, sb, tm, t, x: E(s, sb, tm)["lord_exposed"] - O(s, sb, tm)["lord_exposed"]),
     ("pit_pressure_diff", "own players in the enemy pit minus enemy players in the own pit",

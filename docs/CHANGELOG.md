@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-18 (Opus builders, the co-ordinator)
+- His yes; Development check 50321576151: 7,152 plays the same. The price fit's last preparation, switched off (ENGINE_NOTES 71); a runner's true seconds away and every wipe, stored (ENGINE_NOTES 80).
+- Guards on 160 rows he marked right (207 checks), written by hand from his marks; the gate unchanged. 29 right-marked rows no longer match his mark, sorted by cause (notes `r12-drift-roots.md`).
+- R-1237 (a fight after a cap runs from when the capper is back), R-1238 (five late games, Lord push or not). The Lord push's three forms stopped; Fable's reading (batch read 36) is being built.
+
 ## 2026-12-17 (Opus, the missing flag runs of a held-in team)
 - His yes; Development check 50121523839: 7,147 plays the same, 5 new (ENGINE_NOTES 79). A held-in team's own run out of its base is told as a fact with no verdict (four); a run begun as a hold ends is an ordinary flag play (one).
 

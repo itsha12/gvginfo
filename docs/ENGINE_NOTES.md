@@ -84,6 +84,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 77. Spirits are no NPCs, the stored late double, a told run's door (round 12, F2; R-1236; `integrity.hall_npc`, `decisions.r1078`, `Moments.shape`)
 - 78. A flag run while the other team is held in (round 12, R1; R-621, R-521; `jobs.flag_plays`); a base res is not a res where he fell (round 12, L4; `fell_rose`)
 - 79. A flag run by a team held in its own base, and one begun as a hold ends (round 12, R2; R-621, R-521; `jobs.flag_plays`, `_left_base`)
+- 80. A runner's true seconds away, and every wipe (round 12, item 6, job F; R-1213, R-1237, R-496; `fightrecord.py`): stored, read by no play
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -3854,6 +3855,13 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
 - **Known with it on:** four plays' "kill attempts by pressure" differ (NwAy v Men 4:32, https://tolkano.com/match/1788820552239359; RJT v RACK 11:08, https://tolkano.com/match/1793779842649488), put down to R-1076's 55% line, not held apart.
 - **Tools:** workflows "Price faults" (a price at each known fault; fits nothing), "Price unseen games" (names them; pricing is spent once), "Price candidates"; `tools/golden/price_faults.py`, `price_unseen.py`.
 
+- **The last preparation (18 December 2026, job P, switch on only; Development check 50308142511: 7,152 plays the same):** a res in hand is read from casts seen by that
+  second, and one not yet seen from a carry chance by professions (`data/model/res_carry.json`, 1,006 matches, each match's own players taken out; R-1232's examples hold); the
+  pit from the hall's learned place (`data/model/lord_places.json`, the middle of the other matches' melee estimates), or where no counted match has learned the hall, the Lord he
+  placed, said loudly in the record (`integrity.pit_from`); the Lord's health at the second's start; who is alive only from what the record holds by that second.
+  **Cut test again** (Lane pass 50308146666): no input tells the winner. Left differing, none telling it: the spare flag 0.9% of cuts, the Lord's health 5.7% (whether his damage
+  was seen). The harness's "FAILED: no_res_dead_diff not caught (switch on)" is its old expectation, not a fault.
+
 ### 72. The flagger by the second (round 12, job M1; R-1148, R-1156; `moments.py`)
 For each team and second, who its flagger is and what he is doing: carrying (pickup to put-down or capture, however short), going back
 (the whole walk home for a fresh flag, from the second the run record has him set off) or at the spawn (waiting for the flag he then
@@ -3937,3 +3945,11 @@ Such a run was lost only when the other team's flag went out first (35 others ar
 - **Check 50121523839:** 7,147 plays the same, 5 new, none gone; flag 67/67, held-in 38/38. Runners read on the raw positions; not watched on Tolkano, not looked at in a match report.
 - **Looked at, not built:** (1) in a double run `clock.our_end` can hold the other leg's cap, the play itself being right (xxx v ohno 6:20, xxx v NwAy 0:40, hdm v 옷옷옷옷 22:11, NwAy v Men d6ef0b00 8:33): the flag-answer readings take it in; (2) a flag put down and
   taken up again is two runs, the first alone told as the answer; (3) an uncapped run whose first pickup was not at the spawn ends at the flag's return, not its put-down (NwAy v Men 8:15). 2 and 3 can move marked flag plays (how many: not counted). Left (PLAN 9).
+
+### 80. A runner's true seconds away, and every wipe (round 12, item 6, job F; R-1213, R-1237, R-496; `fightrecord.py`, `facts3["fight_record"]`): stored, read by no play
+- **`away`:** each stretch a player is away running as the numbers count him (`Moments._running`): going back for the flag, at the spawn, carrying, walking back after the cap
+  until he is back in a fight (section 76), with how it ended. 82 games: 1,658 stretches, middle 43 s, 36 over 3 minutes (the flag run's own window had 105).
+- **`wipes`:** every stretch with nobody of a team alive: its first second, the second one is up again, the seconds of match left. All five that the engine's "after a wipe" play
+  missed are there: cope v hold 13:49 and 23:17 (https://tolkano.com/match/1792529820170126), Men 21:06, hook 25:39, NwAy 13:31.
+- **Not the fight's cut:** a fight is cut by who is out of every fight (R-1237); a carrier inside the fight is in it (NwAy v Men 21:16, https://tolkano.com/match/1789804082744405).
+- **Check 50303009123** (with the price preparation, 50321576151): no play moved. The stretches were not read on the raw positions.
