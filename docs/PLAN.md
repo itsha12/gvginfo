@@ -38,7 +38,9 @@ Rounds 1 to 11 are done. Round 12's pieces on main, each with its section in `do
 parts, stored (65 to 67); Lord damage and the facts of a Lord push, stored (68); a flag in hand (69); the added splits' ways (70); the price
 fit's switch, off (71); the numbers piece, with the flagger by the second and when a player turned for a split (72 to 74); the runner who
 holds the stand (75); when a runner was back and each player's fight every 2 s (76); spirits, the flag run while the other team is held in,
-and the base res (77, 78); a held-in team's own flag run (79).
+and the base res (77, 78); a held-in team's own flag run (79); the price fit's last preparation, switched off (71, 18 Dec); a runner's
+true seconds away and every wipe, stored (80). Guards on 160 of the plays he marked right (18 Dec). On 18 Dec he made round 12 the last round of
+structure (batch read 36): its list waits on his yes, and the openings on Warrior's Isle and Burning Isle are the one exception, after the Train batch.
 
 ## 6. In the background: new matches
 Fetching changes no figure; only a Train batch with "add batch" = yes takes a match in (R-901). "Fetch replays" runs on GitHub, up to 500 a
@@ -73,22 +75,11 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
    7 v 7 with neither capping first; a flag game at about 7 v 7, each run's figures kept underneath; 7 v 7 with a solo split and its
    defender. A new one when several split, a collapse, a wipe and base res, or the Lord push. A death answered by a res does not end one
    (R-1204); falling back is a mark, not a cut. Small split fights are shown only where something happened. The ten parts are stored. Left:
-   - *A wipe as a stored fact* (nobody of a team alive; 4 of 5 are missed today).
-   - *A runner's true seconds away,* in place of the flag run's window, wherever a reading asks whether somebody is out running.
-   - *The fight as a record:* its start, end and players, and his four marks a cut can be made at. Where it is cut is the report's setting,
+   - *A runner's true seconds away* (stored, ENGINE_NOTES 80) put in place of the flag run's window wherever a reading asks whether somebody
+     is out running: moves plays, after the Lord push.
+   - *The fight as a record:* its start, end and players (R-1237: a runner is away only while out of every fight; his four tests hold), and his four marks a cut can be made at. Where it is cut is the report's setting,
      tested when the report opens, on about twenty stretches he has not been asked about.
    - *The usual of the top third of players,* by bar, and by build faced where that matters.
-**Beside them, moving no play:**
-- *Guards on the 245 plays he marked right that have none:* the 50 drafts first, then every row after 20:00 before the Lord push's check is
-  read, then the rest. In his words, never by a script; the review key only.
-- *Three plays he marked right that are now told with different players,* each read once on the record and he is told: Men v Apes 1:52 and
-  8:02 (https://tolkano.com/match/1793999153370610), cope v Team 3:22 (https://tolkano.com/match/1792702041667874).
-
-8. **The price fit's last preparation** (one Opus job; ENGINE_NOTES 71; `r13-cut-test.md`, `batch-read-31.md`, `-32.md`), behind
-   `FIT_BUILD`: no input may see the future. The res and `no_res_dead_diff` by what is seen by then and R-1232's table; the pit from the
-   hall's learned place (first a count of how far each match's pit lies from it); the Lord's health at the second's start; then the cut
-   test again.
-
 ### Round 13, the price
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches. The three too-kind spots (the Lord's with the Lord
    push) and the other inputs are tried as candidates, each alone; then the one fit. Degen laid evenly over a match goes at the deaths

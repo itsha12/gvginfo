@@ -8,14 +8,15 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 "Open for Denning" comes next, always second: every item that waits on him, set out in full (R-329).
 
 ## Open for Denning
-- Nothing. (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
+- **Round 12's list** (batch read 36, Part 2 and 3, put to him 18 Dec): his yes that it is the rest of round 12, the last round of structure.
+- (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
 Rewritten each session; under 80 lines and 6,000 characters below the starter block. Then `docs/WORKFLOW.md` (its build checklist) and only
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-17; rulings to R-1236, SO THE NEXT RULING IS R-1237)
+## State (2026-12-18; rulings to R-1238, SO THE NEXT RULING IS R-1239)
 - **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
   team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
   defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
@@ -27,15 +28,16 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **On main from round 12, each on his yes of 16 Dec** (ENGINE_NOTES 39, 65 to 74): the archer mend (R-1226), the stored facts nothing reads, the numbers and split piece (R-1228, R-1230, R-1231),
   `r13-cut-test` (a tool). The prepared data has to be built again (`cache.py warm`).
 - **The runner who holds the stand is on main** (N5; his yes, 16 Dec; R-1233, R-1234; ENGINE_NOTES 75; check on main 49947200959).
-- **Two more stored facts are on main** (his yes, 16 Dec; ENGINE_NOTES 76; check 49954349732: no play moved): when a runner was back, and each player's fight every 2 s.
-- **Left of round 12** (PLAN 8, in order): the Lord push (R-1212), the rest of fights (R-1213); beside them the guards on
-  the 245 plays, the three plays read once. After the price fit, one try each: the push on the flagger, collapse or join.
-- **The plan was cut on 17 December** on his yes (batch reads 34, 35): what is dropped is in PLAN 7, the misses left on purpose in PLAN 9, the old text in the archive.
+- **On main, 16 Dec:** when a runner was back, each player's fight every 2 s (ENGINE_NOTES 76).
+- **Left of round 12** (PLAN 8; his word of 18 Dec: the last round of structure): the Lord push (Fable's reading, batch read 36, being built as job L4),
+  the fight record's cut (second form holds his four tests, R-1237; count on the 82 running), then batch read 36's list once he says yes.
+- **The plan was cut on 17 December** (his yes): dropped in PLAN 7, misses left on purpose in PLAN 9.
 - **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are off Remote Control and are cleared before every new job; only he clears the Fable ones.
 - **The last small pieces are on main** (his yes, 17 Dec; ENGINE_NOTES 77, 78; check 49974879282: 15 plays new, 26 changed): spirits are no NPCs, a run told while the other team is held in, a base res near where he fell.
+- **A runner's true seconds away and every wipe are stored** (his yes, 18 Dec; ENGINE_NOTES 80). Guards on 160 right-marked rows (18 Dec).
 - **The missing flag runs of a held-in team are on main** (his yes, 17 Dec; ENGINE_NOTES 79; check 50121523839: 5 plays new, none changed).
-- **Running:** nothing. **Next, after Friday 18 December, 5 a.m. Eastern:** the Lord push, then the rest of fights.
-- **The price fit's preparation is on main, switched off** (ENGINE_NOTES 71; check 49864895335). Both price runs are read (`r13-price-runs.md`, `batch-read-31.md`).
+- **Running (18 Dec):** job L4, the Lord push (Opus Builder 1); the fight count (Opus Builder 2); the Solitude side A Lord label moved on `r12-solitude-label` (his yes), its check.
+- **The price fit's preparation is on main, switched off, whole** (ENGINE_NOTES 71, last part 18 Dec; check 50321576151): no input tells the winner.
   The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
 - **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
   lane W's queued (TEST-QUEUE 2d).
@@ -48,14 +50,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - Weakness removed counts as "clean, other"; a numbers row's every count carries its own reason; Lord damage in the 30 s after a play is never added to it.
 
 ## Round 11: decided by Claude this round (his to overrule, R-899)
-Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-decided-2026-12.md` (round 10's too). The main ones:
-- **Two groups:** they add plays and move none; under 12 s is not told; an even divide is told with no main team named; after its
-  own split has ended a group is a new play; added splits are not judged yet.
-- **Join or collapse:** a defender already home when he turned joins; one up from the base res counts once 12 s with the defenders;
-  any other comer follows R-441's numbers.
-- **Splits** end when their players leave, die or are reached, never because the main team's name moved.
-- **Double runs:** a second runner who hands the flag to the capper makes a single run; "home all along" is the capper's whole carry.
-- **When a split left:** the chase runs to R-1092's end, and every defender's turn is stored.
+Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-decided-2026-12.md` (round 10's too).
 
 ## Cautions
 - Men v Apes (149fbdc6): Tolkano runs 12 s ahead of our clock (19 of 19 deaths line up); its times are given him in Tolkano's. Other games: ours is Tolkano's.
