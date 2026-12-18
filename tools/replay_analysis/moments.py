@@ -4897,12 +4897,13 @@ class Moments:
             runner_most = tops[()] * 2 > len(R)
             if not runner_most: del tops[()]      # nothing but runners only where that is most of its readings, as a count is left to the flag run (`_runners_only`)
             top = max(tops, key=lambda q: (tops[q], "kills" in q, len(q)))
-            runs = []                                    # the count's readings in order as runs of one reason; a reading that says nothing is stood through
+            runs = []                                    # the count's readings in order as runs of one reason; a reading not at the count's numbers says nothing and is stood through
             if not runner_most:
                 for u in U:
-                    k = key(L[u]) if u in L else ()
-                    if not k: continue
+                    if u not in L: continue
+                    k = key(L[u])                        # () where nothing is left but runners: the flag run's reason (R-1230), a run of its own, so that the reason before it ends there (job M2 (b), hdm v One 8:00)
                     if runs and runs[-1]["k"] == k: continue
+                    if not runs and not k: continue      # a count is not opened by its runners: its first reason is the first that is not theirs, as before
                     runs.append({"k": k, "from": u})
             dead_made = c["death"] and c["cut_own"]
             def back(k):                                 # how long reason k had stood in the row when this count began (measured from the row)
@@ -4932,7 +4933,11 @@ class Moments:
             most = finish(top)                           # the most of its readings: "why", which the call and its job are made by, as before (the words move no job; job K3)
             top = finish(runs[0]["k"]) if runs and reached else most
             c["reasons"], c["why"] = list(top), most[0]
-            then = [{"from": r["from"], "reasons": list(r["k"])} for r in runs[1:]] if reached else []
+            def flagword(j):                             # a run with nothing left but the flag's men: a man at the stand where most of its readings have one, else a runner away (as `finish`)
+                to = runs[j + 1]["from"] if j + 1 < len(runs) else end
+                Q = [L[u] for u in own if runs[j]["from"] <= u < to]
+                return ["holding the stand"] if Q and sum(1 for r in Q if r[2]["holding the stand"]) * 2 > len(Q) else ["runner away"]
+            then = [{"from": r["from"], "reasons": list(r["k"]) or flagword(j + 1)} for j, r in enumerate(runs[1:])] if reached else []
             if then and then[0]["reasons"] == c["reasons"]: then = then[1:]      # the death's own word already says it
             if then: c["then"] = then
 
