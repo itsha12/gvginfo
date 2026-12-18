@@ -16,6 +16,7 @@ read by no play (R-496).
 Players are stored by role name under their team's tag. The reading was written down before it was run (r12-fight-record-scripts/READING.md) and not tuned after."""
 import collections
 
+import common
 from common import JOIN_S
 
 NOTE = ("R-1213's fights: kinds of game by the second (Lord push, a wipe, a collapse, a split of several, the flag game where a runner is in no fight, both keeping eight; "
@@ -225,7 +226,15 @@ def record(M, plays, giving=None, lord=()):
             if not 0 <= td <= last: continue
             t = int(td)
             g = next((g for u in range(t, max(-1, t - 4), -1) for g in at[u] if a in g), frozenset({a}))
-            w = [f for f in fights if f["type"] == "split" and f["span"][0] <= t <= f["span"][1] and (a in f["_ids"] or any(g == x for x in f["_secs"].values()) and g & f["_ids"])]
+            w = []
+            if common.FIGHT_LEAVES:                             # the fight leaves switch (job F2, RACK v hdm 5:20): the fight whose group holds him as he dies, by the record's own seconds;
+                # a split he was named on is asked only when no fight's group holds him then
+                hit = next(((u, x) for u in range(t, max(-1, t - 4), -1) for x in at[u] if a in x), None)
+                if hit is not None:
+                    u, x = hit
+                    w = [f for f in fights if f["type"] == "split" and f["_secs"].get(u) == x]
+                    if not w and main.get(u) == x: w = [f for f in fights if f["type"] == "main" and f["span"][0] <= u <= f["span"][1]]
+            w = w or [f for f in fights if f["type"] == "split" and f["span"][0] <= t <= f["span"][1] and (a in f["_ids"] or any(g == x for x in f["_secs"].values()) and g & f["_ids"])]
             w = w or [f for f in fights if f["type"] == "main" and f["span"][0] <= t <= f["span"][1]]
             w = w or sorted((f for f in fights if f["type"] == "main" and f["span"][1] < t and any(x["t0"] <= t < x["t1"] + 1 for x in W)), key=lambda f: -f["span"][1])[:1]      # the third form, rule 3: a death in a wipe goes to the fight before it
             row = [round(float(td), 1), _name(M, a)]

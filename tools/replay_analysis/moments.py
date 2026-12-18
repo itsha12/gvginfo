@@ -47,6 +47,7 @@ Usage:  python3 moments.py <report id> [family]      the match's moments in orde
         python3 jobs.py summary <out.json>            the plays and how often each job was met (jobs.py)
 In code: Moments(st, sb).records() -> list of dicts."""
 import collections, itertools, json, math, statistics, sys
+import common
 from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles, CAST_R
 from common import (FLAG_LEFT_S, STAND_R, FOUGHT, DOUBLE_NEXT_S, FLAG_MOMENT_GREATER, FLAG_MOMENT_STAND, HANDOFF_GAP_S, FIGHT_HOLD, FIGHT_HOLD_S, FIGHT_ACT, FIGHT_CLOSE, READ_FROM, READ_TO, CONSEQ_S, ON_TIME_S, LATE_S, PIT_S, AREA_SHARE, PURPOSE_S, LEAVE_MIN_S, HOME_WAIT_S, SPAWN_R, GROUP_LEAVE_S, MEET_R,
                     NUMBERS_MIN_S, MERGE_S, BOOST_WARN_S, FLAGGER_R, SPLIT_FAR, BOOST_EVERY, SERIOUS_CARRY_S, FIGHT_LINK, GROUND_MOVE, GROUND_S, GROUND_BACK, GROUND_JUMP, GROUND_SPLIT_MOVE, SIDE_FIGHT_MAX, SIDE_FIGHT_S, UNDEFENDED_S,
@@ -609,6 +610,18 @@ class Moments:
             return acts_c[u]
         lab, nxt, fol = {}, [0], []
         def new_id(): nxt[0] += 1; return nxt[0]
+        def walked_away(a, f, t):                            # the fight leaves switch (common.FIGHT_LEAVES; round 12, job F2, ohno v Book 13:34): a player who left fight f for
+            # another at second t left f from the second he walked away, as a leave read by JOIN_S out is dated (R-464): the seconds before t in which he is out of f
+            # without a break hold no label (he is on his way). A fight his going leaves with one team has ended from then (4)
+            u = t - 1
+            while u >= 0 and fol[u].get(a) == f:
+                xs = [x for x, g in fol[u].items() if g == f]
+                if not out_of(a, u, xs): break
+                del fol[u][a]
+                rest = [x for x in xs if x != a]
+                if not two(rest):
+                    for x in rest: del fol[u][x]
+                u -= 1
         for t in range(T + 1):
             lab = {a: f for a, f in lab.items() if AL[a][t]}           # 4: the dead hold no label
             mem = collections.defaultdict(set)
@@ -661,8 +674,10 @@ class Moments:
                         # he has left his fight when he has been out of it for JOIN_S, or when the fights of the second have him in another followed fight and he stays in that
                         # one for JOIN_S, dated from this second as a join is (the main-team rebuild, mend D; R-488, a player is in one fight at a time: Dz v Team 6:22, Team's
                         # Warrior at the stand, out of the fight on Team's 7 Monk for eleven seconds and so never left it, and five of Dz told in a fight with him to 6:29)
-                        if not (all(out_of(a, u, mem[f]) for u in window(t)) or (home is not None and stays(a, t, mem[home] | free))): continue
+                        gone = all(out_of(a, u, mem[f]) for u in window(t))
+                        if not (gone or (home is not None and stays(a, t, mem[home] | free))): continue
                         mem[f].discard(a); del lab[a]                     # he has left his fight, from this second
+                        if not gone and common.FIGHT_LEAVES: walked_away(a, f, t)
                     if stays(a, t, (mem[home] if home is not None else set()) | free):      # and has joined this one, if he stays
                         if home is None: home = new_id()
                         lab[a] = home; mem[home].add(a)
