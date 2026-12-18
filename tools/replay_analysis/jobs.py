@@ -2969,7 +2969,10 @@ def lord_push(M):
       a Lord is killed            a Lord push when the team that lost its Lord has a send and the killers have two or more settled as sent (R-1239); a Lord who dies
                                   while his whole team is at home or dead is none: the kill is the result of the play that beat them (R-1185)
     Start: the later of the two teams' sends, each the middle set-out of its sent players that count (both have chosen; where only one sends, its own);
-    `by` the team whose send is the earlier. Its timing is loose, never tested to the second (R-1212). At most one a game. Returns {t0, t1, by, open,
+    `by` the team whose send is the earlier. The choices can change inside the one play (R-1187): a send of two or more, ended still out or by its
+    death, that is still in the other base when the play's first player sets out is part of the play, and the start goes back to it (its middle
+    set-out; Team v hook: hook's eight from 22:47, Team keeping eight, then after the wipe Team's eight), kept as `earlier`. Its timing is loose,
+    never tested to the second (R-1212). At most one a game. Returns {t0, t1, by, open,
     settled, sends, G, why, stays}; `why` says why there is none."""
     import lordfacts
     o = M.end_play() if M.hall is not None else None
@@ -2994,8 +2997,19 @@ def lord_push(M):
         killer = next(tg for tg in fin if tg != killed)
         if killed not in send: return dict(out, t0=None, why=f"{killed}'s Lord is killed with no send of {killed}'s: the kill is the result of the play that beat them")
         if len(fin[killer]["sent"]) < LORD_PUSH_SENT: return dict(out, t0=None, why=f"{killed}'s Lord is killed with fewer than {LORD_PUSH_SENT} of {killer}'s settled as sent")
-    by = min(send, key=lambda tg: send[tg])
-    return dict(out, t0=max(send.values()), by=by, why=None)
+    by, t0 = min(send, key=lambda tg: send[tg]), max(send.values())
+    edge = min(x for v in counts.values() for x in v)                       # the first set-out of the play's players
+    earlier = None
+    while True:                                                            # the choices change inside the one play (R-1187: Team v hook, "hook sends eight and Team keeps eight, then after the
+        on = [s for s in S if s["first"] < edge and not s["before"]        # wipe Team sends eight and hook keeps eight"): a send that is still in the other base when the play's first player sets
+              and len(c := [x for x in s["who"] if x["ended"] in ("still out", "died")]) >= LORD_PUSH_SENT and max(x["to"] for x in c) >= edge]    # out, ended still out or by death, is part of the play
+        if not on: break
+        s = min(on, key=lambda s: s["first"]); c = [x for x in s["who"] if x["ended"] in ("still out", "died")]
+        t0, by, edge = int(statistics.median(x["set_out"] for x in c)), s["team"], min(x["set_out"] for x in c)
+        other = next(tg for tg in fin if tg != s["team"])
+        busy = {x["role"] for r in S if r["team"] == other for x in r["who"] if x["ended"] in ("still out", "died") and x["set_out"] <= t0 <= x["to"]}
+        earlier = {"by": by, "sent": len({x["role"] for x in c}), "their_kept": sum(len(v) for v in fin[other].values()) - len(busy), "middle": t0}
+    return dict(out, t0=t0, by=by, why=None, earlier=earlier)
 
 
 def lord_plays(M, K, told=()):
@@ -3062,7 +3076,8 @@ def lord_plays(M, K, told=()):
                "send": first[tg], "start": t0, "first_by": LP["by"], "open": LP["open"], "pit_npcs": [pit(tm, t0), pit(foe, t0)],
                "lord_damage": round(hits_on(foe, a0, E + 6)), "own_lord_damage_meanwhile": round(hits_on(tm, a0, E + 6)), "deaths": [K.died(tm, t0, E + 5), K.died(foe, t0, E + 5)],
                "aggressiveness_at_send": [agg(tm, a0), agg(foe, a0)], "aggressiveness": [agg(tm), agg(foe)],
-               "match_decided_by": how, "match_lord_damage_gvg_report": [taken.get(foe), taken.get(tm)], "lord_killed_in_it": o["lord_killed"] == tag[foe], "own_lord_killed_in_it": o["lord_killed"] == tg}
+               "match_decided_by": how, "match_lord_damage_gvg_report": [taken.get(foe), taken.get(tm)], "lord_killed_in_it": o["lord_killed"] == tag[foe], "own_lord_killed_in_it": o["lord_killed"] == tg,
+               "earlier": LP.get("earlier")}                                # the send the play began with, where the choices changed inside it (R-1187)
         job = "Most Lord damage, or the kill, while keeping the own Lord up (the result is the match)" if sent else "Do not die, keep Lord damage down, keep the Lord alive (the result is the match)"
         out.append(_play(M, "lord", "own", tm, t0, E, list(sent), words, job, {"the match is won": won == tm}, beside=bes, kind="play for 28:00", aim=bes["aim"],
                          sent=len(sent), kept=len(kept), monks=bes["monks_sent"]))
