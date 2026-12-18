@@ -4310,7 +4310,8 @@ class Moments:
         """The numbers by the fight (round 12, job B2; batch read 38 s4; R-1234 "just count the number of players in each fight", R-1216; built from job B1's
         count): every numbered fight of `_followed` (the fights `fight_by_step` stores) that holds both teams is read by `_numbers_in` whole, over its own
         seconds: R-350, R-519, R-579, R-583, R-488, R-1228's reasons, R-1230's runners, all as in the first fight before. A reading where half or more of its
-        players are counted by the split's own reading, on a split or defending it, is the split's and is left out (R-483, R-488, as the second fight was).
+        players are counted by the split's own reading, on a split or defending it, is the split's and is left out of the told rows (R-483, R-488, as the
+        second fight was), but not of when a player arrived (R-350; job B3).
         `main_team` is not asked. The states the reading keeps (R-519's answers, read by `_numbers` from the reading before) are put back after each fight.
         Each stretch carries its fight's number (`fight_no`). Where two stretches overlap by more than one reading, the one whose fight holds more players over
         the overlap is the first and the other is marked `second` (a tie: the lower fight number), so `jobs.numbers_plays`, `facts3` and `lordfacts` read what
@@ -4331,16 +4332,19 @@ class Moments:
                 if len(span) * S < NUMBERS_MIN_S: continue
                 lo, hi = max(min(span) - 2 * JOIN_S, 0), min(max(span) + 2 * JOIN_S, self.T)
                 T_ = [t for t in times if lo <= t <= hi]
-                F = {}
+                F, W = {}, {}                                # W: every reading of the fight, the count of when a player arrived (R-350); F: those told
                 for t in T_:
                     ids = mem[f].get(t, set())
                     g = {tm: frozenset(a for a in ids if self.m.team(a) == tm) for tm in self.st.teams}
-                    if not g[1] or not g[2] or sum(1 for a in ids if (a, t) in told) * 2 >= len(ids): F[t] = None; continue
+                    if not g[1] or not g[2]: F[t] = W[t] = None; continue
                     z = collections.Counter(self.place_at(a, t) for a in ids)
                     kind, side = max(z, key=lambda k: (z[k], str(k)))
-                    F[t] = {"n": {tm: len(g[tm]) for tm in self.st.teams}, "ids": g, "kind": kind, "side": side}
+                    W[t] = {"n": {tm: len(g[tm]) for tm in self.st.teams}, "ids": g, "kind": kind, "side": side}
+                    F[t] = None if sum(1 for a in ids if (a, t) in told) * 2 >= len(ids) else W[t]
                 if not any(F.values()): continue
-                for e in self._numbers_in(T_, F):
+                # job B3 (fix 1 of B2's hand-in): a reading that is the split's is left out of the told rows only; the players standing in the fight through
+                # it arrived when they came, not when the split's readings end (R-350; BcS v hook 20:24: hook's six were counted from nothing)
+                for e in self._numbers_in(T_, F, arrive=W):
                     e["fight_no"] = f
                     out.append(e)
                 for k, v in keep.items(): setattr(self, k, (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v))
@@ -4356,16 +4360,19 @@ class Moments:
                 if hq > he or (hq == he and num(q["fight_no"]) < num(e["fight_no"])): e["second"] = True; break
         return sorted(out, key=lambda e: (e["start"], num(e["fight_no"])))
 
-    def _numbers_in(self, times, F):
-        """The stretches of a numbers difference in the fights `F` ({reading: a fight or None}); `_numbers` says which fights."""
+    def _numbers_in(self, times, F, arrive=None):
+        """The stretches of a numbers difference in the fights `F` ({reading: a fight or None}); `_numbers` says which fights. `arrive` (the same
+        shape; `F` where not given): the fight's readings that count for when a player arrived and left (R-350), where some of the fight's readings
+        are left out of the told rows (`_numbers_by_fight`: those that are the split's)."""
+        A = F if arrive is None else arrive
         S, eps, cur, raw = SPLIT_STEP, [], None, []
         # a player counts in the fight's numbers only if he stays JOIN_S, and then from when he arrived; one who goes sooner was never a player more
         # (R-350, R-459: Crew v hdm 7:22, six seconds of 8 v 7). One missed reading allowed; a death in it counts at once; so does the end of the match.
         counted = {}
         for a in self.m.PL:
             tm_a = self.m.team(a)
-            reach = [F[t] is not None and a in F[t]["ids"][tm_a] for t in times]
-            counted[a] = self.visits(times, reach, [r and self.engaged_in(a, F[t]["ids"][1] | F[t]["ids"][2], t) for r, t in zip(reach, times)], self.st.death_times.get(a, []))
+            reach = [A[t] is not None and a in A[t]["ids"][tm_a] for t in times]
+            counted[a] = self.visits(times, reach, [r and self.engaged_in(a, A[t]["ids"][1] | A[t]["ids"][2], t) for r, t in zip(reach, times)], self.st.death_times.get(a, []))
         # R-519 (his answer of 2026-11-17, from R-488 "a player cannot be part of 2 fights at once" and R-512 "position is not just absolute"): where the main fight and a
         # split's fight stand within reach of one another, a player counts in one of them only: "the one whose players he is hitting or casting on, or who are acting on
         # him. If neither, the one he is moving to." Read here, once, and asked for by the split's reading (`fight_side`): a player counted in these numbers who is also
