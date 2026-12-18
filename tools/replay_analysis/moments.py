@@ -5636,6 +5636,7 @@ def match_records(rid):
     ticks, spots = jobs.split_ticks(M, P), jobs.res_spots(M)
     EX_ = execution.Exec(M, rid)
     ATT_ = execution.attempts(EX_); PRS_ = execution.pressure(EX_, ATT_)     # every kill attempt (stage X2), each with its sum (R-734), and the pressure attempts beside the spikes (R-741, R-749)
+    jobs.lord_push_facts(M, P, EX_, ATT_, PRS_)                              # round 12, job L (R-1212): the facts of the Lord push on its two rows; it moves no play
     TRG_, BAL_ = execution.triggers(EX_), execution.balling(EX_)             # stage 3: the triggers walked into and the balling (R-745), tied to no kill attempt
     execution.tagged_parts(EX_, ATT_, PRS_, TRG_)                            # stage 3 on every kill attempt: stances, the block or immunity it went into, Deep Wound (R-751, R-725)
     POS_ = execution.positions(EX_)                                          # stage 5: the reading from positions tied to no kill attempt (Flail lock; R-745, R-806, R-807)
@@ -6013,9 +6014,8 @@ def run_all(path, jobs=2, ids=None, fresh=False, shard=None):
     if kept: print(f"of them {len(kept)} kept as tests only (R-866: read against his marks, counted in no case and no figure): " + ", ".join(" v ".join(idx[r]["teams"]) for r in kept))
     print("flag runs set off for, by how the moment is read (R-461):", dict(fm))
     print("flag lives by how they ended, from gvg.report's flag objects (R-481):", dict(fe))
-    print(f"the end of the match (Moments.end_play): {sum(1 for o in ep if (o.get('told') or {}).get('play') is not None)} plays for 28:00; {sum(1 for o in ep if o.get('kind') == 'push before it')} pushes before it, "
-          f"{sum(1 for o in ep if o.get('kind') == 'push before it' and not (o.get('told') or {}).get('lines'))} of them with no row to be told on (R-460); "
-          f"{sum(1 for o in ep if o.get('kind') != 'push before it' and (o.get('told') or {}).get('lines'))} matches with a Lord line before their play for 28:00; {sum(1 for o in ep if o.get('kind') is None)} in which nobody is sent")
+    print(f"the end of the match (jobs.lord_push, R-1212): {sum(1 for o in ep if (o.get('told') or {}).get('play') is not None)} Lord pushes (plays for 28:00); none in the others read to the end, by why: "
+          f"{dict(collections.Counter((o.get('lord_push') or {}).get('why') or '' for o in ep if not o.get('short') and (o.get('told') or {}).get('play') is None))}")
     print(f"untagged skills on a bar (R-767: counted and listed, never read as doing nothing): {len(ut)} skills in {ut_m} matches" + (": " + ", ".join(f"{n} {k}" for n, k in ut.most_common(40)) if ut else ""))
     import execution as _ex
     off = sorted(((r, c) for r, c in rc if c["kind"] == "off"), key=lambda x: x[1]["off"])
