@@ -4860,8 +4860,9 @@ class Moments:
         18 Dec on hook v hold 20:04): a count's readings are taken in order as runs of one reason, steadied by JOIN_S as `_counts_told` steadies counts (R-488,
         R-1111): a run under JOIN_S is stood through by the one before, and a first one with none before it is left out. A run is measured from where its reason
         began in the row, not in the count (hdm v hook 9:44: hook's Dervish dead since 8:40, the kill run 12 s). A killed player up at a res is a kill no more
-        (R-552, his mark f1-5317-5). The first told run is the count's "reasons" and "why"; each later one is stored in c["then"] ({"from", "reasons"}) and told
-        "then from m:ss". Where no run reaches JOIN_S the count keeps the most of its readings."""
+        (R-552, his mark f1-5317-5). The first told run is the count's "reasons"; each later one is stored in c["then"] ({"from", "reasons"}) and told "then from
+        m:ss". "why", which the call and its job are made by, stays the most of the count's readings: the words move no job. Where no run reaches JOIN_S the count
+        keeps the most of its readings."""
         C, order = e["counts"], ("kills", "split elsewhere", "on the way")
         e["cut_why"] = C[0]["why"]
         key = lambda r: tuple(k for k in order if r[2][k] and (k == "kills" or r[2][k] == max(r[2][q] for q in order)))
@@ -4913,11 +4914,14 @@ class Moments:
                 while k + 1 < len(runs):
                     if runs[k]["k"] == runs[k + 1]["k"]: del runs[k + 1]
                     else: k += 1
-            if runs and reached: top = runs[0]["k"]
-            if dead_made: top = ("kills",) + (tuple(k for k in top if k != "kills") if i == 0 else ())
-            elif not top and sum(1 for r in R if r[2]["holding the stand"]) * 2 > len(R): top = ("holding the stand",)      # nobody left but a man at the stand whose runner is not away
-            elif not top: top = ("runner away",) if any(r[0]["runner away"] for r in R) else (c["why"],)
-            c["reasons"], c["why"] = list(top), top[0]
+            def finish(top):
+                if dead_made: return ("kills",) + (tuple(k for k in top if k != "kills") if i == 0 else ())
+                if not top and sum(1 for r in R if r[2]["holding the stand"]) * 2 > len(R): return ("holding the stand",)      # nobody left but a man at the stand whose runner is not away
+                if not top: return ("runner away",) if any(r[0]["runner away"] for r in R) else (c["why"],)
+                return top
+            most = finish(top)                           # the most of its readings: "why", which the call and its job are made by, as before (the words move no job; job K3)
+            top = finish(runs[0]["k"]) if runs and reached else most
+            c["reasons"], c["why"] = list(top), most[0]
             then = [{"from": r["from"], "reasons": list(r["k"])} for r in runs[1:]] if reached else []
             if then and then[0]["reasons"] == c["reasons"]: then = then[1:]      # the death's own word already says it
             if then: c["then"] = then
