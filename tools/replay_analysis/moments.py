@@ -47,6 +47,7 @@ Usage:  python3 moments.py <report id> [family]      the match's moments in orde
         python3 jobs.py summary <out.json>            the plays and how often each job was met (jobs.py)
 In code: Moments(st, sb).records() -> list of dicts."""
 import collections, itertools, json, math, statistics, sys
+import common
 from common import SENT_MIN, END_LOOK_FROM, END_BACK_S, END_ALREADY_S, PLAY28_FROM, LORD_BASE_R as END_BASE_R, backline_monk, backline_roles, CAST_R
 from common import (FLAG_LEFT_S, STAND_R, FOUGHT, DOUBLE_NEXT_S, FLAG_MOMENT_GREATER, FLAG_MOMENT_STAND, HANDOFF_GAP_S, FIGHT_HOLD, FIGHT_HOLD_S, FIGHT_ACT, FIGHT_CLOSE, READ_FROM, READ_TO, CONSEQ_S, ON_TIME_S, LATE_S, PIT_S, AREA_SHARE, PURPOSE_S, LEAVE_MIN_S, HOME_WAIT_S, SPAWN_R, GROUP_LEAVE_S, MEET_R,
                     NUMBERS_MIN_S, MERGE_S, BOOST_WARN_S, FLAGGER_R, SPLIT_FAR, BOOST_EVERY, SERIOUS_CARRY_S, FIGHT_LINK, GROUND_MOVE, GROUND_S, GROUND_BACK, GROUND_JUMP, GROUND_SPLIT_MOVE, SIDE_FIGHT_MAX, SIDE_FIGHT_S, UNDEFENDED_S,
@@ -542,6 +543,7 @@ class Moments:
             if not AL[a][u]: return True
             live = [b for b in mates if b != a and AL[b][u]]
             if not live: return True
+            if common.FIGHT_LEAVES and walks_away(a, u, live): return True       # the fight leaves switch: a leave read from movement (R-464), before any reach
             if together(u, [a], [y for y in live if m.team(y) != m.team(a)]): return False      # a raw fight holds him and an enemy player of the fight
             if rof[u].get(a) is not None: return True          # in another raw fight (one holding none of this fight's enemy players: two who walk to another fight
             # together do not hold each other in the one they left)
@@ -549,6 +551,29 @@ class Moments:
             # or within FIGHT_HOLD of a team mate who is engaged (a monk stepped back behind his line): his team mates alone hold nobody in a fight once
             # the two teams have drawn apart, else such a fight never ends
             return not any(m.team(b) == m.team(a) and self._reach(P[a][u], P[b][u]) < FIGHT_HOLD and engaged(b, u, live + [a]) for b in live)
+        def walks_away(a, u, live):                          # the fight leaves switch (round 12, jobs F3, F4; R-464, "joining and leaving are read from movement, not from reach
+            # alone"): he walks away from the fight's enemy players (`gives_ground`) and from his own team mates who stay in it (a team mate stays who does not himself walk
+            # away from them). A team that gives ground together, nobody of it staying, has left nobody: it is still fought (hold v RACK 9:46, Classic f1-d492-26). A man
+            # who stands is held by reach as before (a monk behind his line). No new figure (R-465)
+            if not gives_ground(a, u, live): return False
+            v = u - SPLIT_STEP
+            stay = [b for b in live if m.team(b) == m.team(a) and not gives_ground(b, u, [x for x in live if x != b] + [a])]
+            if not stay: return False
+            return all(P[b][v] and P[b][u] and self._reach(P[a][u], P[b][u]) > self._reach(P[a][v], P[b][v]) for b in stay)
+        def gives_ground(a, u, live):                        # he is walking (a step of about half a run or more over the step before u, M1's test, `moving`), each enemy player of
+            # the fight is farther from him than a step before, and no act passes between him and any of them within FIGHT_HOLD_S (a man chased and hit is still fought)
+            v = u - SPLIT_STEP
+            if v < 0 or not AL[a][v]: return False
+            x = self._step_len(a, u)
+            if x is None or x < 150 * SPLIT_STEP: return False
+            foes = [y for y in live if m.team(y) != m.team(a)]
+            if not foes: return False
+            ac = acts_at(u)
+            for y in foes:
+                if (a, y) in ac or (y, a) in ac: return False
+                if not (AL[y][v] and P[y][v] and P[y][u]): return False
+                if self._reach(P[a][u], P[y][u]) <= self._reach(P[a][v], P[y][v]): return False
+            return True
         def engaged(x, u, live):                             # an enemy player of the fight holds him. Whether anybody is in a raw fight that second is not asked (round 6,
             # item 1, mend i): quiet ends nobody's membership
             return any(y != x and m.team(y) != m.team(x) and holds(x, y, u) for y in live)
@@ -609,6 +634,18 @@ class Moments:
             return acts_c[u]
         lab, nxt, fol = {}, [0], []
         def new_id(): nxt[0] += 1; return nxt[0]
+        def walked_away(a, f, t):                            # the fight leaves switch (common.FIGHT_LEAVES; round 12, job F2, ohno v Book 13:34): a player who left fight f for
+            # another at second t left f from the second he walked away, as a leave read by JOIN_S out is dated (R-464): the seconds before t in which he is out of f
+            # without a break hold no label (he is on his way). A fight his going leaves with one team has ended from then (4)
+            u = t - 1
+            while u >= 0 and fol[u].get(a) == f:
+                xs = [x for x, g in fol[u].items() if g == f]
+                if not out_of(a, u, xs): break
+                del fol[u][a]
+                rest = [x for x in xs if x != a]
+                if not two(rest):
+                    for x in rest: del fol[u][x]
+                u -= 1
         for t in range(T + 1):
             lab = {a: f for a, f in lab.items() if AL[a][t]}           # 4: the dead hold no label
             mem = collections.defaultdict(set)
@@ -661,8 +698,10 @@ class Moments:
                         # he has left his fight when he has been out of it for JOIN_S, or when the fights of the second have him in another followed fight and he stays in that
                         # one for JOIN_S, dated from this second as a join is (the main-team rebuild, mend D; R-488, a player is in one fight at a time: Dz v Team 6:22, Team's
                         # Warrior at the stand, out of the fight on Team's 7 Monk for eleven seconds and so never left it, and five of Dz told in a fight with him to 6:29)
-                        if not (all(out_of(a, u, mem[f]) for u in window(t)) or (home is not None and stays(a, t, mem[home] | free))): continue
+                        gone = all(out_of(a, u, mem[f]) for u in window(t))
+                        if not (gone or (home is not None and stays(a, t, mem[home] | free))): continue
                         mem[f].discard(a); del lab[a]                     # he has left his fight, from this second
+                        if not gone and common.FIGHT_LEAVES: walked_away(a, f, t)
                     if stays(a, t, (mem[home] if home is not None else set()) | free):      # and has joined this one, if he stays
                         if home is None: home = new_id()
                         lab[a] = home; mem[home].add(a)
@@ -4761,7 +4800,11 @@ class Moments:
     def _after_caps(self):
         """The walk back of every runner from his cap (R-1231): [{"team", "who", "t0": the second the flag left his hand, "t1": the second he is back}]. He is back
         when he is next counted in a fight (R-360, "seconds away from the fight"; counted as in the numbers, `visits`) with a team mate in it: a duel of his own is not being back (Book v Crew 21:34). It ends
-        too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`)."""
+        too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`).
+        With the fight leaves switch (`common.FIGHT_LEAVES`): he is back too when he is back with his team (R-1231, "until he is back with his team"): from
+        when he comes within casting range of a team mate and stays there JOIN_S (`with_team`), in a fight or not. A capper who comes to his team and turns
+        from there to another fight is no longer walking back from his cap, though he never counted in their fight (Apes v cope 13:08, cope's Necromancer:
+        with his team at Apes's pit to 13:18, then home to defend his own pit)."""
         if getattr(self, "_wbk", None) is not None: return self._wbk
         out, holds, last = [], {}, min(int(self.over), self.T)
         times, inn, fl = list(range(0, self.T + 1, SPLIT_STEP)), {}, self.flagger_seconds()
@@ -4771,6 +4814,16 @@ class Moments:
                 at = [next((g for g in self.fights(t) if g["n"][tm] >= mates and g["n"][3 - tm] and a in g["ids"][tm]), None) for t in times]      # with a team mate in it: a duel of his own is not his team's fight (`mates` 1: any fight, that duel too)
                 inn[a, mates] = self.visits(times, [g is not None for g in at], [g is not None and self.engaged_in(a, g["ids"][1] | g["ids"][2], t) for g, t in zip(at, times)], self.st.death_times.get(a, []))
             return inn[a, mates]
+        def with_team(a):
+            """The readings he is back with his team: within casting range of a team mate himself (CAST_R, by `_reach`, R-1110's own link), for JOIN_S, one
+            gap of FIGHT_HOLD_S allowed, from his arrival (R-350, the test of joining, by `visits`). A chain through an enemy is not being with his team
+            (OG v cope 9:56: OG's Ranger, 3,000 from every team mate, duelling cope's Ritualist), nor is passing a team mate (hold v BcS 2:52: BcS's
+            Ritualist within casting range of his Hammer for one reading on his walk home for the next flag). The stay must begin after the flag has left
+            his hand: team mates beside him at the cap whom he leaves are not his team reached (Men v hold 8:06: Men's Ritualist leaves the AoB Derv and
+            Mesmer at the stand and walks alone to the fight at hold's back door, there at 8:38)."""
+            tm = self.m.team(a)
+            near = [bool(self.AL[a][t] and self.P[a][t]) and any(b != a and self.m.team(b) == tm and self.AL[b][t] and self.P[b][t] and self._reach(self.P[a][t], self.P[b][t]) < CAST_R for b in self.m.PL) for t in times]
+            return self.visits(times, near, near, self.st.death_times.get(a, []))
         def stays(a, tm, t0):
             """His first fight after the cap, where he is alone in it and their flag's carrier is in it: the hold."""
             V = counted(a, 1)
@@ -4788,8 +4841,10 @@ class Moments:
             if L["how"] != "captured": continue
             c = L["carries"][-1]; a, t0 = c[0], int(self.carry_to(c, [L]))
             if t0 < 0 or t0 >= last or self._no_run(a, c[1]) is not None: continue
+            W = with_team(a) if common.FIGHT_LEAVES else []
             ends = ([(int(td), 0, "died") for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [(int(p), 1, "next pickup") for p in self.pick.get(a, ()) if p > t0]
-                    + [(t, 2, "back in a fight") for t, v in zip(times, counted(a)) if v and t > t0][:1] + [(last, 3, "match over")])      # the first of them; where two fall on one second, in this order
+                    + [(t, 2, "back in a fight") for t, v in zip(times, counted(a)) if v and t > t0][:1] + [(last, 3, "match over")]
+                    + ([(times[i], 2, "back in a fight") for i, v in enumerate(W) if v and (i == 0 or not W[i - 1]) and t0 < times[i] < last][:1] if common.FIGHT_LEAVES else []))      # the first of them; where two fall on one second, in this order
             t1, _, how = min(ends)
             if t1 <= t0: continue
             out.append({"team": L["team"], "who": a, "t0": t0, "t1": t1, "how": how, "cap": L["end"]})
