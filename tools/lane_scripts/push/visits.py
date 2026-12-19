@@ -66,6 +66,10 @@ def game(rid):
                 R['visits'].append(V)
     R['flagger'] = {t: {u: dict(x) for u, x in F.items()} for t, F in M.flagger_seconds().items()}      # (job P1: who is each team's flagger, the stored fact of ENGINE_NOTES 72)
     R['carry'] = {a: [u for u in range(T + 1) if up(a, u) and M.carrying(a, u)] for t in st.teams for a in st.players[t]}
+    R['stretches'] = M.flagger_stretches()                                # who the flagger is and whether his pickup was a run, a part-run (R-535) or a flag held at home (R-576)
+    R['lives'] = [dict(team=L['team'], start=L.get('start'), end=L.get('end'), how=L.get('how'), carries=[(c[0], c[1], M.carry_to(c, [L])) for c in L['carries']]) for L in M.flag_lives()]
+    R['part'] = {a: [u for u in range(T + 1) if M.part_run_at(a, u)] for t in st.teams for a in st.players[t]}
+    R['held'] = {a: [u for u in range(T + 1) if M.held_at(a, u)] for t in st.teams for a in st.players[t]}
     R['attempts'] = [{k: x.get(k) for k in ('tm', 'kind', 't_in', 't1', 'end', 'ids')} for x in M.attempts()]
     R['pushes'] = [{k: x.get(k) for k in ('tm', 't', 't1', 'flagger', 'doing', 'ids', 'main', 'died', 'dropped')} for x in M.flag_pushes()]
     return R
