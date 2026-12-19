@@ -2460,7 +2460,8 @@ def numbers_plays(M, K, trig, recs, pinned_at):
             continue
         # a fight is told once: where the players of one side in this fight are a split, from its first reading to its last, it is that split's fight and is told there,
         # with its numbers along the way (his mark, RJT v RACK 11:08: "sort of true, but you called this fight and period a split already")
-        on_split = lambda u: any(ids and sum(1 for a in ids if a in M._over(k, u - u % SPLIT_STEP)[0]) * 2 >= len(ids) for k, ids in e["ids"].items())
+        # (a player whose split is back with its team, and its defender, is in this fight and not on the split: `Moments._split_merged`, job A2)
+        on_split = lambda u: any(ids and sum(1 for a in ids if a in M._over(k, u - u % SPLIT_STEP)[0] and (a, u - u % SPLIT_STEP) not in M._back) * 2 >= len(ids) for k, ids in e["ids"].items())
         # ... and by the players themselves (R-488: "a player cannot be part of 2 fights at once"): the seconds of this stretch in which its counted players are
         # counted on a split or its defence. Where that is half of it or more, it is the split's fight; where it is less, but a player is in both for JOIN_S or
         # longer, the two readings disagree and no clear decision is read from the numbers
@@ -2468,7 +2469,8 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         for u, ids in e["at"].items():
             for sp in M._split_at:
                 if u in sp["at"]:
-                    for a in ids & (sp["at"][u][0] | sp["at"][u][1]): both[a] += SPLIT_STEP
+                    for a in ids & (sp["at"][u][0] | sp["at"][u][1]):
+                        if (a, u) not in M._back: both[a] += SPLIT_STEP
         tot = sum(len(ids) for ids in e["at"].values()) * SPLIT_STEP
         if (on_split(int(e["start"])) and on_split(int(e["last"]))) or (tot and sum(both.values()) * 2 >= tot):
             x["merged"] = "the split"
@@ -3139,13 +3141,23 @@ def plays(M, recs=None):
 
 def selfcheck(M):
     """The engine checks itself (R-488: "a player cannot be part of 2 fights at once"): every player counted, for JOIN_S or longer, both in a main fight's numbers
-    and on a split or its defence in the same seconds. Each is a fault in one of the two readings, counted aloud (R-460) and shown with the game."""
-    out, role = [], M.m.roles
+    and on a split or its defence in the same seconds. Each is a fault in one of the two readings, counted aloud (R-460) and shown with the game. A split
+    back with its team (`Moments._split_merged`, job A2) is no such fault: its numbers are the fight's, and the split's own telling runs on to its end; those
+    seconds are stored beside the plays (`split_merged`). And every player counted in two told numbers fights at one second, for however short (R-519, R-1234)."""
+    out, role, told = [], M.m.roles, getattr(M, "_numbers_told", None) or []
+    for i, e in enumerate(told):
+        for q in told[i + 1:]:
+            both = collections.defaultdict(list)
+            for t in sorted(e["at"].keys() & q["at"].keys()):
+                for a in e["at"][t] & q["at"][t]: both[a].append(t)
+            for a, ts in both.items():
+                out.append({"who": f"{M.m.tag[M.m.team(a)]}'s {role[a]}", "from": min(ts), "to": max(ts), "s": len(ts) * SPLIT_STEP, "in": [f"the numbers from {clock(q['start'])}", f"the numbers from {clock(e['start'])}"]})
     for sp in getattr(M, "_split_at", None) or []:
         for e in getattr(M, "_numbers_told", None) or []:
             both = collections.defaultdict(list)
             for t, (s_, d_) in sp["at"].items():
-                for a in (s_ | d_) & e["at"].get(t, frozenset()): both[a].append(t)
+                for a in (s_ | d_) & e["at"].get(t, frozenset()):
+                    if (a, t) not in M._back: both[a].append(t)
             for a, ts in both.items():
                 if len(ts) * SPLIT_STEP >= JOIN_S:
                     out.append({"who": f"{M.m.tag[M.m.team(a)]}'s {role[a]}", "from": min(ts), "to": max(ts), "s": len(ts) * SPLIT_STEP, "in": [sp["name"], f"the main fight's numbers from {clock(e['start'])}"]})
