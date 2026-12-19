@@ -22,7 +22,7 @@ jobs:
           git fetch --depth 1 origin +replays:refs/remotes/origin/replays
           git fetch --depth 1 origin +main:refs/remotes/origin/main
           git show origin/main:data/model/dev_set.json > data/model/dev_set.json
-          mkdir -p /tmp/out && python3 tools/golden/split_late_scratch.py /tmp/out "$(nproc)" | tee /tmp/out/log.txt
+          mkdir -p /tmp/out && python3 tools/golden/split_late_scratch.py /tmp/out "$(nproc)" 0ab1d6cd-09aa-503b-ad34-cdfc570a52b0 29b7eca0-2660-5d04-adc2-06632123c2ec 36a65ac6-e25a-5d66-a8ed-2bf1032f243a 53175808-daeb-5e11-a57e-f5b96124d398 5eebef5f-5389-5323-a62a-cbf7a40f993a 75312515-a408-5381-a999-7ec2432a66f8 a921418b-c4d1-5872-aca9-18f9ad99bf40 af831111-a724-5a33-ad1d-e01bebeaac6e d016987b-e5a0-5cd5-a23c-4c5b2d2415f8 01c0b3c1-673c-5602-af1b-2a5b1ecc9c59 | tee /tmp/out/log.txt
           exit ${PIPESTATUS[0]}
       - uses: actions/upload-artifact@v7
         if: ${{ !cancelled() }}

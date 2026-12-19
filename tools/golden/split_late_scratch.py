@@ -58,6 +58,9 @@ def read(rid):
     for sp in M._split_at:
         for t, (s_, _) in sp["at"].items():
             for a in s_: fin[a, t].append(sp["name"])
+    if getattr(M, "_split_end", None) is None:               # no told split in the match: said, and stopped if a split's phase is told all the same (R-460)
+        if fin: raise RuntimeError("told split phases with no split end")
+        M._split_end = {}; D["no_told_split"] = True
     D["told_splits"] = [[m.tag[k[0]], k[1], v["end"], v["by"], v["stretches"]] for k, v in sorted(M._split_end.items(), key=lambda x: x[0][1])]
     pack = lambda q, on: {"who": R[q["a"]], "team": m.tag[m.team(q["a"])], "from": q["from"], "to": q["to"], "tail_s": len(q["tail"]) * S, "t": [t for t, _, _ in q["tail"]], "fight": str(q["tail"][0][1]) if q["tail"] else None,
                           "others": q["tail"][0][2] if q["tail"] else [], "others_last": q["tail"][-1][2] if q["tail"] else [], "how": q["how"], "why": [why(q["a"], t, on) for t, _, _ in q["tail"]]}
