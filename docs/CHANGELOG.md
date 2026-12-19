@@ -5,6 +5,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-19 (Opus builders, the late splits' numbers)
+- His yes (R-1249); main a39f9736, the merge of `r12-split-merged`: once a split's group is merged with the rest of its team in one fight (R-1094), its players and its defenders there count in that fight's numbers; the split is told as before (job A2; ENGINE_NOTES 85).
+- Check 50506599716: 0 errors, the gate passes with the three owed; 7,279 plays to 7,293; 31 numbers entries in 23 games (9 new, 21 changed, 1 gone), one false and one doubtful. Ending the split itself by R-1094 was counted and is not built (job C5).
+- The narrow push on the flagger failed twice (jobs A1, A3; R-1246, R-1247). After a count (job C6, R-1248) the mark "push or split, not clear" is being built in its place (job A4, R-1249).
+- New known misses in PLAN 9.
+
 ## 2026-12-19 (Opus builders, leaving a fight; Isle of Solitude's halves)
 - His yes; main ce0cfe61, the merge of `r12-land-22`: a player leaves his fight from when he walks away from its enemies and his team mates who stay (R-464), a capper's walk home ends when he is back with his team (R-1231), a death is filed under the fight that holds him (jobs F2 to F5; ENGINE_NOTES 84).
 - Isle of Solitude: side A's Guild Lord label put right, and the halves of the field meet at the stand (R-1243; jobs S1, S2; ENGINE_NOTES 39).

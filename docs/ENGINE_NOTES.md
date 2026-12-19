@@ -89,6 +89,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 82. Five readings that let held results be stored: H57, T6b, H21-cost, the H6 cut, H34 (round 12, PLAN 8 item 15, job H; R-1183; `heldfacts.py`): stored, read by no play
 - 83. The numbers by the fight (round 12, jobs N, B1 to B4; R-1234, R-519, R-350, R-483; `Moments._numbers_by_fight`, `common.NUMBERS_BY_FIGHT`): on main, moves plays
 - 84. Leaving a fight by walking away, and the walk home that ends back with the team (round 12, jobs F2 to F5; R-464, R-1231; `Moments._followed`, `_after_caps`, `common.FIGHT_LEAVES`): on main, moves plays
+- 85. A split back with its team, in the numbers only (round 12, jobs C5, A2; R-1094, R-519, R-1249; `Moments._split_merged`, `common.SPLIT_MERGED`): on main, moves numbers plays
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -794,6 +795,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     check on f1-572c-37 stays open.
 
 ### 13. When a split ends and what kills it
+- **In the numbers a split's players may be back before the split ends** (R-1094, R-1249; section 85, on main 19 December): the split's end below is unchanged. Ending the split itself by R-1094 was counted and not built, with its cases there.
 - **Both switches are on by default on main** (round 7's merge, 11 December 2026): the fights switch (`common.FIGHT_BUILD`) and the main-team switch
   (`common.MAIN_BUILD`); `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` reads as before them. Tested by round 7's second trial, Train batch run 48820757728
   from `round-7` 2fb1547f (322 Classic pass, 0 fail; 15 truths hold; 0 errors in 1,010 games; its plays the first trial's, run 48808148065, play for
@@ -4078,8 +4080,8 @@ w1p2-8bf4-10, p5-9, p5-10, p5-18, p5-21 (foreseen); w1p2-8bf4-26 holds again; f1
 **By design:** a fight that is a split's defence throughout is told once, as the split (R-483): Men v hold 10:48, 옷옷옷옷 v Team 4:10 and 18:00, Men v HC 13:24 among the rows gone. BcS v hook 20:22, xxx v Men 1:10 and 5:06, Team v BcS 18:02 and ohno v One 19:52 are the split's own fight;
 the part after its readings is under 12 s.
 **Tried, not built:** B3 alone (R-519 asked again in each fight) fails f1-d492-26; the plain count (nobody given to a split inside a fight) moves 30 or more stretches elsewhere (batch read 40).
-**Splits that read too long (PLAN 9), counted 19 December (jobs C3, C4):** 131 of 632 told splits go on after their players are back in their team's fight, 8 s in the middle, 62 at most. It hides six numbers plays and tells six level fights as an advantage, of 754 rows.
-Job C5 counts the mend by R-1094 (R-1246). QenK v Fun 9:40 (Tolkano 9:29, https://tolkano.com/match/1788641905999035), which began it, is another thing: the seven stand together about 8 s before Fun's base res, too short to tell (R-1240; batch read 41).
+**Splits that read too long, counted 19 December (jobs C3, C4):** 131 of 632 told splits go on after their players are back in their team's fight, 8 s in the middle, 62 at most. It hid six numbers plays and told six level fights as an advantage, of 754 rows.
+**Mended in the numbers only, section 85** (R-1249): a split's players and defenders count here once the split is merged with its team; the split is still told as long. QenK v Fun 9:40 (Tolkano 9:29, https://tolkano.com/match/1788641905999035), which began it, is another thing: the seven stand together about 8 s before Fun's base res, too short to tell (R-1240; batch read 41).
 Words, for the Sentences lane (closed): a side fight still says "in the main fight" (OG v cope 26:00; a lone player's row, Men v HC 12:52, RACK v RJT 11:08).
 
 ### 84. Leaving a fight by walking away (round 12, jobs F2 to F5; R-464, R-350, R-488, R-1110, R-1230, R-1231, R-465; `Moments._followed`, `_after_caps`, `fightrecord.record`, `common.FIGHT_LEAVES`): on main 19 December 2026 (ce0cfe61)
@@ -4109,3 +4111,31 @@ https://tolkano.com/match/1789592781369528): Apes's resed Dervish is not counted
 **Tried and replaced.** Walking away from the enemies alone (F3): a team backing off together read as leaving, f1-d492-26 lost, 622 plays moved. Back at the first reading he stands in a fight with a team mate (F5, first form): hold v BcS 2:52 and
 OG v cope 11:40 wrong. The stay begun before the cap allowed (second form): Men v hold 8:00 wrong.
 **Dropped as a test row** (the co-ordinator's decision): NwAy v Men 8:18 (Tolkano 8:07, https://tolkano.com/match/1790011069779555), gone: Men are up 5 v 3 for about 4 s before their 7 Monk walks off.
+
+### 85. A split back with its team, in the numbers only (round 12, jobs C5 and A2; R-1094, R-519, R-439, R-350, R-465, R-1246, R-1249; `Moments._split_merged`, `common.SPLIT_MERGED`): on main 19 December 2026 (a39f9736)
+**Why.** R-519 keeps a split player and his defender out of the main fight by whom they trade with, and they trade with each other. So a split that had run into its team's fight stayed a fight of its own inside it: hdm v HC 18:50 (Tolkano 18:37,
+https://tolkano.com/match/1793741033246603) was told HC up 5 v 4 and is level on the map. Six numbers plays were hidden so and six level fights told as an advantage (section 83's count).
+**As built.** `common.SPLIT_MERGED` (on; `GVG_SPLIT_MERGED=0` reads as before). No new figure (R-465). `_split_merged` gives, every 2 s, the players who are back (`_back`); `_numbers_by_fight` counts them in their fight, and `jobs.numbers_plays` does not take them as on the split.
+- *The group:* the players the split's reading counts on it at that second, less those R-519 gives to the main fight, who are in one followed fight.
+- *The rest of the team:* its other living players, but not one who has dropped off the split and not yet left it: he counts on neither side of the test. He has left once he has stood more than FIGHT_LINK (1,600) from every player still on
+  it for JOIN_S (12 s) running (R-350), or has died; from then he is of the rest (R-439).
+- *Merged (R-1094):* a monk (`_healers`: backline monk, healing or protection Ritualist) of either within casting range of a player of the other, both in the same followed fight, held JOIN_S, breaks under JOIN_S not counted, dated from its start, until the test has failed for JOIN_S.
+- *They must have parted first:* a player in range of the rest at his first reading on the split is left as he was until out of range for JOIN_S.
+- *Its defenders* in that same followed fight count there too, where no player of that split's team is still out on it in that fight.
+- **What does not move:** the split's record, its end, its plays and their verdicts. So a split may still be told for seconds after its players count in the team's fight.
+- *Stored:* `split_merged` (who, as split player or defender, from the merge's start, over which seconds), read by nothing (R-496). *The self-check* (`jobs.selfcheck`) leaves those seconds out, and now also asks every told numbers row against every other: no player in two at one second.
+**Tests.** Must hold, and do: BcS v hook 13:28 (Tolkano 13:17, https://tolkano.com/match/1791495963268476), hook 5 v 4; hold v RACK 9:42 (Tolkano 9:31, https://tolkano.com/match/1793560979593057; f1-d492-26, Classic), 6 v 8, and 2:18; Team v BcS 8:42;
+RACK v chic 18:42 (Tolkano 18:31, https://tolkano.com/match/1794025541817445), 8 v 7; Men v Apes 2:06; Men v hold 10:48 to 11:00 still a split. Put right: hdm v HC 18:50 and hdm v Men 24:30 (Tolkano 24:16, https://tolkano.com/match/1793781305544564) gone, both level;
+RACK v chic 8 v 6 from 10:58 and 7 v 6 from 18:28; Men v HC 8 v 7 from 7:36 (Tolkano 7:29, https://tolkano.com/match/1793648539626586); Apes v BcS 4 v 3 from 10:18 (Tolkano 10:07, https://tolkano.com/match/1791318307634595); NwAy v Men 3 v 2 at 22:14 (Tolkano 22:03,
+https://tolkano.com/match/1790011069779555); hold v OG 3 v 1 at 7:02 (Tolkano 6:51, https://tolkano.com/match/1790539544338512).
+**Check 50506599716** (7c222ac3 against main eadba728): 0 errors, the gate passes with the three owed; 7,279 plays to 7,293. Told numbers rows 722 to 728: 31 entries in 23 games (9 new, 21 changed, 1 gone). No other play changes but for play and moment ids and the stored facts that read numbers rows.
+Switch off was shown equal to main in two games only, not over the 82.
+**On positions:** three of the 31 read at the build, the rest resting on job C5's reading of the same entries; Claude's readings, not his marks. One false, one doubtful, both told to him before his yes (R-1249):
+- *hdm v HC 18:34* (Tolkano 18:21): HC 2 v 1 to 18:48. HC's Prot and Ranger on hdm's Mes/A are followed as a fight of their own for 14 s before they join the 7 v 7: a corner of the fight. No rule made for it (R-465).
+- *push v True 9:14* (Tolkano 9:03, https://tolkano.com/match/1791877090887527): push 5 v 3 to 9:20, after True's 8 Monk dies at 9:12. The teams stand 1,200 to 2,200 apart and most of push's five stop acting by 9:20.
+**What it costs: not told, though job C5 read them as true.** Men v Apes 8:04 (Tolkano 7:53, https://tolkano.com/match/1793999153370610), Apes 5 v 4 to 8:18, and NwAy v Men 5:52 (Tolkano 5:40, https://tolkano.com/match/1788820552239359), Men 7 v 5 to 6:06. Two later counts of told rows are not told either:
+hdm v Men 11:10, 8 v 7, and BcS v hook 5:44, 8 v 7. Five rows start 2 s late, and Book v Crew 13:40 (https://tolkano.com/match/1791497697865084) keeps 4 to 6 s at its end that are false. The likely cause, not traced for each: the first monk met was one of the split's own who had not yet left it.
+**Tried and replaced.** *Any team mate, the split's own included* (job C5, check 50499245448): a split counted as back for meeting its own monk, dropped off it a second before (hold v Dz 18:52; five of 41 entries). *One who dropped off counted with the group* (37b96c31):
+BcS v hook 13:28 read BcS 8 v 6, because hook's Hammer, back with the team, carried hook's Ritualist, 1,600 to 2,800 off, with him.
+**Ending the split itself by R-1094: counted, not built** (job C5's second arm). It loses four Classic rows (f1-45cf-11, f1-3d0f-7, f1-3d0f-13, f1-c19f-10) and moves 103 of 421 split ends, 6 s earlier in the middle; of twenty read, nine had met only the split's own player, and most of the rest one
+team mate, not the team. By the same count 23 of the 119 splits told as ending on a collapse end on one that is none, the split being merged for half the collapse or more. The count still had its own-player fault, so 23 may be too high (PLAN 9).

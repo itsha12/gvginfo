@@ -62,7 +62,10 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
   on, or who act on him, else the one he is moving to. Joins and leaves are read from movement: he has left from the second he walks
   away from every enemy in it and from his own team mates who stay; a team backing off together has left nobody (ENGINE_NOTES 84). A numbers reading that
   holds for only a few seconds is a flicker, not a change (ENGINE_NOTES section 12). The engine checks
-  itself for a player in two fights at once for 12 s or more (the self-check, R-488).
+  itself for a player in two fights at once for 12 s or more, and in two told numbers rows at any second (the self-check, R-488).
+  A split's players and its defenders are in the split's fight until the split is merged with the rest of its team: a monk of either in
+  casting range of a player of the other, in one fight, for 12 s (R-1094). From the start of that they count in the team's fight, for the
+  numbers only; the split is told to its own end (R-1249, ENGINE_NOTES 85).
 - **Numbers.** Each count of a fight is told from the second it begins, with its own reason read over its own seconds. A count made by a
   death is told however short; any other must last (R-488, R-585). Both teams' flag runners are counted back first: a fight that is
   level then is the flag run's and has no row, and one that opens on such a count starts where it ends (R-1230). Who is a runner is

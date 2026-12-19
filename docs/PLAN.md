@@ -45,7 +45,8 @@ structure (batch read 36): its list waits on his yes, and the openings on Warrio
 Landed on 18 Dec (his yes, dd6c01c0): the Lord push (25, 68); the fight as a record (80); a flag's second leg (79); the opening's errands (81);
 the five held readings (82). Then (his yes, 13f127b0): "from kills" told where the reason changes, and "on their way" read from walking, not
 casting (73). Landed on 19 Dec (his yes each time): the numbers counted in each fight (83); leaving a fight by walking away, with the walk home
-that ends back with the team (84), and Isle of Solitude's halves at the stand (39; ce0cfe61). Main tells 7,279 plays.
+that ends back with the team (84), and Isle of Solitude's halves at the stand (39; ce0cfe61); a split back with its team counted in the fight's
+numbers (85; a39f9736). Main tells 7,293 plays.
 
 ## 6. In the background: new matches
 Fetching changes no figure; only a Train batch with "add batch" = yes takes a match in (R-901). "Fetch replays" runs on GitHub, up to 500 a
@@ -91,11 +92,12 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
 **Added to round 12 on 18 December (his word: the last round of structure; batch read 36, Parts 2 to 4).** In turn, each moving plays:
 the Lord push (7, landed); the reason word ("from kills" against players away), hook v hold 20:04 with it (landed: told by runs of the counts'
 readings, not off the fight record; ENGINE_NOTES 73); a push on the
-flagger told as a split (item 13's one more try, made and failed 19 December; its narrow part is **being built**, job A1, R-1246), then collapse or join
-(waits for job C5: the same split end); numbers plays opening late (landed 19 December: the numbers counted in
+flagger told as a split (item 13's one more try failed 19 December, and its narrow part twice, R-1246, R-1247; in its place the mark "push or split, not clear"
+is **being built**, job A4, branch `r12-unclear`, R-1249), then collapse or join (waits for job A4, which changes the same split rows); numbers plays opening late (landed 19 December: the numbers counted in
 each fight, ENGINE_NOTES 83); leaving a fight by walking away and the walk home's end (landed 19 December, ENGINE_NOTES 84); Isle of Solitude's halves at
 the stand (landed 19 December, ENGINE_NOTES 39). **Ruled, not built:** where a split begins on Solitude (R-1243's "past the main fight", R-1244, R-1245; two
-forms tried). **Being counted:** splits that read too long, ended by R-1094 (job C5, R-1246). Each comes to him before it lands. Beside them, moving no
+forms tried). Splits that read too long: the numbers
+alone landed 19 December (R-1249, ENGINE_NOTES 85); ending the split itself by R-1094 was counted and is not built. Each comes to him before it lands. Beside them, moving no
 play: item 15's five readings (landed); one errand record on the opening (Druid's vine seed, read from the vine's crossings, and Meditation's
 top obelisk: landed; Warrior's and Burning Isle join it after the Train batch, the one exception); a flag put down and taken up again, stored on
 the first leg's play (landed); a count of flags stored as out past their put-down (NwAy v Men 8:15), before the fit; the doors (item
@@ -124,8 +126,8 @@ With them: each row's usual and faults join (R-1171), and a team's second split 
     - whether a team played what its build is made for (the build kind is stored on every match, `facts.build_kinds`; his word, 18 Dec).
     **With R-1218's, one more try each; if it fails, what main tells stays for good. What each means is settled: nothing more is asked of him.**
     - *A push on the flagger told as a split,* the one that has to be right (R-1219). **The one more try is spent** (19 December: right on his 31 marks on paper, failed built, check
-      50446612624). By R-1246 only the narrow part is built (job A1, in round 12): at the front door, on their flagger, never for the pit, a pit NPC or the back door. The rest is
-      section 9's. Must keep Men v hold 17:01 a split (https://tolkano.com/match/1793564937212998).
+      50446612624). Its narrow part (R-1246) failed twice (R-1247). In its place such a group is
+      to be told "push or split, not clear", neither team judged on it (R-1249; job A4, in round 12). What that leaves is section 9's. Must keep Men v hold 17:01 a split (https://tolkano.com/match/1793564937212998).
     - *Collapse or join* (R-1222, R-1224, R-1225, R-1227, R-1229): what was given up, one more than the split, the way that cuts it off. First the
       table of who left a fight, from each player's stored fight. With it RJT v RACK 4:56, a collapse told with nobody named.
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk (these two stored,
@@ -155,10 +157,11 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
 - hold v hook 8:32 (https://tolkano.com/match/1793562839928070): a wrong stand-off stored, told by no play. Stand-offs are checked on a
   sample before anything reads them (R-707).
 - A few seconds of a few players told as a split inside a push on a flagger: HC v cope 1:40 (https://tolkano.com/match/1793739866203515) and
-  six others (batch read 29, section 3), but for what the narrow push takes (job A1).
+  six others (batch read 29, section 3), but for what the mark "push or split, not clear" takes (job A4).
 - ohno v One 11:26 (https://tolkano.com/match/1789837325566566) is told from 11:54: telling it sooner adds four wrong plays of seven.
-- **The push on the flagger, eight of his 13 marks** (R-1246; for good, the whole form is not tried again): a push that later turns into a split, and the long push side
-  against backside stretches, are told as a split from the start. p10-1 HC v cope 0:20 (https://tolkano.com/match/1793739866203515); p11-1 RJT v RACK 2:16 and p11-7
+- **The push on the flagger told as a split, 13 of his 31 marks:** main still tells it so. Telling it as a push failed whole (R-1246; not tried again) and twice in its narrow part (R-1247: RJT v RACK 0:30 and Men v HC 4:12 told as
+  nothing). **Not closed:** the mark "push or split, not clear" is being built in its place (R-1249; job A4, branch `r12-unclear`). By the count before it (job C6) eight of the 13 stop being told as a plain split, two in part
+  and three not at all (p11-3, p11-7, p11-12); written again when it lands. The eight that turn into a split later or are a long push side against backside stretches: p10-1 HC v cope 0:20 (https://tolkano.com/match/1793739866203515); p11-1 RJT v RACK 2:16 and p11-7
   3:02 (https://tolkano.com/match/1793779842649488); p11-2 ohno v Book 17:50 (https://tolkano.com/match/1789331959569411); p11-3 Apes v cope 6:25
   (https://tolkano.com/match/1792700243996287); p11-4 Men v hold 4:08 (https://tolkano.com/match/1794166830184159); p11-5 push v True 14:24
   (https://tolkano.com/match/1791877090887527); p11-12 옷옷옷옷 v Team 14:49 (https://tolkano.com/match/1791747068135705).
@@ -170,9 +173,12 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
   to count as fought. Apes v cope 4:52 (Tolkano 4:40, https://tolkano.com/match/1792700243996287): cope's 7 Monk is named a fourth defender as he leaves.
 - **To count before anything is built:** numbers rows that run on after the two sides have drawn apart. hold v Dz 18:56 (Tolkano 18:44, https://tolkano.com/match/1791663966877101): right to 19:42, then nobody hits
   or casts to 20:20. hdm v 옷옷옷옷 24:50 (Tolkano 24:39, https://tolkano.com/match/1790539516660729): nobody in reach for its first 12 s. Main told both before, 6 s and 4 s shorter.
-- **Being counted, job C5** (R-1246): splits that read too long. 131 of 632 told splits go on after their players are back in their team's fight, 8 s in the middle; six numbers plays are hidden and six level
-  fights told as an advantage (hdm v HC 18:50, Tolkano 18:37, https://tolkano.com/match/1793741033246603, told 5 v 4, is 7 v 7). The form counted ends the split, or only its players' place in the numbers, when
-  its group is merged with its team's others by R-1094. It is built only if the count passes its stop; else these are known misses. QenK v Fun 9:40 is off this list: about 8 s, too short to tell (R-1240).
+- **Splits that read too long** (ENGINE_NOTES 83, 85): 131 of 632 told splits go on after their players are back in their team's fight, 8 s in the middle. The numbers are put right (R-1249); the split is still told as long.
+  23 of the 119 splits told as ending on a collapse end on one that is none, the players being back with their team for half of it or more (job C5's count; that count could take a split's own player for the team, so 23 may be too
+  high). Ending the split by R-1094 loses four Classic rows. QenK v Fun 9:40 is off this list: about 8 s, too short to tell (R-1240).
+- **Since a split back with its team counts in the fight** (ENGINE_NOTES 85; he was told of the first two before his yes): hdm v HC 18:34 (Tolkano 18:21, https://tolkano.com/match/1793741033246603), told HC 2 v 1 to 18:48, is wrong: a
+  corner of a 7 v 7. push v True 9:14 (Tolkano 9:03, https://tolkano.com/match/1791877090887527), push 5 v 3 for 6 s, is doubtful: the teams stand apart. Not told, though read as true: Men v Apes 8:04 (Tolkano 7:53,
+  https://tolkano.com/match/1793999153370610), Apes 5 v 4, and NwAy v Men 5:52 (Tolkano 5:40, https://tolkano.com/match/1788820552239359), Men 7 v 5.
 
 ## 10. Risks
 - A bundle that fails takes longer to take apart than a single change.

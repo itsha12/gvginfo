@@ -87,8 +87,9 @@ energy, degen, execution; the last section says where every ruling no other page
 - **What has to be right (R-1219): a push on the flagger, against the rest.** A split and a main team pushing for NPCs usually want the same thing, NPCs; which of the two is told is
   not worth a build or a risk. By his marks (set 9): in by the back door is a split, NPC hit or not; at the front door with no flagger to push is a split too; on the flagger at the
   front door is a push, until it goes on for NPCs (HC's Ranger, about 1:15; NwAy on hook, about 1:27, once the flagger is dead).
-  **What of it is to be built (R-1246):** only the part his marks pin down: a group at the front door that gets on their flagger, and never in its stay goes for the pit, a pit NPC or the back
-  door, is a push however long it stays (job A1, under way 19 December). A push that later turns into a split stays told as a split from its start, a known miss for good (PLAN 9).
+  **What of it is to be built (R-1249):** where the engine cannot tell the two apart it says so. A group told as a split by the front door, with somebody who has been on their live flagger and nobody yet
+  gone for the pit, a pit NPC or the back door, is "push or split, not clear", and neither team is judged on that part; from the second one of them goes for the NPCs it is a split again. Being built (job A4,
+  19 December), not on main. It takes the place of telling such a group as a push, tried whole and then in its narrow part, twice, and failed each time (R-1246, R-1247).
   Going for them is hitting pit NPCs from inside the pit or at range from outside it (R-1221). A push generally hits the flagger; one that is aborted may not (BcS's Air Ele); only the players who go on for NPCs have turned, the rest are still the push or the main team (Men's Ranger on hold, One's Dervish). After their flag has gone back, who stays near the flagger and hits him with the pit open is still pushing him; who makes straight for the pit without waiting is a split, even held up by a defender (R-1227). Not built.
 - **What each one asks of the defence (R-1218).** A push on the flagger can slow him or kill: defend him and help him in; nobody need go back for the pit NPCs, they are not
   threatened. A split wants pit NPCs or kills: it has to be answered. A main team pushing for NPCs is a third thing. A split by the back door may pull back when a flagger
@@ -478,7 +479,8 @@ energy, degen, execution; the last section says where every ruling no other page
   2:20, ohno v NwAy 1:10 to 1:42); in his own speech, and in the report's final form, the
   flag side is the main team. The other group is the split, whichever walked away. *As built* (round 11, ENGINE_NOTES 60): the missed group is told as a split play of its own beside the plays already told, held 12 s; an even divide is told with no main team named. A split is a split while it
   hits nothing (making space). Properly merged: from the second a monk of either group is in casting range of one of
-  the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *Not built yet:* the
+  the other group's players, held 12 s (R-1094); this is R-560's "comes to the same fight". *As built,* read for the numbers
+  only (R-1249, ENGINE_NOTES 85); a told split does not end by it (counted 19 December, not built: it loses four Classic rows). *Not built yet:* the
   engine names the split by who left the largest group; round 6, items 1 and 2.
 - Not a split: the last one or two of a main team that wiped, left behind (R-442; R-439). But two players who stay on the
   enemy's side after their push is driven out are a split (R-1163: ohno v One 11:26 to 13:16, its Ranger and Ritualist in One's pit and by
@@ -877,6 +879,10 @@ energy, degen, execution; the last section says where every ruling no other page
   one fight only, one answer a second (R-519). *As built* (`common.NUMBERS_BY_FIGHT`, ENGINE_NOTES 83): a reading with half or more
   of the fight's players on a split or defending it is the split's, but the players standing there through it count from when they
   came (R-350); where two fights' rows overlap, the fight holding more players is the first.
+- A split that is back with its team counts in the fight (R-1094, R-1249): once a split's group is merged with the rest of its team in one
+  fight, its players and its defenders there count in that fight's numbers. The split itself is told as before. *As built*
+  (`common.SPLIT_MERGED`, ENGINE_NOTES 85): the rest of the team is those never on the split and those who have left it (dead, or 12 s more
+  than 1,600 from everyone still on it); one who has dropped off and not yet left it makes no merge.
 - A numbers advantage from kills is a state and a matter of execution, not a decision: the team up keeps trying to
   kill and follows the team down; the team down's choices (stay, footmen, the pit; how long to try for a res) are
   close to forced and of little weight in the data (R-557). The numbers that are decisions are those a team chose

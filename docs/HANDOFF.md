@@ -21,12 +21,12 @@ the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md`
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
 ## State (2026-12-19; rulings to R-1249, SO THE NEXT RULING IS R-1250)
-- **Round 12 landed in part** (his yes each time). 18 Dec: the Lord push (ENGINE_NOTES 25, 68), the fight as a record (80), a flag's second leg
-  (79), the opening's errands (81), the five held readings (82), the reasons told (73). 19 Dec: the numbers counted in each fight (83); then
-  ce0cfe61, leaving a fight by walking away, with the walk home that ends back with the team (84), and Isle of Solitude's halves at the stand (39);
-  check 50445351644, the gate passes. Main tells 7,279 plays. The prepared data has to be built again (`cache.py warm`).
-- **In progress** (R-1246; each comes to him before it lands): job A1 builds the narrow part of the push on the flagger (`r12-push-narrow`); job C5 counts
-  ending a split by R-1094 (`r12-split-merged-count`). Collapse or join waits for C5.
+- **Round 12 landed in part** (his yes each time; PLAN 5). 18 Dec: the Lord push (ENGINE_NOTES 25, 68), the fight as a record (80), a flag's second
+  leg (79), the opening's errands (81), five held readings (82), the reasons told (73). 19 Dec: the numbers in each fight (83); leaving a fight by
+  walking away (84); Isle of Solitude's halves (39); a39f9736: a split back with its team counts in the fight's numbers (85; check 50506599716). Main tells 7,293 plays. The prepared data has to be built again (`cache.py warm`).
+- **In progress:** job A4 builds the mark "push or split, not clear" (`r12-unclear`, R-1249; it comes to him before it lands), in place of the narrow
+  push on the flagger, failed twice (R-1246, R-1247); job C7 counts numbers rows that run on after the sides part (PLAN 9).
+  Collapse or join waits for A4.
 - **Ruled, not built:** where a split begins on Isle of Solitude (R-1243 "past the main fight", R-1244, R-1245); two forms tried, neither landed.
 - **Earlier round 12 pieces on main:** ENGINE_NOTES 39, 65 to 80 (PLAN 5 lists them); guards on 160 right-marked rows.
 - **Three Classic rows are owed:** p8-7 (its one more try is spent; the co-ordinator's to settle), p8-11 and f1-c19f-22 (known misses, PLAN 9).
@@ -35,7 +35,6 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   seconds away in place of the flag run's window; then batch read 36's list once he says yes.
 - **Round 11** is on main (ENGINE_NOTES 59 to 64). Trial 49544454678: 1,009 matches, 60,937 plays; no Train batch (R-1055).
   Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%, flag 34.3%, numbers 34.1%.
-- **Reading's list:** count first the numbers rows that run on after the two sides part (PLAN 9).
 - **Sentences' list (closed):** Men v Apes's split play says "4 v 4 becomes 4 v 4" at 1:50 and not that the defence
   killed the split's monk at 1:55; a side fight, or a lone player's row, still says "in the main fight" (OG v cope 26:00, Men v HC 12:52);
   cope v Apes 6:04 says "on their way" of a split's remains.
