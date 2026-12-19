@@ -210,6 +210,7 @@ def _flag_rows(M):
             by_cap = went_at <= int(f["end"]) + SPLIT_STEP or home is not None      # gone back by the cap, or the pickup sooner than the capper's (R-472, R-1210)
             if by_cap: first_leg[(f["tm"], int(r2["pickup"]))] = {"runner": f["capper"] or f["runner"], "e": int(f["end"])}
             if by_cap: second.add((f["tm"], int(r2["pickup"])))                     # ... and it is a double run only from then (R-484; his mark, RJT v RACK 1:41: "derv single runs twice"): the first run of the pair is a single run when the other team decides against it. The second player has to have gone back by the cap (R-472: "while the first is still capping"; his mark, Men v Crew 11:32, "a single run half run for Men": the AoB Derv caps at 11:36 and the Ranger sets off at 11:43)
+    lives = {(L["team"], next(c[1] for c in L["carries"] if c[0] in L["serious"])): L for L in M.flag_lives() if any(c[0] in L["serious"] for c in L["carries"])}      # the flag life of each row of the record, by its first real pickup
     for f in M.flags_record():
         r = next((rs[k] for k in ((f["tm"], int(f["start"]) + dt) for dt in (0, -1, 1)) if k in rs), None)
         s0, runner, pick, ids, carries = int(f["start"]), f["runner"], int(f["start"]), f["ids"], (r["carries"] if r is not None else [])
@@ -267,9 +268,14 @@ def _flag_rows(M):
                 s0, runner = int(r["under_way"]), m.roles[r["out_by"]]
         if r is not None and f["how"] != "captured" and not M.travelled(f["tm"], carries): continue      # picked up and put down at home: not a run
         e, other = int(f["end"]), False
-        if r is not None and f["how"] != "captured" and carries and carries[-1][2] is not None and int(carries[-1][2]) <= e:      # (a flag put on the hall's other flag stand is back at its spawn the same second, R-481)
-            e = int(carries[-1][2])                                       # put down for good: the run ends there, not when the flag goes back to the spawn
-            p = M.P[carries[-1][0]][min(e, M.T)]
+        if f["how"] != "captured":                                       # put down for good: the run ends there, not when the flag goes back to the spawn (a flag put on the hall's other flag stand is back the same second, R-481)
+            # ... whether or not the life has a record of its own in `run_starts` (a flag first taken up away from its spawn has none), by the one reading of where a
+            # carry ends (`carry_to`, R-464: a put-down nobody recorded is read from the flag lying there), and by its last real carry: one who only touches the
+            # flag afterwards runs nothing (R-339; NwAy v SKT 10:00, put down 10:26 and touched for 5 s at 12:35)
+            last = lives[(f["tm"], f["pickup"])]
+            c_ = [c for c in last["carries"] if c[0] in last["serious"]][-1]
+            e = min(e, max(int(M.carry_to(c_, [last])), 0))
+            p = M.P[c_[0]][min(e, M.T)]
             other = bool(p) and any(d(p, o) < 400 for o in others)        # at the hall's other flag stand (his answer on TFS v 옷옷옷옷 2:54: the Obelisk flag stand)
         out.append(dict(f, runner=runner, s0=min(s0, e), off=min(off if off is not None else s0, s0, e), pick=pick, e=e, ids=ids, other_stand=other, double=dbl, soh=soh, pregame=pre_row, left_at=left_at,
                         first_leg=lead_ if dbl else None, from_start=bool(dbl and any((f["tm"], int(f["start"]) + dt) in from_start for dt in (0, -1, 1))),
