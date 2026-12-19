@@ -1991,6 +1991,16 @@ def split_plays(M, K, runs=None):
         along = lambda p0: along_m[p0] if p0 in along_m else along_txt([(k_, n_, a_) for (k_, n_), a_, b_ in parts_of[p0]])
         prevD, way = set(), x["way"]
         DOOR_OF = {"front door": "front door", "front footies": "front door", "back door": "back door", "back footies": "back door"}
+        by_ = {}                                          # player -> {second: the enemy's door he stands at, or is in their pit or base by: the last he stood at since he came onto their ground} (`addedsplits.told_facts`)
+        def door_by(a):
+            if a not in by_:
+                cur, by_[a] = None, {}
+                for u in range(frm[a] - frm[a] % S_, min(int(t9) + 4, T) + 1, S_):
+                    k_ = M._deep(a, u)
+                    if k_ in DOOR_OF: cur = DOOR_OF[k_]
+                    elif k_ not in ("pit", "base"): cur = None
+                    if cur: by_[a][u] = cur
+            return by_[a]
         # The split family, stage 1 (R-558): what the answer to a split is read from and judged by, kept on every play of the split (`split`) and changing none of
         # them (as `_numbers_at` for a numbers play). The clock is the second the split is told (R-562: when its players are committed and the other team has to
         # answer): when it left, crossed, could first do something and was first met by a defender; the base res; its size (the numbers its first told fight had
@@ -2156,10 +2166,16 @@ def split_plays(M, K, runs=None):
                 atd = min((u for a in Sp for u in range(int(p0), int(p1) + 1, S_) if M._deep(a, u) in DOOR_OF), default=None)
                 if atd is not None:
                     way = collections.Counter(DOOR_OF[M._deep(a, u)] for a in Sp for u in range(atd, min(atd + JOIN_S, int(p1)) + 1, S_) if M._deep(a, u) in DOOR_OF).most_common(1)[0][0]
+            # ... the door it came in by is its own players': where none of those told in the stretch uses the kept door in it and they use the other, the kept door is an earlier
+            # stretch's, of players who have left or of the way they went before, and the stretch is told by the door they use, read as above, the first they are at (OG v cope
+            # 23:30: told back door, OG's Hammer at cope's front door throughout). Where they use neither, the door is kept
+            if way and (half is None or tail):
+                at_ = sorted((u, w_) for a in Sn for u, w_ in door_by(a).items() if p0 <= u <= e1)
+                if at_ and all(w_ != way for _, w_ in at_): way = collections.Counter(w_ for u, w_ in at_ if u <= at_[0][0] + JOIN_S).most_common(1)[0][0]
             base0 = f"{m.tag[tm]}'s split" + (f" by the {way}" if way else "")      # no door is named where none is read (his words, HC v Team 4:24: '"by the door" means nothing')
             rest = [a for a in st.players[tm] if a not in Sp and M.AL[a][mid] and M.P[a][mid]]
             push_team = k >= 3 and k == len(rest) and way == "front door" and sum(1 for a in rest if M.place_at(a, mid)[1] == st.side.get(tm) and M.place_at(a, mid)[0] in HOMEG) * 2 > len(rest)
-            if half is not None: push_team = half["push_team"]
+            if half is not None: push_team = half["push_team"] and way == "front door"
             base = f"{m.tag[tm]}'s push team at the front door (its defence team at home)" if push_team else base0
             way_in ="" if tn is not None or pi > 0 or tail or (reach0 is not None and reach0 <= x["t_in"] + S_) else (f"; it crosses at {clock(x['t_in'])} and reaches their base, their footmen or a defender at {clock(reach0)}" if reach0 is not None and reach0 <= p1 else f"; it crosses at {clock(x['t_in'])} and has not reached their base, their footmen or a defender by {clock(p1)}")
             besA = {"npcs_taken": [kind for kind, _ in npcs], "kills": [role[b] for b in killp], "lost": [role[a] for a in lostp], "flag_lead": [K.lead(tm, p0), K.lead(tm, e1)], "deaths_away_from_the_split": [away_a, away_d],
