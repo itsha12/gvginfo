@@ -4344,7 +4344,7 @@ class Moments:
                 if not any(F.values()): continue
                 # job B3 (fix 1 of B2's hand-in): a reading that is the split's is left out of the told rows only; the players standing in the fight through
                 # it arrived when they came, not when the split's readings end (R-350; BcS v hook 20:24: hook's six were counted from nothing)
-                for e in self._numbers_in(T_, F, arrive=W):
+                for e in self._numbers_in(T_, F, arrive=W, sides=keep["_side"]):
                     e["fight_no"] = f
                     out.append(e)
                 for k, v in keep.items(): setattr(self, k, (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v))
@@ -4360,10 +4360,12 @@ class Moments:
                 if hq > he or (hq == he and num(q["fight_no"]) < num(e["fight_no"])): e["second"] = True; break
         return sorted(out, key=lambda e: (e["start"], num(e["fight_no"])))
 
-    def _numbers_in(self, times, F, arrive=None):
+    def _numbers_in(self, times, F, arrive=None, sides=None):
         """The stretches of a numbers difference in the fights `F` ({reading: a fight or None}); `_numbers` says which fights. `arrive` (the same
         shape; `F` where not given): the fight's readings that count for when a player arrived and left (R-350), where some of the fight's readings
-        are left out of the told rows (`_numbers_by_fight`: those that are the split's)."""
+        are left out of the told rows (`_numbers_by_fight`: those that are the split's). `sides`: R-519's answers ({(player, reading): "main" or
+        "split"}) taken as given, not asked again (job B4: the by-fight count takes today's reading's, so a player is given to a split by the same
+        question, over the same seconds, as the split's reading asks it)."""
         A = F if arrive is None else arrive
         S, eps, cur, raw = SPLIT_STEP, [], None, []
         # a player counts in the fight's numbers only if he stays JOIN_S, and then from when he arrived; one who goes sooner was never a player more
@@ -4381,6 +4383,7 @@ class Moments:
         # defender is on the split when he trades with its players, and in the main fight when he trades with the others. Trades equal, or none: whom he heals or
         # protects and who heals or protects him; then the fight he closes on over the stretch; failing that the one his place puts him in. Given to the split, he
         # leaves these numbers
+        counted0 = {a: list(v) for a, v in counted.items()}   # by their stay alone, before R-519 gives anybody to a split
         self._side, self._side_log = {}, []
         gap = max(1, FIGHT_HOLD_S // S)
         told = self._split_candidates()
@@ -4506,6 +4509,12 @@ class Moments:
             for (a, q), v in given.items():
                 self._side[(a, times[q])] = v
                 if v == "split": counted[a][q] = False
+        if sides is not None:                            # job B4: R-519's answers as given (today's reading's), in place of those asked here
+            counted = {a: list(v) for a, v in counted0.items()}
+            for ti, t in enumerate(times):
+                for a in self.m.PL:
+                    if sides.get((a, t)) == "split": counted[a][ti] = False
+            self._side = dict(sides)
         def fought(e):                                   # it is being fought: everyone who stood in it starts more than FOUGHT casts or attacks each in 10 s
             c = sum(1 for u in range(int(e["start"]), int(e["last"]) + 1) for x in self.casts.get(u, ()) if x in e["all"])
             return c > FOUGHT * len(e["all"]) * max(e["last"] - e["start"], 10) / 10
