@@ -4721,7 +4721,12 @@ class Moments:
     def _after_caps(self):
         """The walk back of every runner from his cap (R-1231): [{"team", "who", "t0": the second the flag left his hand, "t1": the second he is back}]. He is back
         when he is next counted in a fight (R-360, "seconds away from the fight"; counted as in the numbers, `visits`) with a team mate in it: a duel of his own is not being back (Book v Crew 21:34). It ends
-        too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`)."""
+        too at his death, at his next pickup and at the end of the match. A pickup that was no run has none (`_no_run`).
+        With the fight leaves switch (`common.FIGHT_LEAVES`): he is back with his team (R-1231, "until he is back with his team") at the first reading he stands in
+        a fight with a team mate by R-1110 (`_acts_raw`: within casting range, player to player, of a team mate and of an enemy), whether or not he then stays
+        JOIN_S. R-350's JOIN_S says when he counts in a fight's numbers, not when his walk home is over: a capper who comes to his team and turns from there to
+        another fight is no longer walking back from his cap (Apes v cope 13:08, cope's Necromancer: at Apes's pit with his team for six seconds, then home to
+        defend his own pit)."""
         if getattr(self, "_wbk", None) is not None: return self._wbk
         out, holds, last = [], {}, min(int(self.over), self.T)
         times, inn, fl = list(range(0, self.T + 1, SPLIT_STEP)), {}, self.flagger_seconds()
@@ -4731,6 +4736,11 @@ class Moments:
                 at = [next((g for g in self.fights(t) if g["n"][tm] >= mates and g["n"][3 - tm] and a in g["ids"][tm]), None) for t in times]      # with a team mate in it: a duel of his own is not his team's fight (`mates` 1: any fight, that duel too)
                 inn[a, mates] = self.visits(times, [g is not None for g in at], [g is not None and self.engaged_in(a, g["ids"][1] | g["ids"][2], t) for g, t in zip(at, times)], self.st.death_times.get(a, []))
             return inn[a, mates]
+        def with_team(a, t):
+            """Does he stand in a fight with a team mate at second t, by R-1110 (`_acts_raw`)?"""
+            if not self.AL[a][t]: return False
+            g = next((g for g in self._acts_raw(t) if a in g), ())
+            return any(b != a and self.m.team(b) == self.m.team(a) for b in g) and any(self.m.team(b) != self.m.team(a) for b in g)
         def stays(a, tm, t0):
             """His first fight after the cap, where he is alone in it and their flag's carrier is in it: the hold."""
             V = counted(a, 1)
@@ -4749,7 +4759,8 @@ class Moments:
             c = L["carries"][-1]; a, t0 = c[0], int(self.carry_to(c, [L]))
             if t0 < 0 or t0 >= last or self._no_run(a, c[1]) is not None: continue
             ends = ([(int(td), 0, "died") for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [(int(p), 1, "next pickup") for p in self.pick.get(a, ()) if p > t0]
-                    + [(t, 2, "back in a fight") for t, v in zip(times, counted(a)) if v and t > t0][:1] + [(last, 3, "match over")])      # the first of them; where two fall on one second, in this order
+                    + [(t, 2, "back in a fight") for t, v in zip(times, counted(a)) if v and t > t0][:1] + [(last, 3, "match over")]
+                    + ([(t, 2, "back in a fight") for t in times if t0 < t < last and with_team(a, t)][:1] if common.FIGHT_LEAVES else []))      # the first of them; where two fall on one second, in this order
             t1, _, how = min(ends)
             if t1 <= t0: continue
             out.append({"team": L["team"], "who": a, "t0": t0, "t1": t1, "how": how, "cap": L["end"]})
