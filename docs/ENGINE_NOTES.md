@@ -87,6 +87,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 80. A runner's true seconds away, every wipe, and the fight as a record (round 12, item 6, job F; R-1213, R-1237, R-1241, R-496; `fightrecord.py`): stored, read by no play
 - 81. The opening's errands: Druid's vine seed, read from the vine's crossings, and Meditation's top obelisk (round 12, jobs E and E2; R-928, R-931, R-970, R-971; `errands.py`): stored, read by no play
 - 82. Five readings that let held results be stored: H57, T6b, H21-cost, the H6 cut, H34 (round 12, PLAN 8 item 15, job H; R-1183; `heldfacts.py`): stored, read by no play
+- 83. The numbers by the fight (round 12, jobs N, B1 to B4; R-1234, R-519, R-350, R-483; `Moments._numbers_by_fight`, `common.NUMBERS_BY_FIGHT`): on main, moves plays
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -4042,3 +4043,26 @@ the team up, not after a wipe, matched by team and first second (a play's id can
   20 s in, `tested.push_in`), the res band and what came before the res; the old "better" call is not carried. Men v HC 18:56: pushes in, HC's res over 60 s off.
 - Mended after the first trace, to the filed definitions: T6b read from the set-off, not the leave from the base; H21's boost the one the current hold builds to. Check
   50335448471: 7,152 plays the same. Not counted over the 82; H6's filed pool may have read only the monks in the fight (both are stored).
+
+### 83. The numbers by the fight (round 12, jobs N, B1 to B4; R-1234, R-1216, R-1111, R-350, R-488, R-519, R-483, R-1241; `Moments._numbers_by_fight`, `_numbers_in`, `common.NUMBERS_BY_FIGHT`): on main 19 December 2026 (a3d3b0dc)
+**Why.** The numbers were read in the fight holding half the main team and its second fight, so where the main team's name moved a numbers play opened 10 to 20 s late (job N's trace). R-1234: "just count the number of players in each fight".
+**As built.** `common.NUMBERS_BY_FIGHT` (on; `GVG_NUMBERS_BY_FIGHT=0` reads as before, byte for byte; needs the fights switch). `_numbers` runs today's reading first, unchanged, for R-519's answers alone (`_side`, `_side_log`, `_stayed`, `_level`), which the split's reading
+asks through `fight_side`, so no split play moves by it. Once `_split_candidates` has found every candidate (`_cands_done`), `_numbers_by_fight` gives the stretches: every numbered fight of `_followed` (the fights `fight_by_step` stores, section 76) that holds both teams for
+NUMBERS_MIN_S is read whole by `_numbers_in` over its own seconds and 2 x JOIN_S either side, with R-350, R-579, R-583, R-488, R-1228 and R-1230 as before. `main_team` is not asked. The kept states are put back after each fight.
+- *A split's reading* (half or more of the fight's players counted by the split's reading, `_cands`, on a split or defending it) is the split's: left out of the told rows (`F`), kept in `arrive` for when a player arrived and left (R-350; job B3: without it the players standing there
+  counted only 12 s after the cut, BcS v hook 20:24, hook's six never counted).
+- *R-519 inside a fight:* today's answers (`sides=_side`), not asked again in each fight (B4, commit 1). Asked again, the question goes to fewer players and the same player gets a second answer for the same seconds; every count told from it was false on the positions (batch read 40:
+  BcS v hold 16:04, Team v BcS 17:48, NwAy v hook 8:20, hold v RACK 9:42). One answer a player a second (R-519, R-488).
+- *`stood`* (B4, commit 2): the split's readings straight before a stretch's start where the players counted by their stay (`counted0`, before R-519) already make its first count; `_counts_told` adds them to that count's readings for R-488's 12 s only, never to its `from`,
+  `readings`, `clear` or the row's start. So a count that stood through a split's readings is told from the row's start (Men v Apes 2:06, 5 v 3).
+- Each stretch carries `fight_no`. Two that overlap by more than one reading: the one whose fight holds more players over the overlap is first, the other `second` (a tie: the lower fight number first), so `jobs.numbers_plays`, `facts3` and `lordfacts` read what they read before.
+**Tests.** Men v Apes 0:54 (Tolkano 0:43, https://tolkano.com/match/1793999153370610): one row 1:00 to 1:52, Apes up 4 v 3, 4 v 2 from 1:12, nothing opens at 1:14. Men v Apes 2:10 (Tolkano 1:59; w1p1-149f-12): 5 v 3 from 2:06. 옷옷옷옷 v RACK 14:08 (Tolkano 13:55,
+https://tolkano.com/match/1792262302849712; f1-a8ba-31): RACK up 6 v 5 from 14:02. OG v cope 26:00 (Tolkano 25:48, https://tolkano.com/match/1792268603691382): cope up from 26:00, marked `second`. hold v RACK 9:38 (Tolkano 9:27, https://tolkano.com/match/1793560979593057;
+f1-d492-26, Classic): hold down 6 v 8 at RACK's back door from 9:42. His words of 18 December: two or three on a lone split player or flagger is a numbers fight (Men v HC 12:52, https://tolkano.com/match/1793648539626586, new).
+**Check 50428854551** (the landing): 0 errors, the gate passes; 7,185 plays to 7,244; 144 numbers plays changed, 98 gone, 152 new; no other play changes what it says (`compare.py --skip moment,told_by,shared`: those keys are play and moment ids renumbered). Right-marked rows moved:
+w1p2-8bf4-10, p5-9, p5-10, p5-18, p5-21 (foreseen); w1p2-8bf4-26 holds again; f1-572c-62 (Men v hold 19:36, an auto window) re-dated to 19:44 (e81f0486). Batch read 40 read B3 to B4's 20 moved stretches on the positions: 13 right, none wrong, 1 half right, 6 the same row 2 to 8 s apart.
+**By design:** a fight that is a split's defence throughout is told once, as the split (R-483): Men v hold 10:48, 옷옷옷옷 v Team 4:10 and 18:00, Men v HC 13:24 among the rows gone. BcS v hook 20:22, xxx v Men 1:10 and 5:06, Team v BcS 18:02 and ohno v One 19:52 are the split's own fight;
+the part after its readings is under 12 s.
+**Tried, not built:** B3 alone (R-519 asked again in each fight) fails f1-d492-26; the plain count (nobody given to a split inside a fight) moves 30 or more stretches elsewhere (batch read 40).
+**Known miss, to count first (PLAN 9):** a split's reading ends 4 to 8 s after its players have joined another fight: QenK v Fun 9:40 (Tolkano 9:29, https://tolkano.com/match/1788641905999035), 7 v 4 at Fun's back door for 12 s before Fun's base res, is told for none (B4 tells the 4 v 3 from 9:26).
+Words, for the Sentences lane (closed): a side fight still says "in the main fight" (OG v cope 26:00; a lone player's row, Men v HC 12:52, RACK v RJT 11:08).

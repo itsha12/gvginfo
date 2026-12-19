@@ -5,6 +5,11 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-19 (Opus builders, the numbers by the fight)
+- Main a3d3b0dc, the merge of `r12-land-20` (jobs B2, B3, B4): every fight holding both teams has its numbers counted on its own (R-1234); R-519's answers from today's reading; a count standing through a split's readings told from the row's start. ENGINE_NOTES 83; DEFINITIONS, the numbers advantage.
+- Check 50428854551: 0 errors, the gate passes; plays 7,185 to 7,244; 144 numbers plays changed, 98 gone, 152 new; nothing else changes what it says. f1-572c-62 re-dated (e81f0486).
+- Known miss to count first (PLAN 9): a split's reading ends 4 to 8 s late at a merge (QenK v Fun 9:40's 7 v 4).
+
 ## 2026-12-18 (Opus builders, the reason told)
 - His yes; main 13f127b0, the merge of `r12-land-19`: "from kills" told where the reason changes, by runs (K3); "on their way" read from walking, not casting (M1); both teams' runners counted back in a count's reason, and the flag's men a run of their own (M2). ENGINE_NOTES 73.
 - Check 50417387363: 0 errors, the gate passes; 674 plays changed (640 numbers), 20 numbers plays gone, 29 new. Guards f1-5168-8 and w2-4629-28 follow the new words.
