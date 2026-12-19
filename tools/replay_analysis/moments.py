@@ -551,10 +551,17 @@ class Moments:
             # or within FIGHT_HOLD of a team mate who is engaged (a monk stepped back behind his line): his team mates alone hold nobody in a fight once
             # the two teams have drawn apart, else such a fight never ends
             return not any(m.team(b) == m.team(a) and self._reach(P[a][u], P[b][u]) < FIGHT_HOLD and engaged(b, u, live + [a]) for b in live)
-        def walks_away(a, u, live):                          # the fight leaves switch (round 12, job F3; R-464, "joining and leaving are read from movement, not from reach
-            # alone"): he is walking (a step of about half a run or more over the step before u, M1's test, `moving`), each enemy player of the fight is farther from him
-            # than a step before, and no act passes between him and any of them within FIGHT_HOLD_S (a man chased and hit is still fought). A man who stands is held by
-            # reach as before (a monk behind his line). No new figure (R-465)
+        def walks_away(a, u, live):                          # the fight leaves switch (round 12, jobs F3, F4; R-464, "joining and leaving are read from movement, not from reach
+            # alone"): he walks away from the fight's enemy players (`gives_ground`) and from his own team mates who stay in it (a team mate stays who does not himself walk
+            # away from them). A team that gives ground together, nobody of it staying, has left nobody: it is still fought (hold v RACK 9:46, Classic f1-d492-26). A man
+            # who stands is held by reach as before (a monk behind his line). No new figure (R-465)
+            if not gives_ground(a, u, live): return False
+            v = u - SPLIT_STEP
+            stay = [b for b in live if m.team(b) == m.team(a) and not gives_ground(b, u, [x for x in live if x != b] + [a])]
+            if not stay: return False
+            return all(P[b][v] and P[b][u] and self._reach(P[a][u], P[b][u]) > self._reach(P[a][v], P[b][v]) for b in stay)
+        def gives_ground(a, u, live):                        # he is walking (a step of about half a run or more over the step before u, M1's test, `moving`), each enemy player of
+            # the fight is farther from him than a step before, and no act passes between him and any of them within FIGHT_HOLD_S (a man chased and hit is still fought)
             v = u - SPLIT_STEP
             if v < 0 or not AL[a][v]: return False
             x = self._step_len(a, u)
