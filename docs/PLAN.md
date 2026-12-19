@@ -43,7 +43,8 @@ and the base res (77, 78); a held-in team's own flag run (79); the price fit's l
 true seconds away and every wipe, stored (80). Guards on 160 of the plays he marked right (18 Dec). On 18 Dec he made round 12 the last round of
 structure (batch read 36): its list waits on his yes, and the openings on Warrior's Isle and Burning Isle are the one exception, after the Train batch.
 Landed on 18 Dec (his yes, dd6c01c0): the Lord push (25, 68); the fight as a record (80); a flag's second leg (79); the opening's errands (81);
-the five held readings (82). Main tells 7,176 plays.
+the five held readings (82). Then (his yes, 13f127b0): "from kills" told where the reason changes, and "on their way" read from walking, not
+casting (73). Main tells 7,185 plays.
 
 ## 6. In the background: new matches
 Fetching changes no figure; only a Train batch with "add batch" = yes takes a match in (R-901). "Fetch replays" runs on GitHub, up to 500 a
@@ -87,7 +88,8 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
      not been asked about.
    - *The usual of the top third of players,* by bar, and by build faced where that matters.
 **Added to round 12 on 18 December (his word: the last round of structure; batch read 36, Parts 2 to 4).** In turn, each moving plays:
-the Lord push (7, landed); the reason word ("from kills" against players away) read off the fight record, hook v hold 20:04 with it; a push on the
+the Lord push (7, landed); the reason word ("from kills" against players away), hook v hold 20:04 with it (landed: told by runs of the counts'
+readings, not off the fight record; ENGINE_NOTES 73); a push on the
 flagger told as a split, then collapse or join (item 13's one more tries); numbers plays opening late (a trace first). Beside them, moving no
 play: item 15's five readings (landed); one errand record on the opening (Druid's vine seed, read from the vine's crossings, and Meditation's
 top obelisk: landed; Warrior's and Burning Isle join it after the Train batch, the one exception); a flag put down and taken up again, stored on
@@ -136,9 +138,10 @@ repository, the site to a public one (GitHub's free run minutes for a private re
 
 ## 9. Known misses, left as they are
 Not to be taken up again as new: each mend tried cost more right plays than it put right, or the miss is too small to matter.
-- Men v NwAy 10:14 (https://tolkano.com/match/1789851043710915) starts 8 s late. "From kills" is now and then said where players were away, or
-  the reverse (hdm v hook 9:44, https://tolkano.com/match/1791318826736662). A runner who stayed at the stand is told as split elsewhere
-  (push v True 4:26, https://tolkano.com/match/1791877090887527). If fights' stored facts make the reason free, it is taken; no job is cut for it.
+- Men v NwAy 10:14 (https://tolkano.com/match/1789851043710915) starts 8 s late. A runner who stayed at the stand is told as split elsewhere
+  (push v True 4:26, https://tolkano.com/match/1791877090887527).
+- xxx v NwAy 10:32 (https://tolkano.com/match/1788543911864579): "on their way" for a man who walks away and back inside one count (`_coming` gives
+  one answer a count); mending it needs a new measure for one row (R-465) (ENGINE_NOTES 73).
 - hdm v Men (https://tolkano.com/match/1792268622438647): hdm's split ends at 11:14, about 11:35 for him.
 - A flag put down and taken up again: only the leg to the put-down is told, not the leg that caps. cope v hold 5:50 (https://tolkano.com/match/1792529820170126),
   Dz v Team 5:15, hdm v HC 5:43, hdm v Men 12:01. NwAy v Men 8:15 to 8:59 (https://tolkano.com/match/1789804082744405), Men's Ritualist, is told by no

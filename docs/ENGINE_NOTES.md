@@ -77,7 +77,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 70. The added splits' ways, and two facts on every told split (round 12, items b, c, m; `addedsplits.py`): stored, read by no play
 - 71. The price fit's preparation (round 13, item 9; R-1049, R-1055; `common.FIT_BUILD`): on main, switched off
 - 72. The flagger by the second (round 12, M1; `Moments.flagger_seconds`, `flagger_stretches`): stored; read by the numbers
-- 73. The numbers' seconds and reasons, and the runner counted back (round 12, A, P, N2, N4, L13, L14; R-1228, R-1230, R-1231; `moments.py`)
+- 73. The numbers' seconds and reasons, and the runner counted back (round 12, A, P, N2, N4, L13, L14, K3, M1, M2; R-1228, R-1230, R-1231, R-1240; `moments.py`)
 - 74. When a comer to a split turned, and what he left (round 12, S2, M2; R-1199; `jobs.left_team`, `jobs.set_out`)
 - 75. The runner who stays to hold the stand (round 12, N5; R-1233, R-1234; `Moments.stand_holds`, `moments.py`)
 - 76. When a runner was back, and each player's fight by the step (round 12, F1; R-1231, R-1233, R-519; `moments.py`): stored, read by nothing
@@ -3873,7 +3873,7 @@ stands. Stored as `flagger`. Known misses, all late starts and none a wrong man:
 Men 0:00 (the first part of the wait); Book v Apes 11:38. A player who went home for a flag and never took it has no pickup and is not
 seen. The push on a flagger still reads `_flagger`.
 
-### 73. The numbers' seconds and reasons, and the runner counted back (round 12, jobs A, P, N2, N4, L13, L14; R-431, R-488, R-585, R-1228, R-1230, R-1231; `moments.py`)
+### 73. The numbers' seconds and reasons, and the runner counted back (round 12, jobs A, P, N2, N4, L13, L14, K3, M1, M2; R-431, R-488, R-552, R-585, R-1228, R-1230, R-1231, R-1240; `moments.py`)
 Seconds (A): a count is told from the second it begins and the row keeps the second the difference begins; a death's count is told
 however short. Reasons (P, `_count_why`): each count says its own, read over its own seconds and where the numbers were that count; a
 death is one in the record; runners and splits are weighed in whole players over the count; a death beside a runner stays a kill's.
@@ -3893,8 +3893,31 @@ Twelve changed reasons read on the record: 8 right, 2 wrong, 2 either. A kill le
 Tried and replaced: a walk back that ended at any fight, a duel of his own included.
 Numbers fights in the 82 games at the last step (N4): 829 to 714. Known limits: 144 s in the 82 games are under no play, the walk after a cap among them
 (owed next round: the run's record stores when its runner was back); Men v NwAy 10:14 starts 8 s late (owed). A runner who caps and stays at the stand: section 75.
-Known wrong wordings, for the list: a row that opens on a man already dead can lose "kills" once he is up again (hdm v hook 9:44, https://tolkano.com/match/1791318826736662); one can say "kills" before the first death (hold v BcS
-26:26, https://tolkano.com/match/1792529290970243). Both come from reading a count by most of its seconds. Men v hold 4:08 is unclear.
+**The reason told where it changes (K3, on main 18 December, 13f127b0; R-1240: "from kills" is not to stay a known fault).** `_reasons_told` takes a count's
+readings in order as runs of one left-over reason, each measured from where that reason began in the row (back through earlier counts), steadied as counts are
+(R-488: the shortest run under JOIN_S goes first, stood through by the run before it; a first one with none before it is left out). A death-made count keeps its
+first run as kills (R-585, R-1228). The first run is the count's `reasons`; `why`, which makes the job, stays the most of the count's readings, so no start, end,
+count or job moves by it. Later runs are stored as `counts[i]["then"]` [{from, reasons}] and told ", then from m:ss from ...". By R-552 kills is told while the man
+is dead and the res ends it. A reading with only the flag's men left at the count's numbers is a run of its own, the flag run's (R-1230: "from a runner away", or
+"from a player holding the stand"), no longer stood through (M2). Tests hold: RACK v hdm 5:22 and Men v NwAy 4:36 (R-1228); hook v hold 20:04, split then kills
+from 20:18 (his choice of Fable's (a), https://tolkano.com/match/1793562839928070); hold v BcS 26:26, split then kills from 26:40 (https://tolkano.com/match/1792529290970243); Men v Crew 5:58 (his f1-5168-8);
+hdm v One 8:00, kills to the runner's run (https://tolkano.com/match/1792187926837987). hdm v hook 9:44 is "kills, then from 10:00 split elsewhere" (https://tolkano.com/match/1791318826736662): hook's
+Dervish, up at the res, walks out by the pit to hook's other fight at the back door, so for the front-door fight he is split elsewhere by `_coming` (the raw record;
+Claude's decision, his to overrule). push v True 1:58, 옷옷옷옷 v cope 5:46 and Apes v cope 15:56 now say kills first, against batch read 37's hand table: measured
+from the row, the dead man is dead 12 s or more when the count opens.
+**On their way from walking, not casting (M1, `Moments.moving`, `_step_len`).** On his way: alive, in no group with an enemy, carrying no flag, and walking (a
+step of about half a run or more: `engaged_in`'s own figure turned round, no new figure) at some second from JOIN_S before to JOIN_S after. It was "starting no cast
+or attack" in that window, so a player who re-enchants as he walks, or whose res is logged as a cast while he is still dead, read as standing. Read only by
+`_short_because`, and through it `_short_why`, `_left_over`, `_reasons_told` and the call. Of 444 readings that differ, every one is a player casting as he walks.
+Apes v cope 15:56's "then" now falls at the 16:00 res (https://tolkano.com/match/1792700243996287).
+**Both teams' runners counted back in a count's reason (M2, `_count_why`, R-1230),** as `_runners_only` already did: a short side level with its runners back no
+longer makes the whole reason "runner away" from its own runners alone. Dz v Crew 10:38 (https://tolkano.com/match/1792704780630869) and NwAy v Men 8:18 (https://tolkano.com/match/1790011069779555) are told again.
+**Check 50417387363** (the landing, against main): 0 errors, the gate passes; 674 plays changed (640 numbers), 20 numbers plays gone, 29 new. Guards f1-5168-8 and
+w2-4629-28 follow the reason told where it changes (0703f688). Read on the raw readings: K3 15 rows, 14 right and 1 wrong in part (mended by M2); M1 about 24 rows,
+19 right, 1 unsure, 1 wrong in part, 2 wrong (mended by M2); M2 8 of 8 right.
+**Known miss, left (R-465):** xxx v NwAy 10:32 (https://tolkano.com/match/1788543911864579): xxx's Dervish walks away from the fight 10:34 to 10:44 and back from 10:46, but `_coming` gives
+one answer a player a count, so he is "on their way" throughout; a direction for each reading would need a new horizon and reaches his `_coming` examples (hold v
+Men 6:38, TFS v 옷옷옷옷 0:20). Apes v BcS 17:52 is unsure. The event that began each run (a death, a res, a leaving) is not stored.
 `common.RUN_SKILLS` reads Dash under the record's own name, "Dash PvP"; 30 games' Mesmers are named anew.
 
 ### 74. When a comer to a split turned, and what he left (round 12, jobs S2, M2; R-1199, R-429, R-1202; `jobs.py`)

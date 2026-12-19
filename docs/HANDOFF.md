@@ -23,7 +23,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 ## State (2026-12-18; rulings to R-1241, SO THE NEXT RULING IS R-1242)
 - **Round 12 landed in part on 18 Dec** (his yes; main dd6c01c0, the merge of `r12-lord-push-6`): the Lord push (ENGINE_NOTES 25, 68: more
   than one out, R-1239; Team v hook from hook's send, R-1187), the fight as a record (80), a flag's second leg (79), the opening's errands
-  (81), the five held readings (82). Main tells 7,176 plays (was 7,152; Lord plays only). The prepared data has to be built again (`cache.py warm`).
+  (81), the five held readings (82). Then 13f127b0 (his yes): "from kills" told where the reason changes and "on their way" read from walking
+  (ENGINE_NOTES 73; check 50417387363, 674 plays changed). Main tells 7,185 plays. The prepared data has to be built again (`cache.py warm`).
 - **Earlier round 12 pieces on main** (ENGINE_NOTES 39, 65 to 80): the archer mend, the stored facts, the numbers and split piece, the runner
   who holds the stand, each player's fight every 2 s, spirits, the held-in team's runs, a runner's seconds away and every wipe; guards on 160
   right-marked rows.
@@ -48,6 +49,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - One player has turned for a split from the second he leaves his team's fight. A plain error is mended before the price fit even where the score is only "no better".
 - Weakness removed counts as "clean, other"; a numbers row's every count carries its own reason; Lord damage in the 30 s after a play is never added to it.
 - A killed player walking back from the res is "on their way" (R-1240). The five "none" Lord push games and the two new pushes have rows of their own in set g2.
+- hdm v hook 9:44: "kills, then from 10:00 split elsewhere": hook's resed Dervish walks to hook's other fight (`_coming`, the raw record).
 
 ## Round 11: decided by Claude this round (his to overrule, R-899)
 Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-decided-2026-12.md` (round 10's too).
