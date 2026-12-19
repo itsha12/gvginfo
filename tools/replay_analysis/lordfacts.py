@@ -30,7 +30,7 @@ Every event has the round's one shape: {t, team, who, on, skill, what, n}.
     python3 lordfacts.py <report id> [t0 t1]     the plays' Lord damage of one match; with a stretch, the facts of a push over it
 """
 import collections, math, statistics
-from common import JOIN_S, LORD_GAP_S, END_BACK_S, backline_monk
+from common import JOIN_S, LORD_GAP_S, END_BACK_S, SPLIT_KINDS, backline_monk
 
 DOORS = {"front door": "front", "front footies": "front", "back door": "back", "back footies": "back"}
 NO_ATTACK = ("flag", "boost", "opening", "pinned", "flagger pushed")      # a run, a team in its gates, or a team held at home: nobody's attack on a Lord
@@ -63,11 +63,11 @@ def play_ids(M, p, plays):
     team = M.st.players[tm]
     named = lambda q: {a for a in M.st.players[q["tm"]] if m.roles[a] in set(q["who"])}
     if p["play"] in NO_ATTACK: return None
-    if p["play"] == "split":
+    if p["play"] in SPLIT_KINDS:
         if p["side"] == "defender": return None
         if p["side"] == "attacker": return named(p)
         other = "attacker" if p["side"] == "attacker's main team" else "defender"          # a main team's row: everybody but the players of that split, or of its defence
-        away = set().union(*[named(q) for q in plays if q["play"] == "split" and q["side"] == other and q["tm"] == tm and q["t0"] <= p["t1"] and p["t0"] <= q["t1"]] or [set()])
+        away = set().union(*[named(q) for q in plays if q["play"] in SPLIT_KINDS and q["side"] == other and q["tm"] == tm and q["t0"] <= p["t1"] and p["t0"] <= q["t1"]] or [set()])
         return set(team) - away
     if p["play"] == "numbers":
         e = [e for e in getattr(M, "_numbers_told", None) or [] if int(e["last"]) == p.get("numbers_end") and e["start"] <= p["t1"] and bool(e.get("second")) == (p.get("fight") == "second")]

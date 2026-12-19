@@ -4402,7 +4402,7 @@ def _split_defended(E, a, t0, t1, rs, P=None):
                        first second there inside the span; a pusher never on that ground in the span crossed for nobody (no test);
       the flag gone    the first second of the carry at which the runner, alive, stands off his own ground; else the carry's end;
       stays            the pusher's unbroken stretch on that ground holding the second the flag had gone runs SPLIT_GAP_S past it, or ends in his death."""
-    from common import SPLIT_GAP_S
+    from common import SPLIT_GAP_S, SPLIT_KINDS, UNCLEAR
     from moments import HOME_GROUND
     M, m = E.M, E.m
     T, tm = M.T, m.team(a)
@@ -4442,7 +4442,7 @@ def _split_defended(E, a, t0, t1, rs, P=None):
         by.append({"who": m.roles[b], "id": b, "crossed": x, "stays_s": st_s, "died": died, "before": before, "stays": (st_s or 0) >= SPLIT_GAP_S or died})
     told = any(q.get("play") == "flagger pushed" and q["tm"] == tm and any(list(z) == [m.roles[a], r["t"], r["t1"]] for z in q.get("pushes") or () for r in rs) for q in P or ())
     who = {m.roles[b] for r in rs for b in r["ids"]}
-    play = None if told else next(([q["t0"], q["t1"]] for q in P or () if q.get("play") == "split" and q.get("side") == "attacker" and q["tm"] == 3 - tm and q["t0"] <= r0["t"] <= q["t1"] and who <= set(q["who"])), None)
+    play = None if told else next(([q["t0"], q["t1"], *([UNCLEAR] if q["play"] == UNCLEAR else [])] for q in P or () if q.get("play") in SPLIT_KINDS and q.get("side") == "attacker" and q["tm"] == 3 - tm and q["t0"] <= r0["t"] <= q["t1"] and who <= set(q["who"])), None)
     main = any(r["main"] for r in rs)
     return {"run": [round(pk, 1), round(ce, 1)], "run_from": round(began, 1), "set_off": so is not None, "pickup": round(pk, 1), "gone": gone, "pushers": by,
             "main": main, "split_play": play, "split": play is not None or any(p["stays"] and (p["before"] or not main) for p in by), **how_end}
@@ -4618,7 +4618,7 @@ def runner_pushed(E, P=None):
                  stayed on his own ground SPLIT_GAP_S after the flag had gone, or died there (`_split_defended`). One row, "context", with `r530`; no defence
                  or help row is read on it: he was not pushed."""
     import movepower, re
-    from common import CAST_R, SERIOUS_CARRY_S, PUSHFLAG_GAP_S, FIGHT_CLOSE
+    from common import CAST_R, SERIOUS_CARRY_S, PUSHFLAG_GAP_S, FIGHT_CLOSE, UNCLEAR
     F, m, M = E.F, E.m, E.M
     F.casts()
     En, A_, out = m.energy(), aimed(E), []
@@ -4704,7 +4704,7 @@ def runner_pushed(E, P=None):
         common = {**base(a, tm), "push": [t0, t1], "pushes": [[x[0], x[1]] for x in stretch], "died": any(t0 <= d <= t1 + SAVE_DEATH_S for d in deaths.get(a, ()))}
         sd_ = _split_defended(E, a, t0, t1, rs, P)         # R-530 (round 10, item 10): the play's split, else a pusher who stays on his ground after the flag has gone, or dies there
         if sd_ is not None and sd_["split"]:               # a split whose defender carries his flag, not a runner pushed: one row, nobody's fault, no defence or help read
-            out.append({"t": t0, **common, "side": "context", "kind": "split defended", "pushers": [p["who"] for p in sd_["pushers"]], "r530": sd_})
+            out.append({"t": t0, **common, "side": "context", "kind": UNCLEAR if UNCLEAR in (sd_["split_play"] or ()) else "split defended", "pushers": [p["who"] for p in sd_["pushers"]], "r530": sd_})
             continue
         acts = sorted(u for L in acts_by.values() for u in L)
         on_him = lambda u: any(u - PUSHFLAG_GAP_S <= v < u for v in acts)
@@ -4767,7 +4767,7 @@ def say_pushed(r):
     if k == "defence":
         what = f"{r['skill']} " + ("(his own defence)" if r["own"] else f"on {r['foe']}'s {r['on']}")
         return head + (f"{what} used {r['wait_s']:g} s after it was ready" + (" (late)." if r["late"] else ".") if r["cast"] else f"{what} ready for {r['open_s']:g} s and not used.") + f" Push {clk(r['push'][0])} to {clk(r['push'][1])}."
-    if k == "split defended":
+    if k in ("split defended", "push or split, not clear"):
         x = r["r530"]
         return head + f"no push: a split whose defender carries his flag (R-530), {clk(r['push'][0])} to {clk(r['push'][1])}. His run from {clk(x['run_from'])}" \
             + f" ({'his set-off' if x['set_off'] else 'his pickup'}), the flag gone {clk(x['gone'])}. " + "; ".join(

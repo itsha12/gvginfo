@@ -1954,7 +1954,7 @@ class Moments:
             row = dict(c, t0=t0, t1=t1)
             if c["held"]:
                 sid, f, on = c["held"][0]                     # the split's first second with the group, and the group's players it counts then
-                rows = [p for p in P if p["play"] == "split" and (p.get("split") or {}).get("id") == sid and (p.get("split") or {}).get("tm") == tm]
+                rows = [p for p in P if p["play"] in common.SPLIT_KINDS and (p.get("split") or {}).get("id") == sid and (p.get("split") or {}).get("tm") == tm]
                 if not any(p["t0"] <= f <= p["t1"] for p in rows): raise ValueError(f"two_group_plays: the told split {sid} of {m.tag[tm]} has no play at {f} (R-460)")
                 first = min(p["t0"] for p in rows)
                 theirs = lambda who: 2 * len(set(on) & set(who)) >= len(who)
@@ -1963,7 +1963,9 @@ class Moments:
                     start = min(own) - min(own) % S
                     row["moved"] = [[p["id"], p["t0"]] for p in rows if p["t0"] == first]
                     for p in rows:
-                        if p["t0"] == first: p["t0"] = start
+                        if p["t0"] == first:
+                            p["t0"] = start
+                            if "not_clear" in p: p["not_clear"]["from"] = start
                     out.append(row); continue
             who = c["who"]
             # its players second by second over the life of its groups, so that a defender's stay is read whole: inside the stretch those of the parts running then
@@ -1992,7 +1994,9 @@ class Moments:
             a_ = jobs._play(self, "split", "attacker", tm, t0, t1, who, f"{base}: {words(k)} ({', '.join(who)}) against {n} defending" + (f" ({', '.join(dfd)})" if n else "") + along, job, {}, ruled=False,
                             answer="undefended" if n == 0 else "a player or more down" if k < n else "even" if k == n else "a player or more up", **kw)
             d_ = jobs._play(self, "split", "defender", foe, t0, t1, dfd, (f"{m.tag[foe]} against {base}: {n} ({', '.join(dfd)}) against {words(k)}" if n else f"{m.tag[foe]} against {base}: nobody against {words(k)}") + along, job, {}, ruled=False, **kw)
+            U = jobs.unclear_span(self, {ids[z] for z in who}, t0, t1) if common.UNCLEAR_MARK and door == "front door" else None      # push or split, not clear (R-1249): the name alone, where the whole of it is; it has no verdict to lose
             for p in (a_, d_):
+                if U is not None and U["to"] >= t1: jobs.not_clear(p, U, base)
                 p["met"] = False
                 p["rid"], p["id"] = rid, f"{rid[:8]}-split-{p['tm']}-{p['t0']}-{len(P)}"
                 near = [x for x in recs if x["tm"] == p["tm"] and abs(x["t"] - p["t0"]) <= READ_TO and not x.get("merged")]

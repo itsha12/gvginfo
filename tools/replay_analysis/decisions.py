@@ -73,7 +73,7 @@ terms of item 11's record over the window, each side: on the old groups); `elsew
 table over the counted matches (read by folds); the seconds on each set of terms are stored so the table pass can price them."""
 import collections, math, statistics
 import ways
-from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_RANGE, FIGHT_CLOSE, SPLIT_GAP_S, PUSHFLAG_GAP_S
+from common import monk_kind, weapon_character, BOOST_EVERY, SPLIT_STEP, FIGHT_RANGE, FIGHT_CLOSE, SPLIT_GAP_S, SPLIT_KINDS, PUSHFLAG_GAP_S
 from energy import pool_band
 
 JOIN = 12            # R-350: a player counts in a fight after 12 s in it; a runner is back once with his main team that long
@@ -1261,8 +1261,8 @@ def _stay_seconds(M, plays, deaths_rec):
     D = [(d["t"], d["tm"], d["id"], (d.get("after") or {}).get("back")) for d in (deaths_rec or ())]
     import tested
     spl, seen = [], set()
-    for p in sorted((p for p in plays or () if p.get("play") == "split" and isinstance(p.get("split"), dict) and p.get("side") == "defender"
-                     and not p.get("change") and p.get("call") in tested.MAIN_CALLS), key=lambda p: p["t0"]):
+    for p in sorted((p for p in plays or () if p.get("play") in SPLIT_KINDS and isinstance(p.get("split"), dict) and p.get("side") == "defender"
+                     and not p.get("change") and (p.get("not_clear", {}).get("told_as") or p).get("call") in tested.MAIN_CALLS), key=lambda p: p["t0"]):
         k = (p["split"]["id"], p["split"]["tm"])
         if k in seen: continue
         seen.add(k)
