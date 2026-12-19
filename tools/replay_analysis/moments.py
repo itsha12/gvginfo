@@ -4739,7 +4739,9 @@ class Moments:
             """The readings he is back with his team: within casting range of a team mate himself (CAST_R, by `_reach`, R-1110's own link), for JOIN_S, one
             gap of FIGHT_HOLD_S allowed, from his arrival (R-350, the test of joining, by `visits`). A chain through an enemy is not being with his team
             (OG v cope 9:56: OG's Ranger, 3,000 from every team mate, duelling cope's Ritualist), nor is passing a team mate (hold v BcS 2:52: BcS's
-            Ritualist within casting range of his Hammer for one reading on his walk home for the next flag)."""
+            Ritualist within casting range of his Hammer for one reading on his walk home for the next flag). The stay must begin after the flag has left
+            his hand: team mates beside him at the cap whom he leaves are not his team reached (Men v hold 8:06: Men's Ritualist leaves the AoB Derv and
+            Mesmer at the stand and walks alone to the fight at hold's back door, there at 8:38)."""
             tm = self.m.team(a)
             near = [bool(self.AL[a][t] and self.P[a][t]) and any(b != a and self.m.team(b) == tm and self.AL[b][t] and self.P[b][t] and self._reach(self.P[a][t], self.P[b][t]) < CAST_R for b in self.m.PL) for t in times]
             return self.visits(times, near, near, self.st.death_times.get(a, []))
@@ -4760,9 +4762,10 @@ class Moments:
             if L["how"] != "captured": continue
             c = L["carries"][-1]; a, t0 = c[0], int(self.carry_to(c, [L]))
             if t0 < 0 or t0 >= last or self._no_run(a, c[1]) is not None: continue
+            W = with_team(a) if common.FIGHT_LEAVES else []
             ends = ([(int(td), 0, "died") for td in self.st.death_times.get(a, ()) if td >= t0 - 2] + [(int(p), 1, "next pickup") for p in self.pick.get(a, ()) if p > t0]
                     + [(t, 2, "back in a fight") for t, v in zip(times, counted(a)) if v and t > t0][:1] + [(last, 3, "match over")]
-                    + ([(t, 2, "back in a fight") for t, v in zip(times, with_team(a)) if v and t0 < t < last][:1] if common.FIGHT_LEAVES else []))      # the first of them; where two fall on one second, in this order
+                    + ([(times[i], 2, "back in a fight") for i, v in enumerate(W) if v and (i == 0 or not W[i - 1]) and t0 < times[i] < last][:1] if common.FIGHT_LEAVES else []))      # the first of them; where two fall on one second, in this order
             t1, _, how = min(ends)
             if t1 <= t0: continue
             out.append({"team": L["team"], "who": a, "t0": t0, "t1": t1, "how": how, "cap": L["end"]})
