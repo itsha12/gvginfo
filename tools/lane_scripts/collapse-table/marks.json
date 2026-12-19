@@ -1,0 +1,806 @@
+{
+"25a90723": [
+{
+"nm": "BcS v hook 22:10",
+"tm": 1,
+"at": 1330,
+"split": [
+"Ritualist"
+],
+"arr": {
+"Monk 4 (WoC)": 1329
+}
+}
+],
+"45cf6756": [
+{
+"nm": "Men v RACK 12:48",
+"tm": 2,
+"at": 768,
+"split": [
+"Ranger"
+],
+"arr": {
+"Hammer B": 765,
+"8 Monk": 774
+}
+},
+{
+"nm": "Men v RACK 18:28",
+"tm": 2,
+"at": 1108,
+"split": [
+"Hammer",
+"Mes/A",
+"8 Monk"
+],
+"arr": {
+"Hammer B": 1111
+}
+},
+{
+"nm": "Men v RACK 3:42",
+"tm": 2,
+"at": 222,
+"split": [
+"Ranger",
+"Hammer"
+],
+"arr": {
+"Hammer B": 213
+}
+},
+{
+"nm": "Men v RACK 13:10",
+"tm": 2,
+"at": 790,
+"split": [
+"Ranger",
+"7 Monk"
+],
+"arr": {
+"Stand Mes": 791
+}
+},
+{
+"nm": "Men v RACK 18:48",
+"tm": 2,
+"at": 1128,
+"split": [
+"Mes/A",
+"Hammer",
+"8 Monk"
+],
+"arr": {
+"Hammer A": 1131,
+"Ranger": 1131
+}
+}
+],
+"4629b08c": [
+{
+"nm": "hook v hold 8:36",
+"tm": 1,
+"at": 516,
+"split": [
+"Warrior",
+"Necromancer"
+],
+"arr": {
+"Air Ele": 513
+}
+}
+],
+"df4b3126": [
+{
+"nm": "meow v One 9:36",
+"tm": 2,
+"at": 576,
+"split": [
+"Ranger",
+"8 Monk",
+"Hammer"
+],
+"arr": {
+"Hammer": 576
+}
+},
+{
+"nm": "meow v One 11:14",
+"tm": 2,
+"at": 674,
+"split": [
+"Ranger",
+"8 Monk",
+"Hammer"
+],
+"arr": {
+"Hammer": 684
+}
+}
+],
+"28447c4a": [
+{
+"nm": "hdm v HC 17:50",
+"tm": 2,
+"at": 1070,
+"split": [
+"Prot",
+"Ranger"
+],
+"arr": {
+"7 Monk": 1070
+}
+}
+],
+"bdaa145f": [
+{
+"nm": "TFS v 옷옷옷옷 7:54",
+"tm": 1,
+"at": 474,
+"split": [
+"Ritualist"
+],
+"arr": {
+"Monk 3 (WoC)": 479,
+"Monk 5 (WoC)": 483,
+"Monk 4 (WoC)": 483,
+"7 Monk (WoC)": 468
+}
+},
+{
+"nm": "TFS v 옷옷옷옷 7:04",
+"tm": 1,
+"at": 428,
+"split": [
+"Ritualist"
+],
+"arr": {
+"7 Monk (WoC)": 427
+}
+}
+],
+"572c2f95": [
+{
+"nm": "Men v hold 18:54",
+"tm": 2,
+"at": 1134,
+"split": [
+"Fire Ele",
+"Earth Ele",
+"8 Monk"
+],
+"arr": {
+"AoB Derv": 1136
+}
+},
+{
+"nm": "Men v hold 5:24",
+"tm": 2,
+"at": 324,
+"split": [
+"Fire Ele",
+"8 Monk",
+"Air Ele"
+],
+"arr": {
+"Hammer": 328
+}
+},
+{
+"nm": "Men v hold 6:22",
+"tm": 2,
+"at": 382,
+"split": [
+"Fire Ele",
+"8 Monk",
+"Air Ele"
+],
+"arr": {
+"AoB Derv": 387
+}
+},
+{
+"nm": "Men v hold 2:26",
+"tm": 2,
+"at": 146,
+"split": [
+"Fire Ele",
+"8 Monk",
+"Air Ele"
+],
+"arr": {
+"Hammer": 146
+}
+},
+{
+"nm": "Men v hold 14:18",
+"tm": 1,
+"at": 858,
+"split": [
+"7 Monk",
+"AoB Derv",
+"Ritualist 2"
+],
+"arr": {
+"Water Ele": 859
+}
+},
+{
+"nm": "Men v hold 9:46",
+"tm": 2,
+"at": 586,
+"split": [
+"Fire Ele",
+"Air Ele"
+],
+"arr": {
+"AoB Derv": 579,
+"Ritualist 1": 587
+}
+}
+],
+"8bf4ffae": [
+{
+"nm": "hdm v hook 14:48",
+"tm": 1,
+"at": 888,
+"split": [
+"Mesmer",
+"8 Monk",
+"AoB Derv",
+"Ritualist",
+"Prot"
+],
+"arr": {
+"Air Ele": 887
+}
+},
+{
+"nm": "hdm v hook 8:38",
+"tm": 1,
+"at": 518,
+"split": [
+"Fire Ele",
+"Mesmer",
+"8 Monk",
+"Air Ele"
+],
+"arr": {
+"Dervish": 518
+}
+},
+{
+"nm": "hdm v hook 6:24",
+"tm": 1,
+"at": 384,
+"split": [
+"Fire Ele",
+"Mesmer",
+"8 Monk",
+"Air Ele"
+],
+"arr": {
+"Ritualist 2": null
+}
+},
+{
+"nm": "hdm v hook 7:16",
+"tm": 1,
+"at": 436,
+"split": [
+"Fire Ele",
+"Mesmer",
+"8 Monk",
+"Air Ele",
+"Ritualist"
+],
+"arr": {
+"Mesmer": null
+}
+},
+{
+"nm": "hdm v hook 8:16",
+"tm": 1,
+"at": 496,
+"split": [
+"Fire Ele",
+"Mesmer",
+"8 Monk",
+"Air Ele"
+],
+"arr": {
+"Ritualist 1": 524
+}
+}
+],
+"cc1e770d": [
+{
+"nm": "NwAy v ohno 5:16",
+"tm": 1,
+"at": 316,
+"split": [
+"Dervish"
+],
+"arr": {
+"Paragon 1": 319,
+"Paragon 2": 319,
+"Monk 4 (WoC)": 323,
+"Mesmer": 322
+}
+}
+],
+"15a20f7a": [
+{
+"nm": "Dz v Team 6:16",
+"tm": 2,
+"at": 376,
+"split": [
+"Warrior",
+"7 Monk"
+],
+"arr": {
+"Monk 1 (WoC)": 379,
+"Monk 4 (WoC)": 380,
+"Monk 5 (WoC)": 380,
+"Prot (WoC)": 378
+}
+},
+{
+"nm": "Dz v Team 4:56",
+"tm": 2,
+"at": 296,
+"split": [
+"Mes/A",
+"Warrior"
+],
+"arr": {
+"Monk 1 (WoC)": 294,
+"Prot (WoC)": 301,
+"Monk 4 (WoC)": null,
+"Monk 3 (WoC)": 301
+}
+},
+{
+"nm": "Dz v Team 6:54",
+"tm": 2,
+"at": 414,
+"split": [
+"Hammer",
+"Ritualist"
+],
+"arr": {
+"Monk 1 (WoC)": 420,
+"Prot (WoC)": 419,
+"Monk 4 (WoC)": 419,
+"Monk 5 (WoC)": 432,
+"Monk 3 (WoC)": 427
+}
+},
+{
+"nm": "Dz v Team 7:50",
+"tm": 2,
+"at": 470,
+"split": [
+"Warrior"
+],
+"arr": {
+"Monk 1 (WoC)": 478,
+"Prot (WoC)": 478,
+"8 Monk": 471,
+"Monk 2 (WoC)": null,
+"Monk 5 (WoC)": null
+}
+}
+],
+"7209c1a1": [
+{
+"nm": "hdm v 옷옷옷옷 4:06",
+"tm": 1,
+"at": 246,
+"split": [
+"Fire Ele",
+"Air Ele"
+],
+"arr": {
+"Fire Ele": 248
+}
+}
+],
+"862d6629": [
+{
+"nm": "NwAy v Men 11:48",
+"tm": 2,
+"at": 708,
+"split": [
+"Hammer",
+"Ranger",
+"8 Monk"
+],
+"arr": {
+"Monk 3 (WoC)": 709
+}
+}
+],
+"597fe160": [
+{
+"nm": "push v True 23:28",
+"tm": 2,
+"at": 1408,
+"split": [
+"Air Ele",
+"Monk 4"
+],
+"arr": {
+"Mesmer": 1437,
+"8 Monk": null
+}
+}
+],
+"cd870ad3": [
+{
+"nm": "Crew v cope 11:06",
+"tm": 1,
+"at": 666,
+"split": [
+"Hammer",
+"Ranger",
+"Mes/A"
+],
+"arr": {
+"Dervish": null,
+"Mes/A": null,
+"8 Monk": null
+}
+}
+],
+"90810e04": [
+{
+"nm": "Team v hook 1:44",
+"tm": 2,
+"at": 104,
+"split": [
+"Hammer",
+"Ritualist",
+"Ranger",
+"8 Monk"
+],
+"arr": {
+"Hammer": 106
+}
+}
+],
+"541e0951": [
+{
+"nm": "Apes v hold 2:54",
+"tm": 1,
+"at": 174,
+"split": [
+"Hammer",
+"Necromancer",
+"8 Monk",
+"AoB Derv"
+],
+"arr": {
+"Monk 4 (WoC)": 178
+}
+}
+],
+"84586253": [
+{
+"nm": "OG v cope 1:32",
+"tm": 1,
+"at": 92,
+"split": [
+"Ritualist",
+"Hammer"
+],
+"arr": {
+"Mes/A": null
+}
+}
+],
+"149fbdc6": [
+{
+"nm": "Men v Apes 1:52 Apes",
+"tm": 1,
+"at": 112,
+"split": [
+"Ranger"
+],
+"arr": {
+"Dervish": 104,
+"Mesmer": 112,
+"Prot": 112,
+"7 Monk": 112
+}
+},
+{
+"nm": "Men v Apes 1:50 Men",
+"tm": 2,
+"at": 110,
+"split": [
+"Warrior",
+"Ritualist",
+"Necromancer",
+"8 Monk"
+],
+"arr": {
+"Hammer": 112
+}
+}
+],
+"eea5ba87": [
+{
+"nm": "RJT v RACK 4:56",
+"tm": 2,
+"at": 296,
+"split": [
+"Hammer",
+"Ranger",
+"Prot",
+"7 Monk"
+],
+"arr": {
+"Prot": 298
+}
+},
+{
+"nm": "RJT v RACK 4:34",
+"tm": 1,
+"at": 274,
+"split": [
+"Ranger",
+"Stand Mes",
+"7 Monk"
+],
+"arr": {
+"Stand Mes": 262
+}
+},
+{
+"nm": "RJT v RACK 6:10",
+"tm": 2,
+"at": 370,
+"split": [
+"Hammer",
+"Ranger",
+"Prot"
+],
+"arr": {
+"Hammer": 359,
+"Prot": 362
+}
+},
+{
+"nm": "RJT v RACK 7:40",
+"tm": 2,
+"at": 460,
+"split": [
+"Hammer",
+"Ranger",
+"Prot"
+],
+"arr": {
+"Ranger": 462
+}
+},
+{
+"nm": "RJT v RACK 11:42",
+"tm": 1,
+"at": 702,
+"split": [
+"Ranger",
+"Stand Mes",
+"Hammer",
+"7 Monk"
+],
+"arr": {
+"Stand Mes": 709,
+"7 Monk": 692,
+"8 Monk": 702,
+"AoB Derv": 709
+}
+},
+{
+"nm": "RJT v RACK 12:26",
+"tm": 2,
+"at": 746,
+"split": [
+"Hammer",
+"Prot",
+"Ranger"
+],
+"arr": {
+"Hammer": 742
+}
+}
+],
+"b870f84e": [
+{
+"nm": "hold v Men 5:24",
+"tm": 1,
+"at": 324,
+"split": [
+"AoB Derv",
+"Ranger",
+"Ritualist"
+],
+"arr": {
+"Hammer": 316,
+"Ritualist 1": 335
+}
+},
+{
+"nm": "hold v Men 1:00",
+"tm": 1,
+"at": 60,
+"split": [
+"AoB Derv",
+"Ranger",
+"8 Monk"
+],
+"arr": {
+"Hammer": null
+}
+},
+{
+"nm": "hold v Men 1:28",
+"tm": 1,
+"at": 88,
+"split": [
+"AoB Derv",
+"Ranger",
+"8 Monk"
+],
+"arr": {
+"Hammer": null
+}
+},
+{
+"nm": "hold v Men 7:26",
+"tm": 1,
+"at": 446,
+"split": [
+"AoB Derv",
+"Ritualist"
+],
+"arr": {
+"Prot": 450
+}
+}
+],
+"3d0f3fc5": [
+{
+"nm": "HC v cope 0:46",
+"tm": 1,
+"at": 46,
+"split": [
+"Ranger"
+],
+"arr": {
+"Hammer A": 49,
+"7 Monk": 50
+}
+}
+],
+"d06ef3c7": [
+{
+"nm": "RACK v hdm 1:12",
+"tm": 1,
+"at": 72,
+"split": [
+"Dervish",
+"Ritualist",
+"AoB Derv",
+"8 Monk"
+],
+"arr": {
+"Prot": 73
+}
+}
+],
+"d492aa6c": [
+{
+"nm": "hold v RACK 2:00",
+"tm": 1,
+"at": 120,
+"split": [
+"8 Monk",
+"Air Ele",
+"Fire Ele"
+],
+"arr": {
+"Air Ele 2": 121,
+"Air Ele 3": 123
+}
+},
+{
+"nm": "hold v RACK 10:24",
+"tm": 1,
+"at": 624,
+"split": [
+"Air Ele",
+"8 Monk",
+"Fire Ele"
+],
+"arr": {
+"Prot": 630
+}
+},
+{
+"nm": "hold v RACK 20:30",
+"tm": 1,
+"at": 1230,
+"split": [
+"Fire Ele",
+"Air Ele",
+"8 Monk"
+],
+"arr": {
+"Prot": 1233
+}
+}
+],
+"c19f13e3": [
+{
+"nm": "Men v NwAy 0:56",
+"tm": 2,
+"at": 56,
+"split": [
+"Dervish"
+],
+"arr": {
+"8 Monk": 60,
+"Prot": 72
+}
+},
+{
+"nm": "Men v NwAy 6:10",
+"tm": 2,
+"at": 370,
+"split": [
+"Dervish"
+],
+"arr": {
+"Hammer": 367,
+"Mes/A": 382
+}
+},
+{
+"nm": "Men v NwAy 6:46",
+"tm": 2,
+"at": 406,
+"split": [
+"Hammer",
+"Dervish",
+"8 Monk"
+],
+"arr": {
+"Prot": 407
+}
+},
+{
+"nm": "Men v NwAy 9:34",
+"tm": 2,
+"at": 574,
+"split": [
+"Dervish"
+],
+"arr": {
+"Prot": 576
+}
+},
+{
+"nm": "Men v NwAy 13:28",
+"tm": 2,
+"at": 808,
+"split": [
+"Dervish"
+],
+"arr": {
+"Mes/A": 820
+}
+}
+]
+}
