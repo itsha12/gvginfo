@@ -180,7 +180,7 @@ main team though the 7 Monk is not with them (the Prot is). So:
 ## 3. For Denning: five questions
 
 You asked for a or b wherever an earlier ruling may be wrong. The first is not an earlier ruling: it is this
-morning's, and the fault is in how it was put to you. gvg.report links; Tolkano's clock runs 11 s behind.
+morning's, and the fault is in how it was put to you. gvg.report links; Tolkano's clock is ours within 2 s [corrected 19 December: not 11 s behind].
 
 **Question 1. Men v hold, 13:08 to 13:36, put again with the positions.**
 https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map at 12:52, then 13:08.

@@ -1,5 +1,5 @@
 {
- "about": "gvg.report report id -> Tolkano match id for every stored replay (tools/tolkano/tolkano_ids.py says how a pair is found). Use only confirmed pairs in a case put to Denning; an unconfirmed one is opened and checked first; null: no Tolkano game found.",
+ "about": "gvg.report report id -> Tolkano match id for every stored replay (tools/tolkano/tolkano_ids.py says how a pair is found). Use only confirmed pairs in a case put to Denning; an unconfirmed one is opened and checked first; null: no Tolkano game found. \"ours_less_tolkano_s\" is the difference between the two sites' game lengths, not between their clocks: never use it to turn our time into Tolkano's (by the deaths, Tolkano's clock is ours within 2 s in nearly every game).",
  "made": "2026-12-13 04:33 UTC",
  "replays": 1318,
  "tolkano_games_read": 2800,

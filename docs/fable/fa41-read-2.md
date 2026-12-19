@@ -168,7 +168,7 @@ Not round 8. p5-12 stays open.
 ## 5. For Denning: two questions (needed only for the name)
 
 Both are plays you marked correct earlier. Your rulings since then read them the other way, so I ask rather
-than change them. Tolkano links not confirmed; Tolkano's clock is 11 s behind.
+than change them. Tolkano links not confirmed; Tolkano's clock is ours within 2 s [corrected 19 December: not 11 s behind].
 
 **Question 1. Men v hold, 13:08 to 13:36: which three are Men's main team?**
 https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map at 13:08.

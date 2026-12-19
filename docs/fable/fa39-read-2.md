@@ -65,11 +65,11 @@ Isle, 0.5% or less on the other seven halls. If a link were dropped whenever the
 would read differently at 3.2% of readings (Solitude 10.8%, Meditation 8.4%, Imperial 4.7%, the rest under 1.5%).
 
 **The evidence at his own rows goes both ways.**
-- *For:* Men v hold 572c2f95 (Isle of Meditation) at 10:52 (Tolkano 10:41),
+- *For:* Men v hold 572c2f95 (Isle of Meditation) at 10:52 (Tolkano 10:52),
   https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map. Straight, one fight of six on five; walked,
   one against two and five against three. That is the card where he says hold's Mesmer is in the main fight and
   not on the defence.
-- *Against:* the same game at 6:52 and 7:04 (Tolkano 6:41 and 6:53). Straight, one fight of eight on seven and
+- *Against:* the same game at 6:52 and 7:04 (Tolkano 6:52 and 7:04). Straight, one fight of eight on seven and
   seven on seven at Men's back door, which Fable Analysis 38 read from positions as all of Men on seven of hold;
   walked, it is cut into three on three and five on four. That row (f1-572c-23) he marked correct.
 - Thirteen of his 75 marked split rows hold a fight that would differ. Nobody has read which way each goes.
@@ -187,9 +187,9 @@ they belong in one round of their own, with a design he sees first. Not in round
 
 **Question 1. Within spell range, but a long walk apart: one fight or two?** Men v hold, Isle of Meditation, 1
 November, Tolkano https://tolkano.com/match/1793564937212998. Two moments of it:
-- at Tolkano 10:41 (ours 10:52) the engine has one fight of six on five at hold's back door; measured on foot it
+- at Tolkano 10:52 (ours 10:52) the engine has one fight of six on five at hold's back door; measured on foot it
   is one against two and five against three;
-- at Tolkano 6:41 and 6:53 (ours 6:52 and 7:04) the engine has one fight of eight on seven, then seven on seven,
+- at Tolkano 6:52 and 7:04 (ours 6:52 and 7:04) the engine has one fight of eight on seven, then seven on seven,
   at Men's back door; on foot it is three on three and five on four.
 In both, the two parts are inside casting range of each other in a straight line and a wall or a ledge lies
 between. Which is right:

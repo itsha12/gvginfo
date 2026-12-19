@@ -192,8 +192,8 @@ change when HC's Stand Mes left and its AoB Derv arrived.
 ## 5. For Denning
 
 **Answered, in his terms.**
-- **HC v cope 1:58 (https://tolkano.com/match/1793739866203515 at 1:58 and at 2:20 to 2:30; our clock, which the
-  ids file puts 11 s ahead of Tolkano's in this game). Yes, it is just timing.** The engine tells cope's split of
+- **HC v cope 1:58 (https://tolkano.com/match/1793739866203515 at 1:58 and at 2:20 to 2:30; our clock, and
+  Tolkano's within 1 s [corrected 19 December: the ids file's 11 s is the difference in the games' lengths]). Yes, it is just timing.** The engine tells cope's split of
   three at HC's front door as one play from 1:58 to 3:32, three against three, with one list of names: Mes/A, 8
   Monk, AoB Derv. Second by second it has what you describe: HC's Stand Mes defends from 1:58 to about 2:18 and then
   goes to cope's front door (the engine lists him on HC's own split there from 2:20); the AoB Derv sets out at 2:30
@@ -250,7 +250,8 @@ change when HC's Stand Mes left and its AoB Derv arrived.
 - The compare's allowed keys are from four hand-ins. I did not run a joined build or `keys.py`.
 - The merge was tried once, locally, and thrown away. Main is moving under the clean-up; the conflict may be wider
   by the time step I merges.
-- The sign of the Tolkano shift. `data/tolkano_ids.json` stores "ours less Tolkano" as 11 s for both games; M's
+- The sign of the Tolkano shift. `data/tolkano_ids.json` stores "ours less Tolkano" as 11 s for both games [corrected 19 December: that is
+  the games' lengths, not the clocks]; M's
   hand-in says Tolkano is ours plus the shift. I gave our clock and said so.
 - How many fetched games wait untrained: not counted.
 - M's 74 KB of prints: I read the head, print 3's method and the decided list, not every table.

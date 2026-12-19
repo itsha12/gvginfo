@@ -48,7 +48,8 @@ cases; the code behind any reading.
 
 ## 1. His marks: what is round 7's, what is carried
 
-Times are ours; his Tolkano clock runs 11 s behind (card 1's 1:00 is Tolkano 0:49).
+Times are ours; Tolkano's clock is ours within 2 s (card 1's 1:00 is Tolkano 1:01) [corrected 19 December: it was given as 11 s behind, which is the
+difference in the games' lengths].
 
 **Right, and round 7's gain (11 cards).** Main does not tell these, or tells them wrongly:
 - Card 2, six games: a lone player pushing the flagger. Main has **no push play at all** in Apes v BcS 1:46, HC v
@@ -64,16 +65,16 @@ Card 4 (hook's full collapse) reads the same on both. Card 20's "7 v 4 is correc
 
 | Card, game, time, replay | He says | Main told | Round 7 tells | Whose fault |
 |---|---|---|---|---|
-| 6, 옷옷옷옷 v Team c8e26dc9, 17:28 (Tolkano 17:17), https://gvg.report/report/c8e26dc9-8cfb-5a36-aa1a-38f8c416753d#map | two defend (Ranger, 8 Monk); Team's Hammer and 7 Monk are in the field fight | **two defending (Ranger, 8 Monk)**, 17:26 to 17:52: what he chose | four defending (Hammer, 7 Monk, Ranger, 8 Monk); the split named as Fire Ele and Prot | **round 7's own** |
-| 7, same game, 17:50 (Tolkano 17:39) | four and one, two groups | one split of five | one split of five | carried |
-| 8, Men v hold 572c2f95, 10:40 (Tolkano 10:29), https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map | three defend; hold's Mesmer is in the main fight | five defending, the Mesmer and the Earth Ele among them | four defending, the Mesmer among them | carried; round 7 is nearer |
-| 11, Apes v BcS 617aa3df, 20:58 (Tolkano 20:47), https://gvg.report/report/617aa3df-f264-553b-afe2-b9f5cb7068c2#map | BcS's four at Apes's front door are its main team | "BcS's split by the front door: 4 players" | the same split; and new, "BcS up 2 v 1 in the main fight" at the stand | carried (the name); the 2 v 1 he did not dispute |
-| 12, Apes v cope ce7e957d, 6:58 (Tolkano 6:47), https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map | the four of cope fight in Apes's pit | "4 v 3, Apes's front door" | the same place name | carried |
-| 14, BcS v hook 9d84b1e6, 6:30 (Tolkano 6:19), https://gvg.report/report/9d84b1e6-6aef-5d0c-a417-fb87875add27#map | BcS has five defending (party slots 3, 2, 5, 6, 8) | four defending | four defending; and new, "hook up 3 v 2" at the stand | carried |
-| 15, Book v Apes 27d03c34, 22:24 (Tolkano 22:13), https://gvg.report/report/27d03c34-b283-5a83-a5dd-70a02424523d#map | partly, no words | "Book up 5 v 1, Apes's pit" from 22:26 | "5 v 2, then 5 v 1 from 22:46"; and new, "Book down 1 v 3, Apes's front door" | not known: both plays differ from main's. Question 1 |
-| 17, OG v cope 84586253, 11:40 (Tolkano 11:29), https://gvg.report/report/84586253-61c8-5848-ad75-1bfda24302ba#map | "Just too messy, not really a fight or important moment" | "OG up 4 v 2, OG's front footmen" only | the same; and new, "cope up 3 v 1 (then 2 v 1) at the greater stand area" | the stand-area play is round 7's; the footmen play is carried. Question 2 |
-| 20, Team v BcS 2c764dac, 1:30 (Tolkano 1:19), https://gvg.report/report/2c764dac-d2cb-50e3-a072-6b5b3bb9b633#map | Team's Hammer is pushing BcS's flagger (the Mesmer) | "Team's split, one player (Hammer) against 1 defending (Mesmer)", and a push play that ends a second before it starts (1:28 to 1:27) | the same two plays | carried |
-| 22, ohno v NwAy a0d60daa, 1:26 (Tolkano 1:15), https://gvg.report/report/a0d60daa-0700-5a31-a1f5-495c0db986df#map | right; "leaves out: 5 v 4 split back door" | no split told before 1:52 | no split told before 1:52 | carried |
+| 6, 옷옷옷옷 v Team c8e26dc9, 17:28 (Tolkano 17:28), https://gvg.report/report/c8e26dc9-8cfb-5a36-aa1a-38f8c416753d#map | two defend (Ranger, 8 Monk); Team's Hammer and 7 Monk are in the field fight | **two defending (Ranger, 8 Monk)**, 17:26 to 17:52: what he chose | four defending (Hammer, 7 Monk, Ranger, 8 Monk); the split named as Fire Ele and Prot | **round 7's own** |
+| 7, same game, 17:50 (Tolkano 17:50) | four and one, two groups | one split of five | one split of five | carried |
+| 8, Men v hold 572c2f95, 10:40 (Tolkano 10:40), https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map | three defend; hold's Mesmer is in the main fight | five defending, the Mesmer and the Earth Ele among them | four defending, the Mesmer among them | carried; round 7 is nearer |
+| 11, Apes v BcS 617aa3df, 20:58 (Tolkano 20:59), https://gvg.report/report/617aa3df-f264-553b-afe2-b9f5cb7068c2#map | BcS's four at Apes's front door are its main team | "BcS's split by the front door: 4 players" | the same split; and new, "BcS up 2 v 1 in the main fight" at the stand | carried (the name); the 2 v 1 he did not dispute |
+| 12, Apes v cope ce7e957d, 6:58 (Tolkano 6:58), https://gvg.report/report/ce7e957d-b8a2-5c04-a7cf-b0e4f3fa5816#map | the four of cope fight in Apes's pit | "4 v 3, Apes's front door" | the same place name | carried |
+| 14, BcS v hook 9d84b1e6, 6:30 (Tolkano 6:31), https://gvg.report/report/9d84b1e6-6aef-5d0c-a417-fb87875add27#map | BcS has five defending (party slots 3, 2, 5, 6, 8) | four defending | four defending; and new, "hook up 3 v 2" at the stand | carried |
+| 15, Book v Apes 27d03c34, 22:24 (Tolkano 22:25), https://gvg.report/report/27d03c34-b283-5a83-a5dd-70a02424523d#map | partly, no words | "Book up 5 v 1, Apes's pit" from 22:26 | "5 v 2, then 5 v 1 from 22:46"; and new, "Book down 1 v 3, Apes's front door" | not known: both plays differ from main's. Question 1 |
+| 17, OG v cope 84586253, 11:40 (Tolkano 11:40), https://gvg.report/report/84586253-61c8-5848-ad75-1bfda24302ba#map | "Just too messy, not really a fight or important moment" | "OG up 4 v 2, OG's front footmen" only | the same; and new, "cope up 3 v 1 (then 2 v 1) at the greater stand area" | the stand-area play is round 7's; the footmen play is carried. Question 2 |
+| 20, Team v BcS 2c764dac, 1:30 (Tolkano 1:31), https://gvg.report/report/2c764dac-d2cb-50e3-a072-6b5b3bb9b633#map | Team's Hammer is pushing BcS's flagger (the Mesmer) | "Team's split, one player (Hammer) against 1 defending (Mesmer)", and a push play that ends a second before it starts (1:28 to 1:27) | the same two plays | carried |
+| 22, ohno v NwAy a0d60daa, 1:26 (Tolkano 1:27), https://gvg.report/report/a0d60daa-0700-5a31-a1f5-495c0db986df#map | right; "leaves out: 5 v 4 split back door" | no split told before 1:52 | no split told before 1:52 | carried |
 
 **What this says.**
 - **Card 6 is the one place where a moment he marked reads worse on round 7 than on main.** It is the same fault
@@ -99,7 +100,8 @@ Card 4 (hook's full collapse) reads the same on both. Card 20's "7 v 4 is correc
   question 3.
 - p5-6 should say that main told this as he chose, so round 8 knows it is round 7's own.
 - p5-14 names the player of party slot 6 by a guess; the slots are in `data/matches/` and it should be looked up.
-- p5-10: his "from 10:08 (tolkano time)" is 10:19 ours; the engine's two fights start at 10:08 ours. Marked right
+- p5-10 [corrected 19 December: Tolkano's clock is 1 s ahead in this game, so his 10:08 is 10:07 ours, with the engine; the 11 s below, and the
+  test made of them, came from the wrong clock]: his "from 10:08 (tolkano time)" is 10:19 ours; the engine's two fights start at 10:08 ours. Marked right
   and rightly not a fault, but 10:08 to 10:19 goes to round 8 as a named test of when a second fight starts.
 
 ## 2. The readability gaps
@@ -206,7 +208,7 @@ faults he has already marked.
    not really a fight or important moment" (card 17, one against three). A count over every game: these plays by
    the size of the smaller side, their length, and the damage dealt in them each way. *Row:* the main fight while
    a split is out. *His ruling:* yes, after his answer to question 2 and the count: what is told and what is not.
-4. **A long one on one away from both teams.** hold v Dz efb56ec6, 1:30 to 3:50 (Tolkano 1:19 to 3:39),
+4. **A long one on one away from both teams.** hold v Dz efb56ec6, 1:30 to 3:50 (Tolkano 1:31 to 3:51),
    https://gvg.report/report/efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6#map: hold's Ritualist and Dz's Dervish fight
    alone on hold's side until the Ritualist dies; round 7 tells nothing for those minutes. An even fight is no
    numbers advantage and not a split as he reads it, so no kind of play holds it. *Row:* none: it would be a new
@@ -276,7 +278,7 @@ too much to be one fight; or nothing is at stake there.
 real. Your answer sets what the count of item 3 looks for. *Recommendation:* none before the count.
 
 **Question 3. Set 4, card 1: should a long one on one be told, and as what?** hold v Dz, Uncharted Isle, 10
-October, Tolkano https://tolkano.com/match/1791663966877101 at 1:19 to 3:39 (gvg.report
+October, Tolkano https://tolkano.com/match/1791663966877101 at 1:31 to 3:51 (gvg.report
 https://gvg.report/report/efb56ec6-4ef7-57bd-a53b-cc0ba78e84a6#map at 1:30 to 3:50). You asked "What is the
 chase?": the card's word for the two and a half minutes in which hold's Ritualist and Dz's Dervish fight alone
 on hold's side, which you confirmed is a one on one. It ends with the Ritualist dead at about 3:50, and the

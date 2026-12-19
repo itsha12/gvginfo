@@ -9,12 +9,16 @@ read 1, section 4). Tolkano has no gvg.report id, so a game is found by what bot
 
 A pair is "confirmed" when the map is the same, the dates (UTC) are within a day, the winner agrees, and either
   - both guild tags are the same and our length is 6 to 17 s longer than Tolkano's (on the 24 games whose Tolkano link
-    was found by hand for set 4, ours is 10 to 13 s longer: Tolkano's length leaves out the start), or
+    was found by hand for set 4, ours is 10 to 13 s longer), or
   - one guild tag is the same (a guild renamed or untagged on Tolkano) and ours is 9 to 14 s longer;
   and no other Tolkano game passes the same test as well.
 A pair is stored "unconfirmed" (confirmed: false) when Tolkano has exactly one game of those two guilds on that map
 within a day, the winner agrees, and the lengths disagree (most are short replays of ours, recorded partly). Never
 put an unconfirmed link to him without opening it first. A replay with no pair is stored as null.
+
+`ours_less_tolkano_s` is the difference between the two game LENGTHS, not between the clocks: never take it off our time to
+get Tolkano's. Both clocks start together: by the deaths, Tolkano's is ours within about 2 s in nearly every game (known
+exceptions: Men v Apes 149fbdc6, 12 s ahead; QenK v Fun 7ff01864, 10 s ahead).
 
     py -3.14 tools/tolkano/tolkano_ids.py [--index <replays index.json>] [--list <cached tolkano list.json>]
 
@@ -108,7 +112,9 @@ def main(a):
             else: found[r]["confirmed"] = False
     c = collections.Counter("none" if v is None else "confirmed" if v["confirmed"] else "unconfirmed" for v in found.values())
     doc = {"about": "gvg.report report id -> Tolkano match id for every stored replay (tools/tolkano/tolkano_ids.py says how a pair is found). "
-                    "Use only confirmed pairs in a case put to Denning; an unconfirmed one is opened and checked first; null: no Tolkano game found.",
+                    "Use only confirmed pairs in a case put to Denning; an unconfirmed one is opened and checked first; null: no Tolkano game found. "
+                    "\"ours_less_tolkano_s\" is the difference between the two sites' game lengths, not between their clocks: never use it to turn our time "
+                    "into Tolkano's (by the deaths, Tolkano's clock is ours within 2 s in nearly every game).",
            "made": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC"), "replays": len(R),
            "tolkano_games_read": len(T), "tolkano_games_total": total, "counts": dict(c),
            "matches": dict(sorted(found.items()))}

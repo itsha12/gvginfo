@@ -188,9 +188,9 @@ home; once the chased group stands in its own base, the group on its ground is a
 might be c). But not sure."
 
 **What the trace says at his three moments** (Men v hold 572c2f95, Isle of Meditation):
-- 6:52 (Tolkano 6:41): nobody damages across; hold's Prot heals hold's Fire Ele across, once;
-- 7:04 (Tolkano 6:53): nothing crosses;
-- 10:52 (Tolkano 10:41): nobody damages across; hold's Prot heals hold's Earth Ele across, twice.
+- 6:52 (Tolkano 6:52): nobody damages across; hold's Prot heals hold's Fire Ele across, once;
+- 7:04 (Tolkano 7:04): nothing crosses;
+- 10:52 (Tolkano 10:52): nobody damages across; hold's Prot heals hold's Earth Ele across, twice.
 
 He calls these one fight "because they are in cast range". At 7:04 nothing crosses at all, so his reason is
 range, not who is casting. That is (c). It is also his ruling of 8 December: players are in the same fight when
@@ -300,21 +300,21 @@ called every case so far, and the split's reading is the one that fits a group i
 **Question 2 (a confirmation). Players of one team away in two places: one split or two?**
 
 Confirm these three, or say which is wrong:
-1. **Two doors, or two bases, are two splits.** 옷옷옷옷 v Team 17:50 (Tolkano 17:39), card 7, which you marked "four
+1. **Two doors, or two bases, are two splits.** 옷옷옷옷 v Team 17:50 (Tolkano 17:50), card 7, which you marked "four
    and one": https://gvg.report/report/c8e26dc9-8cfb-5a36-aa1a-38f8c416753d#map,
-   https://tolkano.com/match/1791747068135705. Also Men v RACK 18:14 (Tolkano 18:03): three of RACK at one base's
+   https://tolkano.com/match/1791747068135705. Also Men v RACK 18:14 (Tolkano 18:14): three of RACK at one base's
    front door and the Ranger at the other's, https://gvg.report/report/45cf6756-afc8-51fa-ade0-162d7450be1c#map,
    https://tolkano.com/match/1793648539626584.
 2. **Strung out at one door, or on the way in by one lane, is one split**, though its players are out of casting
    range of each other:
    - Dz v Team 6:54, Team's Hammer ahead of the Ritualist, Stand Mes and Warrior at Dz's back door,
      https://gvg.report/report/15a20f7a-0112-519a-a5f9-797a6822bf1b#map;
-   - Men v hold 9:18 (Tolkano 9:07), hold's 8 Monk and Air Ele in the field with the Fire Ele ahead at Men's back
+   - Men v hold 9:18 (Tolkano 9:18), hold's 8 Monk and Air Ele in the field with the Fire Ele ahead at Men's back
      door, https://gvg.report/report/572c2f95-b108-5dea-a98d-e7f39ae64514#map,
      https://tolkano.com/match/1793564937212998;
    - Men v NwAy 7:16, NwAy's Hammer at Men's front door with the 8 Monk, Mes/A and Dervish in the base,
      https://gvg.report/report/c19f13e3-7c93-5ea8-ae4c-16f2d75104da#map;
-   - HC v cope 2:18 (Tolkano 2:07), cope's Ranger apart from the Hammer and Prot at HC's front door,
+   - HC v cope 2:18 (Tolkano 2:17), cope's Ranger apart from the Hammer and Prot at HC's front door,
      https://gvg.report/report/3d0f3fc5-d078-50f8-adfa-ba7becc95a8a#map,
      https://tolkano.com/match/1793739866203515;
    - Dz v Team 6:44, Team's Hammer and Ritualist apart at Dz's back door (same replay).
@@ -339,7 +339,7 @@ rulings R-1093 and R-421 and your mark on card 7.
 - Round 7's chase reading comes out; card 1 is then told as he chose.
 
 *Tolkano links I could not confirm:* hdm v hook 8bf4ffae, ohno v NwAy a0d60daa (two candidates in set 4), Dz v
-Team, hold v Men, hold v RACK, RACK v hdm, Men v NwAy. Tolkano's clock is 11 s behind ours.
+Team, hold v Men, hold v RACK, RACK v hdm, Men v NwAy. Tolkano's clock is ours within 2 s [corrected 19 December: not 11 s behind].
 
 ## Decided by Claude (his to overrule)
 

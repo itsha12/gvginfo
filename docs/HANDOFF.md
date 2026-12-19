@@ -57,8 +57,8 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-decided-2026-12.md` (round 10's too).
 
 ## Cautions
-- Men v Apes (149fbdc6): Tolkano runs 12 s ahead of our clock (19 of 19 deaths line up); its times are given him in Tolkano's. Other games: ours is Tolkano's,
-  but for some late Lord push games (Team v hook: Tolkano 11 s behind ours; the L5 and L7 hand-ins give each).
+- Tolkano's clock is ours within 2 s (by the deaths), late Lord push games too. Ahead of ours: Men v Apes (149fbdc6) 12 s, QenK v Fun (7ff01864)
+  10 s: their times are given him in Tolkano's. NwAy v SKT (457b3a21): not steady, 3 to 8 s ahead. `ours_less_tolkano_s` is lengths, not clocks.
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
   back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
 - Review key: f1-5317-13 set aside (R-527). Fetch before every push.

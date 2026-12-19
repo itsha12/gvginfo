@@ -5,6 +5,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-19 (Tolkano times corrected; documents and one guard, no engine or key file)
+- Times given as Tolkano's since 18 December, and in some Fable reads of 11 and 12 December, were 7 to 13 s early: ours less `ours_less_tolkano_s`,
+  which is the difference in the games' lengths. Each cited game's clock was set by its deaths; the times are corrected in place (ENGINE_NOTES, PLAN,
+  RULINGS, HANDOFF, the Fable reads). Four games have no deaths on Tolkano and say "our clock".
+- The rule stands in WORKFLOW 11, `tools/tolkano/tolkano_ids.py` and the `about` text of `data/tolkano_ids.json`.
+
 ## 2026-12-19 (Opus builders, push or split, not clear)
 - His yes (R-1251); main 107696fa, the merge of `r12-unclear`: a split by the front door with somebody who has been on their live flagger and nobody gone for the NPCs yet is "push or split, not clear", no verdict for either team; a split again from the second one goes (jobs C6, A4; ENGINE_NOTES 86).
 - Check 50520340643: 0 errors; 7,293 plays to 7,326; 70 splits in 23 games marked, 46 of them no splits by the builder's reading; six real splits lose their whole verdict.

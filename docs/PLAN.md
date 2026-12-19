@@ -166,15 +166,15 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
   - *Only no longer told a split; not named the push it is:* p10-16 HC v cope 0:20, cope's Ranger; p11-2 ohno v Book 17:50 (https://tolkano.com/match/1789331959569411); p11-8 BcS v hook 16:56 (https://tolkano.com/match/1789076134458009); p11-11 push v True 2:37.
   - *In part:* p10-18 HC v cope 1:40 (cope's Ranger alone, 1:40 to 2:00, is still a split); p11-4 Men v hold 4:08 (https://tolkano.com/match/1794166830184159; 5:08 to 5:42 still has the Hammer and 8 Monk on the split).
   - *Still wrong, told a split:* p11-3 Apes v cope 6:25 (https://tolkano.com/match/1792700243996287); p11-7 RJT v RACK 3:02; p11-12 옷옷옷옷 v Team 14:49 (https://tolkano.com/match/1791747068135705): somebody had been in the pit first.
-- **Real splits the mark takes the whole verdict from, six of 70** (he was told before his yes, R-1251): RJT v RACK 0:30 (Tolkano 0:18, https://tolkano.com/match/1793779842649488), RACK's Ranger, which he marked a split (w2-eea5-4, a miss);
+- **Real splits the mark takes the whole verdict from, six of 70** (he was told before his yes, R-1251): RJT v RACK 0:30 (Tolkano 0:30, https://tolkano.com/match/1793779842649488), RACK's Ranger, which he marked a split (w2-eea5-4, a miss);
   Crew v Team 11:12 and 12:20 (https://tolkano.com/match/1790199037088152); cope v One 0:44 (https://tolkano.com/match/1792261424883760); Men v RACK 3:08 (https://tolkano.com/match/1793648539626584) and hdm v Men 13:42
   (https://tolkano.com/match/1792268622438647), where the next row tells the split.
 - **Isle of Solitude, five rows told worse since the halves are at the stand** (ENGINE_NOTES 39): ohno v Fun 10:14 (Monk 5 goes in by the back door and is told "by the front door" with the
   Water Ele) and 6:58 (both Eles cross, only the Fire Ele is told; https://tolkano.com/match/1789849593960343); Team v BcS 0:44 (Team's lone Hammer, whom BcS's eight turn on, is told by no play;
   https://tolkano.com/match/1792261725927552); Crew v Team 2:54 (Monk 1's one visit to the back door is cut at 2:54 and 3:08; https://tolkano.com/match/1790199037088152); Dz v Crew 15:16
   (Crew, at its own front door, "stay on the enemy's side"; https://tolkano.com/match/1792704780630869). To be read again when where a split begins is built (R-1243 to R-1245).
-- **Since leaving a fight is read from walking away** (ENGINE_NOTES 84): BcS v hook 6:30 (Tolkano 6:19, https://tolkano.com/match/1791495963268476), 2 v 3 from 6:30 to 6:48, is told no more: too few casts and attacks
-  to count as fought. Apes v cope 4:52 (Tolkano 4:40, https://tolkano.com/match/1792700243996287): cope's 7 Monk is named a fourth defender as he leaves.
+- **Since leaving a fight is read from walking away** (ENGINE_NOTES 84): BcS v hook 6:30 (Tolkano 6:31, https://tolkano.com/match/1791495963268476), 2 v 3 from 6:30 to 6:48, is told no more: too few casts and attacks
+  to count as fought. Apes v cope 4:52 (Tolkano 4:52, https://tolkano.com/match/1792700243996287): cope's 7 Monk is named a fourth defender as he leaves.
 - **Numbers rows that run on after the two sides have drawn apart** (counted 19 December, job C7, check 50519187621; left as known misses, his word, R-1252): 7 of 764 told differences, 12 to 24 s each; no verdict changes if they
   are cut. NwAy v SKT 6:54 (https://tolkano.com/match/1789675588805767), Apes v BcS 8:28 (https://tolkano.com/match/1791318307634595), Book v Crew 14:38 (https://tolkano.com/match/1791497697865084), BcS v hook 3:34
   (https://tolkano.com/match/1791495963268476), ohno v One 3:28 (https://tolkano.com/match/1789837325566566), hdm v 옷옷옷옷 24:50 (https://tolkano.com/match/1790539516660729), hold v RACK 22:18
@@ -182,9 +182,9 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
 - **Splits that read too long** (ENGINE_NOTES 83, 85): 131 of 632 told splits go on after their players are back in their team's fight, 8 s in the middle. The numbers are put right (R-1249); the split is still told as long.
   23 of the 119 splits told as ending on a collapse end on one that is none, the players being back with their team for half of it or more (job C5's count; that count could take a split's own player for the team, so 23 may be too
   high). Ending the split by R-1094 loses four Classic rows. QenK v Fun 9:40 is off this list: about 8 s, too short to tell (R-1240).
-- **Since a split back with its team counts in the fight** (ENGINE_NOTES 85; he was told of the first two before his yes): hdm v HC 18:34 (Tolkano 18:21, https://tolkano.com/match/1793741033246603), told HC 2 v 1 to 18:48, is wrong: a
-  corner of a 7 v 7. push v True 9:14 (Tolkano 9:03, https://tolkano.com/match/1791877090887527), push 5 v 3 for 6 s, is doubtful: the teams stand apart. Not told, though read as true: Men v Apes 8:04 (Tolkano 7:53,
-  https://tolkano.com/match/1793999153370610), Apes 5 v 4, and NwAy v Men 5:52 (Tolkano 5:40, https://tolkano.com/match/1788820552239359), Men 7 v 5.
+- **Since a split back with its team counts in the fight** (ENGINE_NOTES 85; he was told of the first two before his yes): hdm v HC 18:34 (Tolkano 18:34, https://tolkano.com/match/1793741033246603), told HC 2 v 1 to 18:48, is wrong: a
+  corner of a 7 v 7. push v True 9:14 (Tolkano 9:14, https://tolkano.com/match/1791877090887527), push 5 v 3 for 6 s, is doubtful: the teams stand apart. Not told, though read as true: Men v Apes 8:04 (Tolkano 8:16,
+  https://tolkano.com/match/1793999153370610), Apes 5 v 4, and NwAy v Men 5:52 (Tolkano 5:53, https://tolkano.com/match/1788820552239359), Men 7 v 5.
 
 ## 10. Risks
 - A bundle that fails takes longer to take apart than a single change.

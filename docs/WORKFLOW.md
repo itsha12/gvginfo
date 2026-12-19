@@ -27,7 +27,8 @@ The coordinator runs down this list at every start and with every batch. Each li
    kept current.
 10. **His words verbatim** to the private file and whole into Fable's brief; nothing interim; no report wording
     (below, "His words").
-11. **Every match moment** put to him carries its Tolkano link and time (CLAUDE.md). Before a marking page goes up, every question is set
+11. **Every match moment** put to him carries its Tolkano link and time (CLAUDE.md): Tolkano's clock is ours within 2 s; the lengths' difference
+    (`ours_less_tolkano_s`) is not the clocks' (Men v Apes 149fbdc6 is 12 s ahead, QenK v Fun 7ff01864 10 s). Before a marking page goes up, every question is set
     beside the plays told on that day's main: what it says the engine tells must be a play told there, at that time, by those players.
 12. **His examples are tests (his yes, 12 December).** Every builder's brief lists the rulings on its reading, found by
     subject in RULINGS and DEFINITIONS, and every example he gave in them (a skill, a game and a time, a shape). The
