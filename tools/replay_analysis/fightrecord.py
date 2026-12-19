@@ -5,8 +5,8 @@ read by no play (R-496).
            flag from his set-off, at the spawn, carrying, then his walk back from the cap until he is back in a fight with a team mate; not a man who holds
            the stand, R-1233; not once the split's own reading has him on a split or a defence). Count-3's fault was a run that lasts the life of the flag.
   wipes    every stretch in which nobody of a team is alive: its first second, the first second one is up again (the match's end if never).
-  kinds    the kind of game each second (the third form, 18 December), first that applies: the Lord push (spans handed in; a seam left open, none
-           today); a wipe; a told collapse or a told split of several out, each only while its players fight apart from the rest of their team by
+  kinds    the kind of game each second (the third form, 18 December), first that applies: the Lord push (the told play's span, `lord_spans`); a
+           wipe; a told collapse or a told split of several out, each only while its players fight apart from the rest of their team by
            `fight_by_step`; else "the flag game" where a runner (`away`) is in no fight (a carrier in the fight and a capper walking back into it are in
            the fight, R-1237), "both keeping eight" where none is. Any stretch of one kind under JOIN_S (R-1111) takes the kind before it, but for a
            wipe and the Lord push. A death in a wipe goes to the fight before it.
@@ -23,7 +23,15 @@ NOTE = ("R-1213's fights: kinds of game by the second (Lord push, a wipe, a coll
         "a split or collapse only while its players fight apart; JOIN_S steadying on every change, R-1111), one fight a kind's stretch, one split fight a split of several, marks never cuts. Also `away`, every stretch a player is away running as the numbers read it (`Moments._running`), with what he "
         "was doing (going back, at the spawn, carrying, walking back) and how it ended; `wipes`, every stretch nobody of a team is alive. Read by no play (R-496).")
 
-LORD_SEAM = "open: the Lord push's spans are handed in by job L's reading (none today)"
+
+def lord_spans(plays, last):
+    """The Lord push as told (plays `lord`, `jobs.lord_plays`; ENGINE_NOTES 25): [(t0, last)], or [] in a game with none. One play of both teams told as a row a
+    team, so one span. It is the final play (R-1184) and nothing is told after it: it runs to the record's last second, past the told end (END_BACK_S before
+    the match is over, or the Lord's death), or the seconds after that would be a fight of their own."""
+    if plays is None: raise RuntimeError("STOPPED (R-460): the fight record needs the told plays, for the Lord push and the collapses")
+    S = {int(p["t0"]) for p in plays if p["play"] == "lord"}
+    if len(S) > 1: raise RuntimeError(f"STOPPED (R-460): one Lord push a game (R-1212), told from {sorted(S)}")
+    return [(t0, last) for t0 in S]
 
 
 def _name(M, a): return f"{M.m.tag[M.m.team(a)]} {M.m.roles[a]}"
@@ -173,12 +181,13 @@ def kinds(M, plays, last, A, W, SP, lord=()):
     return out
 
 
-def record(M, plays, giving=None, lord=()):
-    """What goes on the match's record: {"note", "lord_push", "away", "wipes", "kinds", "fights"}."""
+def record(M, plays, giving=None):
+    """What goes on the match's record: {"note", "lord_push" ([] in a game with none), "away", "wipes", "kinds", "fights"}."""
     import parts2
     last = int(min(M.over, M.T))
     A, W = away(M, last), wipes(M, last)
     SP, SOLO = _splits(M, last)
+    lord = lord_spans(plays, last)
     KS = kinds(M, plays, last, A, W, SP, lord)
     G = parts2.groups(M)
     at = collections.defaultdict(list)                          # second -> [set of agents], R-1110's linked groups
@@ -250,5 +259,5 @@ def record(M, plays, giving=None, lord=()):
                       "base_res": [u for u in res if a <= u <= b]}
         f.pop("_secs"); f.pop("_ids", None)
     fights.sort(key=lambda f: (f["span"][0], f["type"] != "main", f["id"]))
-    return {"note": NOTE, "lord_push": LORD_SEAM if not lord else [list(x) for x in lord], "away": A, "wipes": W,
+    return {"note": NOTE, "lord_push": [list(x) for x in lord], "away": A, "wipes": W,
             "kinds": [{"kind": k["kind"], "t0": k["t0"], "t1": k["t1"]} for k in KS], "fights": fights, "deaths_in_no_fight": sorted(loose)}
