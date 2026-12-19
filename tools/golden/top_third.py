@@ -33,7 +33,7 @@ PARTS = collections.OrderedDict([
     ("reses", ("of its reses begun in a fight, the share that finished", "res_done", "res_begun", 100, "team", None)),
     ("monk output", ("healing landed and damage prevented, a point of energy", "useful", "spent", 1, "monk", None)),
     ("damage output", ("damage on players, a fight minute", "damage", "s", 60, "not monk", None)),
-    ("monk energy", ("his energy as a team mate dies", "energy", "energy_n", 1, "monk", None))])
+    ("monk energy", ("his energy as a team mate dies, of 62 (one pool over his weapon sets)", "energy", "energy_n", 1, "monk", None))])
 NO_BUILD = {"interrupts"}
 
 

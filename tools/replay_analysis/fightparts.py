@@ -6,7 +6,7 @@ The usual of the top third of players is made from these counts over many matche
    "fights": [{id, type, kind, t0, t1, "players": {agent: {s, ...}}, "teams": {team: {...}}}], "left_out": {...}, "energy_read": True or False}
 
 A player's second is a fight's where he is alive and in the fight's linked group (R-1110), as the fight record counts it; a second two split fights claim is the
-first's. An event is the fight's its player is in at that second (a dead man's, up to two seconds before). What is in no fight of the record is in no count.
+first's. An event is the fight's its player is in at that second (a dead man's, up to two seconds before), else the fight of the player it was done to. What is in no fight of the record is in no count.
 
 A player's counts in a fight (a count of none is left out):
   s            seconds in the fight, the denominator of every "a fight minute"
@@ -16,7 +16,7 @@ A player's counts in a fight (a count of none is left out):
   useful, spent   part 8, a backline monk's: healing landed on players and damage prevented, a block at what that attack usually hits for (R-1215), and the listed
                energy of the casts he started (R-678, R-680); Aegis, Protective Spirit and Aura of Stability out of both (R-704 c). What Aura of Faith added to a heal is its caster's
   damage       part 9, everyone's but a backline monk's: on players, degen in it
-  energy, energy_n   part 10, a backline monk's: his energy (`Energy.at`, the middle of its bounds, on his high set) at each death of a team mate in this fight, summed, and how many were read
+  energy, energy_n   part 10, a backline monk's: his energy as one pool over his weapon sets, of 62 (R-1050, `Energy.pool_at`, as the deaths' own record reads it), at each death of a team mate in this fight, summed, and how many were read
 A team's counts in a fight:
   spikes_thrown, spikes_landed   part 1: landed, a spike or a burst (`execution.attempts`); thrown, those and the spikes thrown with a spike's damage aimed (SPIKE_DMG) that landed as neither
   attempts_on, lived   part 2: kill attempts on it that killed, or that it lived through with a prot, heal or interrupt landed for the target; a pressure attempt that a spike or burst on
@@ -110,11 +110,14 @@ def record(M, EX, facts3):
     pl, AT = set(m.PL), _seconds(M, R)
     monk = {a for a in pl if backline_monk(m, a)}
     apart = lambda sid: sid is not None and m.sk(sid) in casting.APART
-    place = lambda a, t: next((AT[(a, u)] for u in range(int(t), int(t) - BACK_S - 1, -1) if (a, u) in AT), None)
+    def place(a, t):                                      # the fight he is in at t; only a dead man is looked for further back
+        t = min(int(t), M.T)
+        return AT.get((a, t)) if M.AL[a][t] else next((AT[(a, u)] for u in range(t, t - BACK_S - 1, -1) if (a, u) in AT), None)
     pc, tc, left = collections.defaultdict(collections.Counter), collections.defaultdict(collections.Counter), collections.Counter()
     for (a, _t), k in AT.items(): pc[(k, a)]["s"] += 1
-    def add(a, t, key, n=1):
+    def add(a, t, key, n=1, on=None):                     # the fight of the player it was done to where his own side stands in none: the hit that kills the last of them
         k = place(a, t)
+        if k is None and on is not None: k = place(on, t)
         if k is None: left[key] += n
         else: pc[(k, a)][key] += n
     def for_team(tm, a, t, **kv):                          # counts of team tm, in the fight player a is in
@@ -127,11 +130,11 @@ def record(M, EX, facts3):
         if w in SHUT or w == "disabled":
             if w == "disabled" and e["skill"] in made or e["side"] is None: continue
             if a not in pl: left["shutdown, by whom not told"] += 1; continue
-            add(a, e["t"], "shut_def" if e["side"] == "defensive" else "shut_off")
+            add(a, e["t"], "shut_def" if e["side"] == "defensive" else "shut_off", on=on)
         elif w == "interrupt landed" and a in pl and on in pl:
-            add(a, e["t"], "interrupts")
-            if e["side"] is not None: add(a, e["t"], "listed")
-            if X.tname(F, e["skill"]).replace(" (PvP)", "") == "Cry of Frustration" and healer(m, on): add(a, e["t"], "shut_off")
+            add(a, e["t"], "interrupts", on=on)
+            if e["side"] is not None: add(a, e["t"], "listed", on=on)
+            if X.tname(F, e["skill"]).replace(" (PvP)", "") == "Cry of Frustration" and healer(m, on): add(a, e["t"], "shut_off", on=on)
     # part 8
     for e in E2:
         if e["what"] == "heal" and e["who"] in pl and e["on"] in pl and e["n"] and not apart(e["skill"]):
@@ -145,10 +148,10 @@ def record(M, EX, facts3):
     # part 9
     for e in E2:
         if e["who"] not in pl or e["who"] in monk or e["on"] not in pl: continue
-        if e["what"] == "damage": add(e["who"], e["t"], "damage", e["n"])
+        if e["what"] == "damage": add(e["who"], e["t"], "damage", e["n"], on=e["on"])
         elif e["what"] == "degen":
             s = max(1, int(round(e["s"])))
-            for u in range(s): add(e["who"], e["t"] + u, "damage", e["n"] / s)
+            for u in range(s): add(e["who"], e["t"] + u, "damage", e["n"] / s, on=e["on"])
     # parts 1 and 2
     end = {e["of"]: e for e in E2 if e["what"] in ("killed", "lived")}
     big = collections.defaultdict(list)
@@ -174,9 +177,9 @@ def record(M, EX, facts3):
             k = place(d, t)
             for a in monk:
                 if a == d or m.team(a) != m.team(d) or k is None or AT.get((a, int(t))) != k: continue
-                r = En.at(a, t)
-                if r is None: left["monk energy not read"] += 1
-                else: pc[(k, a)].update(energy=r["mid"], energy_n=1)
+                r = En.pool_at(a, t)
+                if r is None or r["pool"] is None: left["monk energy not read"] += 1      # no sample, or 0 shown on a low set and nothing to carry (R-1050)
+                else: pc[(k, a)].update(energy=r["pool"], energy_n=1)
     rnd = lambda c: {k: (round(v, 1) if isinstance(v, float) else v) for k, v in c.items() if v}
     fights = []
     for k, f in enumerate(R["fights"]):
