@@ -34441,6 +34441,49 @@
      "has": {
       "play": "push flagger",
       "team": "cope",
+      "at": [
+       94,
+       102
+      ]
+     },
+     "want": {},
+     "why": "HC v cope 0:42 to 1:42 (R-1247): 'probably one push': cope push HC's flagger at 1:34, told alone or inside the one push"
+    },
+    {
+     "has": {
+      "play": "flagger pushed",
+      "team": "HC",
+      "at": [
+       94,
+       102
+      ]
+     },
+     "want": {},
+     "why": "HC v cope 0:42 to 1:42 (R-1247): 'probably one push': and HC's side of it"
+    },
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "cope",
+      "start": [
+       36,
+       50
+      ],
+      "end": [
+       94,
+       108
+      ]
+     },
+     "want": {},
+     "open": true,
+     "why": "HC v cope 0:42 to 1:42 (R-1247): 'probably one push': one push from the Ranger's go to the Stand Mes's; main tells two"
+    }
+   ],
+   "retired_checks": [
+    {
+     "has": {
+      "play": "push flagger",
+      "team": "cope",
       "start": [
        88,
        100
@@ -34449,7 +34492,8 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19 (R-1247): it asked for a push of its own starting at 1:34; asked whether the Ranger's and the Stand Mes's goes at HC's flagger are one push or two, he answered 'probably one push'"
     },
     {
      "has": {
@@ -34463,7 +34507,8 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19 (R-1247): it asked for a push of its own starting at 1:34; asked whether the Ranger's and the Stand Mes's goes at HC's flagger are one push or two, he answered 'probably one push'"
     }
    ]
   },

@@ -20,7 +20,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-19; rulings to R-1246, SO THE NEXT RULING IS R-1247)
+## State (2026-12-19; rulings to R-1247, SO THE NEXT RULING IS R-1248)
 - **Round 12 landed in part** (his yes each time). 18 Dec: the Lord push (ENGINE_NOTES 25, 68), the fight as a record (80), a flag's second leg
   (79), the opening's errands (81), the five held readings (82), the reasons told (73). 19 Dec: the numbers counted in each fight (83); then
   ce0cfe61, leaving a fight by walking away, with the walk home that ends back with the team (84), and Isle of Solitude's halves at the stand (39);
