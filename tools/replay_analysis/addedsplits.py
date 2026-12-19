@@ -19,7 +19,7 @@ Nothing is measured here that a told split is not measured by: its start and eac
              those of them the old main-team label has pushing with the main team then (`pushing`, `_over`: why the told split does not count them), the
              seconds in which both count one of them, and `where`: where the told split's other players stand against this group's"""
 import collections, math
-from common import FIGHT_LINK, JOIN_S, SPLIT_GAP_S, SPLIT_STEP
+from common import FIGHT_LINK, JOIN_S, SPLIT_GAP_S, SPLIT_KINDS, SPLIT_STEP
 import jobs, ways
 
 d = math.dist
@@ -127,7 +127,7 @@ def record(M, rows, P):
     left = {(z["tm"], z["split"]): z for z in jobs.split_left(M, F)}
     out = []
     for r, x, f in zip(rows, X, F):
-        told = [p for p in P if p["play"] == "split" and p["side"] == "attacker" and p["tm"] == r["tm"] and not p.get("two_groups")]
+        told = [p for p in P if p["play"] in SPLIT_KINDS and p["side"] == "attacker" and p["tm"] == r["tm"] and not p.get("two_groups")]
         w = ways.split_ways(M, x, T + X)
         for k in ("in", "back"): w[k] = [dict(z, who=role[z["who"]]) for z in w[k]]
         out.append({"plays": r["new"], "tm": r["tm"], "team": r["team"], "t0": r["t0"], "t1": r["t1"], "who": r["who"], "start": x["start"],
@@ -147,7 +147,7 @@ def told_facts(M, P):
                 theirs and they stand by another: the name is an earlier play's (OG v cope 23:30)"""
     m, role, out, by = M.m, M.m.roles, [], {}
     for p in P:
-        if p["play"] == "split" and p["side"] == "attacker" and not p.get("two_groups") and p.get("split"): by.setdefault((p["split"]["tm"], p["split"]["id"]), []).append(p)
+        if p["play"] in SPLIT_KINDS and p["side"] == "attacker" and not p.get("two_groups") and p.get("split"): by.setdefault((p["split"]["tm"], p["split"]["id"]), []).append(p)
     ids = {(F["tm"], F["t_in"]): F["id"] for F in M._split_fights}
     for x in _told(M, M.attempts()):
         tm, own = x["tm"], M.st.side.get(x["tm"])
