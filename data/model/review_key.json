@@ -33930,6 +33930,43 @@
    "checks": [
     {
      "has": {
+      "play": "push or split, not clear",
+      "side": "attacker",
+      "team": "HC",
+      "start": [
+       14,
+       26
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
+    },
+    {
+     "has": {
+      "play": "push or split, not clear",
+      "side": "defender",
+      "team": "cope",
+      "start": [
+       14,
+       26
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
+    }
+   ],
+   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks changed on 19 December, when the mark 'push or split, not clear' landed (R-1251).",
+   "retired_checks": [
+    {
+     "has": {
       "play": "split",
       "team": "HC",
       "start": [
@@ -33940,7 +33977,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
     },
     {
      "has": {
@@ -33954,7 +33993,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
     },
     {
      "has": {
@@ -33968,10 +34009,11 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
     }
-   ],
-   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
+   ]
   },
   {
    "id": "f1-3d0f-4",
@@ -34051,6 +34093,43 @@
    "checks": [
     {
      "has": {
+      "play": "push or split, not clear",
+      "side": "attacker",
+      "team": "cope",
+      "start": [
+       26,
+       38
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-16, 15 December: cope's Ranger is 'a push on their flagger'"
+    },
+    {
+     "has": {
+      "play": "push or split, not clear",
+      "side": "defender",
+      "team": "HC",
+      "start": [
+       26,
+       38
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-16, 15 December: cope's Ranger is 'a push on their flagger'"
+    }
+   ],
+   "note": "His newer answer (Situations set 9, card 16, 15 Dec): a push on their flagger, no split. It stands over the mark 'correct' for the name. The checks changed on 19 December, when the mark 'push or split, not clear' landed (R-1251).",
+   "retired_checks": [
+    {
+     "has": {
       "play": "split",
       "team": "cope",
       "start": [
@@ -34061,7 +34140,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-16, 15 December: cope's Ranger is 'a push on their flagger'"
     },
     {
      "has": {
@@ -34075,7 +34156,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-16, 15 December: cope's Ranger is 'a push on their flagger'"
     },
     {
      "has": {
@@ -34089,10 +34172,11 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-16, 15 December: cope's Ranger is 'a push on their flagger'"
     }
-   ],
-   "note": "His newer answer (Situations set 9, card 16, 15 Dec): a push on their flagger, no split. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
+   ]
   },
   {
    "id": "f1-3d0f-6",
@@ -34146,6 +34230,44 @@
    "checks": [
     {
      "has": {
+      "play": "push or split, not clear",
+      "side": "attacker",
+      "team": "HC",
+      "start": [
+       40,
+       52
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
+    },
+    {
+     "has": {
+      "play": "push or split, not clear",
+      "side": "defender",
+      "team": "cope",
+      "start": [
+       40,
+       52
+      ]
+     },
+     "want": {
+      "who~": [
+       "Hammer A",
+       "7 Monk"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
+    }
+   ],
+   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks changed on 19 December, when the mark 'push or split, not clear' landed (R-1251).",
+   "retired_checks": [
+    {
+     "has": {
       "play": "split",
       "team": "HC",
       "start": [
@@ -34156,7 +34278,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
     },
     {
      "has": {
@@ -34170,10 +34294,11 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
     }
-   ],
-   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
+   ]
   },
   {
    "id": "f1-3d0f-8",
@@ -34207,6 +34332,55 @@
    "checks": [
     {
      "has": {
+      "play": "push or split, not clear",
+      "team": "HC",
+      "start": [
+       52,
+       64
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "HC",
+      "start": [
+       70,
+       88
+      ]
+     },
+     "want": {
+      "who~": [
+       "Ranger"
+      ]
+     },
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "cope",
+      "start": [
+       70,
+       88
+      ]
+     },
+     "want": {},
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
+    }
+   ],
+   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks changed on 19 December, when the mark 'push or split, not clear' landed (R-1251).",
+   "retired_checks": [
+    {
+     "has": {
       "play": "split",
       "team": "HC",
       "start": [
@@ -34217,7 +34391,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
     },
     {
      "has": {
@@ -34231,10 +34407,11 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-1, 15 December: HC's Ranger is a push that turned into a split at 'about 1:15'"
     }
-   ],
-   "note": "His newer answer (Situations set 9, card 1, 15 Dec): HC's Ranger is a push that turned into a split at about 1:15. It stands over the mark 'correct' for the name. The checks change when the push or split build lands."
+   ]
   },
   {
    "id": "f1-3d0f-9",
@@ -34618,7 +34795,7 @@
     },
     {
      "has": {
-      "play": "split",
+      "play": "push or split, not clear",
       "side": "defender",
       "team": "HC",
       "at": [
@@ -34627,12 +34804,13 @@
       ]
      },
      "want": {
-      "call": "part-run",
+      "scenario~": "Mes/A carries his flag",
       "who~": [
        "Mes/A"
       ]
      },
-     "was": "HC v cope 2:20: the Mes/A's part-run is told on the split he defends (R-535)"
+     "was": "HC v cope 2:20: the Mes/A's part-run is told on the split he defends (R-535)",
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-18, 15 December: cope's three are 'a push on their flagger'; R-535 for the part-run"
     },
     {
      "has": {
@@ -34681,6 +34859,26 @@
      "auto": true,
      "retired": "2026-11-18",
      "why_retired": "he amended the row: HC's Mes/A part-runs (R-535)"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "defender",
+      "team": "HC",
+      "at": [
+       118,
+       185
+      ]
+     },
+     "want": {
+      "call": "part-run",
+      "who~": [
+       "Mes/A"
+      ]
+     },
+     "was": "HC v cope 2:20: the Mes/A's part-run is told on the split he defends (R-535)",
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-18, 15 December: cope's three are 'a push on their flagger'; R-535 for the part-run"
     }
    ],
    "later": {
@@ -34730,6 +34928,128 @@
    "checks": [
     {
      "has": {
+      "play": "push or split, not clear",
+      "team": "cope",
+      "start": [
+       112,
+       124
+      ]
+     },
+     "want": {},
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
+    },
+    {
+     "has": {
+      "play": "push or split, not clear",
+      "team": "HC",
+      "start": [
+       112,
+       124
+      ]
+     },
+     "want": {},
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
+    },
+    {
+     "has": {
+      "play": "push or split, not clear",
+      "team": "cope",
+      "start": [
+       112,
+       124
+      ]
+     },
+     "want": {},
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
+    },
+    {
+     "has": {
+      "play": "push or split, not clear",
+      "team": "cope",
+      "start": [
+       182,
+       194
+      ]
+     },
+     "want": {},
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
+    },
+    {
+     "has": {
+      "play": "push or split, not clear",
+      "side": "defender",
+      "team": "HC",
+      "at": [
+       118,
+       148
+      ]
+     },
+     "want": {
+      "who~": [
+       "Mes/A",
+       "Stand Mes",
+       "8 Monk"
+      ],
+      "who#": 3
+     },
+     "why": "HC v cope 1:58 to 2:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 5, 'fewer: some within casting range are not defending it'): HC's Mes/A, Stand Mes and 8 Monk defend cope's split; his words: 'AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.' His words of 13 Dec: 'HC v cope at 1:58: the AoB derv does NOT defend' His second words of 13 Dec: 'HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?' The mark 'push or split, not clear' (R-1249, R-1251): his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December",
+     "set5": "2026-12-12"
+    },
+    {
+     "none": {
+      "play": "split",
+      "side": "defender",
+      "team": "HC",
+      "at": [
+       118,
+       140
+      ],
+      "want": {
+       "who~": [
+        "AoB Derv"
+       ]
+      }
+     },
+     "why": "HC v cope 1:58 to 2:20 (set 5 card 5, his words as above): HC's AoB Derv is not on the defence before he leaves cope's front door at about 2:22. His words of 13 Dec: 'HC v cope at 1:58: the AoB derv does NOT defend' His second words of 13 Dec: 'HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'",
+     "set5": "2026-12-12"
+    },
+    {
+     "none": {
+      "play": "push or split, not clear",
+      "side": "defender",
+      "team": "HC",
+      "at": [
+       118,
+       140
+      ],
+      "want": {
+       "who~": [
+        "AoB Derv"
+       ]
+      }
+     },
+     "why": "HC v cope 1:58 to 2:20 (set 5 card 5, his words as above): HC's AoB Derv is not on the defence before he leaves cope's front door at about 2:22. His words of 13 Dec: 'HC v cope at 1:58: the AoB derv does NOT defend' His second words of 13 Dec: 'HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?' Asked of the marked play too, since the name changed (R-1251). The mark 'push or split, not clear' (R-1249, R-1251): his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December",
+     "set5": "2026-12-12"
+    }
+   ],
+   "set5": {
+    "card": 5,
+    "row": "p6-5",
+    "said": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
+    "choice_text": "fewer: some within casting range are not defending it (name who in your reason)"
+   },
+   "note": "His set-5 card 5 changes this row's defenders: Mes/A, Stand Mes, 8 Monk, not the AoB Derv (was Mes/A, 8 Monk, AoB Derv). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then. His words of 13 Dec confirm the mark ('HC v cope at 1:58: the AoB derv does NOT defend'); the checks stay and still fail: owed (Fable Analysis 50, read 1). His second words of 13 Dec ask whether it is a timing issue ('HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'); the checks stay and still fail: owed. His newer answer (Situations set 9, card 18, 15 Dec): a push on their flagger, no split. It stands over the mark 'correct' for the name. The checks changed on 19 December, when the mark 'push or split, not clear' landed (R-1251).",
+   "answered": {
+    "on": "2026-12-13",
+    "asked": "Fable Analysis 47 (12 Dec) put to him five set-5 rows on who defends a split as still read wrong; this row was one.",
+    "said": "HC v cope at 1:58: the AoB derv does NOT defend",
+    "said_whole": "hold v RACK: who does it say defends? if it says 6 & 8 that is fine / HC v cope at 1:58: the AoB derv does NOT defend / Dz v Team: it was a collapse so if it says 6, that is fine / Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend. / Men v hold at 4:58: yes, Men's Ranger, Ritualist 2 and Hammer, the Hammer only at the end.",
+    "reading": "Fable Analysis 50, read 1, section 2: his words confirm his set-5 mark; the checks stay and still fail (the engine counts the AoB Derv and leaves out the Stand Mes). Stays on the owed list.",
+    "said_second": "HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?"
+   },
+   "retired_checks": [
+    {
+     "has": {
       "play": "split",
       "team": "cope",
       "start": [
@@ -34740,7 +35060,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
     },
     {
      "has": {
@@ -34754,7 +35076,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
     },
     {
      "has": {
@@ -34768,7 +35092,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
     },
     {
      "has": {
@@ -34782,7 +35108,9 @@
      "want": {
       "clear": null
      },
-     "auto": true
+     "auto": true,
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
     },
     {
      "has": {
@@ -34803,42 +35131,11 @@
       "who#": 3
      },
      "why": "HC v cope 1:58 to 2:28 (set 5 (Situations, 'Who defends a split', marked 2026-12-12; Fable Analysis 42, read 5, section 2), card 5, 'fewer: some within casting range are not defending it'): HC's Mes/A, Stand Mes and 8 Monk defend cope's split; his words: 'AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.' His words of 13 Dec: 'HC v cope at 1:58: the AoB derv does NOT defend' His second words of 13 Dec: 'HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'",
-     "set5": "2026-12-12"
-    },
-    {
-     "none": {
-      "play": "split",
-      "side": "defender",
-      "team": "HC",
-      "at": [
-       118,
-       140
-      ],
-      "want": {
-       "who~": [
-        "AoB Derv"
-       ]
-      }
-     },
-     "why": "HC v cope 1:58 to 2:20 (set 5 card 5, his words as above): HC's AoB Derv is not on the defence before he leaves cope's front door at about 2:22. His words of 13 Dec: 'HC v cope at 1:58: the AoB derv does NOT defend' His second words of 13 Dec: 'HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'",
-     "set5": "2026-12-12"
+     "set5": "2026-12-12",
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his p10-18, 15 December: cope's three are 'a push on their flagger'; who defends is his of 12 and 13 December"
     }
-   ],
-   "set5": {
-    "card": 5,
-    "row": "p6-5",
-    "said": "AoB not defending, does not influence split at all. I don't think he's even within casting range for any amount of time.",
-    "choice_text": "fewer: some within casting range are not defending it (name who in your reason)"
-   },
-   "note": "His set-5 card 5 changes this row's defenders: Mes/A, Stand Mes, 8 Monk, not the AoB Derv (was Mes/A, 8 Monk, AoB Derv). Written 2026-12-12 before step 5 is built; it fails on round 7's and r8-label's plays until then. His words of 13 Dec confirm the mark ('HC v cope at 1:58: the AoB derv does NOT defend'); the checks stay and still fail: owed (Fable Analysis 50, read 1). His second words of 13 Dec ask whether it is a timing issue ('HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?'); the checks stay and still fail: owed. His newer answer (Situations set 9, card 18, 15 Dec): a push on their flagger, no split. It stands over the mark 'correct' for the name. The checks change when the push or split build lands.",
-   "answered": {
-    "on": "2026-12-13",
-    "asked": "Fable Analysis 47 (12 Dec) put to him five set-5 rows on who defends a split as still read wrong; this row was one.",
-    "said": "HC v cope at 1:58: the AoB derv does NOT defend",
-    "said_whole": "hold v RACK: who does it say defends? if it says 6 & 8 that is fine / HC v cope at 1:58: the AoB derv does NOT defend / Dz v Team: it was a collapse so if it says 6, that is fine / Men v RACK at 3:42: yes. Men's Hammer, Mes/A and 8 Monk defend. / Men v hold at 4:58: yes, Men's Ranger, Ritualist 2 and Hammer, the Hammer only at the end.",
-    "reading": "Fable Analysis 50, read 1, section 2: his words confirm his set-5 mark; the checks stay and still fail (the engine counts the AoB Derv and leaves out the Stand Mes). Stays on the owed list.",
-    "said_second": "HC v cope I don't know how it could say AoB derv defending, he's at their front door until 2:28 (he comes back to defend around there and swaps with the stand mes). Is this just a timing issue?"
-   }
+   ]
   },
   {
    "id": "f1-3d0f-14",
@@ -41303,6 +41600,21 @@
    "checks": [
     {
      "has": {
+      "play": "push or split, not clear",
+      "side": "attacker",
+      "team": "push",
+      "start": [
+       672,
+       684
+      ]
+     },
+     "was": "push v True 11:18 (picked row): 'seems like a counter split; but I'm not sure'",
+     "why": "The mark 'push or split, not clear' (R-1249, R-1251): his words: 'seems like a counter split; but I'm not sure'"
+    }
+   ],
+   "retired_checks": [
+    {
+     "has": {
       "play": "split",
       "side": "attacker",
       "team": "push",
@@ -41311,7 +41623,9 @@
        684
       ]
      },
-     "was": "push v True 11:18 (picked row): 'seems like a counter split; but I'm not sure'"
+     "was": "push v True 11:18 (picked row): 'seems like a counter split; but I'm not sure'",
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: his words: 'seems like a counter split; but I'm not sure'"
     }
    ]
   },
@@ -46630,7 +46944,7 @@
    "said": "about 1:15.",
    "choice_text": "a push that turned into a split (say about when)",
    "link": "https://tolkano.com/match/1793739866203515 at 0:20",
-   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-3, f1-3d0f-7, f1-3d0f-8, f1-3d0f-15. Every check is open until the push or split build.",
+   "note": "Marked 15 Dec 2026, before any build. Key rows behind the card: f1-3d0f-3, f1-3d0f-7, f1-3d0f-8, f1-3d0f-15. Every check is open until the push or split build. Its checks hold since the mark 'push or split, not clear' landed (19 December, R-1251): firm from then.",
    "checks": [
     {
      "none": {
@@ -46647,7 +46961,6 @@
        ]
       }
      },
-     "open": true,
      "why": "'about 1:15.' (Situations set 9; owed until the push or split build)"
     },
     {
@@ -46665,7 +46978,6 @@
        "Ranger"
       ]
      },
-     "open": true,
      "why": "'about 1:15.' (Situations set 9; owed until the push or split build)"
     }
    ]
@@ -47376,7 +47688,7 @@
    "said": "",
    "choice_text": "What is this: RACK's Hammer, Ranger, Prot and 7 Monk? a push on their flagger that turned into going for NPCs: 3:23 | Where is RACK's main team here? with this group",
    "link": "https://tolkano.com/match/1793779842649488 at 2:16",
-   "note": "Marked 15 Dec 2026, before the build. Open until the push on the flagger build.",
+   "note": "Marked 15 Dec 2026, before the build. Open until the push on the flagger build. Its checks hold since the mark 'push or split, not clear' landed (19 December, R-1251): firm from then.",
    "checks": [
     {
      "has": {
@@ -47388,7 +47700,6 @@
       ]
      },
      "want": {},
-     "open": true,
      "why": "'a push on their flagger' (Situations set 10; owed until the push on the flagger build)"
     },
     {
@@ -47402,7 +47713,6 @@
       ],
       "want": {}
      },
-     "open": true,
      "why": "no split before it turns at 3:23 (Situations set 10; owed until the push on the flagger build)"
     },
     {
@@ -47420,7 +47730,6 @@
        "Ranger"
       ]
      },
-     "open": true,
      "why": "'turned into going for NPCs', 3:23 (Situations set 10; owed until the push on the flagger build)"
     }
    ]
@@ -47588,7 +47897,7 @@
    "said": "",
    "choice_text": "What is this: the guild push's Ritualist and Prot? a push on their flagger | Where is the guild push's main team here? there is no main team here",
    "link": "https://tolkano.com/match/1791877090887527 at 14:24",
-   "note": "Marked 15 Dec 2026, before the build. Open until the push on the flagger build.",
+   "note": "Marked 15 Dec 2026, before the build. Open until the push on the flagger build. Its checks hold since the mark 'push or split, not clear' landed (19 December, R-1251): firm from then.",
    "checks": [
     {
      "has": {
@@ -47600,7 +47909,6 @@
       ]
      },
      "want": {},
-     "open": true,
      "why": "'a push on their flagger' (Situations set 10; owed until the push on the flagger build)"
     },
     {
@@ -47614,7 +47922,6 @@
       ],
       "want": {}
      },
-     "open": true,
      "why": "'a push on their flagger' (Situations set 10; owed until the push on the flagger build)"
     }
    ]
@@ -47994,7 +48301,7 @@
    "said": "I hate trouble watching this one but it sounds like just a regular mainteam fight with no pushing or splitting.",
    "choice_text": "What is this: NwAy's Dervish? (no choice) | Where is NwAy's main team here? (no choice)",
    "link": "https://tolkano.com/match/1788820552239359 at 13:17",
-   "note": "Marked 15 Dec 2026, before the build. Open until the push on the flagger build. 'I hate trouble watching this one': a weak row.",
+   "note": "Marked 15 Dec 2026, before the build. Open until the push on the flagger build. 'I hate trouble watching this one': a weak row. Its checks hold since the mark 'push or split, not clear' landed (19 December, R-1251): firm from then.",
    "checks": [
     {
      "none": {
@@ -48011,7 +48318,6 @@
        ]
       }
      },
-     "open": true,
      "why": "'just a regular mainteam fight with no pushing or splitting' (Situations set 10; owed until the push on the flagger build)"
     }
    ]
@@ -48901,7 +49207,7 @@
     },
     {
      "has": {
-      "play": "split",
+      "play": "push or split, not clear",
       "side": "attacker",
       "team": "One",
       "at": [
@@ -48914,7 +49220,7 @@
        "Dervish"
       ]
      },
-     "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': and as he crosses again"
+     "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': and as he crosses again The mark 'push or split, not clear' (R-1249, R-1251): he accepts this half of the run told 'not clear' (R-1249); his 'On a split' (R-1245) stands as the truth"
     },
     {
      "none": {
@@ -48953,6 +49259,27 @@
      },
      "open": true,
      "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': one split the whole way; main tells two, 0:06 to 0:30 and 0:44 to 0:58"
+    }
+   ],
+   "retired_checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "One",
+      "at": [
+       46,
+       56
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ]
+     },
+     "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': and as he crosses again",
+     "retired": "2026-12-19",
+     "why_retired": "the play is told 'push or split, not clear' since R-1251: he accepts this half of the run told 'not clear' (R-1249); his 'On a split' (R-1245) stands as the truth"
     }
    ]
   }
