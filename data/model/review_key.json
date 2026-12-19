@@ -48814,6 +48814,102 @@
      "why": "xxx v NwAy 20:41 (R-1239): 'xxx v NwAy that's fine as a lord push': a Lord push; the play for 28:00 from 20:53, xxx 3 out, NwAy 7, xxx's Lord killed in it"
     }
    ]
+  },
+  {
+   "id": "g2-78c5-split-1",
+   "set": "g2",
+   "scheme": 2,
+   "row": 0,
+   "rid": "78c5bf08-c63a-50cd-a41e-ef7311995938",
+   "match": "cope v One, Isle of Solitude",
+   "window": [
+    16,
+    56
+   ],
+   "type": "split",
+   "call": "",
+   "shown": "(put to him in words, 19 December: whether One's Dervish, past the stand, back, and past it again, is on a split or in the main fight)",
+   "band": "not marked before",
+   "grade": "classic",
+   "mark": "in his words",
+   "at": "0:16",
+   "said": "On a split",
+   "ruling": "R-1245",
+   "link": "https://tolkano.com/match/1792261424883760, 0:16 to 0:56 on our clock",
+   "checks": [
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "One",
+      "at": [
+       16,
+       28
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ]
+     },
+     "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': One's Dervish is told on a split as he first crosses"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "One",
+      "at": [
+       46,
+       56
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ]
+     },
+     "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': and as he crosses again"
+    },
+    {
+     "none": {
+      "play": "push flagger",
+      "team": "One",
+      "at": [
+       16,
+       56
+      ],
+      "want": {
+       "who~": [
+        "Dervish"
+       ]
+      }
+     },
+     "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': not a push on the flagger. The narrow push form of 19 December (r12-push-narrow) told one here, from his passing within 1,000 of the flagger for a few seconds without a hit"
+    },
+    {
+     "has": {
+      "play": "split",
+      "side": "attacker",
+      "team": "One",
+      "start": [
+       0,
+       17
+      ],
+      "end": [
+       55,
+       80
+      ]
+     },
+     "want": {
+      "who~": [
+       "Dervish"
+      ]
+     },
+     "open": true,
+     "why": "cope v One 0:16 to 0:56 (R-1245): 'On a split': one split the whole way; main tells two, 0:06 to 0:30 and 0:44 to 0:58"
+    }
+   ]
   }
  ],
  "about_tiers": "R-490: a row with \"tier\": \"borderline\" is reported by `review.py score` and never blocks a change; every other row with a check is clear and must pass. A row he marks No clear decision is borderline when it is filed. \"tier_proposed\" is Claude's proposal, not yet his."
