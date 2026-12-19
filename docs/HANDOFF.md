@@ -20,7 +20,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-19; rulings to R-1241, SO THE NEXT RULING IS R-1242)
+## State (2026-12-19; rulings to R-1244, SO THE NEXT RULING IS R-1245)
 - **Round 12 landed in part on 18 Dec** (his yes; main dd6c01c0, the merge of `r12-lord-push-6`): the Lord push (ENGINE_NOTES 25, 68: more
   than one out, R-1239; Team v hook from hook's send, R-1187), the fight as a record (80), a flag's second leg (79), the opening's errands
   (81), the five held readings (82). Then 13f127b0 (his yes): "from kills" told where the reason changes and "on their way" read from walking
