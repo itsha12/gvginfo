@@ -4609,6 +4609,12 @@ class Moments:
                 e["ns"] += [None] * ((x["start"] - e["last"]) // S - 1) + x["ns"]; e["last"] = x["last"]; e["all"] |= x["all"]
             # a count is told from the second it begins (R-488 leaves a short count out; it moves no start): the situation starts where the difference does, and
             # where its first count is not told, the numbers, the players counted, the place and the reason are those of the first that is, with its own second
+            # job B4 (batch read 39 s3; R-488 "the team that is up for 3 s doesn't have time to do anything with it"): where readings just before the
+            # stretch are a split's, left out of `F` but in the fight (`arrive`), and the players standing there by their stay make the stretch's first count,
+            # that count has stood those readings too: they count towards its JOIN_S, and not to its start (Men v Apes 2:06: the five on the three since 2:02)
+            if arrive is not None:
+                e["stood"] = 0; q = idx[e["start"]] - 1
+                while q >= 0 and F[times[q]] is None and A[times[q]] is not None and tuple(sum(1 for a in A[times[q]]["ids"][tm] if counted0[a][q]) for tm in self.st.teams) == tuple(e["ns"][0]): e["stood"] += 1; q -= 1
             e["counts"] = self._counts_told(e)
             # a death is told once: where the difference goes on at once as a stretch from kills, and no new death opens it, the death that closes this one is the one that
             # makes it, and is told there (R-557; ohno v NwAy 12:00: 5 v 8 for the last 2 s, and 7 v 8 from kills from 12:12)
@@ -5060,7 +5066,7 @@ class Moments:
             k = max(range(opens), key=lambda i: len(runs[i]["at"]))
             runs[:opens] = [dict(runs[k], at=[u for r in runs[k:opens] for u in r["at"]], wipe=True)]
         while len(runs) > 1:
-            short = [i for i, r in enumerate(runs) if len(r["at"]) < lasting and not r["death"] and not r.get("wipe")]
+            short = [i for i, r in enumerate(runs) if len(r["at"]) + (e.get("stood", 0) if r["from"] == e["start"] else 0) < lasting and not r["death"] and not r.get("wipe")]      # `stood`: the readings a split's had of the first count (job B4)
             if not short: break
             i = min(short, key=lambda i: len(runs[i]["at"]))
             if i: runs[i - 1]["at"] += runs[i]["at"]
