@@ -182,6 +182,7 @@ class Moments:
         self._fi, self._mv, self._sf, self._gr, self._und = None, None, None, None, None
         self._lost = {}
         self._fpush, self._lead, self._leadl, self._lead_on, self._so, self._hitc, self._mc, self._tim = None, None, None, None, None, None, None, None
+        self._fpush_all, self._fp_busy = None, False          # the push record with the pushes that take a split's place, and whether it is being read (`flag_pushes`)
         self._lead_parts = None
         self._wo = None
         self._fc, self._tl_, self._npcd, self._bst, self._lord = {}, None, None, None, None      # fights by second; the map's numbers every 2 s; NPC deaths; boosts landed
@@ -1723,11 +1724,13 @@ class Moments:
           acts     {enemy player: [act, from, to]}: what each enemy does about it, by the defenders' record's own reading (`jobs.split_acts`)
           enemy    [enemy group, from, to, players]: the enemy's groups with a player in casting range of it or trading with it, breaks under JOIN_S closed
           flag     {player: [kind, from, to]}: a flag job of one of its own, by the same reading
-          told     [split play's id, "attacker" or "defender", from, to, players]: the told split plays that count players of it, every change dated."""
+          told     [split play's id, "attacker" or "defender", from, to, players]: the told split plays that count players of it, every change dated. A push on
+                   a flagger told in a split's place (`jobs.pushers_off`) is there too, its id and side "push"."""
         import jobs
         m, st, S, over = self.m, self.st, SPLIT_STEP, int(self.over)
         role, TG, rows = m.roles, self._team_groups(), []
         H = self._healers()
+        off = jobs.pushers_off(self)
         if len(defended) != len(self._split_fights): raise ValueError("two_groups: the defenders' record and the told split fights are not of one run (R-460)")
         def close(us):                                        # seconds -> [[from, to]], breaks shorter than JOIN_S closed
             out = []
@@ -1834,6 +1837,8 @@ class Moments:
                         else:
                             on = {u: {d_["who"] for d_ in e["defenders"]} for e in R["entries"] for u in F["times"] if e["from"] <= u <= e["to"]}; side = "defender"
                         told += [[F["id"], side, a, b, list(v)] for a, b, v in changes([u for u in times if u in on], lambda u: tuple(sorted(on[u] & {role[a] for a in at(u)})), S)]
+                    # ... and those told as the push on their flagger in a split's place (R-1246, `jobs.pushers_off`): told already, so no split of the team's part either
+                    told += [["push", "push", a, b, list(v)] for a, b, v in changes(times, lambda u: tuple(sorted(role[x] for x in at(u) if (x, u) in off)), S)]
                     row["groups"].append({"gid": k, "t0": g0, "t1": g1, "who": [[a, sorted(role[x] for x in xs)] for a, (xs,) in who], "ground": ground, "arrived": arrived, "acts": act,
                                           "enemy": enemy, "flag": flag, "told": sorted(told, key=lambda x: (x[2], x[1]))})
                 rows.append(row)
@@ -3043,6 +3048,20 @@ class Moments:
         return None
 
     def flag_pushes(self):
+        """The pushes on a flagger: those of the record (`_pushes_read`) and, with them, those that take the place of a split told by the front door
+        (R-1246; `jobs.front_pushes`), which nobody had told. The flag runs, the part-runs and who is a candidate for a split are read first, from the
+        record alone, as before; everyone who asks after that is given both."""
+        import common
+        if self._fpush_all is not None: return self._fpush_all
+        read = self._pushes_read()
+        if not common.PUSH_NOT_SPLIT or self.hall is None or self._fp_busy: return read
+        import jobs
+        self._fp_busy = True
+        try: self._fpush_all = sorted(read + jobs.front_pushes(self), key=lambda x: x["t"])
+        finally: self._fp_busy = False
+        return self._fpush_all
+
+    def _pushes_read(self):
         """Pushing the flagger, its own record apart from a split and a push (R-371). One record each stretch in which
         players of one team are on the other team's flagger while he is on his run: carrying the flag, going back for
         it or at his flag spawn about to pick it up, and not himself on a split or a push.
@@ -3909,6 +3928,13 @@ class Moments:
 
     # ---- 2.4 to 2.7, rebuilt on the records (R-351, R-362: the record is the work; Denning's golden game 1 note: when people go to run, not only when they pick up)
     def run_starts(self):
+        """The flag runs' set-offs (`_run_starts_read`), read from the push record alone (`flag_pushes`)."""
+        if getattr(self, "_rs", None) is not None: return self._rs
+        was, self._fp_busy = self._fp_busy, True
+        try: return self._run_starts_read()
+        finally: self._fp_busy = was
+
+    def _run_starts_read(self):
         """When each fresh flag's runner set off for his spawn, and since when he waited there. One record a fresh
         pickup at the spawn: the runner, his team, the pickup, when he set off (walked more than 1,500 to get there; None
         if he was already near it) and since when he waited there (10 s or more; else None). The story's "leaves ... to
@@ -4682,7 +4708,8 @@ class Moments:
         to one fight (R-519). Read once, with `fight_side` silent, so that the numbers of the main fight and the splits are asked the same question about the
         same players."""
         if getattr(self, "_cands", None) is None:
-            self._cands = {}
+            self._cands, was = {}, self._fp_busy
+            self._fp_busy = True                             # read from the push record alone (`flag_pushes`)
             if self.hall is not None:
                 import jobs
                 self._side_off = True
@@ -4709,6 +4736,7 @@ class Moments:
                     more = take()
                     self._nums = None
                     if not more: break
+            self._fp_busy = was
             self._cands_done = True                          # the numbers by the fight are read only from here (`_numbers`, `common.NUMBERS_BY_FIGHT`)
         return self._cands
 
