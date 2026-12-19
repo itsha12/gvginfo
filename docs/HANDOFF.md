@@ -11,6 +11,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Round 12's list** (batch read 36, Part 2 and 3, put to him 18 Dec): his yes that it is the rest of round 12, the last round of structure.
 - **Two obelisk caps to time** (Isle of Meditation; ENGINE_NOTES 81): One v Men, Men's AoB Derv 0:38.3 and One's Air Ele 2 3:17.2
   (https://tolkano.com/match/1792266210953164). The other two are right as told (R-1250), so no lag is set; these two only confirm it.
+- **Collapse or join** (job T1, put to him 19 Dec): the new form failed, 7 of his 13 collapses, as main. The simpler rule (he left a fight, the defence
+  one more than the split) gets 12 and none of his 7 joins, but was shaped on them. He marks about 20 fresh plays, scored once (recommended), or main stays.
 - (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
@@ -23,7 +25,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   leg (79), the opening's errands (81), five held readings (82), the reasons told (73). 19 Dec: the numbers in each fight (83); leaving a fight by
   walking away (84); Isle of Solitude's halves (39); a39f9736: a split back with its team counts in the fight's numbers (85);
   107696fa: "push or split, not clear" (86, R-1251; check 50520340643). Main tells 7,326 plays. Build the prepared data again (`cache.py warm`).
-- **In progress:** job T1, the table before collapse or join's one more try (`r12-collapse-table`; PLAN 8 item 13).
+- **In progress:** nothing; collapse or join waits for his answer (`r12-collapse-table` never lands).
 - **Ruled, not built:** where a split begins on Isle of Solitude (R-1243 "past the main fight", R-1244, R-1245); two forms tried, neither landed.
 - **Earlier round 12 pieces on main:** ENGINE_NOTES 39, 65 to 80 (PLAN 5 lists them); guards on 160 right-marked rows.
 - **Two Classic rows are owed:** p8-11 and f1-c19f-22 (known misses, PLAN 9). A branch merges main before its next Development check, or rows
