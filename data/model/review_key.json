@@ -8964,12 +8964,32 @@
      },
      "want": {
       "scenario~": [
-       "hook down on numbers in the main fight (5 v 8, hold's front door), from players split elsewhere"
+       "hook down on numbers in the main fight (5 v 8, hold's front door), from players on their way to it",
+       "then from 12:22 from players split elsewhere"
       ]
      }
     }
    ],
-   "note": "2026-12-16 (built, ENGINE_NOTES 73): starts at 12:10 (5 v 8): until then only the runner was away (R-1230). Hook's call is now read at 12:10: retreat down the ladder, where it was push in."
+   "note": "2026-12-16 (built, ENGINE_NOTES 73): starts at 12:10 (5 v 8): until then only the runner was away (R-1230). Hook's call is now read at 12:10: retreat down the ladder, where it was push in.",
+   "retired_checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "hook",
+      "at": [
+       730,
+       778
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "hook down on numbers in the main fight (5 v 8, hold's front door), from players split elsewhere"
+      ]
+     },
+     "retired": "2026-12-18",
+     "why_retired": "round 12, \"from kills\" by runs (job K3): the reason is told where it changes; hook's Warrior and Necromancer walk in, nobody dead, 12:10 to 12:20, the Warrior split from 12:22 (Claude's decision, told to him 18 December, his to overrule)"
+    }
+   ]
   },
   {
    "id": "w2-4629-29",
@@ -16347,8 +16367,9 @@
      },
      "want": {
       "scenario~": [
-       "Men down on numbers in the main fight (6 v 7, the greater stand area, from 5:40), from kills",
+       "Men down on numbers in the main fight (6 v 7, the greater stand area, from 5:40",
        "6 v 8 from 5:58",
+       "), from kills",
        "Men: retreat down the ladder (fall to footmen)"
       ]
      }
@@ -16368,6 +16389,27 @@
        "Crew: stay (stay at the stand)"
       ]
      }
+    }
+   ],
+   "retired_checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "at": [
+       338,
+       368
+      ]
+     },
+     "want": {
+      "scenario~": [
+       "Men down on numbers in the main fight (6 v 7, the greater stand area, from 5:40), from kills",
+       "6 v 8 from 5:58",
+       "Men: retreat down the ladder (fall to footmen)"
+      ]
+     },
+     "retired": "2026-12-18",
+     "why_retired": "round 12, \"from kills\" by runs (job K3): both counts now share one bracket; his word \"kills\" kept"
     }
    ]
   },
