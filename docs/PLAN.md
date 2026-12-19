@@ -171,8 +171,10 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
   (Crew, at its own front door, "stay on the enemy's side"; https://tolkano.com/match/1792704780630869). To be read again when where a split begins is built (R-1243 to R-1245).
 - **Since leaving a fight is read from walking away** (ENGINE_NOTES 84): BcS v hook 6:30 (Tolkano 6:19, https://tolkano.com/match/1791495963268476), 2 v 3 from 6:30 to 6:48, is told no more: too few casts and attacks
   to count as fought. Apes v cope 4:52 (Tolkano 4:40, https://tolkano.com/match/1792700243996287): cope's 7 Monk is named a fourth defender as he leaves.
-- **To count before anything is built:** numbers rows that run on after the two sides have drawn apart. hold v Dz 18:56 (Tolkano 18:44, https://tolkano.com/match/1791663966877101): right to 19:42, then nobody hits
-  or casts to 20:20. hdm v 옷옷옷옷 24:50 (Tolkano 24:39, https://tolkano.com/match/1790539516660729): nobody in reach for its first 12 s. Main told both before, 6 s and 4 s shorter.
+- **Numbers rows that run on after the two sides have drawn apart** (counted 19 December, job C7, check 50519187621; waits for his word, HANDOFF): 7 of 764 told differences, 12 to 24 s each; no verdict changes if they
+  are cut. NwAy v SKT 6:54 (https://tolkano.com/match/1789675588805767), Apes v BcS 8:28 (https://tolkano.com/match/1791318307634595), Book v Crew 14:38 (https://tolkano.com/match/1791497697865084), BcS v hook 3:34
+  (https://tolkano.com/match/1791495963268476), ohno v One 3:28 (https://tolkano.com/match/1789837325566566), hdm v 옷옷옷옷 24:50 (https://tolkano.com/match/1790539516660729), hold v RACK 22:18
+  (https://tolkano.com/match/1793560979593057). hold v Dz 18:56, listed here before, is right: after 19:42 hold are on Dz's footmen. A cut on "nobody hits or casts" would take such NPC time out of rows that are right.
 - **Splits that read too long** (ENGINE_NOTES 83, 85): 131 of 632 told splits go on after their players are back in their team's fight, 8 s in the middle. The numbers are put right (R-1249); the split is still told as long.
   23 of the 119 splits told as ending on a collapse end on one that is none, the players being back with their team for half of it or more (job C5's count; that count could take a split's own player for the team, so 23 may be too
   high). Ending the split by R-1094 loses four Classic rows. QenK v Fun 9:40 is off this list: about 8 s, too short to tell (R-1240).
