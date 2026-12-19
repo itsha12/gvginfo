@@ -33,7 +33,7 @@ Usage:  python3 jobs.py <report id>                     the plays of one match
 In code: plays(M, recs) -> list of plays; allocation(recs, plays) adds each moment's plays to it."""
 import collections, json, os, statistics, sys
 from common import (CONSEQ_S, MEET_R, OPEN_FROM_S, OPEN_BY_S, OPEN_S, STAND_R, MERGE_S, FIGHT_ACT, FIGHT_CLOSE, FIGHT_HOLD_S, HOLD_S, HANDOFF_GAP_S, REPO, READ_TO, SPLIT_STEP, SPLIT_GAP_S, FIGHT_LINK, JOIN_S, JOIN_LOOK_S, NPC_NEAR, can_kill, SOH_REMOVED, RUN_SPEED, GROUND_JUMP, RES_EVERY, BOOST_EVERY, BOOST_WARN_S, BOOST_LATE_S, LEAD_HALF, LEAD_ONE, CARRY_SPEED, PIT_R,
-                    FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, CAST_R, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE, SPAWN_R, PUSHFLAG_AHEAD_S)
+                    FLAG_GAIN, PART_RUN_GAIN, LATE_FLAG, ANSWER_CAP_S, COLLAPSE_VISIT_S, PINNED_S, CAST_R, LORD_PUSH_FROM, LORD_BASE_R, END_LOOK_FROM, AFTER_WIPE_MIN_S, NUMBERS_TAIL_S, FLAG_JOB_MAX_S, FLAG_LEFT_S, MAIN_BIG, TURN_S, TURN_CLOSE, SPAWN_R, PUSHFLAG_AHEAD_S, PUSHFLAG_R, PUSHFLAG_S, PUSHFLAG_GAP_S)
 from state import d
 from integrity import hall_npc
 from common import line as _line, RETURN_R, backline_monk, carriers_out_over
@@ -754,13 +754,151 @@ def _split_on_carrier(M, p, splits):
     return any(x["tm"] == tm and x["t_in"] <= p["t"] <= x["t1"] + 4 and set(p["roles"]) <= {q["role"] for q in x["members"]} for x in splits) and not any(_push_not_split(M, x, p) for x in splits)
 
 
+def front_pushers(M):
+    """The stays of players who come for their flagger by the front and for nothing else (R-1246, switch `common.PUSH_NOT_SPLIT`; what was not to be read again,
+    a push that turns into a split, stays as the split's reading tells it). One dict a stay: the player, his team, its first and last second, and "on" {second:
+    the flaggers he is on, (player, pickup)}.
+      A stay is his time on the enemy's ground, off it for no longer than SPLIT_GAP_S, alive throughout; it is by the front when the first door, or footmen,
+      he stands at is the front one.
+      It is the push, the whole of it, when at no second he is in the pit, hits a pit NPC from anywhere or stands at the back door (R-1217, R-1221, R-1227;
+      footmen and outer archers are part of a push), and at some second he is on a flagger himself: hits him, or stands inside the aggro bubble of him (R-573).
+      A flagger is one at that second (`Moments.flagger_seconds`: carrying, going back for it, at the spawn), never the last carrier. A part-run (R-535: a player
+      at home for the split who takes his flag with him) is a flagger only for a group that was on him before he had that flag (HC v cope 1:40, R-1219).
+    No figure of its own."""
+    if getattr(M, "_front_push", None) is not None: return M._front_push
+    st, m, T, out = M.st, M.m, M.T, []
+    M._front_there = set()                                # (player, second): in a stay on the enemy's ground, by either way (`pushers_off`)
+    up = lambda a, u: 0 <= u <= T and bool(M.AL[a][u]) and bool(M.P[a][u])
+    FS, lives, hz = M.flagger_seconds(), M.flag_lives(), collections.defaultdict(set)
+    for e in m.o["ev"]:
+        if e[1] in ("dm", "af", "sa") and e[2] in M.P: hz[(e[2], int(e[0] / 10))].add(e[3])
+    life, part = {(c[0], c[1]): k for k, L in enumerate(lives) for c in L["carries"]}, {}
+    for k, L in enumerate(lives):                         # the flags whose first carry is a part-run, on half of its seconds or more: when he had it
+        if L["carries"]:
+            a, p = L["carries"][0][:2]; e = M.carry_to(L["carries"][0], [L])
+            if 2 * sum(bool(M.part_run_at(a, u)) for u in range(max(int(p), 0), min(int(e), T) + 1)) >= max(int(e) - int(p), 1): part[k] = p
+    for tm in st.teams:
+        foe, V = 3 - tm, []
+        if foe not in st.side: continue
+        is_pit = lambda y: isinstance(y, int) and y in st.geo.npcs and st.geo.npcs[y].get("team") == foe and bool(st.geo.npcs[y].get("pit"))
+        for a in st.players[tm]:
+            L = []
+            for u in range(T + 1):
+                if not up(a, u) or not M._deep(a, u): continue
+                if L and u - L[-1][1] <= SPLIT_GAP_S and all(up(a, x) for x in range(L[-1][1], u)): L[-1][1] = u
+                else: L.append([u, u])
+            for v0, v1 in L:
+                way = next((k.split()[0] for k in (M._deep(a, u) for u in range(v0, v1 + 1)) if k and k.startswith(("front", "back"))), None) or M.lane(a, v0)
+                M._front_there |= {(a, u) for u in range(v0, v1 + 1)}
+                if way != "front": continue
+                goes, near, him = False, collections.defaultdict(set), collections.defaultdict(set)
+                for u in range(v0, v1 + 1):
+                    at, H = M._deep(a, u) or "", hz.get((a, u), ())
+                    if at == "pit" or at.startswith("back") or any(is_pit(y) for y in H): goes = True
+                    for b, (_, p) in FS.get(foe, {}).get(u, {}).items():
+                        if not up(b, u): continue
+                        r = d(M.P[a][u], M.P[b][u])
+                        if r <= PUSHFLAG_R or b in H: near[u].add((b, p))
+                        if r <= FIGHT_CLOSE or b in H: him[u].add((b, p))
+                V.append({"a": a, "tm": tm, "t0": v0, "t1": v1, "goes": goes, "on": near, "him": him})
+        for v in V:
+            if v["goes"]: continue
+            met = collections.defaultdict(list)               # the part-runs: when those who are there with him were first near that flagger
+            for x in V:
+                if x["t0"] <= v["t1"] and x["t1"] >= v["t0"]:
+                    for u, s_ in x["on"].items():
+                        for q in s_: met[life.get(q)].append(u)
+            ok = lambda q: life.get(q) not in part or min(met[life.get(q)]) < part[life.get(q)]
+            keep = lambda D: {u: k_ for u, k_ in ((u, {q for q in s_ if ok(q)}) for u, s_ in D.items()) if k_}
+            on, him = keep(v["on"]), keep(v["him"])
+            if him: out.append({"a": v["a"], "tm": tm, "t0": v["t0"], "t1": v["t1"], "on": on, "him": him})
+    M._front_push = out
+    return out
+
+
+def pushers_off(M):
+    """Who is taken off a split told by the front door because the group there is the push on their flagger (R-1246: "a group at the front door that gets on
+    their flagger, and at no time in its stay goes for the pit"): {(player, second)}. The splits are read once without it, to have their doors and their players.
+    A second goes when everyone that stretch of the split counts who is in a stay on the enemy's ground then is in one of `front_pushers`, and then for the whole group, its back line
+    a step off that ground with it (R-573). Where one of them is there for the split, nobody is taken off it: that is the push beside a split, which stays as
+    the split's reading tells it (Men v RACK 3:42, Classic: RACK's Hammer on the flagger, its Ranger on the split). A split by another door is never touched
+    (NwAy v Men 11:48, Classic). Kept on the match."""
+    if getattr(M, "_pushers_off", None) is None:
+        import common
+        M._pushers_off = set()
+        if common.PUSH_NOT_SPLIT and M.hall is not None:
+            runs, was = M.run_starts(), M._fp_busy
+            M._fp_busy = True                                  # read from the push record alone (`Moments.flag_pushes`)
+            try: split_plays(M, _K(M), runs)                  # nobody is taken off yet: the split's own telling
+            finally: M._fp_busy = was
+            stay, there, took, left = {(v["a"], u) for v in front_pushers(M) for u in range(v["t0"], v["t1"] + 1)}, M._front_there, set(), set()
+            for id_, p0, p1 in M._front_told:
+                on = {a: {u for u in us if p0 <= u <= p1} for a, us in M._split_on[id_].items()}      # everyone this stretch of the split counts, and when
+                for u in range(int(p0), int(p1) + 1, SPLIT_STEP):
+                    here = [a for a, us in on.items() if us and (a, u) in there]
+                    (took if here and all((a, u) in stay for a in here) else left).update((a, u) for a, us in on.items() if u in us)
+            M._pushers_off = took - left
+    return M._pushers_off
+
+
+def front_pushes(M):
+    """The pushes on a flagger that take the place of a split told by the front door (`pushers_off`) and that the push record does not tell, in its form
+    (`Moments._pushes_read`); they are part of `Moments.flag_pushes`, where whoever reads a play's pushes finds them. The whole stay is the push: one for each
+    flag of theirs on whose carrier a player of the stay gets (hits him, or stands inside the aggro bubble of him), over the seconds of the stay in which he is
+    their flagger for that flag, where that is PUSHFLAG_S or longer (a break of PUSHFLAG_GAP_S or less is the same push)."""
+    off, S_, out, m, st = pushers_off(M), SPLIT_STEP, [], M.m, M.st
+    if not off: return out
+    lives, FS, by = M.flag_lives(), M.flagger_seconds(), collections.defaultdict(lambda: (collections.defaultdict(set), set()))
+    for v in front_pushers(M):
+        if not any((v["a"], u) in off for u in range(v["t0"], v["t1"] + 1)): continue
+        for u, s_ in v["him"].items():
+            for q in s_: by[(v["tm"],) + q][1].add(u)
+        for q in {q for s_ in v["him"].values() for q in s_}:
+            for u in range(v["t0"], v["t1"] + 1):
+                if FS[3 - v["tm"]].get(u, {}).get(q[0], (None, None))[1] == q[1] and M.AL[q[0]][u] and M.P[q[0]][u]: by[(v["tm"],) + q][0][u].add(v["a"])
+    for (tm, b, p), (us, him) in by.items():
+        foe, runs_ = 3 - tm, []
+        for u in sorted(us):
+            if runs_ and u - runs_[-1][1] <= PUSHFLAG_GAP_S: runs_[-1][1] = u
+            else: runs_.append([u, u])
+        L = next(L for L in lives if any(c[0] == b and c[1] == p for c in L["carries"]))
+        c_ = next(c for c in L["carries"] if c[0] == b and c[1] == p); e = M.carry_to(c_, [L])
+        for t0, t1 in runs_:
+            if t1 - t0 < PUSHFLAG_S or not any(t0 <= u <= t1 for u in him): continue
+            if any(q["tm"] == tm and q["flagger"] == b and q["t"] <= t1 and q["t1"] >= t0 for q in M._pushes_read()): continue      # the push record tells it
+            secs, steps = collections.Counter(a for u in range(t0, t1 + 1) for a in us.get(u, ())), range(t0, t1 + 1, S_)
+            ids = [a for a, n in secs.most_common() if n >= PUSHFLAG_S] or [secs.most_common(1)[0][0]]
+            in_main = collections.Counter(a for u in steps for a in M.main_team(tm, u - u % S_) if M.AL[a][u])
+            main = [a for a in st.players[tm] if in_main[a] * 2 >= len(steps)]      # their main team as it stood through the push, as the push record reads it
+            near = lambda x, u: bool(M.AL[x][u] and M.P[x][u] and M.AL[b][u] and M.P[b][u])
+            helped = [x for x in st.players[foe] if x != b and any(near(x, u) and d(M.P[x][u], M.P[b][u]) < FIGHT_CLOSE for u in steps) and not (near(x, t0) and d(M.P[x][t0], M.P[b][t0]) < FIGHT_LINK)]
+            died = any(t0 <= td <= t1 + 4 for td in st.death_times.get(b, []))
+            handed = any(c2[0] != b and 0 <= c2[1] - e <= 20 for c2 in L["carries"])
+            capped = L["how"] == "captured" and abs((L["end"] or 0) - e) < 1
+            doing = [FS[foe][u][b][0] for u in range(t0, t1 + 1) if b in FS[foe].get(u, {})]
+            at_spawn = bool(M.spawn.get(foe)) and d(M.P[b][t0], M.spawn[foe]) < 2 * SPAWN_R
+            out.append({"t": t0, "t1": t1, "tm": tm, "team": m.tag[tm], "foe": m.tag[foe], "flagger": b, "role": m.roles[b], "doing": doing[0], "carried": "carrying" in doing,
+                        "ids": ids, "roles": [m.roles[a] for a in ids], "main": bool(main) and len(ids) >= 3 and sum(a in main for a in ids) * 2 >= len(main),
+                        "place": f"{m.tag[foe]}'s flag spawn" if at_spawn else M.place_words(*M.place_at(b, t0)), "at_spawn": at_spawn,
+                        "acts": sum(1 for u in range(t0, t1 + 1) for x, y in M.acts.get(u, ()) if y == b and x in ids), "helped": [m.roles[x] for x in sorted(helped)],
+                        "died": died, "dropped": not died and t0 <= e <= t1 + 4 and not capped and not handed, "reached_team": False, "flag": L["how"] or "open", "pickup": None, "delay_s": None})
+    return out
+
+
+def _withheld(M, p, splits):
+    """A push not told, its players being told on a split (`_split_on_carrier`): unless one of them is off that split, the push on the flagger (`pushers_off`)."""
+    if not _split_on_carrier(M, p, splits): return False
+    off = pushers_off(M)
+    return not any((a, u) in off for a in p["ids"] for u in range(int(p["t"]) // SPLIT_STEP * SPLIT_STEP, int(p["t1"]) + 1, SPLIT_STEP))
+
+
 def push_plays(M, K):
     FR, out, role, done = _flag_rows(M), [], M.m.roles, {}
     splits = [x for x in M.attempts() if x["kind"] == "split"]
     for p in M.flag_pushes():
         tm, foe = p["tm"], 3 - p["tm"]
         # a split player on a defender who carries his flag is a split with a part-run (R-430), not a push on a flagger (his mark, TFS v 옷옷옷옷 6:20)
-        if _split_on_carrier(M, p, splits): continue
+        if _withheld(M, p, splits): continue
         # the flag he is pushed on: carrying, the one in his hands; going back or at the spawn, the one he goes for (his next pickup). A flagger who has
         # just capped and turned back for the next flag was matched to the flag he had capped, and the push ended before it began (round 8, list A 1:
         # Team v BcS 1:28, RACK v chic 9:36)
@@ -1567,6 +1705,8 @@ def split_plays(M, K, runs=None):
     """(`runs`: the flag runs with their set-offs, for how each comer to a defence came, `comes_as`. It names a collapse or a join and never changes who is counted:
     the readings that enter here while `run_starts` is still being built ask only who is counted, pass none and have no comer sorted.)"""
     st, m, T, out, tl, S_ = M.st, M.m, M.T, [], M._tl(), SPLIT_STEP
+    off_ = pushers_off(M) if runs is not None else ()                     # the players who are the push on a flagger and not on the split (R-1246); none while the candidates are read (no runs), nor in that reading's own pass
+    M._front_told, M._split_on = [], {}                                  # the stretches told by the front door, and who each record counts at which second (`pushers_off`)
     M._split_fights = []                                                 # each told fight as it stands, for the defenders' record (`split_defenders`); emptied at each run, so it holds the told one
     M._split_at = []                                                     # who each told phase counts, second by second (the self-check, R-488)
     role, hall = m.roles, M.hall
@@ -1667,7 +1807,7 @@ def split_plays(M, K, runs=None):
             wait = (g0, passed, there_)
         waiting = lambda u: wait is not None and wait[0] <= u < wait[1] and len([a for a in wait[2](u) if a in dturn]) * 2 >= max(len(wait[2](u)), 1)
         mates_at = lambda u, a=None: [p for p in team_ if p != a and not (p in frm and u <= ext[p] and inspan(p, u))] if _by_second() else mates
-        raw = lambda a, u: frm[a] <= u <= ext[a] and inspan(a, u) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates_at(u, a), u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
+        raw = lambda a, u: frm[a] <= u <= ext[a] and (a, u) not in off_ and inspan(a, u) and deep(a, u) and not waiting(u) and not hop(a, u) and not M.with_rest(a, mates_at(u, a), u) and M.fight_side(a, u) != "main"      # not while he stands in the fight the rest of his team is in, nor while he is in the main fight by whom he trades with (R-519)
         def stays(flags, extra=(), to_end=False):         # a player counts once he has been there JOIN_S (R-350: less is support, or passing by), one missed reading allowed; a death in it counts at once; and, for a defender, being there when the game ends (R-459, Book v One 19:28)
             keep, i = [False] * len(flags), 0
             while i < len(flags):
@@ -1680,7 +1820,10 @@ def split_plays(M, K, runs=None):
             return keep
         s_on = {a: stays([raw(a, u) for u in times], st.death_times.get(a, [])) for a in x["ids"]}
         on = lambda a, u: s_on[a][(u - t0) // S_] if t0 <= u <= t9 else False
+        if off_:
+            for a in x["ids"]: s_on[a] = [on_ and (a, u) not in off_ for on_, u in zip(s_on[a], times)]
         Ss = [[a for a in x["ids"] if s_on[a][i]] for i in range(len(times))]
+        M._split_on[id(x)] = {a: [u for u, on_ in zip(times, s_on[a]) if on_] for a in x["ids"]}
         # item 3: the split's end and its stretches, read once here, for the record of decisions to close at (`decisions.py`); by the second, each change of who is on it
         a9 = max(x["ids"], key=lambda a: ext[a])
         by9 = "next record" if t9 == nxt - S_ and t9 < max(ext.values()) else "match over" if t9 == T and max(ext.values()) >= T else why_end.get(a9, "record end")
@@ -1884,7 +2027,7 @@ def split_plays(M, K, runs=None):
         # When a split is told from (R-458, R-510): the second it crosses to the enemy's side; and where its players went straight across, crossing within SPLIT_GAP_S
         # of leaving their team, from TURN_S after they left, as a collapse is told from its turn (R-508): "that's when Men would see and have to respond" (Men v
         # RACK: the Ranger leaves at 10:42 and 13:45 and crosses at 11:00 and 14:00, the Mes/A leaves at 16:41 and crosses at 16:56; he times them 10:44, 13:52, 16:51)
-        if phases and phases[0][1] not in turn_of and phases[0][1] - times[0] <= SPLIT_GAP_S and not (wait is not None and wait[0] <= times[0] + S_):      # a defence turned split is told from the turn-off alone
+        if phases and phases[0][1] not in turn_of and phases[0][1] - times[0] <= SPLIT_GAP_S and not (wait is not None and wait[0] <= times[0] + S_) and not any((a, u) in off_ for a in x["ids"] for u in range(times[0], phases[0][1], S_)):      # a defence turned split is told from the turn-off alone
             seen = int(x["t_in"]) if x["set_out"] is None else int(x["set_out"]) + TURN_S      # the straight-across leaving (R-510; moments' set_out), not the split's start (round 10, item 2b; R-1174)
             # A team held in its base (`pinned`): a player who goes out of the base and on to the split has left for it when he goes out, however long he is in
             # crossing, for his team is in the base and he can be going nowhere else (his mark, Men v hold 17:01, Classic, missed: "fire ele splits front door": he
@@ -2066,6 +2209,7 @@ def split_plays(M, K, runs=None):
                 atd = min((u for a in Sp for u in range(int(p0), int(p1) + 1, S_) if M._deep(a, u) in DOOR_OF), default=None)
                 if atd is not None:
                     way = collections.Counter(DOOR_OF[M._deep(a, u)] for a in Sp for u in range(atd, min(atd + JOIN_S, int(p1)) + 1, S_) if M._deep(a, u) in DOOR_OF).most_common(1)[0][0]
+            if way == "front door": M._front_told.append((id(x), p0, p1))
             base0 = f"{m.tag[tm]}'s split" + (f" by the {way}" if way else "")      # no door is named where none is read (his words, HC v Team 4:24: '"by the door" means nothing')
             rest = [a for a in st.players[tm] if a not in Sp and M.AL[a][mid] and M.P[a][mid]]
             push_team = k >= 3 and k == len(rest) and way == "front door" and sum(1 for a in rest if M.place_at(a, mid)[1] == st.side.get(tm) and M.place_at(a, mid)[0] in HOMEG) * 2 > len(rest)
