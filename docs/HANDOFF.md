@@ -9,10 +9,8 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 - **Round 12's list** (batch read 36, Part 2 and 3, put to him 18 Dec): his yes that it is the rest of round 12, the last round of structure.
-- **Four obelisk caps to time** (Isle of Meditation, job E; ENGINE_NOTES 81), as he timed four before: True v push, push's Air Ele, 4:13.5
-  (https://tolkano.com/match/1791959950835060); Book v True, True's Dervish 1, 0:39.7 (https://tolkano.com/match/1793130374055111); One v Men,
-  Men's AoB Derv 0:38.3 and One's Air Ele 2 3:17.2 (https://tolkano.com/match/1792266210953164). If his seconds sit a steady figure past the
-  record's, that lag is set; else the told second stays.
+- **Two obelisk caps to time** (Isle of Meditation; ENGINE_NOTES 81): One v Men, Men's AoB Derv 0:38.3 and One's Air Ele 2 3:17.2
+  (https://tolkano.com/match/1792266210953164). The other two are right as told (R-1250), so no lag is set; these two only confirm it.
 - (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
@@ -20,7 +18,7 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-19; rulings to R-1249, SO THE NEXT RULING IS R-1250)
+## State (2026-12-19; rulings to R-1250, SO THE NEXT RULING IS R-1251)
 - **Round 12 landed in part** (his yes each time; PLAN 5). 18 Dec: the Lord push (ENGINE_NOTES 25, 68), the fight as a record (80), a flag's second
   leg (79), the opening's errands (81), five held readings (82), the reasons told (73). 19 Dec: the numbers in each fight (83); leaving a fight by
   walking away (84); Isle of Solitude's halves (39); a39f9736: a split back with its team counts in the fight's numbers (85; check 50506599716). Main tells 7,293 plays. The prepared data has to be built again (`cache.py warm`).

@@ -4036,7 +4036,7 @@ No input of the win model reads it (R-971: for the fit to try).
   the life's last carrier where he is there. Each cap: told second, put down and lag, with whom, held to, Fireballs on the other team while held. Every other carry that reached
   it is stopped, with how ("put down, not capped" for R-931's drops: Fun v hook 0:58, 2:30, 3:45, https://tolkano.com/match/1793913859007424). 153 games: 118 caps in 79 games, 66 in the first minute.
   Times are kept to the tenth and rounded where told (R-970: chic v True 0:28.9 is 0:29, his 0:30); his seconds sit 1 to 5 s later and nothing in the record is there, so no
-  lag is added (R-465). Four caps wait for his timing (HANDOFF).
+  lag is added (R-465). Two more timed by him are right as told (R-1250: True v push 4:13.5, Book v True 0:39.7); two in One v Men wait (HANDOFF).
 - **Known:** three caps' seed is "not settled" (Dz v TFS 21:00, Book v Apes 15:01, TFS v One 5:52: the carrier never near a seed's last record); Team v Book 20:35 is not told
   (https://tolkano.com/match/1790199742002124); the south seed's place lies 566 from its label. Tried and taken out, with its case: "no player within 300" took caps from 99 to 80 (Book v Men
   0:23.8 and 0:36.8). Mended: the hall cleared at the Lord's death is no seed seen again (Fun v Free 5:42.8). Checks 50335154001 and 50349393101: no play moved.
