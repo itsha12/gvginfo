@@ -1563,11 +1563,17 @@ def split_left(M, added=None):
     return rows
 
 
+def _c5():
+    import os
+    return os.environ.get("SPLIT_MERGED", "")
+
+
 def split_plays(M, K, runs=None):
     """(`runs`: the flag runs with their set-offs, for how each comer to a defence came, `comes_as`. It names a collapse or a join and never changes who is counted:
     the readings that enter here while `run_starts` is still being built ask only who is counted, pass none and have no comer sorted.)"""
     st, m, T, out, tl, S_ = M.st, M.m, M.T, [], M._tl(), SPLIT_STEP
     M._split_fights = []                                                 # each told fight as it stands, for the defenders' record (`split_defenders`); emptied at each run, so it holds the told one
+    if _c5() == "B" and getattr(M, "_cands_done", False): M._split_end = {}      # scratch, job C5
     M._split_at = []                                                     # who each told phase counts, second by second (the self-check, R-488)
     role, hall = m.roles, M.hall
     A = [x for x in M.attempts() if x["kind"] == "split" and x.get("solo") != "other"]
@@ -1627,6 +1633,11 @@ def split_plays(M, K, runs=None):
                 gap[a] = 0 if deep(a, v) else gap[a] + S_
             stopped |= {a for a in x["ids"] if a not in stopped and to[a] < v and end[a] < v}
         ext = {a: end[a] - gap[a] for a in x["ids"]}
+        if _c5() == "B" and getattr(M, "_cands_done", False) and not getattr(M, "_side_off", False):      # scratch, job C5: he is off it from the merge, where the merge lasts to his last reading on it
+            M._numbers()
+            for a in x["ids"]:
+                on_ = [u for u in range(frm[a] - frm[a] % S_, min(ext[a], T) + 1, S_) if M._cands.get((a, u)) == "split" or (a, u) in M._free]
+                if on_ and (a, on_[-1]) in M._free: ext[a] = min(ext[a], M._free[a, on_[-1]][0] - S_); why_end[a] = "merged"
         nxt = min((y["t_in"] for y in A if y["tm"] == tm and y["t_in"] > x["t_in"] and set(y["ids"]) & set(x["ids"])), default=T + 1)
         t0, t9 = int(x["t_in"]) - int(x["t_in"]) % S_, min(max(ext.values()), nxt - S_, T)
         times = list(range(t0, t9 + 1, S_))
@@ -2460,7 +2471,8 @@ def numbers_plays(M, K, trig, recs, pinned_at):
             continue
         # a fight is told once: where the players of one side in this fight are a split, from its first reading to its last, it is that split's fight and is told there,
         # with its numbers along the way (his mark, RJT v RACK 11:08: "sort of true, but you called this fight and period a split already")
-        on_split = lambda u: any(ids and sum(1 for a in ids if a in M._over(k, u - u % SPLIT_STEP)[0]) * 2 >= len(ids) for k, ids in e["ids"].items())
+        off_ = M._free if _c5() else {}                                  # scratch, job C5
+        on_split = lambda u: any(ids and sum(1 for a in ids if a in M._over(k, u - u % SPLIT_STEP)[0] and (a, u - u % SPLIT_STEP) not in off_) * 2 >= len(ids) for k, ids in e["ids"].items())
         # ... and by the players themselves (R-488: "a player cannot be part of 2 fights at once"): the seconds of this stretch in which its counted players are
         # counted on a split or its defence. Where that is half of it or more, it is the split's fight; where it is less, but a player is in both for JOIN_S or
         # longer, the two readings disagree and no clear decision is read from the numbers
@@ -2468,7 +2480,8 @@ def numbers_plays(M, K, trig, recs, pinned_at):
         for u, ids in e["at"].items():
             for sp in M._split_at:
                 if u in sp["at"]:
-                    for a in ids & (sp["at"][u][0] | sp["at"][u][1]): both[a] += SPLIT_STEP
+                    for a in ids & (sp["at"][u][0] | sp["at"][u][1]):
+                        if (a, u) not in off_: both[a] += SPLIT_STEP
         tot = sum(len(ids) for ids in e["at"].values()) * SPLIT_STEP
         if (on_split(int(e["start"])) and on_split(int(e["last"]))) or (tot and sum(both.values()) * 2 >= tot):
             x["merged"] = "the split"
