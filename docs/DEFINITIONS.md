@@ -632,7 +632,7 @@ energy, degen, execution; the last section says where every ruling no other page
   credit, and a team that stays for a flag while its Lord dies made the wrong call). No third kind. "Hit the Lord or
   hit players" inside a fight in a base is not measured as a call: its Lord damage and any kill are that play's
   result, and no choice is read (R-1186). Lord damage outside the final play is expected (R-1212): this credit is bookkeeping.
-  *Not built:* round 12, PLAN 8 item 7.
+  *Built:* round 12, PLAN 8 item 7 (`lordfacts.on_plays`: `lord_got` on every play; landed 18 December).
 - Coming off a Lord (R-1181), inside the final play: a team comes off to limit pressure, backing off to let its
   monks' energy recover when the pit NPCs still up make it take a lot of damage; sometimes to try to kill the defenders instead. Not because of
   the defenders' base res: its clock is stored and explains no stop. Each stop stores the pit NPCs alive, the lower
