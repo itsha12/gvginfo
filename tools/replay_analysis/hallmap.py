@@ -231,6 +231,7 @@ class Hall:
         if a:
             if a["type"] == "Flag stand area": return "stand"
             return ("own " if a["side"] == side else "enemy ") + a["type"].lower()
+        if self.half_line: return "backside" if self.field_side(p) == side else "push side"      # the halves of `place`: the stand line where the hall has one (R-1243)
         c = self.snap(p); other = "B" if side == "A" else "A"
         return "backside" if self.to(self.lord[side]).get(c, 1e9) <= self.to(self.lord[other]).get(c, 1e9) else "push side"
 

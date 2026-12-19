@@ -1582,7 +1582,7 @@ def split_plays(M, K, runs=None):
         spans_ = {a: _spans(q) for a, q in zip(x["ids"], x["members"])}
         # step 6a, item 1 (R-439): he is on it inside one of his own spells (widened by SPLIT_GAP_S), and past his last one for as long as the following below keeps him
         inspan = lambda a, u: u > to[a] or any(s_ - SPLIT_GAP_S <= u <= e_ + SPLIT_GAP_S for s_, e_ in spans_[a])
-        on_ground = lambda a, u: M.AL[a][u] and (M._deep(a, u - u % S_) is not None or M.held_out(tm, a, u - u % S_))      # on the enemy's ground, or out of his own base while it is held in (R-506)
+        on_ground = lambda a, u: M.AL[a][u] and (M.split_ground(a, u - u % S_) is not None or M.held_out(tm, a, u - u % S_))      # on the enemy's ground (past the main fight where the stand is the boundary, R-1243), or out of his own base while it is held in (R-506)
         held = lambda a, u: any(on_ground(a, v) for v in range(max(u - FIGHT_HOLD_S, 0), min(u + FIGHT_HOLD_S, T) + 1, S_))      # on the enemy's ground a few seconds either side
         # on the split: on the enemy's ground, or standing with a player of the split who is, or was a few seconds either side: its back line (a monk or a mesmer a
         # little behind the players he came with; his marks, RJT v RACK 3:10 and 8:00), and a split that steps back off the ground together for a moment. A player on

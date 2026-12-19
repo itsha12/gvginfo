@@ -998,6 +998,30 @@ class Moments:
             self._dp[k] = v
         return self._dp[k]
 
+    def split_ground(self, a, t):
+        """The enemy's ground as a split reads it: `_deep`, except that on a hall whose stand is the boundary of the halves (`Hall.half_line`) a player
+        who is not of his main team counts there only once he is past the main fight (R-1243, Denning, 19 December: a split begins "past the main
+        fight", not past the stand). The main fight is the followed fight (`_followed`) holding half or more of his team's living main team; he is in
+        it while he holds its label or stands within an aggro bubble (FIGHT_CLOSE) of a living player who does, and past it once he is also deeper
+        toward the enemy, across the stand line, than every living player of it. Other halls: `_deep` unchanged."""
+        v = self._deep(a, t)
+        if v is None or self.hall is None or not self.hall.half_line: return v
+        tm = self.m.team(a)
+        mt = [b for b in self.main_team(tm, t) if self.AL[b][t]]
+        if a in mt: return v
+        lab = self._followed()[t]
+        c = collections.Counter(lab[b] for b in mt if lab.get(b) is not None).most_common(1)
+        if not c or c[0][1] * 2 < len(mt): return v
+        L = c[0][0]
+        if lab.get(a) == L: return None
+        p, fight = self.P[a][t], [self.P[b][t] for b in self.m.PL if self.AL[b][t] and lab.get(b) == L and self.P[b][t]]
+        if any(d(p, q) < FIGHT_CLOSE for q in fight): return None
+        (sx, sy), (nx, ny) = self.hall.half_line
+        sg = 1 if self.st.side.get(tm) == "A" else -1           # the line's normal points from side A's front door to side B's
+        depth = lambda q: sg * ((q[0] - sx) * nx + (q[1] - sy) * ny)
+        if fight and depth(p) <= max(depth(q) for q in fight): return None
+        return v
+
     def flag_player(self, tm, t):
         """The player responsible for the team's flag at second t: its latest serious carrier (the first, before any)."""
         if self._fp is None:
@@ -1981,7 +2005,7 @@ class Moments:
                 done = self.__dict__.setdefault("_ov_to", {})
                 for u in range(done.get(tm, -SPLIT_STEP) + SPLIT_STEP, t - t % SPLIT_STEP, SPLIT_STEP): self._over(tm, u)
             live = [a for a in self.st.players[tm] if self.AL[a][t]]
-            deep = [a for a in live if self._deep(a, t)]
+            deep = [a for a in live if self.split_ground(a, t)]           # past the main fight on a hall whose stand is the boundary (R-1243)
             main = self.main_team(tm, t)
             # a player on the enemy's ground who stands with main team players who are not there is with them, not there. The split's own back line does not
             # take him off it: a monk or a mesmer of the split standing just short of the enemy's ground, behind the players he came with (his marks, RJT v RACK
