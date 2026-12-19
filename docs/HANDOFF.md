@@ -9,6 +9,10 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 
 ## Open for Denning
 - **Round 12's list** (batch read 36, Part 2 and 3, put to him 18 Dec): his yes that it is the rest of round 12, the last round of structure.
+- **Four obelisk caps to time** (Isle of Meditation, job E; ENGINE_NOTES 81), as he timed four before: True v push, push's Air Ele, 4:13.5
+  (https://tolkano.com/match/1791959950835060); Book v True, True's Dervish 1, 0:39.7 (https://tolkano.com/match/1793130374055111); One v Men,
+  Men's AoB Derv 0:38.3 and One's Air Ele 2 3:17.2 (https://tolkano.com/match/1792266210953164). If his seconds sit a steady figure past the
+  record's, that lag is set; else the told second stays.
 - (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
@@ -16,31 +20,26 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-18; rulings to R-1238, SO THE NEXT RULING IS R-1239)
-- **Round 11 is on main** in one piece (`r11-landing` bf8865b1, R-898; his yes, 15 Dec): the flag set-off and second runners, a
-  team's second group told as a split, joins and collapses on the whole defence, splits that end only when their players leave, the
-  defenders' record, when a split left, doors and ways, NPCs balled, flag records. Built: ENGINE_NOTES 59 to 64.
-- **Checks:** Development check 49544391833 green (82 matches, six flag plays moved, each R-1211's). Trial 49544454678: green over 1,009 matches, 60,937 plays.
-  No Train batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%,
-  flag 34.3%, numbers 34.1%.
+## State (2026-12-18; rulings to R-1241, SO THE NEXT RULING IS R-1242)
+- **Round 12 landed in part on 18 Dec** (his yes; main dd6c01c0, the merge of `r12-lord-push-6`): the Lord push (ENGINE_NOTES 25, 68: more
+  than one out, R-1239; Team v hook from hook's send, R-1187), the fight as a record (80), a flag's second leg (79), the opening's errands
+  (81), the five held readings (82). Main tells 7,176 plays (was 7,152; Lord plays only). The prepared data has to be built again (`cache.py warm`).
+- **Earlier round 12 pieces on main** (ENGINE_NOTES 39, 65 to 80): the archer mend, the stored facts, the numbers and split piece, the runner
+  who holds the stand, each player's fight every 2 s, spirits, the held-in team's runs, a runner's seconds away and every wipe; guards on 160
+  right-marked rows.
 - **Three Classic rows are owed:** p8-7 (the push on the flagger's one more try), p8-11 and f1-c19f-22 (known misses, PLAN 9); the gate passes.
   A branch merges main before its next Development check, or those three show as failures.
-- **On main from round 12, each on his yes of 16 Dec** (ENGINE_NOTES 39, 65 to 74): the archer mend (R-1226), the stored facts nothing reads, the numbers and split piece (R-1228, R-1230, R-1231),
-  `r13-cut-test` (a tool). The prepared data has to be built again (`cache.py warm`).
-- **The runner who holds the stand is on main** (N5; his yes, 16 Dec; R-1233, R-1234; ENGINE_NOTES 75; check on main 49947200959).
-- **On main, 16 Dec:** when a runner was back, each player's fight every 2 s (ENGINE_NOTES 76).
-- **Left of round 12** (PLAN 8; his word of 18 Dec: the last round of structure): the Lord push (Fable's reading, batch read 36, being built as job L4),
-  the fight record's cut (second form holds his four tests, R-1237; count on the 82 running), then batch read 36's list once he says yes.
+- **Left of round 12** (PLAN 8; his word of 18 Dec: the last round of structure): the Lord push's spans handed to the fight record; a runner's
+  seconds away in place of the flag run's window; then batch read 36's list once he says yes.
+- **Round 11** is on main (`r11-landing` bf8865b1; ENGINE_NOTES 59 to 64). Its trial 49544454678: 1,009 matches, 60,937 plays. No Train
+  batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%, flag 34.3%, numbers 34.1%.
+- **Not on main:** the Solitude side A Lord label (`r12-solitude-label`, his yes).
+- **The price fit's preparation is on main, switched off, whole** (ENGINE_NOTES 71; check 50321576151): no input tells the winner. The fit
+  waited for the Lord push (R-1055), which is now on main. `r13-fit-switch-on-trial` never lands.
 - **The plan was cut on 17 December** (his yes): dropped in PLAN 7, misses left on purpose in PLAN 9.
-- **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are off Remote Control and are cleared before every new job; only he clears the Fable ones.
-- **The last small pieces are on main** (his yes, 17 Dec; ENGINE_NOTES 77, 78; check 49974879282: 15 plays new, 26 changed): spirits are no NPCs, a run told while the other team is held in, a base res near where he fell.
-- **A runner's true seconds away and every wipe are stored** (his yes, 18 Dec; ENGINE_NOTES 80). Guards on 160 right-marked rows (18 Dec).
-- **The missing flag runs of a held-in team are on main** (his yes, 17 Dec; ENGINE_NOTES 79; check 50121523839: 5 plays new, none changed).
-- **Running (18 Dec):** job L4, the Lord push (Opus Builder 1); the fight count (Opus Builder 2); the Solitude side A Lord label moved on `r12-solitude-label` (his yes), its check.
-- **The price fit's preparation is on main, switched off, whole** (ENGINE_NOTES 71, last part 18 Dec; check 50321576151): no input tells the winner.
-  The fit waits for the Lord push (R-1055). `r13-fit-switch-on-trial` never lands.
-- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed;
-  lane W's queued (TEST-QUEUE 2d).
+- **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are
+  off Remote Control and are cleared before every new job; only he clears the Fable ones.
+- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.
@@ -48,12 +47,14 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 ## Round 12: decided by Claude so far (his to overrule, R-899; in full in the same archive page)
 - One player has turned for a split from the second he leaves his team's fight. A plain error is mended before the price fit even where the score is only "no better".
 - Weakness removed counts as "clean, other"; a numbers row's every count carries its own reason; Lord damage in the 30 s after a play is never added to it.
+- A killed player walking back from the res is "on their way" (R-1240). The five "none" Lord push games and the two new pushes have rows of their own in set g2.
 
 ## Round 11: decided by Claude this round (his to overrule, R-899)
 Batch reads 20 to 23 and the co-ordinator's, in full: `docs/archive/handoff-decided-2026-12.md` (round 10's too).
 
 ## Cautions
-- Men v Apes (149fbdc6): Tolkano runs 12 s ahead of our clock (19 of 19 deaths line up); its times are given him in Tolkano's. Other games: ours is Tolkano's.
+- Men v Apes (149fbdc6): Tolkano runs 12 s ahead of our clock (19 of 19 deaths line up); its times are given him in Tolkano's. Other games: ours is Tolkano's,
+  but for some late Lord push games (Team v hook: Tolkano 11 s behind ours; the L5 and L7 hand-ins give each).
 - His word, 12 Dec: Frozen Isle and Isle of Wurms are not played until February or March 2027; a Train batch then brings
   back their first-minute errands (PLAN 12). Warrior's Isle and Burning Isle matches can be pulled now.
 - Review key: f1-5317-13 set aside (R-527). Fetch before every push.

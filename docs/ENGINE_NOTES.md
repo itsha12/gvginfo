@@ -30,7 +30,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 22. The similar cases and the flag family (cards, ladder, advice test)
 - 23. The split family and the main fight while a split is out
 - 24. The kinds that follow: pushes, holds, base res, opening, hand-offs
-- 25. The Lord push and Lord damage
+- 25. The Lord push and Lord damage; the Lord push as built (round 12, item 7; R-1212, R-1239, R-1187; `jobs.lord_push`, on main 18 December)
 - 26. What each prot did, degen and interrupt attempts (summary data)
 - 27. The measurements of R-572: execution, NPC damage, pair rule, split at all, stake
 - 28. A numbers advantage from kills is not a family
@@ -72,7 +72,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 65. Damage prevented, hit by hit (round 12, item 6; R-1213, R-1215; `prevented.py`): stored, read by no play
 - 66. Interrupts, shutdown, cleans and reses as events (round 12, item 6; R-1197; `parts.py`): stored, read by no play
 - 67. Spikes and their catch, damage, healing landed, monk energy, who stands with whom (round 12, item 6; R-1197, R-1213; `parts2.py`): stored, read by no play
-- 68. Lord damage and the kill on the plays that got them, and the facts of a Lord push (round 12, item 7; R-1185, R-1212; `lordfacts.py`)
+- 68. Lord damage and the kill on the plays that got them, and the facts of a Lord push (round 12, item 7; R-1185, R-1212; `lordfacts.py`): stored on the Lord push's rows
 - 69. A flag in hand, a cap nobody answers, both flags up (round 12, item a; R-1207, R-1095; `flaghand.py`): stored, read by no play
 - 70. The added splits' ways, and two facts on every told split (round 12, items b, c, m; `addedsplits.py`): stored, read by no play
 - 71. The price fit's preparation (round 13, item 9; R-1049, R-1055; `common.FIT_BUILD`): on main, switched off
@@ -83,8 +83,10 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 76. When a runner was back, and each player's fight by the step (round 12, F1; R-1231, R-1233, R-519; `moments.py`): stored, read by nothing
 - 77. Spirits are no NPCs, the stored late double, a told run's door (round 12, F2; R-1236; `integrity.hall_npc`, `decisions.r1078`, `Moments.shape`)
 - 78. A flag run while the other team is held in (round 12, R1; R-621, R-521; `jobs.flag_plays`); a base res is not a res where he fell (round 12, L4; `fell_rose`)
-- 79. A flag run by a team held in its own base, and one begun as a hold ends (round 12, R2; R-621, R-521; `jobs.flag_plays`, `_left_base`)
-- 80. A runner's true seconds away, and every wipe (round 12, item 6, job F; R-1213, R-1237, R-496; `fightrecord.py`): stored, read by no play
+- 79. A flag run by a team held in its own base, and one begun as a hold ends (round 12, R2; R-621, R-521; `jobs.flag_plays`, `_left_base`); a flag's second leg, stored (job E; `secondleg.py`)
+- 80. A runner's true seconds away, every wipe, and the fight as a record (round 12, item 6, job F; R-1213, R-1237, R-1241, R-496; `fightrecord.py`): stored, read by no play
+- 81. The opening's errands: Druid's vine seed, read from the vine's crossings, and Meditation's top obelisk (round 12, jobs E and E2; R-928, R-931, R-970, R-971; `errands.py`): stored, read by no play
+- 82. Five readings that let held results be stored: H57, T6b, H21-cost, the H6 cut, H34 (round 12, PLAN 8 item 15, job H; R-1183; `heldfacts.py`): stored, read by no play
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -1904,39 +1906,40 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   <main>/data/model/lord_gvg.json`, which reads the matches itself; his marks `data/model/lord_row_marks.json`, to be
   filed as set p4 of the key). Never put Lord push rows to him in the chat for marking, and never write the rows
   again over rows he has marked without saying so.
-  The Lord play as built on the branch (2026-11-23; R-640 to R-646, R-650 to R-654): `jobs.lord_plays` reads the end
-  of the match from where the players stand, `Moments.end_play`, never from hits on a Lord. The record
-  (`moments.py <report id> end`; kept beside the plays as `flag_cost[rid].end_play`; settings `END_*` and
-  `PLAY28_FROM` in `common.py`; said and summarised by `tools/golden/endplay.py <report id>` or `all <out.json>`,
-  report `data/model/end_play_draft.json`): at the end of play (the Lord's death, or 6 s before the match is over)
-  every player is sent (on the enemy's ground within `LORD_BASE_R` of their Lord, R-446: a player who stops at
-  their footmen is not), kept (on his own ground) or in the field, and since when; a team's send is the middle of
-  its sent players' `since`, the play is set at the later send. Two readings from his marks: a player who dies on
-  his way into their base was sent (hold v Dz 26:15: `_end_way`, on their ground at their door, base or pit past
-  the last turn-off to mid, for JOIN_S or having stood in the base); and a send is read while the play is on, not
-  at its last second (R-654: a living player who left their base or his home less than JOIN_S before the end
-  counts where he stood, R-579, with `left`). Change either against the eight draft rows (p4-9 to p4-16) and Book v
-  hook (his "NO corresponding push"), never by a wider "sent": every door zone of their base, his labelled Base
-  area, and "left after the play was set" each read a push in return that he does not see (tried and left).
-  The play for 28:00 is one play of both teams (R-640): a play a team with the same sentence, start (when the first
-  group went) and end, which the page reads as one row; each carries whom the team sends and keeps, `aim` and the
-  Lord figures. "28" is the end of the match, not the clock (R-642); a Lord kill by a team that sent its players
-  before 25:00 is a push before it (R-653, his line). A push before it is no row of its own (R-644, R-650): it is a
-  Lord line (`lord`, `lord_line`; the scenario is left as it is, and `review._reads` adds the line) on the rows of
-  the situation it grew out of: the losing team's held rows from the killers' first send on, the last read on to
-  the kill; else the rows of the killers' split in its base (Dz v Crew 21:36); else the killers' last numbers row
-  (cope v hold 22:40, the stay after a wipe). In a match that goes on to a play for 28:00 a held row from 23:30
-  on, begun before that play, in which the Lord is hit carries the line (Team v hook 24:02); any other earlier
-  visit is not told as a Lord row (R-652). `aim` is read over the stretches the Lord is hit (`Moments.on_lord`):
-  "killing the defenders" where more hits in the base land on players than on the Lord (Crew v cope 24:44), else
-  "the kill" where the send kills him (his words on ohno v Book 25:04), else "Lord damage" (Team v hook 24:02); the
-  kill is read from the result, intent not being in the replay. A run prints how many pushes before it have no row
-  to be told on (R-460): keep it at none. After a change compare the plays with the run before, the Lord plays and
-  the keys `lord` and `lord_line` left out and each id without its running number (a play's id ends in its place
-  in the match, which moves when a Lord play comes or goes). `review.py lord` is retired; rows of the play for the
-  page are written by `endplay.py rows <main>/data/model/lord_rows.json <report id>=<why picked>` (ids
-  `e:<report>-end`, added and never rewritten). The p4 games are in the development set. A check in the key may
-  read a record kept beside the plays (`"record": "end_play"`, dotted names).
+  **The Lord push as built** (round 12, item 7, jobs L4, L5, L7; on main 18 December, dd6c01c0; R-1184 to R-1187, R-1212, R-1239;
+  `jobs.lord_push`, `jobs.lord_plays`). At most one a game: the play for 28:00, one play of both teams, told once as a row a team with
+  the same sentence, start and end (R-640; "28" is the end of the match, not the clock, R-642). Read over `Moments.end_play`'s stretch,
+  from 20:00 (`END_LOOK_FROM`) to the Lord's death or the match's end (none in a match over before 21:00; R-653's 25:00 line is not read,
+  R-1184), on `lordfacts.settled`'s sent and kept: a player is sent when his last going into the other base is still on, or ended by his
+  death there or on his way (R-1187). A team has a send when two or more of its players are settled as sent (`LORD_PUSH_SENT`, R-1239:
+  one player in the other base is the play he is in) and one of them set out inside the stretch (one already out as it began is no send,
+  R-1185); in a match ended by a Lord kill, one who set out less than JOIN_S before the kill is not yet sent.
+  - Match to its end: a Lord push when either team sends (keeping all eight is a choice inside it: hold v OG, https://tolkano.com/match/1790539544338512).
+    A Lord killed: a push when the team that lost its Lord has a send and the killers have two or more sent; a Lord who dies while his team
+    is at home or dead is the result of the play that beat them (R-1185). `why` on the end record says why a game has none.
+  - Start: the later team's middle set-out of its sent that count (both have chosen; loose, never tested to the second, R-1212); `by` the
+    earlier team. Then the choices can change inside the one play (R-1187): the start walks back to any send of two or more, ended still out
+    or by death, that set out before the play's first player and was still in the other base when he set out; kept as `beside.earlier`
+    {by, sent, their_kept, middle}. Team v hook (https://tolkano.com/match/1792005977599357): hook's eight from 22:47 (ours; 22:36 on Tolkano), Team keeping
+    eight, then after the wipe Team's eight from 25:43. The walk moves only to a send set out before the edge (a first build stood still).
+  - There is no Lord line and no push on the Lord before it (R-1187 withdraws R-644's and R-650's lines): a team on a Lord earlier is told as
+    the play its players are in, which gets the Lord damage and the kill (section 68). `aim`: "killing the defenders" where more of the send's
+    hits in their base land on players than on the Lord (Crew v cope 24:44), else "the kill" where it kills him (ohno v Book 25:04), else
+    "Lord damage". `lordfacts.push_facts` is stored on both rows as `lord_push` (`jobs.lord_push_facts`, in `moments.match_records`).
+  - His games, all holding: Crew v cope 24:28, hold v RACK 24:43, Team v hook, HC v Men 21:16, Dz v Crew 21:42 ("genuine lord push",
+    https://tolkano.com/match/1792704780630869), cope v Men, BcS v hook (Meditation), Apes v BcS, ohno v Book, hold v Dz 26:15, hold v OG, OG v cope; none in
+    cope v hold, hdm v One, BcS v hook (Weeping Stone) (R-1238), Book v Crew (https://tolkano.com/match/1791497697865084) and Book v hook (Meditation) (R-1239),
+    hdm v 옷옷옷옷 ("that reading is fine"); Book v Apes 22:46 and xxx v NwAy 20:53 are pushes (R-1239); Men v hold 20:14 either way.
+  - Checks: 50342487074 (L5): 7,152 plays to 7,176, 34 Lord rows gone and 58 new, 30 Lord pushes; no flag, opening or first-flag play changed.
+    50412285437 (L7): only Team v hook's Lord play moves. The key holds his rows of 18 December (set g2 for the seven games he ruled in words,
+    91915ed7); the gate passes with the three owed rows. The three pit figures stand as job L measured them (P9 +2.0, P10 not clear, P11 -36;
+    R-873), not measured again inside the stored push.
+  The end record (`moments.py <report id> end`, kept beside the plays as `flag_cost[rid].end_play`) still reads each player sent, kept or
+  in the field at the end of play, and now carries `lord_push` (start, by, why). After a change compare the plays with the run before, each
+  id without its running number (a play's id ends in its place in the match, which moves when a Lord play comes or goes). Rows of the play
+  for the page are written by `endplay.py rows <main>/data/model/lord_rows.json <report id>=<why picked>` (ids `e:<report>-end`, added and
+  never rewritten). The p4 games are in the development set. A check in the key may read a record kept beside the plays (`"record":
+  "end_play"`, dotted names). The Lord play of 2026-11-23 (R-640 to R-646, R-650 to R-654: the Lord lines) is in git history before dd6c01c0.
 
 ### 26. What each prot did, degen and interrupt attempts (summary data)
 - What each prot did, degen and interrupt attempts (R-636 to R-639). Not built: at the next rebuild, with R-481 and R-632, GvG Info keeps from gvg.report's
@@ -3819,7 +3822,7 @@ nothing (R-496); the plays now name the defenders by these edits in `split_plays
   across plays. No play reads it. On the 82 games 98% of Lord damage is on a play; where the observer did not see the Lord it says `unseen`, never a nought.
 - **Examples:** chic v DUM (https://tolkano.com/match/1794971825434860) 17:30 and 19:16, chic's split: 2,015 and 1,458 with the kill at 19:28. Fun v hold
   (https://tolkano.com/match/1792258899531919), hold's 10:12 to 11:30 numbers play: 1,586, of it 997 after its end, the kill at 11:37.
-- **`push_facts(M, EX, t0, t1)`, for any stretch, called and stored by nothing yet** (finding the push moves plays and is not built): the sends from setting out, whom each team
+- **`push_facts(M, EX, t0, t1)`, stored on both rows of the Lord push as `lord_push`** (`jobs.lord_push_facts`; on main 18 December, section 25): the sends from setting out, whom each team
   sent and kept, what both had then, Lord damage against trying to kill, when a team came off the Lord, and how it ended. His seven R-1187 and R-1212 games hold.
 - **The archers (R-1226):** its pit NPC counts read the pit by the archer's own number. Nothing stored changed by it; in the facts of a push only the NPCs up move (ohno v One
   (https://tolkano.com/match/1789837325566566) 21:00: One has 3 up, not 4). Hits on Solitude's archer by the bridge count there as on a pit NPC.
@@ -3945,11 +3948,74 @@ Such a run was lost only when the other team's flag went out first (35 others ar
 - **Check 50121523839:** 7,147 plays the same, 5 new, none gone; flag 67/67, held-in 38/38. Runners read on the raw positions; not watched on Tolkano, not looked at in a match report.
 - **Looked at, not built:** (1) in a double run `clock.our_end` can hold the other leg's cap, the play itself being right (xxx v ohno 6:20, xxx v NwAy 0:40, hdm v 옷옷옷옷 22:11, NwAy v Men d6ef0b00 8:33): the flag-answer readings take it in; (2) a flag put down and
   taken up again is two runs, the first alone told as the answer; (3) an uncapped run whose first pickup was not at the spawn ends at the flag's return, not its put-down (NwAy v Men 8:15). 2 and 3 can move marked flag plays (how many: not counted). Left (PLAN 9).
+- **(2) is now stored, the second leg** (round 12's added list, job E; `secondleg.py`, `facts3["second_leg"]` on the first leg's play; on main 18 December): read by nothing, the
+  plays as they were (R-496). On each flag play whose run or answer is a first leg (`jobs._flag_rows`' "put down" row, from `run_starts`' chain): put down and by whom, taken up and
+  by whom, set off (R-706), seconds lying, carriers, capped (when, by whom) or returned or open, and the plays that tell the second leg. A run with no flag life holding both legs
+  stops the run (R-460). His four hold: cope v hold, 6:47 to 7:13 (https://tolkano.com/match/1792529820170126); Dz v Team, 5:24 to 6:10 (https://tolkano.com/match/1788982635129939); hdm v HC, HC 6:00 to 6:44 and hdm
+  5:31 to 6:35 (https://tolkano.com/match/1793741033246603); hdm v Men, 12:43 to 13:32 (https://tolkano.com/match/1792268622438647). On the 82: 97 plays, 100 second legs; 85 capped, 12 returned, 3 open; 91 told by another
+  play, 9 by none (his four among them); middle lie 37 s. Read only where `run_starts` holds the take-up: NwAy v Men 7:48 has none. Check 50335154001: 97 flag plays changed, only in `facts3`.
 
-### 80. A runner's true seconds away, and every wipe (round 12, item 6, job F; R-1213, R-1237, R-496; `fightrecord.py`, `facts3["fight_record"]`): stored, read by no play
+### 80. A runner's true seconds away, every wipe, and the fight as a record (round 12, item 6, job F; R-1213, R-1237, R-1204, R-1111, R-1110, R-1241, R-496; `fightrecord.py`, `facts3["fight_record"]`): stored, read by no play
 - **`away`:** each stretch a player is away running as the numbers count him (`Moments._running`): going back for the flag, at the spawn, carrying, walking back after the cap
   until he is back in a fight (section 76), with how it ended. 82 games: 1,658 stretches, middle 43 s, 36 over 3 minutes (the flag run's own window had 105).
 - **`wipes`:** every stretch with nobody of a team alive: its first second, the second one is up again, the seconds of match left. All five that the engine's "after a wipe" play
   missed are there: cope v hold 13:49 and 23:17 (https://tolkano.com/match/1792529820170126), Men 21:06, hook 25:39, NwAy 13:31.
-- **Not the fight's cut:** a fight is cut by who is out of every fight (R-1237); a carrier inside the fight is in it (NwAy v Men 21:16, https://tolkano.com/match/1789804082744405).
 - **Check 50303009123** (with the price preparation, 50321576151): no play moved. The stretches were not read on the raw positions.
+- **`kinds` and `fights`, the third form** (on main 18 December; written down before it ran, not tuned): the kind of game each second, the first that applies: the Lord push;
+  a wipe; a told collapse or a told split of several out, each only while its players fight apart from the rest of their team by `fight_by_step` (section 76); else "the flag
+  game" where a runner of `away` is in no fight, else "both keeping eight". A carrier inside the fight and a capper walking back into it are in it (R-1237, R-1241: NwAy v Men
+  21:16, https://tolkano.com/match/1789804082744405). A stretch of one kind under JOIN_S (12 s, R-1111) takes the kind before it, but a wipe and the Lord push cut however short. A death in a wipe
+  goes to the fight before it. One fight is one stretch of one kind, its main part over R-1110's largest linked group holding both teams; one split fight a split of several.
+  Each: start, end, players, deaths, and the marks a report could cut at (runs, solo splits, falling back, base res), never cuts (R-1213).
+- **His tests hold** (R-1204, R-1237): cope v hold, one fight 0:13 to 5:20 (https://tolkano.com/match/1792529820170126); 옷옷옷옷 v cope 0:00 to 4:55 (https://tolkano.com/match/1792002004584965); NwAy v Men 15:59 to
+  22:33, cut at Men's Ritualist's run; Crew v cope from 4:04, as he said (https://tolkano.com/match/1792005815733364). His four short fights hold: Men v RACK 2:42, BcS v hook 13:28, hold v RACK's
+  collapse 20:46, ohno v Book 13:50 (his 13:52, on the 2 s step; https://tolkano.com/match/1789331959569411).
+- **Check 50329635270:** 7,152 plays the same. 1,179 main fights, 13 in the middle game (1 to 40), middle 44 s, longest 13:12 (25% of its game); both keeping eight 416, the
+  flag game 377, a split of several 301, a collapse 85; 317 split fights; no death in no fight (5 before). 51 fights under 12 s, 392 under 30 s.
+- **Known:** of 30 short fights read on the positions, 6 are cuts he would not make (1 in 5: at the line). Four are told splits or collapses whose players are apart both
+  before and after, so the seam still cuts (rule 1 tests "apart", not a change of who is apart): Men v hook 1:23 (https://tolkano.com/match/1794001032415895), RJT v RACK 4:06 and 11:42
+  (https://tolkano.com/match/1793779842649488), hold v BcS 15:52 (https://tolkano.com/match/1792529290970243). Two are run starts inside a fight that goes on: hdm v One 19:40 (https://tolkano.com/match/1792187926837987), hdm v Men 12:01
+  (https://tolkano.com/match/1792268622438647). The Lord push's spans are not handed in yet (`lord=()`, `LORD_SEAM`): no second is "the Lord push" though `jobs.lord_push` is built (section 25).
+  Where a report cuts is the report's setting, tested when the report opens (PLAN 8 item 6).
+
+### 81. The opening's errands: Druid's vine seed and Meditation's top obelisk (round 12's added list, jobs E and E2; R-878, R-928, R-930, R-931, R-937, R-970, R-971, R-992, R-465, R-460, R-496; `errands.py`, `facts3["opening_errands"]`): stored, read by no play
+On main 18 December. One entry a team's errand: `errand`, `team`, `who` (the doer, then team mates within `common.CAST_R`), `went`, `done`, `at` (to the tenth), `by`, `stopped`
+({t, how, by}), `opening`, and the errand's own fields. Halls are rows of `ERRANDS`; Warrior's Isle and Burning Isle join as one line each after the Train batch (PLAN 8 item 14).
+No input of the win model reads it (R-971: for the fit to try).
+- **The vine seed, read from the vine's crossings** (job E2; his word, 18 Dec: "Can't we see this from the data of when people are able to cross the vine bridge?"). Each base's
+  vine is a straight bridge about 1,450 long from its circle (the hall's outer "Vine seed" label; one more than 300 from the measured circle fails loudly). Its ground is 9
+  cells of 100 on the north vine and 6 on the south, stood on only after that circle's cap (measured on 159 games, stored as constants; no label drawn). A crossing: a living
+  player within 250 of the circle and then of the far end within 8 s, no death between (the long way round takes 54 s or more), stored with its direction. The vine is up from
+  the first second a living player stands on its ground. A seed at a circle is capped there, at its last circle record, when the vine is up after it and no other object came
+  between; a vine never up is "not told", never "kept home" or "capped". The chain starts from the first object at each seed's place in the pregame; a record at a circle
+  that no chain holds is a seed put down there, whose by its carrier. Answers: own circle, their circle by 1:30, capped later, kept home, not told.
+- **On 159 Druid's Isle games since 6 September:** 321 seeds: kept home 184, own circle 56, their circle 38, capped later 41, not told 2. All 104 of job E's caps hold; of the
+  20 "seen again" 18 are capped and 2 not told; the 13 caps the chain lost are read. Steals: One v push 14:30 (https://tolkano.com/match/1789838462406044), Book v hook 4:48 (https://tolkano.com/match/1789072250586381).
+  Example: mddl v Team, Team's Ritualist puts Team's seed on mddl's circle 0:32.2, the vine up 0:48 (https://tolkano.com/match/1796932262172341).
+- **The top obelisk:** a cap is the team's flag back at its spawn with no capture of the stand while a living player of that team stands within 400 of the obelisk; the capper
+  the life's last carrier where he is there. Each cap: told second, put down and lag, with whom, held to, Fireballs on the other team while held. Every other carry that reached
+  it is stopped, with how ("put down, not capped" for R-931's drops: Fun v hook 0:58, 2:30, 3:45, https://tolkano.com/match/1793913859007424). 153 games: 118 caps in 79 games, 66 in the first minute.
+  Times are kept to the tenth and rounded where told (R-970: chic v True 0:28.9 is 0:29, his 0:30); his seconds sit 1 to 5 s later and nothing in the record is there, so no
+  lag is added (R-465). Four caps wait for his timing (HANDOFF).
+- **Known:** three caps' seed is "not settled" (Dz v TFS 21:00, Book v Apes 15:01, TFS v One 5:52: the carrier never near a seed's last record); Team v Book 20:35 is not told
+  (https://tolkano.com/match/1790199742002124); the south seed's place lies 566 from its label. Tried and taken out, with its case: "no player within 300" took caps from 99 to 80 (Book v Men
+  0:23.8 and 0:36.8). Mended: the hall cleared at the Lord's death is no seed seen again (Fun v Free 5:42.8). Checks 50335154001 and 50349393101: no play moved.
+
+### 82. Five readings that let held results be stored: H57, T6b, H21-cost, the H6 cut, H34 (round 12's added list, PLAN 8 item 15, job H; R-1183, R-546, R-1162, R-496; `heldfacts.py`): stored, read by no play
+On main 18 December. Each is the measurement its held result was filed on, so the stored fact is the filed pool's spot; no verdict, nothing on a play. `heldfacts.on_decisions`
+(in `decisions.record`) writes `held_reading` on every flag run and double run decision; `heldfacts.numbers_plays` (in `facts3.add`, `held_numbers`) writes on every numbers play of
+the team up, not after a wipe, matched by team and first second (a play's id can move). `tested.add` now hands the moment records on (`_decision_inputs["recs"]`) for H34.
+- **H57, "held in base" on a run:** at the runner's leaving his base, was his team held in it (`jobs.pinned`); the stretch, seconds into it, the base res, whether and when the
+  holders pulled out; the runner dead, the flag in. Book v hook 7:15 (https://tolkano.com/match/1793213287633406): held 51 s into hook's hold from 6:24; Book cap 7:41.
+- **T6b, a run sent after a kill that put the team up:** the kill (second, who, last hit, alive each side, their res) where the team then has more alive, their res is 30 s or
+  more off and our flag is at the spawn; one event counted once in 60 s; bands within 20 s, 20 to 60 s, after none; measured from the set-off (R-546). Men v HC 6:31
+  (https://tolkano.com/match/1793648539626586): HC's Mes/A sent 0.3 s after Men's Monk 4 dies, 8 v 7, Men's res 89 s off.
+- **H21-cost, the runner's usual run time:** his middle run time in this match (else his team's), the boost their stand hold builds to, the last second a run fits, the leave in
+  H21's bands, and whether the run is in H21's spot. Within the match only (nothing across matches, so R-901 is untouched). Men v Apes 5:14 (https://tolkano.com/match/1793999153370610): Apes'
+  Warrior leaves 16.3 s before the last fit, in H21's spot.
+- **The H6 cut, their monks' energy on a numbers play:** at its first second, each living backline monk of theirs on the pool (his four bands, `energy.pool_side`), in the fight
+  or not, the lower band, one at 28 or under, all at 28 or under; "not read" with its reason. cope v hold 7:52 (https://tolkano.com/match/1792529820170126): cope's 7 Monk at 9, 8 Monk 30.
+- **H34, push in from the stand:** on a numbers play up from kills at the stand or the greater stand area, the record's own call (pushes in, holds the stand, pushes up; read
+  20 s in, `tested.push_in`), the res band and what came before the res; the old "better" call is not carried. Men v HC 18:56: pushes in, HC's res over 60 s off.
+- Mended after the first trace, to the filed definitions: T6b read from the set-off, not the leave from the base; H21's boost the one the current hold builds to. Check
+  50335448471: 7,152 plays the same. Not counted over the 82; H6's filed pool may have read only the monks in the fight (both are stored).

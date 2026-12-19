@@ -42,6 +42,8 @@ holds the stand (75); when a runner was back and each player's fight every 2 s (
 and the base res (77, 78); a held-in team's own flag run (79); the price fit's last preparation, switched off (71, 18 Dec); a runner's
 true seconds away and every wipe, stored (80). Guards on 160 of the plays he marked right (18 Dec). On 18 Dec he made round 12 the last round of
 structure (batch read 36): its list waits on his yes, and the openings on Warrior's Isle and Burning Isle are the one exception, after the Train batch.
+Landed on 18 Dec (his yes, dd6c01c0): the Lord push (25, 68); the fight as a record (80); a flag's second leg (79); the opening's errands (81);
+the five held readings (82). Main tells 7,176 plays.
 
 ## 6. In the background: new matches
 Fetching changes no figure; only a Train batch with "add batch" = yes takes a match in (R-901). "Fetch replays" runs on GitHub, up to 500 a
@@ -63,8 +65,9 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
 ## 8. What is left, in order
 
 ### Round 12, what decides games
-7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181; contents settled). The price fit waits for it. It replaces the last
-   minutes' view and the 50 Lord lines in 31 games.
+7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181; contents settled). **Landed 18 December** (ENGINE_NOTES 25, 68;
+   R-1239: more than one out; R-1187: Team v hook from hook's send): 30 Lord pushes, the 50 Lord lines gone, the facts stored on both rows,
+   the end rows of the key changed. Left: the three pit figures measured again inside the stored push (R-873), with the price fit.
    - *Found loosely* (moves plays): a game still open late where a team sends players to stay in the other base; a late kill by a team
      already winning is none. At most one a game. "Still open" needs one reading, Claude's to settle. Checked on his twelve games as there or
      not there, never to the second. Dz v Crew 21:52 reads as one (Fable's reading, his to overrule).
@@ -78,15 +81,17 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
    (R-1204); falling back is a mark, not a cut. Small split fights are shown only where something happened. The ten parts are stored. Left:
    - *A runner's true seconds away* (stored, ENGINE_NOTES 80) put in place of the flag run's window wherever a reading asks whether somebody
      is out running: moves plays, after the Lord push.
-   - *The fight as a record:* its start, end and players (R-1237: a runner is away only while out of every fight; his four tests hold), and his four marks a cut can be made at. Where it is cut is the report's setting,
-     tested when the report opens, on about twenty stretches he has not been asked about.
+   - *The fight as a record:* **stored, landed 18 December** (ENGINE_NOTES 80, the third form): its kinds, start, end and players, and the marks a
+     cut can be made at; his four tests and four short fights hold; 6 of 30 short fights are cuts he would not make (at the line). Still to do:
+     the Lord push's spans handed to it. Where it is cut is the report's setting, tested when the report opens, on about twenty stretches he has
+     not been asked about.
    - *The usual of the top third of players,* by bar, and by build faced where that matters.
 **Added to round 12 on 18 December (his word: the last round of structure; batch read 36, Parts 2 to 4).** In turn, each moving plays:
-the Lord push (7); the reason word ("from kills" against players away) read off the fight record, hook v hold 20:04 with it; a push on the
+the Lord push (7, landed); the reason word ("from kills" against players away) read off the fight record, hook v hold 20:04 with it; a push on the
 flagger told as a split, then collapse or join (item 13's one more tries); numbers plays opening late (a trace first). Beside them, moving no
-play: item 15's five readings ("held in base" on a run and the monks' energy band first); one errand record on the opening (Druid's vine
-seed, Meditation's top obelisk; Warrior's and Burning Isle join it after the Train batch, the one exception); a flag put down and taken up
-again, stored on the first leg's play; a count of flags stored as out past their put-down (NwAy v Men 8:15), before the fit; the doors (item
+play: item 15's five readings (landed); one errand record on the opening (Druid's vine seed, read from the vine's crossings, and Meditation's
+top obelisk: landed; Warrior's and Burning Isle join it after the Train batch, the one exception); a flag put down and taken up again, stored on
+the first leg's play (landed); a count of flags stored as out past their put-down (NwAy v Men 8:15), before the fit; the doors (item
 13's teleporter step and the 30 split starts); fights' leftovers. The runner at the stand's reason word only if it comes free.
 
 ### Round 13, the price
@@ -115,9 +120,11 @@ With them: each row's usual and faults join (R-1171), and a team's second split 
       pit) and what each visit did first. Must keep Men v hold 17:01 a split (https://tolkano.com/match/1793564937212998); p8-7 goes with it.
     - *Collapse or join* (R-1222, R-1224, R-1225, R-1227, R-1229): what was given up, one more than the split, the way that cuts it off. First the
       table of who left a fight, from each player's stored fight. With it RJT v RACK 4:56, a collapse told with nobody named.
-14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
+14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk (these two stored,
+    landed 18 December in round 12, ENGINE_NOTES 81; Warrior's and Burning Isle after the Train batch).
 15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost (the runner's usual run
     time), H57 ("held in base" on a run), the H6 cut (the monks' energy band on a numbers play), H34 ("push in from the stand" as a decision).
+    **Stored, landed 18 December in round 12** (ENGINE_NOTES 82); the held results themselves are item 10.
 
 ### Round 15, the report
 16. **Report wording.** 17. **The graphs** (flag advantage and death penalty over the win-rate graph) and the filter for the most impactful
