@@ -59,14 +59,15 @@ what the best play is, comes from the data, with its uncertainty.
 Every reading below is a record kept per match; the story, the plays and the cards print or read the records and never
 measure again. Build notes and the games each was tested on: ENGINE_NOTES sections 11 to 29.
 - **Who is in which fight.** A player counts in one fight only (R-464, R-519): the one whose players he hits or casts
-  on, or who act on him, else the one he is moving to. Joins and leaves are read from movement. A numbers reading that
+  on, or who act on him, else the one he is moving to. Joins and leaves are read from movement: he has left from the second he walks
+  away from every enemy in it and from his own team mates who stay; a team backing off together has left nobody (ENGINE_NOTES 84). A numbers reading that
   holds for only a few seconds is a flicker, not a change (ENGINE_NOTES section 12). The engine checks
   itself for a player in two fights at once for 12 s or more (the self-check, R-488).
 - **Numbers.** Each count of a fight is told from the second it begins, with its own reason read over its own seconds. A count made by a
   death is told however short; any other must last (R-488, R-585). Both teams' flag runners are counted back first: a fight that is
   level then is the flag run's and has no row, and one that opens on such a count starts where it ends (R-1230). Who is a runner is
   read from the stored flagger fact, not from where he stands; from his cap he is still the runner until he is next counted in a fight
-  with a team mate in it, or is counted on a split or a defence (R-1231, R-360).
+  with a team mate in it, has been within casting range of a team mate for 12 s, or is counted on a split or a defence (R-1231, R-360).
   One who caps and then meets their flag carrier alone was holding the stand, set one for one against their runner until
   they cap; after that the fight is simply counted (R-1233, R-1234). The reason told is what is left when both teams' men
   away are set against each other, like with like, runners apart; both are said where two are left alike, and a kill always (R-1228).
@@ -76,7 +77,8 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
 - **Departures** (R-296, R-325): a player leaves the main group, the res shrine or the base, and the leave is labelled
   afterwards by what it became within 60 s, or earlier on a pickup or on entering the enemy base: run, split,
   collapse, retreat, return. A player away under 12 s has not left (R-579).
-- **Splits** (DEFINITIONS.md "Splits"): a split starts when its players are committed to it (R-562), stays a split until
+- **Splits** (DEFINITIONS.md "Splits"): a split starts when its players are committed to it (R-562), told from the crossing to the
+  enemy's side (the shorter walk to a Guild Lord; on Isle of Solitude the line through the stand, R-1243), stays a split until
   the rest of its team comes to the same fight (R-560), and a defence that crosses still fighting is told as a split
   from that fight (R-563). A collapse is defenders coming from the main fight to kill a split, then going back (R-429).
 - **Flags** (DEFINITIONS.md "Flags"): the flag record keeps each flag's lives (picked up, handed off, capped or

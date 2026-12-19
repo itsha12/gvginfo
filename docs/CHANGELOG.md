@@ -5,6 +5,13 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-19 (Opus builders, leaving a fight; Isle of Solitude's halves)
+- His yes; main ce0cfe61, the merge of `r12-land-22`: a player leaves his fight from when he walks away from its enemies and his team mates who stay (R-464), a capper's walk home ends when he is back with his team (R-1231), a death is filed under the fight that holds him (jobs F2 to F5; ENGINE_NOTES 84).
+- Isle of Solitude: side A's Guild Lord label put right, and the halves of the field meet at the stand (R-1243; jobs S1, S2; ENGINE_NOTES 39).
+- Check 50445351644: 0 errors, the gate passes with the three owed; 7,244 plays to 7,279 (Solitude's ten games 759 to 789, the rest 6,485 to 6,490). Of his marked rows p11-1 flips one open check each way.
+- Ruled and not built: where a split begins on Solitude (R-1243 to R-1245; jobs S3, S4 tried, neither landed). The push on the flagger's whole form failed and is closed (R-1246).
+- New known misses in PLAN 9. Being built: the narrow push on the flagger (job A1); being counted: splits that read too long, by R-1094 (job C5).
+
 ## 2026-12-19 (Opus builders, the numbers by the fight)
 - Main a3d3b0dc, the merge of `r12-land-20` (jobs B2, B3, B4): every fight holding both teams has its numbers counted on its own (R-1234); R-519's answers from today's reading; a count standing through a split's readings told from the row's start. ENGINE_NOTES 83; DEFINITIONS, the numbers advantage.
 - Check 50428854551: 0 errors, the gate passes; plays 7,185 to 7,244; 144 numbers plays changed, 98 gone, 152 new; nothing else changes what it says. f1-572c-62 re-dated (e81f0486).

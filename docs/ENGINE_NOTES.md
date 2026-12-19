@@ -44,7 +44,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 36. The decision tier rebuild (REDESIGN.md) (archived: `docs/engine_notes/archive.md`)
 - 37. Bundle 4 on its branch: story, records, line-up, gates, stage D, jobs (archived)
 - 38. The Train batch: the read check, memory, henchman games (R-398's list archived)
-- 39. Guild hall maps, and which archer is which (R-1226; `state._by_labels`, `hallmap.measure_posts`)
+- 39. Guild hall maps, which archer is which (R-1226; `state._by_labels`, `hallmap.measure_posts`), and Isle of Solitude's halves (R-1243; `Hall.field_side`)
 - 40. The TQs (retired, R-894)
 - 41. The causal map and the old node models (retired, R-894; the deaths model stays)
 - 42. A backline monk, told by his bar (R-698)
@@ -88,6 +88,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 81. The opening's errands: Druid's vine seed, read from the vine's crossings, and Meditation's top obelisk (round 12, jobs E and E2; R-928, R-931, R-970, R-971; `errands.py`): stored, read by no play
 - 82. Five readings that let held results be stored: H57, T6b, H21-cost, the H6 cut, H34 (round 12, PLAN 8 item 15, job H; R-1183; `heldfacts.py`): stored, read by no play
 - 83. The numbers by the fight (round 12, jobs N, B1 to B4; R-1234, R-519, R-350, R-483; `Moments._numbers_by_fight`, `common.NUMBERS_BY_FIGHT`): on main, moves plays
+- 84. Leaving a fight by walking away, and the walk home that ends back with the team (round 12, jobs F2 to F5; R-464, R-1231; `Moments._followed`, `_after_caps`, `common.FIGHT_LEAVES`): on main, moves plays
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -2367,6 +2368,18 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   ohno v One 0:16, Dz v Crew 0:04: the bridge archer fell to the split).
   *Known:* Imperial Isle and Isle of Meditation have an archer more each side with no label; he is read as outer. The win model counts pit archers
   from the same list and was not refitted: the next fit sees the mended counts.
+- **Isle of Solitude's halves, and side A's Guild Lord (round 12, jobs S1 and S2; R-1243; on main 19 December, ce0cfe61).** *The label:* side A's Guild Lord (bottom left) is moved to where 72 matches put him, between his two knights
+  ((-3917, -4120); it was 755 off, beside the Bodyguard). *The halves:* whose half of the open field a point is on was the shorter walk to a Guild Lord (`Hall.place`, kind "field"), and with the true Lord that line bends into side A's own ground, as the stand lies
+  nearer A's front door (4,131 walked) than B's (5,063). His answer: each team's half ends "at the stand". `hall_features.json` gives the hall `halves: at stand`; `Hall.half_line` is then a straight line through the flag stand, square to the line joining the two
+  front doors, and `Hall.field_side` asks it. Every other hall keeps the shorter walk (none of the others was checked for the same fault). Read through `place` by `_deep`, the crossing a split is told from. Not read by `Hall.zone` (backside or push side), which
+  still goes by the shorter walk, so on Solitude the two draw the halves differently (Claude's decision, his to overrule: zone moves more plays and needs a check of its own).
+  *Check 50430176635* (this alone): 0 errors, the gate passes, 7,185 plays to 7,209, the 72 games on other halls identical. On the landing check Solitude's ten games go from 759 plays to 789 (section 84's changes among them).
+  *Read on the positions and judged by R-1243 to R-1245:* of 15 moved rows the new reading has 10 right and the old 7; of ten more, 6 and 1. Six of the old one's misses are a crossing 2 s off, one reading; let those pass and the 15 are level at 10 each.
+  Come right: 옷옷옷옷 v cope, cope's Ritualist crosses at 0:38 (R-1244's example, https://tolkano.com/match/1791749447499169); cope v One, One's Dervish told on a split from 0:06, to 0:30 only (R-1245 has him on it to 0:56, https://tolkano.com/match/1792261424883760);
+  Dz v Crew 16:26, the main fight no longer a split (https://tolkano.com/match/1792704780630869). Told worse than before: five rows, PLAN 9.
+  **Not built: where a split begins (R-1243 "past the main fight", R-1244, R-1245).** A player in the main fight a few hundred past the stand still counts as on the enemy's ground. Two forms, neither on main (branch `r12-solitude-halves`): S3 (past the stand, out of
+  the main fight and deeper than everyone in it) had 6 of the 15 right against main's 8, and the third test is not his words (R-1244); S4 (without that test) fails R-1245: the followed fight gives One's Dervish and the man he duels the main fight's label, so he drops
+  off the split at 0:24. "In the main fight" by the followed label is wider than he means by it; that is the root to mend.
 
 
 ### 42. A backline monk, told by his bar (R-698)
@@ -3882,7 +3895,8 @@ Who is a runner (N2, `_running`): the flagger fact of section 72, on a pickup th
 spawn and for the seconds after a pickup are gone.
 Runners counted back (N4, `_runners_only`, in `_numbers_in`): counts that are level with both teams' runners back are dropped from the
 front of a fight; all level, no row; what is left must pass the same tests as any fight. The walk back (`walk_backs`): from a cap until
-he is next counted in a fight with a team mate in it, his death, his next pickup or the end; `_split_candidates` ends it when he is
+he is next counted in a fight with a team mate in it, or has come within casting range of a team mate and stays JOIN_S, in a fight or not
+(R-1231, "until he is back with his team"; since 19 December, section 84), his death, his next pickup or the end; `_split_candidates` ends it when he is
 counted on a split or a defence. A runner who lost his flag and walks back is not covered (settled 16 December, batch read 32).
 The reason told (L13, `_left_over`, `_reasons_told`; R-1228): dead against dead, split against split, on the way against on the way, then
 split against on the way; the most of what is left of the short side, both where two are left alike, as most of the count's readings have
@@ -3937,7 +3951,7 @@ Known: "met" is the second their fight begins, not the second he brings the flag
 Three walk backs are none, read on the record and left as built: Men v Apes 5:12 and OG v cope 23:06 go to a split or a duel, hdm v One 18:56 to a back door and a pit; the split's reading has each only later.
 
 ### 76. When a runner was back, and each player's fight by the step (round 12, job F1; R-1231, R-1233, R-519; `moments.py`)
-**On each flag's record** (`flag_hands.lives`; `keep_walk_backs`): `walk_back`, from the second the flag left the capper's hand to the second he is back, and how it ended: back in a fight (a team mate in it), next pickup, on a
+**On each flag's record** (`flag_hands.lives`; `keep_walk_backs`): `walk_back`, from the second the flag left the capper's hand to the second he is back, and how it ended: back in a fight (a team mate in it; since section 84 also "back with his team", stored under the same words), next pickup, on a
 split, on a defence, died, match over; or `stand_hold` for one who stayed to hold the stand (R-1233), never both. The flag's own times do not move. "Next pickup" is usually a man going straight home for the next flag.
 82 games: 972 walks, 43 holds, 3 captures with neither (not traced). Batch read 32's 144 s under no play: 85 are walks; the 59 left fall before anybody sets off, or after a lost flag, which has no walk back.
 **On the match** (`fight_by_step`): which fight each player is counted in, every 2 s, as stretches [t0, t1, fight], "split" added where he is given to the split's side of one fight (R-519). Fights are the followed ones by number; he counts by
@@ -3988,8 +4002,8 @@ Such a run was lost only when the other team's flag went out first (35 others ar
 - **`kinds` and `fights`, the third form** (on main 18 December; written down before it ran, not tuned): the kind of game each second, the first that applies: the Lord push;
   a wipe; a told collapse or a told split of several out, each only while its players fight apart from the rest of their team by `fight_by_step` (section 76); else "the flag
   game" where a runner of `away` is in no fight, else "both keeping eight". A carrier inside the fight and a capper walking back into it are in it (R-1237, R-1241: NwAy v Men
-  21:16, https://tolkano.com/match/1789804082744405). A stretch of one kind under JOIN_S (12 s, R-1111) takes the kind before it, but a wipe and the Lord push cut however short. A death in a wipe
-  goes to the fight before it. One fight is one stretch of one kind, its main part over R-1110's largest linked group holding both teams; one split fight a split of several.
+  21:16, https://tolkano.com/match/1789804082744405). A stretch of one kind under JOIN_S (12 s, R-1111) takes the kind before it, but a wipe and the Lord push cut however short. A death is
+  filed under the fight whose group holds him as he dies (section 84); one in a wipe goes to the fight before it. One fight is one stretch of one kind, its main part over R-1110's largest linked group holding both teams; one split fight a split of several.
   Each: start, end, players, deaths, and the marks a report could cut at (runs, solo splits, falling back, base res), never cuts (R-1213).
 - **His tests hold** (R-1204, R-1237): cope v hold, one fight 0:13 to 5:20 (https://tolkano.com/match/1792529820170126); 옷옷옷옷 v cope 0:00 to 4:55 (https://tolkano.com/match/1792002004584965); NwAy v Men 15:59 to
   22:33, cut at Men's Ritualist's run; Crew v cope from 4:04, as he said (https://tolkano.com/match/1792005815733364). His four short fights hold: Men v RACK 2:42, BcS v hook 13:28, hold v RACK's
@@ -4064,5 +4078,34 @@ w1p2-8bf4-10, p5-9, p5-10, p5-18, p5-21 (foreseen); w1p2-8bf4-26 holds again; f1
 **By design:** a fight that is a split's defence throughout is told once, as the split (R-483): Men v hold 10:48, 옷옷옷옷 v Team 4:10 and 18:00, Men v HC 13:24 among the rows gone. BcS v hook 20:22, xxx v Men 1:10 and 5:06, Team v BcS 18:02 and ohno v One 19:52 are the split's own fight;
 the part after its readings is under 12 s.
 **Tried, not built:** B3 alone (R-519 asked again in each fight) fails f1-d492-26; the plain count (nobody given to a split inside a fight) moves 30 or more stretches elsewhere (batch read 40).
-**Known miss, to count first (PLAN 9):** a split's reading ends 4 to 8 s after its players have joined another fight: QenK v Fun 9:40 (Tolkano 9:29, https://tolkano.com/match/1788641905999035), 7 v 4 at Fun's back door for 12 s before Fun's base res, is told for none (B4 tells the 4 v 3 from 9:26).
+**Splits that read too long (PLAN 9), counted 19 December (jobs C3, C4):** 131 of 632 told splits go on after their players are back in their team's fight, 8 s in the middle, 62 at most. It hides six numbers plays and tells six level fights as an advantage, of 754 rows.
+Job C5 counts the mend by R-1094 (R-1246). QenK v Fun 9:40 (Tolkano 9:29, https://tolkano.com/match/1788641905999035), which began it, is another thing: the seven stand together about 8 s before Fun's base res, too short to tell (R-1240; batch read 41).
 Words, for the Sentences lane (closed): a side fight still says "in the main fight" (OG v cope 26:00; a lone player's row, Men v HC 12:52, RACK v RJT 11:08).
+
+### 84. Leaving a fight by walking away (round 12, jobs F2 to F5; R-464, R-350, R-488, R-1110, R-1230, R-1231, R-465; `Moments._followed`, `_after_caps`, `fightrecord.record`, `common.FIGHT_LEAVES`): on main 19 December 2026 (ce0cfe61)
+**Why.** A player was held in his fight by reach alone, so one who had turned and walked off counted for seconds more: ohno v Book 13:34 (Tolkano 13:23, https://tolkano.com/match/1789331959569411), his p5-21, "4 v 2", was told by no row.
+R-464: joining and leaving are read from movement, not from reach alone.
+**As built.** `common.FIGHT_LEAVES` (on; `GVG_FIGHT_LEAVES=0` reads as before, byte for byte). No new figure (R-465). Three parts:
+- *The leave* (`out_of`, `walks_away`, `gives_ground`, inside `_followed`). He gives ground when he is walking (a step of about half a run or more, section 73's test), every enemy player of his fight is farther from him than a step (2 s)
+  before, and no act passes between him and any of them within FIGHT_HOLD_S (a man chased and hit is still fought). He walks away when he gives ground, at least one living team mate in the fight does not, and he is farther from every one who stays.
+  That is asked before any reach. A team that gives ground together has left nobody and is still fought (hold v RACK 9:46). A man who stands is held by reach as before (a monk behind his line). He has left after JOIN_S out, as before; where he
+  leaves for another fight sooner, the leave is dated back to the second he walked away (`walked_away`), and a fight his going leaves with one team has ended from then.
+- *The walk home ends* (`_after_caps`, `with_team`): section 73's walk back ends too when the capper comes within casting range of a team mate himself and stays JOIN_S (R-350's test, by `visits`, one gap of FIGHT_HOLD_S allowed), dated from his arrival,
+  in a fight or not. The stay must begin after the flag has left his hand. A chain through an enemy, or one reading passing a team mate, is not being back. Needed because the leave is now true: at Apes v cope 13:22 cope's Necromancer passes 8 s through
+  his team's attack on Apes's pit, never joins it by R-350, and his walk ran on to 14:30.
+- *A death's fight* (`fightrecord.record`, read by no play): a death is filed under the fight whose group holds him as he dies; a split he was named on is asked only when no fight's group holds him (RACK v hdm 5:20, Tolkano 5:09,
+  https://tolkano.com/match/1792265112232799: RACK's 8 Monk). 222 of 1,511 deaths changed fight in job F4's count.
+**Tests.** p5-13, Apes v cope 13:22 (Tolkano 13:10, https://tolkano.com/match/1792700243996287): Apes up 4 v 3 in cope's pit from 13:32. Classic f1-d492-26, hold v RACK 9:42 (Tolkano 9:31, https://tolkano.com/match/1793560979593057): 6 v 8, 9:42 to 9:56.
+hold v hook 0:18 (Tolkano 0:06, https://tolkano.com/match/1793916763025752): 4 v 7 from 0:30. f1-5317-5, 옷옷옷옷 v hdm 4:00 (https://tolkano.com/match/1790981553240418): 7 v 8. R-1231's own two keep their walks: hook v hold, hold's Air Ele 0:44 to 0:56; NwAy v Men, Men's Ritualist
+22:37 to 22:54. Men v hold 8:06 (Tolkano 7:54, https://tolkano.com/match/1793564937212998): Men's Ritualist leaves two team mates at the stand and is back at 8:38, not at the cap. hdm v hook 4:26 (Tolkano 4:15, https://tolkano.com/match/1791318826736662) is told new, 2 v 3.
+**Not mended for the key:** p5-21. "4 v 2 from 13:38" is now told, his count, but at "the field on ohno's side" where his row wants the greater stand area, and "from kills" where the first death is at 13:40.
+**Check 50440866114** (this alone, against main 291cac1d): 0 errors, no Classic row newly fails; 449 plays in 66 games told differently (408 numbers, 41 split): 241 changed in place, 70 only their start moved by 12 s or less, 25 gone, 43 new.
+Fifteen read on the positions: 13 right, 2 wrong. Two marked rows are now cut in two, both right: Men v hold 13:08 (f1-572c-44) and hold v RACK 16:18 (f1-d492-41).
+**Check 50445351644** (the landing, with section 39's halves): 0 errors, the gate passes with the three owed; 7,244 plays to 7,279. Off Isle of Solitude, where only this section acts, 6,485 to 6,490. One marked row changes: p11-1, RJT v RACK 2:16
+(Tolkano 2:04, https://tolkano.com/match/1793779842649488): "turned into going for NPCs" at 3:23 now passes, "no split before it turns" no longer does (RACK's Ranger is told a split from 2:54; he fights at RJT's front door to about 3:18). Both are open checks.
+**Known misses (PLAN 9).** BcS v hook 6:30 (Tolkano 6:19, https://tolkano.com/match/1791495963268476; p5-14, partly right) is gone: 2 v 3 from 6:30 to 6:48, 6 casts or attacks where FOUGHT asks more than 6.3; main told it before only because a third man, in that fight for
+one reading, brought his attacks from elsewhere. Apes v cope 4:52 (Tolkano 4:40, https://tolkano.com/match/1792700243996287): cope's 7 Monk is named a fourth defender, but he leaves the front door at 4:50. Book v Apes 16:48 (Tolkano 16:37,
+https://tolkano.com/match/1789592781369528): Apes's resed Dervish is not counted for his 10 to 12 s among them. A capper who sets off with team mates to a split stays a runner until the split's reading has him (BcS v hook 15:05, Tolkano 14:54, https://tolkano.com/match/1789076134458009): no word moves by it.
+**Tried and replaced.** Walking away from the enemies alone (F3): a team backing off together read as leaving, f1-d492-26 lost, 622 plays moved. Back at the first reading he stands in a fight with a team mate (F5, first form): hold v BcS 2:52 and
+OG v cope 11:40 wrong. The stay begun before the cap allowed (second form): Men v hold 8:00 wrong.
+**Dropped as a test row** (the co-ordinator's decision): NwAy v Men 8:18 (Tolkano 8:07, https://tolkano.com/match/1790011069779555), gone: Men are up 5 v 3 for about 4 s before their 7 Monk walks off.

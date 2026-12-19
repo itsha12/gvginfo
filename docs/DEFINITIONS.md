@@ -62,6 +62,11 @@ energy, degen, execution; the last section says where every ruling no other page
   there (a split fight of its own, R-365), and never if neither comes (Men v hold: 10:40, not the crossing at 10:24).
   Its door is the enemy's door it first comes to; a later phase whose players all start it out in the field, and a
   defence turned split, take the door they come to then (his Classic mark, Men v hold 10:40: by the back).
+- The enemy's side begins, on Isle of Solitude, at the stand: each team's half of the field ends there (R-1243). *As built* (`Hall.field_side`, ENGINE_NOTES
+  39): a straight line through the stand, square to the line between the two front doors; on every other hall, the shorter walk to a Guild Lord. There a
+  split begins once a player is past the main fight (R-1243): one in the main fight is on no split; one clear of it is on a split from when he is past the
+  stand, however deep the fight's players are (R-1244: 옷옷옷옷 v cope 0:38; R-1245: One's Dervish, cope v One 0:16 to 0:56). *Not built:* R-1243's second half,
+  R-1244 and R-1245; a player in the main fight a little past the stand can still be told on a split.
 - Who comes to a split fight and who leaves it are decisions of their own, each kept as its own record and shown in the
   split's row (R-511, R-514): a collapse
   when the defence becomes one more than the split as it then stands, else a join (R-441), also when the player comes
@@ -82,6 +87,8 @@ energy, degen, execution; the last section says where every ruling no other page
 - **What has to be right (R-1219): a push on the flagger, against the rest.** A split and a main team pushing for NPCs usually want the same thing, NPCs; which of the two is told is
   not worth a build or a risk. By his marks (set 9): in by the back door is a split, NPC hit or not; at the front door with no flagger to push is a split too; on the flagger at the
   front door is a push, until it goes on for NPCs (HC's Ranger, about 1:15; NwAy on hook, about 1:27, once the flagger is dead).
+  **What of it is to be built (R-1246):** only the part his marks pin down: a group at the front door that gets on their flagger, and never in its stay goes for the pit, a pit NPC or the back
+  door, is a push however long it stays (job A1, under way 19 December). A push that later turns into a split stays told as a split from its start, a known miss for good (PLAN 9).
   Going for them is hitting pit NPCs from inside the pit or at range from outside it (R-1221). A push generally hits the flagger; one that is aborted may not (BcS's Air Ele); only the players who go on for NPCs have turned, the rest are still the push or the main team (Men's Ranger on hold, One's Dervish). After their flag has gone back, who stays near the flagger and hits him with the pit open is still pushing him; who makes straight for the pit without waiting is a split, even held up by a defender (R-1227). Not built.
 - **What each one asks of the defence (R-1218).** A push on the flagger can slow him or kill: defend him and help him in; nobody need go back for the pit NPCs, they are not
   threatened. A split wants pit NPCs or kills: it has to be answered. A main team pushing for NPCs is a third thing. A split by the back door may pull back when a flagger
@@ -130,7 +137,9 @@ energy, degen, execution; the last section says where every ruling no other page
 - The same 12 s holds for the numbers of every fight: a player who stays 12 s counts from when he arrived; one who
   goes sooner was never a player more (R-449, R-459; review key s1-31). A defender still on a split when the game ends
   counts though under 12 s there (R-459). Joining and leaving are read from movement, not reach alone, and a defender on a
-  split player when that player dies counts however briefly (R-464; review key s1-31, s1-15).
+  split player when that player dies counts however briefly (R-464; review key s1-31, s1-15). *As built* (`common.FIGHT_LEAVES`, ENGINE_NOTES 84): a player
+  has left from the second he walks away from every enemy in the fight, nobody hitting or casting between them, and from his own team mates who stay in it.
+  A team that gives ground together has left nobody and is still in the fight; a man who stands behind his line is in it by reach.
 - *As built (one reading, `Moments.linked`, `engaged_in`, `visits`; Claude's draft thresholds):* two players are in the
   same fight within 1,600; or within 2,100 having been within 1,600 in the 6 s either side; or within 2,600 with one
   hitting or casting on the other (a heal does not link them). A player counts from when he first stands 1,000 from
@@ -857,7 +866,9 @@ energy, degen, execution; the last section says where every ruling no other page
 ## The numbers advantage (not a decision family of its own: R-557)
 - Where it comes from: both teams' men away are set against each other, like with like, and what is left over gives the
   reason, or both reasons (R-1228). Both teams' runners are counted back first: an advantage that is only a runner
-  away is the flag run's and has no row (R-1230), and so is his walk back from his cap (R-1231). A runner who has capped
+  away is the flag run's and has no row (R-1230), and so is his walk back from his cap, until he is back with his team (R-1231). *As built*
+  (ENGINE_NOTES 73, 84): back is counted in a fight with a team mate in it, or within casting range of a team mate for 12 s, from when he comes there;
+  passing one is not being back, nor are team mates beside him at the cap whom he leaves. A runner who has capped
   and stays to hold the stand makes no disadvantage by the flag run (R-1233); once his run is over a
   short-handed fight is simply a numbers advantage, his walk back after the hold too (R-1234).
 - Counted in each fight (R-1234: "just count the number of players in each fight"; R-1111, R-1216): every fight that holds both
