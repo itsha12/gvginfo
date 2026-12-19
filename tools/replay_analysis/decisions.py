@@ -1027,6 +1027,7 @@ def record(M, rid, S, job_stretch=None):
     # ---- R-1183 (round 10, item 12): five held results, stored beside every decision of their kind as facts only (sizes as filed; read by nothing, R-496)
     for d in D:
         if d["kind"] in HELD: d["held_results"] = [dict(h, source=HELD_SOURCE, note=HELD_NOTE) for h in HELD[d["kind"]]]
+    import heldfacts; heldfacts.on_decisions(M, D)      # round 12, job H (item 15, R-1183): H57, T6b and H21-cost on every flag run and double run, `held_reading`; stored, read by nothing (R-496)
 
     # ---- the common fields of every decision
     for d in D:
