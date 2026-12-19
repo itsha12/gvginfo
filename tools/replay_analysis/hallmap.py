@@ -133,6 +133,20 @@ class Hall:
             for f in self.footmen[s]:
                 near = lambda k: min((_seg_dist(f, u, v) for pts in self.door_routes[s][k] for u, v in zip(pts, pts[1:])), default=1e9)      # the nearer drawn door, along its length (not only where it leaves the base)
                 self.footies[s]["front" if near("front") <= near("back") else "back"].append(f)
+        # the open field's halves (Denning, 19 December, Isle of Solitude: "at the stand"): where hall_features gives "halves": {"at": "stand"},
+        # a straight line through the flag stand, square to the line joining the two front doors; elsewhere the shorter walk to a Guild Lord
+        self.half_line = None
+        if (self.features.get("halves") or {}).get("at") == "stand" and all(self.doors[s]["front"] for s in "AB"):
+            fa, fb = (_centre(self.doors[s]["front"]) for s in "AB")
+            self.half_line = (self.stand, (fb[0] - fa[0], fb[1] - fa[1]))
+
+    def field_side(self, p):
+        """Whose half of the open field a point is on: by the half line where the hall has one, else by the shorter walk to a Guild Lord."""
+        if self.half_line:
+            (sx, sy), (nx, ny) = self.half_line
+            return "A" if (p[0] - sx) * nx + (p[1] - sy) * ny <= 0 else "B"
+        c = self.snap(p)
+        return "A" if self.to(self.lord["A"]).get(c, 1e9) <= self.to(self.lord["B"]).get(c, 1e9) else "B"
 
     def _stand(self, pts):
         """The flag stand that gives morale: the Flag stand label inside (or nearest) the Flag stand area (Isle of
@@ -258,7 +272,7 @@ class Hall:
             other = near.get((best[2], "back" if best[3] == "front" else "front"), 1e9)
             return (best[1] if other - best[0] >= DOOR_CLEAR else "front door"), best[2]
         if a and a["type"] == "Base": return "base", a["side"]
-        return "field", ("A" if self.to(self.lord["A"]).get(c, 1e9) <= self.to(self.lord["B"]).get(c, 1e9) else "B")
+        return "field", self.field_side(p)
 
     def spot(self, p):
         """The smallest labelled area of any type at the point, in words ("Choke point", "Bridge", "Lava", a name)."""

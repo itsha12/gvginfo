@@ -57,6 +57,11 @@
    "base_res": {
     "footmen_in_base": false,
     "source": "Denning, R-578: as on Isle of Jade (R-574), the footmen stand too far from the res shrine for the base res to be an issue"
+   },
+   "halves": {
+    "at": "stand",
+    "note": "the open field's halves meet on a straight line through the flag stand, square to the line joining the two front doors",
+    "source": "Denning, 19 December: each team's half of the field on Isle of Solitude ends at the stand"
    }
   },
   "168": {
