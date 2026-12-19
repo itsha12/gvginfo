@@ -1000,10 +1000,10 @@ class Moments:
 
     def split_ground(self, a, t):
         """The enemy's ground as a split reads it: `_deep`, except that on a hall whose stand is the boundary of the halves (`Hall.half_line`) a player
-        who is not of his main team counts there only once he is past the main fight (R-1243, Denning, 19 December: a split begins "past the main
-        fight", not past the stand). The main fight is the followed fight (`_followed`) holding half or more of his team's living main team; he is in
-        it while he holds its label or stands within an aggro bubble (FIGHT_CLOSE) of a living player who does, and past it once he is also deeper
-        toward the enemy, across the stand line, than every living player of it. Other halls: `_deep` unchanged."""
+        who is not of his main team does not count there while he is in the main fight (R-1243, Denning, 19 December); clear of it, he counts from when he
+        is past the stand, however deep the fight's players are (R-1244). The main fight is the followed fight (`_followed`) holding half or more of his
+        team's living main team; he is in it while he holds its label or stands within an aggro bubble (FIGHT_CLOSE) of a living player who does.
+        Other halls: `_deep` unchanged."""
         v = self._deep(a, t)
         if v is None or self.hall is None or not self.hall.half_line: return v
         tm = self.m.team(a)
@@ -1014,12 +1014,8 @@ class Moments:
         if not c or c[0][1] * 2 < len(mt): return v
         L = c[0][0]
         if lab.get(a) == L: return None
-        p, fight = self.P[a][t], [self.P[b][t] for b in self.m.PL if self.AL[b][t] and lab.get(b) == L and self.P[b][t]]
-        if any(d(p, q) < FIGHT_CLOSE for q in fight): return None
-        (sx, sy), (nx, ny) = self.hall.half_line
-        sg = 1 if self.st.side.get(tm) == "A" else -1           # the line's normal points from side A's front door to side B's
-        depth = lambda q: sg * ((q[0] - sx) * nx + (q[1] - sy) * ny)
-        if fight and depth(p) <= max(depth(q) for q in fight): return None
+        p = self.P[a][t]
+        if any(self.AL[b][t] and lab.get(b) == L and self.P[b][t] and d(p, self.P[b][t]) < FIGHT_CLOSE for b in self.m.PL): return None
         return v
 
     def flag_player(self, tm, t):
