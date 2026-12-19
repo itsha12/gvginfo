@@ -14,7 +14,7 @@ Too few         no figure from under FLOOR_GAMES player-games (a team part: team
                 it is counted by chances or by energy readings, from under FLOOR_GAMES of those. The row then says "too few"
 Build faced     the other team's stored kind of build (`build_kind`), hexway apart ("hex"), since a hex build is his own example. Not for interrupts ("rupts always
                 matter"). `judge_by_it` where the category's figure differs from the rest of the top third's in 95% of BOOT redraws of its people
-A missing input stops it (R-460). No win chance is read. No player is named in what it writes."""
+`fights` counts a fight once for each player (or team) of the top third in it. A missing input stops it (R-460). No win chance is read. No player is named in what it writes."""
 import collections, json, os, random, sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -190,7 +190,7 @@ def say(T):
     last = None
     for r in T:
         if r["part"] != last: print(f"\n{r['part'].upper()}: {r['says']}"); last = r["part"]
-        size = f"{r['people']} of {r['people_in_all']} {'teams' if r['bar_read'] == 'team' else 'players'}, {r['games']} games, {r['matches']} matches, {r['fights']} fights, " + ", ".join(f"{r[k]} {k.replace('_', ' ')}" for k in ("chances", "energy", "fight_minutes") if k in r)
+        size = f"{r['people']} of {r['people_in_all']} {'teams' if r['bar_read'] == 'team' else 'players'}, {r['games']} games, {r['matches']} matches, {r['fights']} {'team' if r['bar_read'] == 'team' else 'player'}-fights, " + ", ".join(f"{r[k]} {k.replace('_', ' ')}" for k in ("chances", "energy", "fight_minutes") if k in r)
         if r["figure"] is None:
             if r["bar_read"] != "narrow": print(f"  {r['bar']:44} too few   ({size})")
             continue
