@@ -46,7 +46,7 @@ Landed on 18 Dec (his yes, dd6c01c0): the Lord push (25, 68); the fight as a rec
 the five held readings (82). Then (his yes, 13f127b0): "from kills" told where the reason changes, and "on their way" read from walking, not
 casting (73). Landed on 19 Dec (his yes each time): the numbers counted in each fight (83); leaving a fight by walking away, with the walk home
 that ends back with the team (84), and Isle of Solitude's halves at the stand (39; ce0cfe61); a split back with its team counted in the fight's
-numbers (85; a39f9736). Main tells 7,293 plays.
+numbers (85; a39f9736); the mark "push or split, not clear" (86; 107696fa). Main tells 7,326 plays.
 
 ## 6. In the background: new matches
 Fetching changes no figure; only a Train batch with "add batch" = yes takes a match in (R-901). "Fetch replays" runs on GitHub, up to 500 a
