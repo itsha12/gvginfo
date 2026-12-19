@@ -93,6 +93,8 @@ measure again. Build notes and the games each was tested on: ENGINE_NOTES sectio
   flag up, a full flag up). Judge flag position with the lead, never from who holds the stand alone.
 - **Pushing the flagger** (R-371, R-418, R-530): players on the enemy's flagger, told from a split by what they do once
   the flag has gone.
+  Where a group told as a split by the front door has been on their live flagger and nobody in it has gone for the pit, a pit NPC
+  or the back door yet, it is "push or split, not clear": neither team is judged until one of them goes (R-1249, R-1251, ENGINE_NOTES 86).
 - **The opening** (R-520, R-541): who went where, who brought up the flag, who capped and when, then the first run
   decision, told as one description.
 - **The stand-off** (R-405, R-411): main teams standing apart with little damage traded are not a fight.

@@ -11,7 +11,6 @@ and briefs the lane sessions (`docs/WORKFLOW.md`); he starts no other session hi
 - **Round 12's list** (batch read 36, Part 2 and 3, put to him 18 Dec): his yes that it is the rest of round 12, the last round of structure.
 - **Two obelisk caps to time** (Isle of Meditation; ENGINE_NOTES 81): One v Men, Men's AoB Derv 0:38.3 and One's Air Ele 2 3:17.2
   (https://tolkano.com/match/1792266210953164). The other two are right as told (R-1250), so no lag is set; these two only confirm it.
-- **Seven numbers plays that run 12 to 24 s past the teams parting** (PLAN 9): leave them as known misses (recommended), or one try at ending them.
 - (His review of the tested results belongs to round 14: not raised until round 14 begins, PLAN item 13; his word, 16 Dec.)
 
 ## How to read this
@@ -19,17 +18,16 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-19; rulings to R-1251, SO THE NEXT RULING IS R-1252)
+## State (2026-12-19; rulings to R-1252, SO THE NEXT RULING IS R-1253)
 - **Round 12 landed in part** (his yes each time; PLAN 5). 18 Dec: the Lord push (ENGINE_NOTES 25, 68), the fight as a record (80), a flag's second
   leg (79), the opening's errands (81), five held readings (82), the reasons told (73). 19 Dec: the numbers in each fight (83); leaving a fight by
-  walking away (84); Isle of Solitude's halves (39); a39f9736: a split back with its team counts in the fight's numbers (85; check 50506599716). Main tells 7,293 plays. The prepared data has to be built again (`cache.py warm`).
-- **In progress:** job A4 builds the mark "push or split, not clear" (`r12-unclear`, R-1249; it comes to him before it lands), in place of the narrow
-  push on the flagger, failed twice (R-1246, R-1247); job C7 (numbers rows running on) is counted (PLAN 9).
-  Collapse or join waits for A4.
+  walking away (84); Isle of Solitude's halves (39); a39f9736: a split back with its team counts in the fight's numbers (85);
+  107696fa: "push or split, not clear" (86, R-1251; check 50520340643). Main tells 7,326 plays. Build the prepared data again (`cache.py warm`).
+- **In progress:** job T1, the table before collapse or join's one more try (`r12-collapse-table`; PLAN 8 item 13).
 - **Ruled, not built:** where a split begins on Isle of Solitude (R-1243 "past the main fight", R-1244, R-1245); two forms tried, neither landed.
 - **Earlier round 12 pieces on main:** ENGINE_NOTES 39, 65 to 80 (PLAN 5 lists them); guards on 160 right-marked rows.
-- **Three Classic rows are owed:** p8-7 (its one more try is spent; the co-ordinator's to settle), p8-11 and f1-c19f-22 (known misses, PLAN 9).
-  A branch merges main before its next Development check, or those three show as failures.
+- **Two Classic rows are owed:** p8-11 and f1-c19f-22 (known misses, PLAN 9). A branch merges main before its next Development check, or rows
+  the key changed show as failures.
 - **Left of round 12** (PLAN 8; his word of 18 Dec: the last round of structure): the Lord push's spans handed to the fight record; a runner's
   seconds away in place of the flag run's window; then batch read 36's list once he says yes.
 - **Round 11** is on main (ENGINE_NOTES 59 to 64). Trial 49544454678: 1,009 matches, 60,937 plays; no Train batch (R-1055).
@@ -37,6 +35,7 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
 - **Sentences' list (closed):** Men v Apes's split play says "4 v 4 becomes 4 v 4" at 1:50 and not that the defence
   killed the split's monk at 1:55; a side fight, or a lone player's row, still says "in the main fight" (OG v cope 26:00, Men v HC 12:52);
   cope v Apes 6:04 says "on their way" of a split's remains.
+- **Sentences' and Report's lists (closed):** `cases.py`, the report's export and the Situations page pass over "push or split, not clear".
 - **The price fit's preparation is on main, switched off, whole** (ENGINE_NOTES 71; check 50321576151): no input tells the winner. The fit
   waited for the Lord push (R-1055), now on main. `r13-fit-switch-on-trial` never lands.
 - **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are

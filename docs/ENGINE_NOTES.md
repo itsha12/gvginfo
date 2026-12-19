@@ -90,6 +90,7 @@ keep a stub heading here and their text in `docs/engine_notes/archive.md`; no se
 - 83. The numbers by the fight (round 12, jobs N, B1 to B4; R-1234, R-519, R-350, R-483; `Moments._numbers_by_fight`, `common.NUMBERS_BY_FIGHT`): on main, moves plays
 - 84. Leaving a fight by walking away, and the walk home that ends back with the team (round 12, jobs F2 to F5; R-464, R-1231; `Moments._followed`, `_after_caps`, `common.FIGHT_LEAVES`): on main, moves plays
 - 85. A split back with its team, in the numbers only (round 12, jobs C5, A2; R-1094, R-519, R-1249; `Moments._split_merged`, `common.SPLIT_MERGED`): on main, moves numbers plays
+- 86. Push or split, not clear: no verdict for either team (round 12, jobs C6, A4; R-1249, R-1251, R-1219; `jobs.unclear_span`, `jobs.not_clear`, `common.UNCLEAR_MARK`): on main, moves split plays
 
 Moved word for word from CLAUDE.md on 2026-11-24 (Denning's approval, PR "slim CLAUDE.md") so that it is read when a task
 needs it, not at the start of every session. CLAUDE.md keeps the rules every session needs.
@@ -795,6 +796,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
     check on f1-572c-37 stays open.
 
 ### 13. When a split ends and what kills it
+- **A split by the front door may be told "push or split, not clear", whole or up to its turn** (R-1249, R-1251; section 86, on main 19 December): the split's record and its end, below, are unchanged; the seconds marked have no verdict.
 - **In the numbers a split's players may be back before the split ends** (R-1094, R-1249; section 85, on main 19 December): the split's end below is unchanged. Ending the split itself by R-1094 was counted and not built, with its cases there.
 - **Both switches are on by default on main** (round 7's merge, 11 December 2026): the fights switch (`common.FIGHT_BUILD`) and the main-team switch
   (`common.MAIN_BUILD`); `GVG_FIGHT_BUILD=0 GVG_MAIN_BUILD=0` reads as before them. Tested by round 7's second trial, Train batch run 48820757728
@@ -1100,6 +1102,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
   from when its player goes out past his doors (`out_at`). The first is R-528; the other two are from his marks.
   A split record whose players all came for a flagger already on his run and left when the flag had gone is the push
   on the flagger and no split (R-530): one test, `jobs._push_not_split`, asked by `push_plays` and by `split_plays`.
+  Where a split is still told and it is not clear which of the two it is, section 86's mark takes its verdict away; no push is told in its place.
   Round 8, list A 1 and 2 (branch `r8-push-place`): the flag a push is on is the one in the flagger's hands when he
   carries, else the one he goes for (picked up at or after the push begins); a flagger who had just capped and turned
   back was matched to the flag he had capped, and the play ended before it began (Team v BcS 1:28, RACK v chic 9:36).
@@ -2534,6 +2537,7 @@ needs it, not at the start of every session. CLAUDE.md keeps the rules every ses
 - Round 9, R9-2b (fa58 section 9; R-460): in `deaths()` a player's death with no time, or on a team neither 1 nor 2,
   raises `ValueError` naming the player; they were silent skips. An NPC's death and a death at or after the match's end
   stay skips by rule. r9-4b counted both at 0 in 1,007 replays; trial 49157416305 read all 1,010 with none stopped.
+- (On a play marked by section 86 the row `split defended` is named "push or split, not clear"; still nobody's fault.)
 - Round 10, item 10, the execution half (builder C; R-530 as written, Fable Analysis 61's read): `runner_pushed` asks R-530 of every push
   span (`_split_defended`). A pusher crossed for the runner unless he crossed onto the runner's own ground (`HOME_GROUND`, his side) before the
   run began; if he also stays SPLIT_GAP_S after the flag has gone (the runner off his own ground with it, else the carry's end), or dies there,
@@ -4139,3 +4143,38 @@ hdm v Men 11:10, 8 v 7, and BcS v hook 5:44, 8 v 7. Five rows start 2 s late, an
 BcS v hook 13:28 read BcS 8 v 6, because hook's Hammer, back with the team, carried hook's Ritualist, 1,600 to 2,800 off, with him.
 **Ending the split itself by R-1094: counted, not built** (job C5's second arm). It loses four Classic rows (f1-45cf-11, f1-3d0f-7, f1-3d0f-13, f1-c19f-10) and moves 103 of 421 split ends, 6 s earlier in the middle; of twenty read, nine had met only the split's own player, and most of the rest one
 team mate, not the team. By the same count 23 of the 119 splits told as ending on a collapse end on one that is none, the split being merged for half the collapse or more. The count still had its own-player fault, so 23 may be too high (PLAN 9).
+
+### 86. Push or split, not clear (round 12, jobs C6 and A4; R-1248, R-1249, R-1251, R-1219, R-1217, R-1221, R-1227, R-535, R-465; `jobs.front_stays`, `jobs.unclear_span`, `jobs.not_clear`, `common.UNCLEAR_MARK`): on main 19 December 2026 (107696fa; the key 750350d6)
+**Why.** A push on the flagger told as a split has both teams judged on the wrong goal, and that is what has to be right (R-1219). Telling it as a push failed whole (R-1246) and twice in its narrow part (R-1247). So where the engine cannot say which it is, it says so and judges nobody.
+**The test.** `common.UNCLEAR_MARK` (on; `GVG_UNCLEAR_MARK=0` reads as before). No new figure (R-465). Asked of every told stretch of a split by the front door, of the players its row names; by the back door, or with no door told, never.
+- *A stay* (`front_stays`): a player's time on the enemy's ground, off it SPLIT_GAP_S (20 s) at most, alive throughout. Every stay that overlaps the row is read from its own start to the row's end; nothing after the row is used.
+- *On a live flagger:* he hits the flagger or stands within FIGHT_CLOSE (1,000) of him. The flagger is `Moments.flagger_seconds`' (carrying, going back, at the spawn). A defender's part-run (R-535) counts only where somebody of the attackers' front-door group was on or near him (PUSHFLAG_R) before he had that flag.
+- *Gone for the NPCs:* he stands in the pit, hits a pit NPC from anywhere, or stands at the back door or its footmen. Front footmen and outer archers are not it (R-1217). A run at the pit held up before it (R-1227) is not read.
+- *The mark* (`unclear_span`): somebody named has been on a live flagger, and nobody named had gone for the NPCs by then. Not clear from the row's start to the second before one goes, or to the row's end. From that second it is a split for good, whoever goes back to the flagger.
+**What is told.** The stretch is read whole first, and its records kept as they were. Then:
+- *All of it not clear:* every row of the stretch (attackers, defenders, joins, leaves, collapses, the part-run, both main teams) keeps its players and times under the play name "push or split, not clear" (`common.UNCLEAR`): no job, no test, no verdict. What it was told as is in `not_clear.told_as`.
+- *Part of it:* told twice, not clear up to the turn, then a split by the split's own job table, its numbers, deaths, NPCs and flag lead counted from the turn. The kind of answer it met (a collapse, the whole team) is the whole stretch's.
+- *A rest under JOIN_S* (12 s, the least a stretch of a split is told for) is not told apart, and the row is not clear to its end; but a rest in which the game ends is told. A short marked part before the turn keeps its own row.
+**What each reader does with a marked play.** A reader that asks only who is away, or who defends, reads both names (`common.SPLIT_KINDS`); one that judges the split reads "split" alone and is silent.
+| Reader | With a marked play |
+|---|---|
+| The pushes (`push_plays`, `_split_on_carrier`) | Unchanged: no push is told there; both teams' rows are still in the record under the mark |
+| Flags, part-runs, numbers (with section 85's merge), the opening, the Lord push | Unchanged: they ask who is away, or whose hits they are |
+| A split added from two groups (`two_group_plays`, `addedsplits.py`) | Takes the name where the whole of it is not clear; it had no verdict |
+| Execution | Silent on escapes, snares at a collapse and the split's targets. A runner pushed is a context row named "push or split, not clear", nobody's fault. A play's own measures are kept, read against no goal |
+| Split decisions every 30 s (`split_ticks`) | Whether a split is out: unchanged. Sending one is not recorded where the split sent begins not clear |
+| The hold (`split_holds`), the tested answer (`tested`), the collapses in the decision and fight records, the job at the split (`facts.ratio_plays`) | Silent; a rest after the turn opens its own hold, and the tested answer is read on the split's first clear stretch |
+| `split_defenders`, `split_left`, `two_groups`, `_split_end` | Unchanged |
+| `cases.py`, `tools/report/export.py`, the site's Situations page | Not changed: they pass over the new name, so a report or a page says nothing of those seconds (HANDOFF, the closed lanes' lists) |
+**Check 50520340643** (34b071ee against main 76867192): 0 errors; 7,293 plays to 7,326. 70 of the attackers' own rows in 23 games are marked (53 whole, 17 in part by the count before the build), 208 rows in all (106 the attackers', 102 the defenders'); 41 rows are judged again from the turn; split rows 3,371 to 3,196.
+No numbers, base res, opening or push play changes. Else: 20 joins, leaves and collapses point to another row, 4 flag plays have a new id, 3 defenders' rows a new tested answer beside an unchanged verdict (Men v Apes 6:20, Men v HC 5:54, Men v RACK 3:42), 453 moments another list of plays. Two verdicts after the turn go from not met to met, none the other way.
+The run shows red: seven Classic rows still asked for a split (HC v cope f1-3d0f-3, -5, -7, -8, -12, -13; cope v One g2-78c5-split-1). With the checks of R-1251 the gate passes with two owed, p8-11 and f1-c19f-22: p8-7 holds.
+**The seventy read on positions** (the builder's reading, not his marks, and not blind): 46 are no splits (pushes on the flagger, team pushes, fights), 7 truly not clear, 17 real splits, of which 11 lose only the part before the turn. The count's own bar (R-1245 keeps its whole verdict) was missed on cope v One 0:44; he accepted it (R-1249).
+**What it costs: six real splits lose their whole verdict,** all told to him before his yes (R-1251):
+- Crew v Team 11:12 and 12:20 (Tolkano 11:01 and 12:09, https://tolkano.com/match/1790199037088152): Monk 1 is near the flagger for about 4 s.
+- RJT v RACK 0:26 (Tolkano 0:14, https://tolkano.com/match/1793779842649488), RACK's Ranger: his November mark says split (w2-eea5-4, at 0:30), kept, and shown as a miss.
+- cope v One 0:44 to 0:58 (Tolkano 0:32, https://tolkano.com/match/1792261424883760), One's Dervish; 0:06 to 0:30 is still a split.
+- Men v RACK 3:08 (Tolkano 2:57, https://tolkano.com/match/1793648539626584) and hdm v Men 13:42 (Tolkano 13:29, https://tolkano.com/match/1792268622438647): the rest after the turn is under 12 s; the next row tells the split, from 3:42 and 14:04.
+**p10-11, the short rest** (Men v RACK 3:08): RACK's Hammer is on the flagger from 3:21 and their Ranger at the back door at 3:37 (Tolkano 3:26). The row ends at 3:44, 8 s later, so it is not clear to its end, and the split is judged again from 3:42, five seconds after the turn. The mark's own check passes.
+**His marks** (set 9): PLAN 9 has which are right, which are only no longer a split, and which stay wrong. **Must hold, and do:** Men v hold 17:01 (Tolkano 16:49, https://tolkano.com/match/1793564937212998), NwAy v Men 11:48 (Tolkano 11:37, https://tolkano.com/match/1789804082744405) and RJT v RACK 8:00 (Tolkano 7:48), as before;
+HC v cope 0:20 (Tolkano 0:09, https://tolkano.com/match/1793739866203515) a split from 1:22 (he said about 1:15); NwAy v hook 0:16 (Tolkano 0:05, https://tolkano.com/match/1789839560627151) a split from 1:30 (he said about 1:27).

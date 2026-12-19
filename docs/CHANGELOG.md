@@ -5,6 +5,12 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-19 (Opus builders, push or split, not clear)
+- His yes (R-1251); main 107696fa, the merge of `r12-unclear`: a split by the front door with somebody who has been on their live flagger and nobody gone for the NPCs yet is "push or split, not clear", no verdict for either team; a split again from the second one goes (jobs C6, A4; ENGINE_NOTES 86).
+- Check 50520340643: 0 errors; 7,293 plays to 7,326; 70 splits in 23 games marked, 46 of them no splits by the builder's reading; six real splits lose their whole verdict.
+- The key (750350d6): seven Classic rows and p3-2 ask for the new name; the gate passes with two owed, p8-7 off the list. RJT v RACK 0:30 is a known miss (PLAN 9).
+- The report, its sentences and the Situations page pass over the new name until those lanes open.
+
 ## 2026-12-19 (Opus builders, the late splits' numbers)
 - His yes (R-1249); main a39f9736, the merge of `r12-split-merged`: once a split's group is merged with the rest of its team in one fight (R-1094), its players and its defenders there count in that fight's numbers; the split is told as before (job A2; ENGINE_NOTES 85).
 - Check 50506599716: 0 errors, the gate passes with the three owed; 7,279 plays to 7,293; 31 numbers entries in 23 games (9 new, 21 changed, 1 gone), one false and one doubtful. Ending the split itself by R-1094 was counted and is not built (job C5).

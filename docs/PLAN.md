@@ -93,7 +93,7 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
 the Lord push (7, landed); the reason word ("from kills" against players away), hook v hold 20:04 with it (landed: told by runs of the counts'
 readings, not off the fight record; ENGINE_NOTES 73); a push on the
 flagger told as a split (item 13's one more try failed 19 December, and its narrow part twice, R-1246, R-1247; in its place the mark "push or split, not clear"
-is **being built**, job A4, branch `r12-unclear`, R-1249), then collapse or join (waits for job A4, which changes the same split rows); numbers plays opening late (landed 19 December: the numbers counted in
+landed 19 December, R-1249, R-1251, ENGINE_NOTES 86), then collapse or join (its table is being made before its one more try, job T1); numbers plays opening late (landed 19 December: the numbers counted in
 each fight, ENGINE_NOTES 83); leaving a fight by walking away and the walk home's end (landed 19 December, ENGINE_NOTES 84); Isle of Solitude's halves at
 the stand (landed 19 December, ENGINE_NOTES 39). **Ruled, not built:** where a split begins on Solitude (R-1243's "past the main fight", R-1244, R-1245; two
 forms tried). Splits that read too long: the numbers
@@ -127,9 +127,9 @@ With them: each row's usual and faults join (R-1171), and a team's second split 
     **With R-1218's, one more try each; if it fails, what main tells stays for good. What each means is settled: nothing more is asked of him.**
     - *A push on the flagger told as a split,* the one that has to be right (R-1219). **The one more try is spent** (19 December: right on his 31 marks on paper, failed built, check
       50446612624). Its narrow part (R-1246) failed twice (R-1247). In its place such a group is
-      to be told "push or split, not clear", neither team judged on it (R-1249; job A4, in round 12). What that leaves is section 9's. Must keep Men v hold 17:01 a split (https://tolkano.com/match/1793564937212998).
+      told "push or split, not clear", neither team judged on it (landed 19 December in round 12; R-1251, ENGINE_NOTES 86). What that leaves is section 9's. Must keep Men v hold 17:01 a split (https://tolkano.com/match/1793564937212998).
     - *Collapse or join* (R-1222, R-1224, R-1225, R-1227, R-1229): what was given up, one more than the split, the way that cuts it off. First the
-      table of who left a fight, from each player's stored fight. With it RJT v RACK 4:56, a collapse told with nobody named.
+      table of who left a fight, from each player's stored fight (being made in round 12, job T1). With it RJT v RACK 4:56, a collapse told with nobody named.
 14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk (these two stored,
     landed 18 December in round 12, ENGINE_NOTES 81; Warrior's and Burning Isle after the Train batch).
 15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost (the runner's usual run
@@ -157,21 +157,25 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
 - hold v hook 8:32 (https://tolkano.com/match/1793562839928070): a wrong stand-off stored, told by no play. Stand-offs are checked on a
   sample before anything reads them (R-707).
 - A few seconds of a few players told as a split inside a push on a flagger: HC v cope 1:40 (https://tolkano.com/match/1793739866203515) and
-  six others (batch read 29, section 3), but for what the mark "push or split, not clear" takes (job A4).
+  six others (batch read 29, section 3), but for what the mark "push or split, not clear" takes (ENGINE_NOTES 86).
 - ohno v One 11:26 (https://tolkano.com/match/1789837325566566) is told from 11:54: telling it sooner adds four wrong plays of seven.
-- **The push on the flagger told as a split, 13 of his 31 marks:** main still tells it so. Telling it as a push failed whole (R-1246; not tried again) and twice in its narrow part (R-1247: RJT v RACK 0:30 and Men v HC 4:12 told as
-  nothing). **Not closed:** the mark "push or split, not clear" is being built in its place (R-1249; job A4, branch `r12-unclear`). By the count before it (job C6) eight of the 13 stop being told as a plain split, two in part
-  and three not at all (p11-3, p11-7, p11-12); written again when it lands. The eight that turn into a split later or are a long push side against backside stretches: p10-1 HC v cope 0:20 (https://tolkano.com/match/1793739866203515); p11-1 RJT v RACK 2:16 and p11-7
-  3:02 (https://tolkano.com/match/1793779842649488); p11-2 ohno v Book 17:50 (https://tolkano.com/match/1789331959569411); p11-3 Apes v cope 6:25
-  (https://tolkano.com/match/1792700243996287); p11-4 Men v hold 4:08 (https://tolkano.com/match/1794166830184159); p11-5 push v True 14:24
-  (https://tolkano.com/match/1791877090887527); p11-12 옷옷옷옷 v Team 14:49 (https://tolkano.com/match/1791747068135705).
+- **The push on the flagger told as a split, 13 of his 31 marks.** Telling it as a push failed whole (R-1246) and twice in its narrow part (R-1247). Since 19 December the mark "push or split, not clear" stands in its place
+  (R-1249, R-1251; ENGINE_NOTES 86): neither team is judged until somebody goes for the NPCs. Of the 13:
+  - *Right:* p10-1 HC v cope 0:20 (https://tolkano.com/match/1793739866203515); p11-1 RJT v RACK 2:16 (https://tolkano.com/match/1793779842649488); p11-5 push v True 14:24 (https://tolkano.com/match/1791877090887527); p11-13 NwAy v Men 13:17
+    (https://tolkano.com/match/1788820552239359).
+  - *Only no longer told a split; not named the push it is:* p10-16 HC v cope 0:20, cope's Ranger; p11-2 ohno v Book 17:50 (https://tolkano.com/match/1789331959569411); p11-8 BcS v hook 16:56 (https://tolkano.com/match/1789076134458009); p11-11 push v True 2:37.
+  - *In part:* p10-18 HC v cope 1:40 (cope's Ranger alone, 1:40 to 2:00, is still a split); p11-4 Men v hold 4:08 (https://tolkano.com/match/1794166830184159; 5:08 to 5:42 still has the Hammer and 8 Monk on the split).
+  - *Still wrong, told a split:* p11-3 Apes v cope 6:25 (https://tolkano.com/match/1792700243996287); p11-7 RJT v RACK 3:02; p11-12 옷옷옷옷 v Team 14:49 (https://tolkano.com/match/1791747068135705): somebody had been in the pit first.
+- **Real splits the mark takes the whole verdict from, six of 70** (he was told before his yes, R-1251): RJT v RACK 0:30 (Tolkano 0:18, https://tolkano.com/match/1793779842649488), RACK's Ranger, which he marked a split (w2-eea5-4, a miss);
+  Crew v Team 11:12 and 12:20 (https://tolkano.com/match/1790199037088152); cope v One 0:44 (https://tolkano.com/match/1792261424883760); Men v RACK 3:08 (https://tolkano.com/match/1793648539626584) and hdm v Men 13:42
+  (https://tolkano.com/match/1792268622438647), where the next row tells the split.
 - **Isle of Solitude, five rows told worse since the halves are at the stand** (ENGINE_NOTES 39): ohno v Fun 10:14 (Monk 5 goes in by the back door and is told "by the front door" with the
   Water Ele) and 6:58 (both Eles cross, only the Fire Ele is told; https://tolkano.com/match/1789849593960343); Team v BcS 0:44 (Team's lone Hammer, whom BcS's eight turn on, is told by no play;
   https://tolkano.com/match/1792261725927552); Crew v Team 2:54 (Monk 1's one visit to the back door is cut at 2:54 and 3:08; https://tolkano.com/match/1790199037088152); Dz v Crew 15:16
   (Crew, at its own front door, "stay on the enemy's side"; https://tolkano.com/match/1792704780630869). To be read again when where a split begins is built (R-1243 to R-1245).
 - **Since leaving a fight is read from walking away** (ENGINE_NOTES 84): BcS v hook 6:30 (Tolkano 6:19, https://tolkano.com/match/1791495963268476), 2 v 3 from 6:30 to 6:48, is told no more: too few casts and attacks
   to count as fought. Apes v cope 4:52 (Tolkano 4:40, https://tolkano.com/match/1792700243996287): cope's 7 Monk is named a fourth defender as he leaves.
-- **Numbers rows that run on after the two sides have drawn apart** (counted 19 December, job C7, check 50519187621; waits for his word, HANDOFF): 7 of 764 told differences, 12 to 24 s each; no verdict changes if they
+- **Numbers rows that run on after the two sides have drawn apart** (counted 19 December, job C7, check 50519187621; left as known misses, his word, R-1252): 7 of 764 told differences, 12 to 24 s each; no verdict changes if they
   are cut. NwAy v SKT 6:54 (https://tolkano.com/match/1789675588805767), Apes v BcS 8:28 (https://tolkano.com/match/1791318307634595), Book v Crew 14:38 (https://tolkano.com/match/1791497697865084), BcS v hook 3:34
   (https://tolkano.com/match/1791495963268476), ohno v One 3:28 (https://tolkano.com/match/1789837325566566), hdm v 옷옷옷옷 24:50 (https://tolkano.com/match/1790539516660729), hold v RACK 22:18
   (https://tolkano.com/match/1793560979593057). hold v Dz 18:56, listed here before, is right: after 19:42 hold are on Dz's footmen. A cut on "nobody hits or casts" would take such NPC time out of rows that are right.
