@@ -832,8 +832,11 @@ def add(M, EX=None, attempts=None, deaths=None, plays=None, pressure=None):
         for k in ("prevented", "parts"): parts2.with_groups(M, (out[k] if k == "parts" else out[k]["events"]))      # `grp` on every stored event (batch read 25)
     import flaghand
     out["flag_hand"] = flaghand.stored(M)      # round 12, job I (R-1207, R-553, R-1095): a flag in hand, a cap nobody answers, both flags up; stored, read by nothing (R-496)
-    import fightrecord; out["fight_record"] = fightrecord.record(M)      # round 12, job F (R-1213, R-1204): a runner's true seconds away and every wipe; stored, read by nothing (R-496)
+    import fightrecord; out["fight_record"] = fightrecord.record(M, plays, out["giving_ground"].get("moves"))      # round 12, job F (R-1213, R-1204): a runner's true seconds away, every wipe, the kind of game and the fights; stored, read by nothing (R-496)
+    import errands; out["opening_errands"] = errands.record(M)      # round 12's added list, job E (R-878, R-928, R-931, R-970, R-971): the vine seed and the top obelisk; stored, read by nothing (R-496)
+    if plays is not None: import secondleg; secondleg.store(M, plays)      # round 12's added list, job E (ENGINE_NOTES 79): a flag put down and taken up again, on the first leg's play; read by nothing (R-496)
     out["main_fight_states"] = main_fight_states(M, attempts)
+    if plays is not None: import heldfacts; out["held_numbers"] = heldfacts.numbers_plays(M, plays)      # round 12, job H (item 15, R-1183): the H6 cut and H34 on every numbers play of the team up; stored, read by nothing (R-496)
     if plays is not None and attempts is not None: second_fight(M, plays, attempts, pressure)
     import common
     if common.FIGHT_BUILD or SPACE_SWITCH_OFF: out["split_space"] = split_space(M, names=common.FIGHT_BUILD)      # round 6, item 2b (ENGINE_NOTES 52): the names only with the fights switch

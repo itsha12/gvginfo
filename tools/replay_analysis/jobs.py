@@ -24,8 +24,8 @@ The plays (each a dict: play, side, tm, team, t0, t1, who, scenario, job, tests 
   pinned          a team held in its own base or pit: hold the NPCs and lose nobody until the base res, or break out
                   (gap 1)
   base res        in the enemy's base as its dead come back: be out, or set for the fight (gap 5)
-  lord            a push on the Guild Lord from LORD_PUSH_FROM, both sides (R-435): attackers against the pit NPCs
-                  alive, monks with the push, Lord damage or the kill; the result is the match
+  lord            the Lord push, the final play for 28:00 (R-1184, R-1212): at most one a game, both teams, whom each sends
+                  and keeps, what the send played for; the result is the match
 
 Usage:  python3 jobs.py <report id>                     the plays of one match
         python3 jobs.py summary <file from moments.py all>   how often each job was met, by play and scenario
@@ -2954,32 +2954,84 @@ def _pit_words(M, tm, t, t1):
     return words + ("; lost while held: " + ", ".join(f"{'the Bodyguard' if k == 'bodyguard' else 'a pit archer' if k == 'archer' else 'a ' + k} at {clock(td)}" for td, k in lost) if lost else "")
 
 
-# ---- the Lord push, from LORD_PUSH_FROM (R-435)
+# ---- the Lord push: the final play, the play for 28:00 (R-1184 to R-1187 as amended by R-1212)
+LORD_PUSH_SENT = 2      # a team "sends" in the Lord push only with more than one player out (his ruling, 18 Dec, R-1239: "Let's make the rule has to be more than 1 out")
+
+
+def lord_push(M):
+    """The Lord push of the match, or None (R-1212; batch read 36 Part 1): a game has a Lord push when it is settled by the Lords and not by the fight.
+    Read over the end of the match as `Moments.end_play` reads it (from END_LOOK_FROM to the Lord's death or the match's end; R-653's 25:00 line is not
+    read, R-1184), on `lordfacts.settled`'s sent and kept (sent from setting out, R-1187: his last going into the other base still on, or ended by his
+    death in it or on his way). A team has a send when it has LORD_PUSH_SENT (two) or more settled as sent (R-1239) and one of them set out inside the stretch (one already out as it began made no
+    send there, R-1185); in a match ended by a Lord kill, one who set out less than JOIN_S before the kill is not yet sent (a step in cut short by the
+    end, as `lordfacts.sends`' "a step in and out again is no send").
+      the match runs to its end   a Lord push when either team has a send (aggressiveness decides it; one team keeping all eight is one: hold v OG)
+      a Lord is killed            a Lord push when the team that lost its Lord has a send and the killers have two or more settled as sent (R-1239); a Lord who dies
+                                  while his whole team is at home or dead is none: the kill is the result of the play that beat them (R-1185)
+    Start: the later of the two teams' sends, each the middle set-out of its sent players that count (both have chosen; where only one sends, its own);
+    `by` the team whose send is the earlier. The choices can change inside the one play (R-1187): a send of two or more, ended still out or by its
+    death, that is still in the other base when the play's first player sets out is part of the play, and the start goes back to it (its middle
+    set-out; Team v hook: hook's eight from 22:47, Team keeping eight, then after the wipe Team's eight), kept as `earlier`. Its timing is loose,
+    never tested to the second (R-1212). At most one a game. Returns {t0, t1, by, open,
+    settled, sends, G, why, stays}; `why` says why there is none."""
+    import lordfacts
+    o = M.end_play() if M.hall is not None else None
+    if not o or o.get("short"): return None
+    E, t_from, m = int(o["end"]), END_LOOK_FROM, M.m
+    G = lordfacts._Ground(M)
+    S = lordfacts.sends(M, t_from, E, G)
+    fin = lordfacts.settled(M, G, S, max(E - 1, t_from))
+    killed = o["lord_killed"]
+    last = {}                                                              # each player's last going: the one `settled` reads
+    for s in S:
+        for x in s["who"]:
+            k = (s["team"], x["role"])
+            if k not in last or x["set_out"] >= last[k]["set_out"]: last[k] = x
+    counts = {tg: sorted(last[(tg, r)]["set_out"] for r in fin[tg]["sent"] if (tg, r) in last and last[(tg, r)]["set_out"] >= t_from
+                         and (killed is None or E - last[(tg, r)]["set_out"] >= JOIN_S)) for tg in fin}
+    send = {tg: int(statistics.median(v)) for tg, v in counts.items() if v and len(fin[tg]["sent"]) >= LORD_PUSH_SENT}       # a send needs two or more out (R-1239)
+    out = {"t1": E, "settled": fin, "sends": S, "G": G, "stays": sum(len(v) for v in counts.values()), "open": True}
+    if killed is None:
+        if not send: return dict(out, t0=None, why="the match runs to its end and neither team sends")
+    else:
+        killer = next(tg for tg in fin if tg != killed)
+        if killed not in send: return dict(out, t0=None, why=f"{killed}'s Lord is killed with no send of {killed}'s: the kill is the result of the play that beat them")
+        if len(fin[killer]["sent"]) < LORD_PUSH_SENT: return dict(out, t0=None, why=f"{killed}'s Lord is killed with fewer than {LORD_PUSH_SENT} of {killer}'s settled as sent")
+    by, t0 = min(send, key=lambda tg: send[tg]), max(send.values())
+    edge = min(x for v in counts.values() for x in v)                       # the first set-out of the play's players
+    earlier = None
+    while True:                                                            # the choices change inside the one play (R-1187: Team v hook, "hook sends eight and Team keeps eight, then after the
+        on = [s for s in S if not s["before"]                              # wipe Team sends eight and hook keeps eight"): a send that is still in the other base when the play's first player sets
+              and len(c := [x for x in s["who"] if x["ended"] in ("still out", "died")]) >= LORD_PUSH_SENT    # out, ended still out or by death, is part of the play
+              and min(x["set_out"] for x in c) < edge <= max(x["to"] for x in c)]
+        if not on: break
+        s = min(on, key=lambda s: min(x["set_out"] for x in s["who"] if x["ended"] in ("still out", "died"))); c = [x for x in s["who"] if x["ended"] in ("still out", "died")]
+        t0, by, edge = int(statistics.median(x["set_out"] for x in c)), s["team"], min(x["set_out"] for x in c)
+        other = next(tg for tg in fin if tg != s["team"])
+        busy = {x["role"] for r in S if r["team"] == other for x in r["who"] if x["ended"] in ("still out", "died") and x["set_out"] <= t0 <= x["to"]}
+        earlier = {"by": by, "sent": len({x["role"] for x in c}), "their_kept": sum(len(v) for v in fin[other].values()) - len(busy), "middle": t0}
+    return dict(out, t0=t0, by=by, why=None, earlier=earlier)
+
+
 def lord_plays(M, K, told=()):
-    """The end of the match as plays, read from where the players stand (`Moments.end_play`), never from hits on a Lord (R-640 to R-646, R-650 to R-654).
-
-    The play for 28:00 is one play of both teams, told once (R-640): a play a team with the same sentence, the same start (the second the first group
-    went) and the same end, so that the page reads them as one row; each carries whom that team sends and keeps, what its send played for (`aim`), what
-    each team had when the first group went and when the play was set, and the Lord figures. "28" is the end of the match, not the clock (R-642): a play
-    for 28:00 may end in a Lord kill, and a kill by a team that sent its players before PLAY28_FROM (25:00, R-653) is a push before it.
-
-    A push on the Lord before the play for 28:00 is no row of its own (R-644, R-650): it is told with the situation it grew out of, as a Lord line on
-    that situation's rows (`told`, the plays read so far; `lord` and `lord_line` on the play, the scenario left as it is). In a match ended by such a
-    push: every row of the losing team held in its base, from the killers' first send on, in which its Lord is hit, the last read on to the kill; where
-    the losing team is not held in (its players are out, or dead), the rows of the killers' split in its base (Dz v Crew 21:36: two of Crew's on Dz's
-    Lord while Dz's seven stand in Crew's base); and where there is neither, the killers' last numbers row, the fight they won before they walked in
-    (cope v hold 22:40: the stay after a wipe). In a match that goes on to a play for 28:00: every held row from LORD_PUSH_FROM on, begun before that
-    play, in which the Lord is hit. An earlier visit to a Lord with no held row over it is not told as a Lord row (R-652); a split's record carries
-    its own Lord damage.
+    """The Lord push, the final play (R-1184, R-640): one play of both teams, told once as a row a team with the same sentence, start and end, so that the
+    page reads them as one row; kind "play for 28:00" ("28" is the end of the match, not the clock, R-642; it may end in a Lord kill). Found by
+    `lord_push` (R-1212). Each row carries whom that team sends and keeps (counted from setting out, `lordfacts.settled`, R-1187), what its send played
+    for (`aim`), the pit NPCs at the start, and the Lord figures; `lordfacts.push_facts` is stored on both by `moments.match_records`, where the kill
+    attempts are read. There is no Lord line on any other play and no push on the Lord before this one (R-1187); a team on a Lord before it is told as
+    the play its players are in, which gets the Lord damage and the kill (R-1185, `lordfacts.on_plays`).
 
     What a send played for (`aim`), from where its hits in their base landed and what came of it: "killing the defenders" where more of its hits there
     landed on players than on the Lord (his mark on Crew v cope 24:44); else "the kill" where it killed the Lord (his words on ohno v Book 25:04: "they
-    went for the kill rather than lord dmg"), else "Lord damage" (Team v hook 24:02). The kill is read from the result: intent is not in the replay.
-    Lord damage here is the engine's sum of the recorded hits until the rebuild reads gvg.report's record (R-632)."""
+    went for the kill rather than lord dmg"), else "Lord damage" (Team v hook). The kill is read from the result: intent is not in the replay."""
     st, m, T = M.st, M.m, M.T
     o = M.end_play() if M.hall is not None else None
     if not o or o.get("short"): return []
-    tag, E = m.tag, int(o["end"])
+    LP = M._lord_push = lord_push(M)
+    o["told"] = {"play": None, "lines": []}                                # where the end of this match is told: kept on the record (R-460)
+    o["lord_push"] = None if LP is None else {"t0": LP["t0"], "by": LP.get("by"), "why": LP["why"], "stays": LP["stays"]}
+    if LP is None or LP["t0"] is None: return []
+    tag, E, t0 = m.tag, int(o["end"]), LP["t0"]
     res = m.o["meta"].get("result") or {}
     won = res.get("winning_team_id")
     LR = M.lord_record()                                                    # gvg.report's own Lord damage record: every damage figure here is its (R-632)
@@ -2990,13 +3042,12 @@ def lord_plays(M, K, told=()):
     hits_on = lambda tm, a, b: LR.damage(tm, a, b + 0.9)                     # gvg.report's Lord damage on tm's Guild Lord from a to the end of second b
     n_on = lambda tm, a, b: sum(1 for u, _, _ in M.lord_hits.get(tm, ()) if a <= u <= b)             # the hits the replay records on him: who is on a Lord and when stays read from hits (R-655)
     pit = lambda tm, t: sum(1 for z, v in st.geo.npcs.items() if v["team"] == tm and v.get("pit") and v["kind"] != "guild_lord" and st.npc_dead.get(z, 1e9) > t)
-
     OL = M.on_lord()
 
     def aim(tm, a, b):
         """What tm's players in the enemy's base went for from a to b: (aim, hits on the Lord, hits on players there). Read over the stretches in which
-        the Lord is being hit (`Moments.on_lord`, as the Lord push was read before: hold v RACK 24:48 and Crew v cope 24:44, Classic), not over the
-        minutes before them in which the defenders are killed; where there is no such stretch, over the whole of a to b."""
+        the Lord is being hit (`Moments.on_lord`: hold v RACK 24:48 and Crew v cope 24:44, Classic), not over the minutes before them in which the
+        defenders are killed; where there is no such stretch, over the whole of a to b."""
         xs = [(max(a, int(r["t"])), min(b, int(r["t1"]))) for r in OL if r["tm"] == tm and r["t1"] >= a and r["t"] <= b]
         if xs: a, b = min(x for x, _ in xs), max(y for _, y in xs)
         foe = 3 - tm; lp = M.hall.lord[st.side.get(foe)]
@@ -3005,67 +3056,47 @@ def lord_plays(M, K, told=()):
         killed = o["lord_killed"] == tag[foe] and a <= E <= b + 5
         return ("killing the defenders" if on_players > on_lord else "the kill" if killed else "Lord damage"), on_lord, on_players
 
-    S, out = o["sends"], []
-    o["told"] = {"play": None, "lines": []}                                # where the end of this match is told: kept on the record, so a push with no row to be told on is counted (R-460)
-    play28 = o.get("kind") == "play for 28:00" and o.get("set") is not None
-    t0 = int(min(v["send"] for v in S.values() if v["send"] is not None)) if play28 else None
-    if play28:
-        side = lambda tg: f"{tg} sends {S[tg]['sent'] or 'nobody'} and keeps {S[tg]['kept'] or 'nobody'}"
-        A, B = o["teams"]
-        aims = {tg: (aim(tm_of[tg], int(S[tg]["first"]), E) if S[tg]["sent"] else None) for tg in (A, B)}
-        went = "; ".join(f"{tg}'s send plays for {aims[tg][0]}" for tg in (A, B) if aims[tg])
-        end = f"{o['lord_killed']}'s Guild Lord is killed at {clock(E)}" if o["lord_killed"] else "the match runs to its end"
-        words = f"The play for 28:00: {side(A)}; {side(B)}; set at {clock(o['set'])}" + (f", the first group gone at {clock(t0)}" if o["set"] - t0 >= 20 else "") + f". {went}; {end}"
-        for tg in (A, B):
-            tm, foe = tm_of[tg], 3 - tm_of[tg]
-            rec = o["players"][tg]; other = next(x for x in (A, B) if x != tg)
-            grp = lambda place: [r for r in rec if r["place"] == place]
-            sent, kept = grp("sent"), grp("kept")
-            a0 = int(S[tg]["first"]) if sent else t0
-            bes = {"sent": len(sent), "kept": len(kept), "sent_roles": [r["role"] for r in sent], "kept_roles": [r["role"] for r in kept], "in_the_field": [r["role"] for r in grp("field")],
-                   "their_sent": S[other]["sent"], "their_kept": S[other]["kept"], "monks_sent": M._mk([r["id"] for r in sent]), "monks_kept": M._mk([r["id"] for r in kept]),
-                   "aim": aims[tg][0] if aims[tg] else None, "hits_on_their_lord": aims[tg][1] if aims[tg] else 0, "hits_on_their_players_in_the_base": aims[tg][2] if aims[tg] else 0,
-                   "send": S[tg]["send"], "set": o["set"], "shape": o["shape"], "pit_npcs": [pit(tm, t0), pit(foe, t0)], "at": o.get("at"),
-                   "lord_damage": round(hits_on(foe, a0, E + 6)), "own_lord_damage_meanwhile": round(hits_on(tm, a0, E + 6)), "deaths": [K.died(tm, t0, E + 5), K.died(foe, t0, E + 5)],
-                   "aggressiveness_at_send": [agg(tm, a0), agg(foe, a0)], "aggressiveness": [agg(tm), agg(foe)],
-                   "match_decided_by": how, "match_lord_damage_gvg_report": [taken.get(foe), taken.get(tm)], "lord_killed_in_it": o["lord_killed"] == tag[foe], "own_lord_killed_in_it": o["lord_killed"] == tg}
-            job = "Most Lord damage, or the kill, while keeping the own Lord up (the result is the match)" if sent else "Do not die, keep Lord damage down, keep the Lord alive (the result is the match)"
-            out.append(_play(M, "lord", "own", tm, t0, E, [r["role"] for r in sent], words, job, {"the match is won": won == tm}, beside=bes, kind="play for 28:00", aim=bes["aim"],
-                             sent=len(sent), kept=len(kept), monks=bes["monks_sent"]))
-        o["told"]["play"] = t0
-    # the Lord line on the rows of a team held in its base
-    push = o.get("kind") == "push before it"
-    for L in st.teams:
-        Kt = 3 - L
-        if push:
-            if o["lord_killed"] != tag[L]: continue
-            first = S[tag[Kt]]["first"]
-            lo = first if first is not None else END_LOOK_FROM
-            mine = sorted((p for p in told if p["play"] == "pinned" and p["tm"] == L and p["t1"] >= lo), key=lambda p: p["t0"])
-            if not mine: mine = sorted((p for p in told if p["play"] == "split" and p["tm"] == Kt and p["side"] == "attacker" and not p.get("change") and p["t1"] >= lo), key=lambda p: p["t0"])
-            if not mine: mine = sorted((p for p in told if p["play"] == "numbers" and p["tm"] == Kt and p.get("numbers_side") == "up" and p["t0"] <= E), key=lambda p: p["t1"])[-1:]
-            if not mine: mine = sorted((p for p in told if p["play"] == "numbers" and p["tm"] == L and p.get("numbers_side") == "down" and p["t0"] <= E), key=lambda p: p["t1"])[-1:]      # that fight told from the losing side only (One v Team 22:30: down with a runner away)
-            rows = [p for i, p in enumerate(mine) if n_on(L, p["t0"], p["t1"]) > 0 or i == len(mine) - 1]      # the last row says the kill, whether the Lord is hit in it or after it
-        else:
-            rows = [p for p in told if p["play"] == "pinned" and p["tm"] == L and p["t1"] >= LORD_PUSH_FROM and (t0 is None or p["t0"] < t0) and n_on(L, p["t0"], p["t1"]) > 0]
-        for i, p in enumerate(sorted(rows, key=lambda p: p["t0"])):
-            last = push and i == len(rows) - 1
-            lp = M.hall.lord[st.side.get(L)]; a, b = p["t0"], (max(p["t1"], E) if last else p["t1"])      # the last row of a push that kills is read on to the kill
-            there = [frozenset(x for x in st.players[Kt] if M.AL[x][u] and M.place_at(x, u)[1] == st.side.get(L) and M.place_at(x, u)[0] != "field" and d(M.P[x][u], lp) <= LORD_BASE_R) for u in range(a - a % SPLIT_STEP, min(b, T) + 1, SPLIT_STEP)]
-            n = max((c for c in range(8, 0, -1) if sum(1 for g in there if len(g) >= c) >= 4), default=max((len(g) for g in there), default=0))      # the most that were in the base together for 8 s or more, as the Lord push counted them (R-446)
-            home = [frozenset(x for x in st.players[L] if M.AL[x][u] and M.place_at(x, u)[1] == st.side.get(L) and M.place_at(x, u)[0] in ("pit", "base")) for u in range(a - a % SPLIT_STEP, min(b, T) + 1, SPLIT_STEP)]
-            nd = max((c for c in range(8, 0, -1) if sum(1 for g in home if len(g) >= c) >= 4), default=max((len(g) for g in home), default=0))      # the defenders in their own base or pit, counted the same way
-            am, on_lord, on_players = aim(Kt, a, b)
-            line = {"by": tag[Kt], "attackers": n, "defenders": nd, "pit_npcs": pit(L, a), "aim": am, "lord_damage": round(hits_on(L, a, b)), "own_lord_damage_meanwhile": round(hits_on(Kt, a, b)), "hits_on_the_lord": on_lord,
-                    "hits_on_players_in_the_base": on_players, "kind": "a push before the play for 28:00" if push else "before the play for 28:00", "lord_killed_at": E if last else None,
-                    "in_return": S[tag[L]]["sent"] if push else None, "match_lord_damage_gvg_report": [taken.get(L), taken.get(Kt)],
-                    "aggressiveness_then": [agg(Kt, b), agg(L, b)]}
-            p["lord"] = line
-            p["lord_line"] = (f"On the Lord meanwhile ({'a push before the play for 28:00' if push else 'before the play for 28:00'}, told here, R-644): {tag[Kt]} has {n} in the base against {nd} defending and {line['pit_npcs']} pit NPC{'' if line['pit_npcs'] == 1 else 's'}, "
-                              f"playing for {am}; {line['lord_damage']:,} on {tag[L]}'s Guild Lord {'from ' + clock(a) + ' to the kill' if last else 'in this stretch'} (gvg.report's Lord damage)"
-                              + (f"; {tag[L]}'s Guild Lord is killed at {clock(E)}" + ("" if E <= p["t1"] + 5 else ", after this row ends") + f"; {tag[L]} sent {line['in_return'] or 'nobody'} in return" if last else ""))
-            o["told"]["lines"].append(a)
+    fin, S = LP["settled"], LP["sends"]
+    A, B = o["teams"]
+    first = {tg: min((x["set_out"] for s in S if s["team"] == tg for x in s["who"] if x["role"] in fin[tg]["sent"]), default=None) for tg in (A, B)}
+    side = lambda tg: f"{tg} sends {len(fin[tg]['sent']) or 'nobody'} and keeps {len(fin[tg]['kept']) or 'nobody'}"
+    aims = {tg: (aim(tm_of[tg], max(int(first[tg]), t0), E) if fin[tg]["sent"] else None) for tg in (A, B)}
+    went = "; ".join(f"{tg}'s send plays for {aims[tg][0]}" for tg in (A, B) if aims[tg])
+    end = f"{o['lord_killed']}'s Guild Lord is killed at {clock(E)}" if o["lord_killed"] else "the match runs to its end"
+    words = f"The play for 28:00: {side(A)}; {side(B)}; from {clock(t0)}, {LP['by']} setting out first. " + (f"{went}; " if went else "") + end
+    out = []
+    for tg in (A, B):
+        tm, foe = tm_of[tg], 3 - tm_of[tg]
+        other = B if tg == A else A
+        ids = lambda roles: [a for a in st.players[tm] if m.roles[a] in set(roles)]
+        sent, kept = fin[tg]["sent"], fin[tg]["kept"]
+        a0 = max(int(first[tg]), t0) if sent else t0
+        bes = {"sent": len(sent), "kept": len(kept), "sent_roles": list(sent), "kept_roles": list(kept), "in_the_field": list(fin[tg]["neither"]),
+               "their_sent": len(fin[other]["sent"]), "their_kept": len(fin[other]["kept"]), "monks_sent": M._mk(ids(sent)), "monks_kept": M._mk(ids(kept)),
+               "aim": aims[tg][0] if aims[tg] else None, "hits_on_their_lord": aims[tg][1] if aims[tg] else 0, "hits_on_their_players_in_the_base": aims[tg][2] if aims[tg] else 0,
+               "send": first[tg], "start": t0, "first_by": LP["by"], "open": LP["open"], "pit_npcs": [pit(tm, t0), pit(foe, t0)],
+               "lord_damage": round(hits_on(foe, a0, E + 6)), "own_lord_damage_meanwhile": round(hits_on(tm, a0, E + 6)), "deaths": [K.died(tm, t0, E + 5), K.died(foe, t0, E + 5)],
+               "aggressiveness_at_send": [agg(tm, a0), agg(foe, a0)], "aggressiveness": [agg(tm), agg(foe)],
+               "match_decided_by": how, "match_lord_damage_gvg_report": [taken.get(foe), taken.get(tm)], "lord_killed_in_it": o["lord_killed"] == tag[foe], "own_lord_killed_in_it": o["lord_killed"] == tg,
+               "earlier": LP.get("earlier")}                                # the send the play began with, where the choices changed inside it (R-1187)
+        job = "Most Lord damage, or the kill, while keeping the own Lord up (the result is the match)" if sent else "Do not die, keep Lord damage down, keep the Lord alive (the result is the match)"
+        out.append(_play(M, "lord", "own", tm, t0, E, list(sent), words, job, {"the match is won": won == tm}, beside=bes, kind="play for 28:00", aim=bes["aim"],
+                         sent=len(sent), kept=len(kept), monks=bes["monks_sent"]))
+    o["told"]["play"] = t0
     return out
+
+
+def lord_push_facts(M, P, EX, attempts, pressure):
+    """`lordfacts.push_facts` over the Lord push, stored on both its rows as `lord_push` (R-1212: who pushes and who defends on each team, the pit NPCs
+    up, death penalty, players alive, the Lord damage lead, the focus on Lord damage against trying to kill, R-1181's stops, how it ended). Returns it,
+    or None where the match has no Lord push. It moves no play."""
+    import lordfacts
+    L = [p for p in P if p["play"] == "lord"]
+    if not L: return None
+    f = lordfacts.push_facts(M, EX, L[0]["t0"], L[0]["t1"], attempts, pressure)
+    f["open"] = L[0]["beside"]["open"]
+    for p in L: p["lord_push"] = f
+    return f
 
 
 AT_TOLD_KINDS = ("push flagger", "flagger pushed", "pinned", "base res", "opening")      # (the opening: the position at the gates, and what stood 60, 90 and 180 s on)

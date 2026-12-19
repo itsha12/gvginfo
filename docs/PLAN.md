@@ -19,7 +19,8 @@ One bundle of changes, one checkpoint, one marking (R-898; `CLAUDE.md` has the r
 - The rounds are an order, not walls: what can run in parallel does, and each item lands when it passes (R-1192).
 - No Train batch runs before the one price fit, or his word (R-1055).
 - He marks plays on the site's Situations page, not in chat. The Sentences and Report lanes stay closed until he opens them (R-1046).
-- A reading that stops twice in a round leaves the round. If a merged trial fails, each branch is tried alone to find the change at fault.
+- A form that stops is dropped after one try; the item itself is not dropped until it has been put to him with its cases (his word, 18 Dec).
+  If a merged trial fails, each branch is tried alone to find the change at fault.
 
 ## 3. Lanes
 The lanes, their files and who builds them: `docs/WORKFLOW.md`, "Who does what". A lane changes only its own files; what it needs from
@@ -38,7 +39,12 @@ Rounds 1 to 11 are done. Round 12's pieces on main, each with its section in `do
 parts, stored (65 to 67); Lord damage and the facts of a Lord push, stored (68); a flag in hand (69); the added splits' ways (70); the price
 fit's switch, off (71); the numbers piece, with the flagger by the second and when a player turned for a split (72 to 74); the runner who
 holds the stand (75); when a runner was back and each player's fight every 2 s (76); spirits, the flag run while the other team is held in,
-and the base res (77, 78); a held-in team's own flag run (79).
+and the base res (77, 78); a held-in team's own flag run (79); the price fit's last preparation, switched off (71, 18 Dec); a runner's
+true seconds away and every wipe, stored (80). Guards on 160 of the plays he marked right (18 Dec). On 18 Dec he made round 12 the last round of
+structure (batch read 36): its list waits on his yes, and the openings on Warrior's Isle and Burning Isle are the one exception, after the Train batch.
+Landed on 18 Dec (his yes, dd6c01c0): the Lord push (25, 68); the fight as a record (80); a flag's second leg (79); the opening's errands (81);
+the five held readings (82). Then (his yes, 13f127b0): "from kills" told where the reason changes, and "on their way" read from walking, not
+casting (73). Main tells 7,185 plays.
 
 ## 6. In the background: new matches
 Fetching changes no figure; only a Train batch with "add batch" = yes takes a match in (R-901). "Fetch replays" runs on GitHub, up to 500 a
@@ -60,8 +66,9 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
 ## 8. What is left, in order
 
 ### Round 12, what decides games
-7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181; contents settled). The price fit waits for it. It replaces the last
-   minutes' view and the 50 Lord lines in 31 games.
+7. **The Lord push** (R-1184 to R-1187 as amended by R-1212, R-1181; contents settled). **Landed 18 December** (ENGINE_NOTES 25, 68;
+   R-1239: more than one out; R-1187: Team v hook from hook's send): 30 Lord pushes, the 50 Lord lines gone, the facts stored on both rows,
+   the end rows of the key changed. Left: the three pit figures measured again inside the stored push (R-873), with the price fit.
    - *Found loosely* (moves plays): a game still open late where a team sends players to stay in the other base; a late kill by a team
      already winning is none. At most one a game. "Still open" needs one reading, Claude's to settle. Checked on his twelve games as there or
      not there, never to the second. Dz v Crew 21:52 reads as one (Fable's reading, his to overrule).
@@ -73,21 +80,21 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
    7 v 7 with neither capping first; a flag game at about 7 v 7, each run's figures kept underneath; 7 v 7 with a solo split and its
    defender. A new one when several split, a collapse, a wipe and base res, or the Lord push. A death answered by a res does not end one
    (R-1204); falling back is a mark, not a cut. Small split fights are shown only where something happened. The ten parts are stored. Left:
-   - *A wipe as a stored fact* (nobody of a team alive; 4 of 5 are missed today).
-   - *A runner's true seconds away,* in place of the flag run's window, wherever a reading asks whether somebody is out running.
-   - *The fight as a record:* its start, end and players, and his four marks a cut can be made at. Where it is cut is the report's setting,
-     tested when the report opens, on about twenty stretches he has not been asked about.
+   - *A runner's true seconds away* (stored, ENGINE_NOTES 80) put in place of the flag run's window wherever a reading asks whether somebody
+     is out running: moves plays, after the Lord push.
+   - *The fight as a record:* **stored, landed 18 December** (ENGINE_NOTES 80, the third form): its kinds, start, end and players, and the marks a
+     cut can be made at; his four tests and four short fights hold; 6 of 30 short fights are cuts he would not make (at the line). Still to do:
+     the Lord push's spans handed to it. Where it is cut is the report's setting, tested when the report opens, on about twenty stretches he has
+     not been asked about.
    - *The usual of the top third of players,* by bar, and by build faced where that matters.
-**Beside them, moving no play:**
-- *Guards on the 245 plays he marked right that have none:* the 50 drafts first, then every row after 20:00 before the Lord push's check is
-  read, then the rest. In his words, never by a script; the review key only.
-- *Three plays he marked right that are now told with different players,* each read once on the record and he is told: Men v Apes 1:52 and
-  8:02 (https://tolkano.com/match/1793999153370610), cope v Team 3:22 (https://tolkano.com/match/1792702041667874).
-
-8. **The price fit's last preparation** (one Opus job; ENGINE_NOTES 71; `r13-cut-test.md`, `batch-read-31.md`, `-32.md`), behind
-   `FIT_BUILD`: no input may see the future. The res and `no_res_dead_diff` by what is seen by then and R-1232's table; the pit from the
-   hall's learned place (first a count of how far each match's pit lies from it); the Lord's health at the second's start; then the cut
-   test again.
+**Added to round 12 on 18 December (his word: the last round of structure; batch read 36, Parts 2 to 4).** In turn, each moving plays:
+the Lord push (7, landed); the reason word ("from kills" against players away), hook v hold 20:04 with it (landed: told by runs of the counts'
+readings, not off the fight record; ENGINE_NOTES 73); a push on the
+flagger told as a split, then collapse or join (item 13's one more tries); numbers plays opening late (a trace first). Beside them, moving no
+play: item 15's five readings (landed); one errand record on the opening (Druid's vine seed, read from the vine's crossings, and Meditation's
+top obelisk: landed; Warrior's and Burning Isle join it after the Train batch, the one exception); a flag put down and taken up again, stored on
+the first leg's play (landed); a count of flags stored as out past their put-down (NwAy v Men 8:15), before the fit; the doors (item
+13's teleporter step and the 30 split starts); fights' leftovers. The runner at the stand's reason word only if it comes free.
 
 ### Round 13, the price
 9. **The price fit and Train batch** (R-1055: one fit), taking in the fetched matches. The three too-kind spots (the Lord's with the Lord
@@ -109,14 +116,17 @@ With them: each row's usual and faults join (R-1171), and a team's second split 
       teleporter step missed (옷옷옷옷 v RACK 8:15, https://tolkano.com/match/1792262302849712) and 30 split starts with a player still at home;
     - a flag in hand and double runs: were they the right decision (R-1207);
     - pushes and splits by what the other team does about them (R-1218).
+    - whether a team played what its build is made for (the build kind is stored on every match, `facts.build_kinds`; his word, 18 Dec).
     **With R-1218's, one more try each; if it fails, what main tells stays for good. What each means is settled: nothing more is asked of him.**
     - *A push on the flagger told as a split,* the one that has to be right (R-1219); the test is his 31 marks (R-1219 to R-1221). From R-1227 (who waits for the flagger, who runs for the
       pit) and what each visit did first. Must keep Men v hold 17:01 a split (https://tolkano.com/match/1793564937212998); p8-7 goes with it.
     - *Collapse or join* (R-1222, R-1224, R-1225, R-1227, R-1229): what was given up, one more than the split, the way that cuts it off. First the
       table of who left a fight, from each player's stored fight. With it RJT v RACK 4:56, a collapse told with nobody named.
-14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk.
+14. **The opening on Warrior's Isle and Burning Isle;** Druid's Isle's vine seed and Isle of Meditation's top obelisk (these two stored,
+    landed 18 December in round 12, ENGINE_NOTES 81; Warrior's and Burning Isle after the Train batch).
 15. **Five readings that let held results be stored:** T6b (a run sent after a kill that puts the team up), H21-cost (the runner's usual run
     time), H57 ("held in base" on a run), the H6 cut (the monks' energy band on a numbers play), H34 ("push in from the stand" as a decision).
+    **Stored, landed 18 December in round 12** (ENGINE_NOTES 82); the held results themselves are item 10.
 
 ### Round 15, the report
 16. **Report wording.** 17. **The graphs** (flag advantage and death penalty over the win-rate graph) and the filter for the most impactful
@@ -128,9 +138,10 @@ repository, the site to a public one (GitHub's free run minutes for a private re
 
 ## 9. Known misses, left as they are
 Not to be taken up again as new: each mend tried cost more right plays than it put right, or the miss is too small to matter.
-- Men v NwAy 10:14 (https://tolkano.com/match/1789851043710915) starts 8 s late. "From kills" is now and then said where players were away, or
-  the reverse (hdm v hook 9:44, https://tolkano.com/match/1791318826736662). A runner who stayed at the stand is told as split elsewhere
-  (push v True 4:26, https://tolkano.com/match/1791877090887527). If fights' stored facts make the reason free, it is taken; no job is cut for it.
+- Men v NwAy 10:14 (https://tolkano.com/match/1789851043710915) starts 8 s late. A runner who stayed at the stand is told as split elsewhere
+  (push v True 4:26, https://tolkano.com/match/1791877090887527).
+- xxx v NwAy 10:32 (https://tolkano.com/match/1788543911864579): "on their way" for a man who walks away and back inside one count (`_coming` gives
+  one answer a count); mending it needs a new measure for one row (R-465) (ENGINE_NOTES 73).
 - hdm v Men (https://tolkano.com/match/1792268622438647): hdm's split ends at 11:14, about 11:35 for him.
 - A flag put down and taken up again: only the leg to the put-down is told, not the leg that caps. cope v hold 5:50 (https://tolkano.com/match/1792529820170126),
   Dz v Team 5:15, hdm v HC 5:43, hdm v Men 12:01. NwAy v Men 8:15 to 8:59 (https://tolkano.com/match/1789804082744405), Men's Ritualist, is told by no

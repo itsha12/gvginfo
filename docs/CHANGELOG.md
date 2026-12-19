@@ -5,6 +5,22 @@ Dated session log of the GvG Info analysis engine and portal, newest first. Entr
 Entries before December 2026: `docs/archive/changelog-2026-11.md`. At each month's turn, the month before last moves
 the same way (`docs/archive/changelog-YYYY-MM.md`).
 
+## 2026-12-18 (Opus builders, the reason told)
+- His yes; main 13f127b0, the merge of `r12-land-19`: "from kills" told where the reason changes, by runs (K3); "on their way" read from walking, not casting (M1); both teams' runners counted back in a count's reason, and the flag's men a run of their own (M2). ENGINE_NOTES 73.
+- Check 50417387363: 0 errors, the gate passes; 674 plays changed (640 numbers), 20 numbers plays gone, 29 new. Guards f1-5168-8 and w2-4629-28 follow the new words.
+- Known miss: xxx v NwAy 10:32 (`_coming` gives one answer a count). hdm v hook 9:44 reads "split elsewhere" from 10:00, on the raw record (Claude's decision).
+
+## 2026-12-18 (Opus builders, round 12 lands in part)
+- His yes; main dd6c01c0, the merge of `r12-lord-push-6`: the Lord push (ENGINE_NOTES 25, 68), the fight as a record (80), a flag's second leg (79), the opening's errands (81), the five held readings (82).
+- Plays 7,152 to 7,176, Lord plays only (checks 50342487074, 50412285437): 30 Lord pushes; the 50 Lord lines gone; Team v hook from hook's send of 22:47 (R-1187). No flag, opening or first-flag play changed.
+- R-1239 (more than one out), R-1240, R-1241; the key holds his Lord rows of 18 Dec (set g2 for seven games in words); the gate passes with the three owed.
+- The fight record: 6 of 30 short fights are cuts he would not make, at the 1 in 5 line; the Lord push's spans are not yet handed to it.
+
+## 2026-12-18 (Opus builders, the co-ordinator)
+- His yes; Development check 50321576151: 7,152 plays the same. The price fit's last preparation, switched off (ENGINE_NOTES 71); a runner's true seconds away and every wipe, stored (ENGINE_NOTES 80).
+- Guards on 160 rows he marked right (207 checks), written by hand from his marks; the gate unchanged. 29 right-marked rows no longer match his mark, sorted by cause (notes `r12-drift-roots.md`).
+- R-1237 (a fight after a cap runs from when the capper is back), R-1238 (five late games, Lord push or not). The Lord push's three forms stopped; Fable's reading (batch read 36) is being built.
+
 ## 2026-12-17 (Opus, the missing flag runs of a held-in team)
 - His yes; Development check 50121523839: 7,147 plays the same, 5 new (ENGINE_NOTES 79). A held-in team's own run out of its base is told as a fact with no verdict (four); a run begun as a hold ends is an ordinary flag play (one).
 
