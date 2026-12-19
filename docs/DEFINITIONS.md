@@ -127,7 +127,7 @@ energy, degen, execution; the last section says where every ruling no other page
   Numbers are told only when they last 12 s; "no clear decision" is an answer (R-488).
 - On a split: the players who came with it and stand with it, its back line included; brief support is not one more
   (R-484). A fight between a split and its defenders is told once, in the split (R-483).
-- The same 12 s holds for the numbers of the main fight: a player who stays 12 s counts from when he arrived; one who
+- The same 12 s holds for the numbers of every fight: a player who stays 12 s counts from when he arrived; one who
   goes sooner was never a player more (R-449, R-459; review key s1-31). A defender still on a split when the game ends
   counts though under 12 s there (R-459). Joining and leaving are read from movement, not reach alone, and a defender on a
   split player when that player dies counts however briefly (R-464; review key s1-31, s1-15).
@@ -860,6 +860,12 @@ energy, degen, execution; the last section says where every ruling no other page
   away is the flag run's and has no row (R-1230), and so is his walk back from his cap (R-1231). A runner who has capped
   and stays to hold the stand makes no disadvantage by the flag run (R-1233); once his run is over a
   short-handed fight is simply a numbers advantage, his walk back after the hold too (R-1234).
+- Counted in each fight (R-1234: "just count the number of players in each fight"; R-1111, R-1216): every fight that holds both
+  teams has its own numbers, not only the fight holding the main team. Two or three on a lone split player or a flagger is a
+  numbers fight (his words, 18 December). A fight that is a split's defence is told once, in the split (R-483); a player counts in
+  one fight only, one answer a second (R-519). *As built* (`common.NUMBERS_BY_FIGHT`, ENGINE_NOTES 83): a reading with half or more
+  of the fight's players on a split or defending it is the split's, but the players standing there through it count from when they
+  came (R-350); where two fights' rows overlap, the fight holding more players is the first.
 - A numbers advantage from kills is a state and a matter of execution, not a decision: the team up keeps trying to
   kill and follows the team down; the team down's choices (stay, footmen, the pit; how long to try for a res) are
   close to forced and of little weight in the data (R-557). The numbers that are decisions are those a team chose

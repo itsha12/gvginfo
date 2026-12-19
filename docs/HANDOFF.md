@@ -20,11 +20,12 @@ Rewritten each session; under 80 lines and 6,000 characters below the starter bl
 the notes named beside your item; plan `docs/PLAN.md`; rulings `docs/RULINGS.md` (search it; a mark at a ruling's start
 says it was changed). Notes folder (private, local): side-session-notes/local_6bcc234e-4f57-4447-8ac5-71061502f257/.
 
-## State (2026-12-18; rulings to R-1241, SO THE NEXT RULING IS R-1242)
+## State (2026-12-19; rulings to R-1241, SO THE NEXT RULING IS R-1242)
 - **Round 12 landed in part on 18 Dec** (his yes; main dd6c01c0, the merge of `r12-lord-push-6`): the Lord push (ENGINE_NOTES 25, 68: more
   than one out, R-1239; Team v hook from hook's send, R-1187), the fight as a record (80), a flag's second leg (79), the opening's errands
   (81), the five held readings (82). Then 13f127b0 (his yes): "from kills" told where the reason changes and "on their way" read from walking
-  (ENGINE_NOTES 73; check 50417387363, 674 plays changed). Main tells 7,185 plays. The prepared data has to be built again (`cache.py warm`).
+  (ENGINE_NOTES 73; check 50417387363, 674 plays changed). Then a3d3b0dc: the numbers counted in each fight (ENGINE_NOTES 83, check
+  50428854551: numbers 144 changed, 98 gone, 152 new). Main tells 7,244 plays. The prepared data has to be built again (`cache.py warm`).
 - **Earlier round 12 pieces on main** (ENGINE_NOTES 39, 65 to 80): the archer mend, the stored facts, the numbers and split piece, the runner
   who holds the stand, each player's fight every 2 s, spirits, the held-in team's runs, a runner's seconds away and every wipe; guards on 160
   right-marked rows.
@@ -32,15 +33,18 @@ says it was changed). Notes folder (private, local): side-session-notes/local_6b
   A branch merges main before its next Development check, or those three show as failures.
 - **Left of round 12** (PLAN 8; his word of 18 Dec: the last round of structure): the Lord push's spans handed to the fight record; a runner's
   seconds away in place of the flag run's window; then batch read 36's list once he says yes.
-- **Round 11** is on main (`r11-landing` bf8865b1; ENGINE_NOTES 59 to 64). Its trial 49544454678: 1,009 matches, 60,937 plays. No Train
-  batch (R-1055). Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%, flag 34.3%, numbers 34.1%.
+- **Round 11** is on main (ENGINE_NOTES 59 to 64). Trial 49544454678: 1,009 matches, 60,937 plays; no Train batch (R-1055).
+  Checkpoint count (PLAN 12): no play of either team 6.0% of seconds; of team-seconds split 50.0%, flag 34.3%, numbers 34.1%.
 - **Not on main:** the Solitude side A Lord label (`r12-solitude-label`, his yes).
+- **Reading's list:** count first a split's reading ending 4 to 8 s late at a merge (PLAN 9).
+- **Sentences' list (closed):** Men v Apes's split play says "4 v 4 becomes 4 v 4" at 1:50 and not that the defence
+  killed the split's monk at 1:55; a side fight, or a lone player's row, still says "in the main fight" (OG v cope 26:00, Men v HC 12:52);
+  cope v Apes 6:04 says "on their way" of a split's remains.
 - **The price fit's preparation is on main, switched off, whole** (ENGINE_NOTES 71; check 50321576151): no input tells the winner. The fit
   waited for the Lord push (R-1055), which is now on main. `r13-fit-switch-on-trial` never lands.
 - **The plan was cut on 17 December** (his yes): dropped in PLAN 7, misses left on purpose in PLAN 9.
 - **Standing chats:** the eight are up (WORKFLOW, "The standing chats"; ids in the notes folder, `standing-chats.md`). The five working ones are
   off Remote Control and are cleared before every new job; only he clears the Fable ones.
-- **Hypotheses:** one Opus lead (R-1144, R-1145); batches 1 to 11 in RESULTS, batch reads to 8 filed; lane W's queued (TEST-QUEUE 2d).
 - **Replays:** 111 fetched, not trained (R-901). **Fit:** batch 18; no Train batch before the price fit (R-1055) or his word.
 - **From round 9, still waiting:** Reading checks fa53, fa54 (R-452); fa48 s3, s4's checks (Fable);
   `round-8` and its five branches kept until he has marked round 9's first report.

@@ -90,7 +90,8 @@ run, in the same queue as the Train batch; the henchman check follows each fetch
 **Added to round 12 on 18 December (his word: the last round of structure; batch read 36, Parts 2 to 4).** In turn, each moving plays:
 the Lord push (7, landed); the reason word ("from kills" against players away), hook v hold 20:04 with it (landed: told by runs of the counts'
 readings, not off the fight record; ENGINE_NOTES 73); a push on the
-flagger told as a split, then collapse or join (item 13's one more tries); numbers plays opening late (a trace first). Beside them, moving no
+flagger told as a split, then collapse or join (item 13's one more tries); numbers plays opening late (landed 19 December: the numbers counted in
+each fight, ENGINE_NOTES 83). Beside them, moving no
 play: item 15's five readings (landed); one errand record on the opening (Druid's vine seed, read from the vine's crossings, and Meditation's
 top obelisk: landed; Warrior's and Burning Isle join it after the Train batch, the one exception); a flag put down and taken up again, stored on
 the first leg's play (landed); a count of flags stored as out past their put-down (NwAy v Men 8:15), before the fit; the doors (item
@@ -151,6 +152,10 @@ Not to be taken up again as new: each mend tried cost more right plays than it p
 - A few seconds of a few players told as a split inside a push on a flagger: HC v cope 1:40 (https://tolkano.com/match/1793739866203515) and
   six others (batch read 29, section 3), until the one more try.
 - ohno v One 11:26 (https://tolkano.com/match/1789837325566566) is told from 11:54: telling it sooner adds four wrong plays of seven.
+- **To count before anything is built** (batch read 40): a split's reading ends 4 to 8 s after its players have joined another fight, so QenK v Fun
+  9:40's 7 v 4 at Fun's back door, 12 s before Fun's base res (Tolkano 9:29, https://tolkano.com/match/1788641905999035), is told for none. The count on
+  the 82: how many splits end with their players already in a fight holding others of their team, for how long, and how many numbers counts of 12 s
+  or more it hides. Reading lane, the split's reading. A handful: told to him as a known miss with its cases; no form is tried without the count.
 
 ## 10. Risks
 - A bundle that fails takes longer to take apart than a single change.

@@ -26197,6 +26197,24 @@
       "team": "Men",
       "start": [
        1170,
+       1186
+      ]
+     },
+     "want": {
+      "clear": null
+     },
+     "open": true,
+     "auto": true,
+     "why": "Men v hold, Meditation 19:36: told as context; he graded it a visible decision: 5v4 men has player advantage (window re-dated 19 Dec to accept 19:44: by the fight, five of nine stand on the split to 19:42; batch read 39, Claude's decision on an auto window)"
+    }
+   ],
+   "retired_checks": [
+    {
+     "has": {
+      "play": "numbers",
+      "team": "Men",
+      "start": [
+       1170,
        1182
       ]
      },
@@ -26205,7 +26223,9 @@
      },
      "open": true,
      "auto": true,
-     "why": "Men v hold, Meditation 19:36: told as context; he graded it a visible decision: 5v4 men has player advantage"
+     "why": "Men v hold, Meditation 19:36: told as context; he graded it a visible decision: 5v4 men has player advantage",
+     "retired": "2026-12-19",
+     "why_retired": "auto window re-dated to [1170, 1186] at the numbers-by-the-fight landing (batch reads 39, 40)"
     }
    ]
   },
