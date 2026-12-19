@@ -4354,10 +4354,11 @@ class Moments:
         the main fight by whom they trade with, and they trade with each other, so a split that ran into its team's fight stayed a fight of its own inside it
         (hdm v HC 18:50, told 5 v 4, 7 v 7 on the map). Read, at each reading:
           on the split   the players the split's reading counts on one, less those R-519 gives to the main fight
-          its group      those of them in one followed fight, with any player there who dropped off the split and has not left it: he has left once he has stood
-                         more than FIGHT_LINK from every player still on it for JOIN_S running (R-350), or has died, and is of the rest of the team from then
-                         (R-439). Without it a split merged with its own monk, dropped off it a second before (hold v Dz 18:52)
-          the rest       the other living players of the team
+          its group      those of them in one followed fight
+          the rest       the other living players of the team, but not one who dropped off the split and has not left it: he has left once he has stood more than
+                         FIGHT_LINK from every player still on it for JOIN_S running (R-350), or has died (R-439). Until then he is evidence for neither side: a
+                         split is not back for meeting its own monk, dropped off it a second before (hold v Dz 18:52), nor for one of its own having run
+                         to the team ahead of it (BcS v hook 13:28: hook's Hammer is back, its Ritualist 2,000 off is not)
           merged         a monk (`_healers`) of either within casting range of a player of the other, both in the same followed fight, held JOIN_S with breaks
                          under JOIN_S not counted, dated from its start, until the test has failed for JOIN_S running. They must have parted first: a player in
                          range of the rest at his first reading on the split is left as he was until out of range for JOIN_S
@@ -4382,10 +4383,9 @@ class Moments:
                 groups, rest = collections.defaultdict(list), [a for a in live if a not in by]
                 for a in O: groups[("alone", a) if F[t].get(a) is None else F[t][a]].append(a)
                 gone = []
-                for f, G in groups.items():
-                    own = G + [a for a in by if a not in O and F[t].get(a) == f]
+                for G in groups.values():
                     near = lambda u: any((a in H or b in H) and up(a, u) and up(b, u) and F[u].get(a) is not None and F[u].get(a) == F[u].get(b)
-                                         and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for a in own for b in rest)
+                                         and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for a in G for b in rest)
                     now, hold = near(t), False
                     new = [a for a in G if a not in seen or t - seen[a] > JOIN_S]
                     if now and any(a not in new and state[a] == "apart" for a in G):
