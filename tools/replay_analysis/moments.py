@@ -4342,8 +4342,79 @@ class Moments:
         # split's, asked for by the split's reading through `fight_side`), so no split play moves. Read only once the split's candidates are all found: while they
         # are being found (`_split_candidates`) only R-519's answers are asked for, and the stretches read then are thrown away
         if common.NUMBERS_BY_FIGHT and common.FIGHT_BUILD and getattr(self, "_cands_done", False):
+            self._back = self._split_merged() if common.SPLIT_MERGED else {}
             self._nums = self._numbers_by_fight()
         return self._nums
+
+    _back = {}                                               # nobody, until `_numbers` reads them
+
+    def _split_merged(self):
+        """The split players who are back with their team, and the men who defended against them, for the numbers only (round 12, job A2; R-1094, R-519, R-1246;
+        `common.SPLIT_MERGED`): {(player, reading): (the first reading of the merge, "split" or "defence")}. R-519 keeps a split player and his defender out of
+        the main fight by whom they trade with, and they trade with each other, so a split that ran into its team's fight stayed a fight of its own inside it
+        (hdm v HC 18:50, told 5 v 4, 7 v 7 on the map). Read, at each reading:
+          on the split   the players the split's reading counts on one, less those R-519 gives to the main fight
+          its group      those of them in one followed fight
+          the rest       the other living players of the team, but not one who dropped off the split and has not left it: he has left once he has stood more than
+                         FIGHT_LINK from every player still on it for JOIN_S running (R-350), or has died (R-439). Until then he is evidence for neither side: a
+                         split is not back for meeting its own monk, dropped off it a second before (hold v Dz 18:52), nor for one of its own having run
+                         to the team ahead of it (BcS v hook 13:28: hook's Hammer is back, its Ritualist 2,000 off is not)
+          merged         a monk (`_healers`) of either within casting range of a player of the other, both in the same followed fight, held JOIN_S with breaks
+                         under JOIN_S not counted, dated from its start, until the test has failed for JOIN_S running. They must have parted first: a player in
+                         range of the rest at his first reading on the split is left as he was until out of range for JOIN_S
+          its defenders  those in that same followed fight, where no player of the split's team is still out on it in that fight."""
+        S, H, F, told, side, T = SPLIT_STEP, self._healers(), self._followed(), self._cands or {}, self._side, self.T
+        up = lambda a, u: bool(self.AL[a][u]) and bool(self.P[a][u])
+        on = lambda a, t: told.get((a, t)) == "split" and side.get((a, t)) != "main"
+        back = {}
+        for tm in self.st.teams:
+            foe = next(k for k in self.st.teams if k != tm)
+            state, since, seen = {}, {}, {}                  # each player on a split: "together" (never parted), "apart" or "merged"; from when; his last reading on it
+            by = {}                                          # each player who was on it: the last reading he was on it, or stood with one who was
+            for t in range(0, T + 1, S):
+                live = [a for a in self.st.players[tm] if up(a, t)]
+                for a in [a for a in set(seen) | set(by) if a not in live]: seen.pop(a, None); by.pop(a, None)
+                O = [a for a in live if on(a, t)]
+                for a in O: by[a] = t
+                for a in [a for a in by if a not in O]:
+                    if any(d(self.P[a][t], self.P[b][t]) < FIGHT_LINK for b in O): by[a] = t
+                    elif t - by[a] >= JOIN_S: del by[a]
+                if not O: continue
+                groups, rest = collections.defaultdict(list), [a for a in live if a not in by]
+                for a in O: groups[("alone", a) if F[t].get(a) is None else F[t][a]].append(a)
+                gone = []
+                for G in groups.values():
+                    near = lambda u: any((a in H or b in H) and up(a, u) and up(b, u) and F[u].get(a) is not None and F[u].get(a) == F[u].get(b)
+                                         and self._reach(self.P[a][u], self.P[b][u]) < CAST_R for a in G for b in rest)
+                    now, hold = near(t), False
+                    new = [a for a in G if a not in seen or t - seen[a] > JOIN_S]
+                    if now and any(a not in new and state[a] == "apart" for a in G):
+                        last, hold = t, True                 # (a match that ends inside it holds it)
+                        for u in range(t + 1, T + 1):
+                            if near(u): last = u
+                            elif u - last >= JOIN_S: hold = False; break
+                            if last - t >= JOIN_S - 1: break
+                    lull = not now and not any(near(u) for u in range(t, min(t + JOIN_S, T) + 1))
+                    was = next((a for a in G if a not in new and state[a] == "merged"), None)
+                    for a in G:
+                        if a in new: state[a], since[a] = ("merged", since[was]) if was is not None and not lull else ("together" if now else "apart", t)
+                        elif state[a] == "apart" and hold: state[a], since[a] = "merged", t
+                        elif state[a] != "apart" and lull: state[a], since[a] = "apart", t
+                        seen[a] = t
+                        if state[a] == "merged": back[a, t] = (since[a], "split"); gone.append(a)
+                for b in self.st.players[foe] if gone else ():
+                    f = F[t].get(b)
+                    if f is None or not up(b, t) or told.get((b, t)) != "defence" or side.get((b, t)) == "main": continue
+                    if any(F[t].get(a) == f for a in gone) and not any(F[t].get(a) == f for a in O if a not in gone): back[b, t] = (min(since[a] for a in gone if F[t].get(a) == f), "defence")
+        return back
+
+    def split_merged(self):
+        """`_split_merged` as stored beside the plays: who, from the merge's start, as a split player or a defender, over which seconds. Read by nothing (R-496)."""
+        rows = []
+        for (a, t), (u, k) in sorted(self._back.items(), key=lambda z: (str(z[0][0]), z[0][1])):
+            if rows and rows[-1]["a"] == a and t - rows[-1]["to"] <= SPLIT_STEP and (rows[-1]["merged"], rows[-1]["as"]) == (u, k): rows[-1]["to"] = t
+            else: rows.append({"a": a, "team": self.m.tag[self.m.team(a)], "who": self.m.roles[a], "as": k, "merged": u, "from": t, "to": t})
+        return [{k: v for k, v in r.items() if k != "a"} for r in rows]
 
     def _numbers_by_fight(self):
         """The numbers by the fight (round 12, job B2; batch read 38 s4; R-1234 "just count the number of players in each fight", R-1216; built from job B1's
@@ -4358,6 +4429,7 @@ class Moments:
         keep = {k: getattr(self, k, None) for k in ("_side", "_side_log", "_stayed", "_level")}
         keep = {k: (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v) for k, v in keep.items()}
         S, fol, told = SPLIT_STEP, self._followed(), self._cands or {}
+        told, sides = {k: v for k, v in told.items() if k not in self._back}, {**keep["_side"], **dict.fromkeys(self._back, "main")}      # job A2: a split back with its team, and its defenders, count here
         times = list(range(0, self.T + 1, S))
         mem = collections.defaultdict(dict)                  # fight -> {t: set of players}
         for t in times:
@@ -4383,7 +4455,7 @@ class Moments:
                 if not any(F.values()): continue
                 # job B3 (fix 1 of B2's hand-in): a reading that is the split's is left out of the told rows only; the players standing in the fight through
                 # it arrived when they came, not when the split's readings end (R-350; BcS v hook 20:24: hook's six were counted from nothing)
-                for e in self._numbers_in(T_, F, arrive=W, sides=keep["_side"]):
+                for e in self._numbers_in(T_, F, arrive=W, sides=sides):
                     e["fight_no"] = f
                     out.append(e)
                 for k, v in keep.items(): setattr(self, k, (dict(v) if isinstance(v, dict) else list(v) if isinstance(v, list) else v))
@@ -5877,6 +5949,8 @@ def match_records(rid):
     import lordfacts; EXTRA[rid]["lord_got"] = lordfacts.on_plays(M, P)   # round 12, job F (R-1185): the Lord damage and the Lord kill on the play that got them, once every play is added; no play reads it (R-496)
     import addedsplits; EXTRA[rid]["added_splits"], EXTRA[rid]["told_split_facts"] = addedsplits.record(M, EXTRA[rid]["two_group_splits"], P), addedsplits.told_facts(M, P)   # round 12, job H: the added splits' ways and when they left, and two facts on each told split; stored, read by nothing (R-496)
     M.keep_walk_backs(EXTRA[rid]["flag_hands"]["lives"])   # round 12, job F1 (R-1231, R-1233): when each runner was back with his team after his cap, on the flag's own record; nothing reads it (R-496)
+    import common as c_
+    if c_.SPLIT_MERGED: EXTRA[rid]["split_merged"] = M.split_merged()   # round 12, job A2 (R-1094): the split players back with their team, and their defenders, whom the numbers count; nothing reads it (R-496)
     EXTRA[rid]["fight_by_step"] = M.fight_by_step()   # round 12, job F1 (R-519): which fight each player is counted in, every 2 s; nothing reads it (R-496)
     return recs
 
