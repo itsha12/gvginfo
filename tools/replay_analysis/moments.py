@@ -3057,7 +3057,7 @@ class Moments:
         if not common.PUSH_NOT_SPLIT or self.hall is None or self._fp_busy: return read
         import jobs
         self._fp_busy = True
-        try: self._fpush_all = sorted(read + jobs.front_pushes(self), key=lambda x: x["t"])
+        try: self._fpush_all = sorted(jobs.front_pushes(self, read), key=lambda x: x["t"])
         finally: self._fp_busy = False
         return self._fpush_all
 
