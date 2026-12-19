@@ -44028,8 +44028,7 @@
      }
     }
    ],
-   "note": "His 'from 10:08 (tolkano time)' is 10:19 on our clock (Tolkano runs 11 s behind ours): the engine's two fights start at 10:08 ours, 11 s before his start. Marked right; not filed as a fault.",
-   "named_test": "Round 8: when a second fight starts. Book v One 10:08 to 10:19 (our clock): the engine's two fights start at 10:08; his 'from 10:08 (tolkano time)' is 10:19 ours. Not a fault on this row (marked right); the test of where the start belongs."
+   "note": "His 'from 10:08 (tolkano time)' is 10:07 on our clock, 1 s from the engine's 10:08: marked right. [Corrected 19 December: it was read as 10:19 from the games' lengths, not the clocks.]"
   },
   {
    "id": "p5-11",
